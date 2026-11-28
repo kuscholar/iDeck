@@ -14,6 +14,7 @@ typedef unsigned int u32;
 typedef unsigned long u64;
 #define WINDOW_LIMIT 32U
 #define WIRE_LIMIT 65536U
+#define FOCUS_TREE_LIMIT 8U
 #ifdef IDECK_X11_STATE_CONTROL
 extern long ideck_x11_call(long,long,long,long,long,long,long);
 #define call ideck_x11_call
@@ -31,7 +32,8 @@ static void put32(u8 *p,u32 n){for(unsigned i=0;i<4;i++)p[i]=(u8)(n>>(8*i));}
 static u8 reply[WIRE_LIMIT];
 struct window_state {u32 id,error,event_mask;unsigned attributes_valid,geometry_valid,map_state,override_redirect,window_class,width,height;int x,y;};
 static struct {
-    u32 root,focus;unsigned width,height,children,recorded,focus_extra,revert,sequence,error;
+    u32 root,focus,focus_root_child;
+    unsigned width,height,children,recorded,focus_extra,revert,sequence,error,focus_tree_queries,focus_tree_error;
     struct window_state root_state,windows[WINDOW_LIMIT+1];
     long begin_ms,end_ms,deadline;
 } state;
@@ -83,6 +85,25 @@ static int attributes(long fd,struct window_state *w){
     if(get32(reply+4)!=0||get32(reply+8)!=state.root){state.error=71;return -1;}
     w->x=(short)get16(reply+12);w->y=(short)get16(reply+14);w->width=get16(reply+16);w->height=get16(reply+18);w->geometry_valid=1;return 0;
 }
+static int collect_focus_parent(long fd){
+    if(state.focus<=1||state.focus==state.root)return 0;
+    u32 window=state.focus;
+    for(unsigned i=0;i<FOCUS_TREE_LIMIT;i++){
+        state.focus_tree_queries++;
+        int result=query(fd,15,window,8);
+        if(result<0)return -1;
+        if(result==3){state.focus_tree_error=3;return 0;}
+        if(result){state.error=1000+(unsigned)result;return -1;}
+        if(get32(reply+4)!=get16(reply+16)||get32(reply+8)!=state.root){state.error=71;return -1;}
+        u32 parent=get32(reply+12);
+        if(parent==state.root){state.focus_root_child=window;return 0;}
+        if(parent<=1||parent==window){state.error=71;return -1;}
+        window=parent;
+    }
+    /* Distinguish a deep or changing tree from an absent focus. */
+    state.focus_tree_error=40;
+    return 0;
+}
 static int collect(long fd){
     u8 setup[12]={0};setup[0]='l';put16(setup+2,11);
     if(transfer(fd,setup,12,1)||transfer(fd,reply,8,0))return -1;
@@ -111,7 +132,7 @@ static int collect(long fd){
     }
     if(!found){state.focus_extra=1;state.windows[state.recorded].id=state.focus;}
     for(unsigned i=0;i<state.recorded+state.focus_extra;i++)if(attributes(fd,&state.windows[i]))return -1;
-    return 0;
+    return collect_focus_parent(fd);
 }
 static int snapshot(void){
     state.begin_ms=now_ms();if(state.begin_ms<0)return -1;state.deadline=state.begin_ms+20000;
@@ -141,6 +162,7 @@ static int report(int status){
     text("{\"schema\":1,\"status\":");number(status!=0);field("error",state.error);field("requests",state.sequence);
     field("begin_mono_ms",state.begin_ms>=0?(u64)state.begin_ms:0);
     field("root",state.root);field("root_width",state.width);field("root_height",state.height);field("focus",state.focus);field("revert_to",state.revert);
+    field("focus_root_child",state.focus_root_child);field("focus_tree_queries",state.focus_tree_queries);field("focus_tree_error",state.focus_tree_error);
     field("children_total",state.children);field("children_recorded",state.recorded);field("focus_extra",state.focus_extra);
     field("elapsed_ms",state.end_ms>=state.begin_ms?(u64)(state.end_ms-state.begin_ms):0);
     text(",\"atomic_snapshot\":false,\"Steam_UI_qualified\":false,\"root_attributes\":");window_json(&state.root_state);

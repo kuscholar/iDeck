@@ -15,7 +15,8 @@ static long clock_ms;
 static char emitted[2097152];static unsigned emitted_size;
 enum {NORMAL,FOCUS_NONE,FOCUS_EXTRA,MANY,DISAPPEARED,DRAWABLE_GONE,WRONG_SEQUENCE,
       HUGE_REPLY,TREE_MISMATCH,EOF_REPLY,TIMEOUT_REPLY,BAD_SETUP,WRONG_PACKET,
-      CONNECT_FAILURE,CONNECT_ASYNC_FAILURE,ROOT_REDIRECT,SHORT_WRITES,ROOT_GONE,WRONG_ERROR};
+      CONNECT_FAILURE,CONNECT_ASYNC_FAILURE,ROOT_REDIRECT,SHORT_WRITES,ROOT_GONE,WRONG_ERROR,
+      FOCUS_PARENT_RACE,FOCUS_PARENT_CYCLE,FOCUS_PARENT_WRONG_ROOT};
 static void respond(unsigned opcode,u32 window){
     memset(pending,0,sizeof pending);pending_read=0;pending_size=32;
     if(!requests){
@@ -40,11 +41,21 @@ static void respond(unsigned opcode,u32 window){
             put32(pending+8,0x100);put16(pending+12,(u16)(short)-9);put16(pending+14,17);put16(pending+16,1280);put16(pending+18,800);
             if(mode==DRAWABLE_GONE&&window==0x200002){pending[0]=0;pending[1]=9;pending[10]=14;put32(pending+4,window);}
         }else if(opcode==43){
-            put32(pending+8,mode==FOCUS_NONE?0:mode==FOCUS_EXTRA?0x300001:0x200001);pending[1]=1;
+            put32(pending+8,mode==FOCUS_NONE?0:mode==FOCUS_EXTRA||mode>=FOCUS_PARENT_RACE?0x300001:0x200001);pending[1]=1;
         }else if(opcode==15){
-            put32(pending+8,0x100);put16(pending+16,(u16)tree_count);put32(pending+4,tree_count);
-            pending_size=32+4*tree_count;for(unsigned i=0;i<tree_count;i++)put32(pending+32+4*i,0x200001+i);
-            if(mode==TREE_MISMATCH)put16(pending+16,(u16)(tree_count+1));
+            put32(pending+8,0x100);
+            if(window==0x100){
+                put16(pending+16,(u16)tree_count);put32(pending+4,tree_count);
+                pending_size=32+4*tree_count;for(unsigned i=0;i<tree_count;i++)put32(pending+32+4*i,0x200001+i);
+                if(mode==TREE_MISMATCH)put16(pending+16,(u16)(tree_count+1));
+            }else if(mode==FOCUS_PARENT_RACE){
+                pending[0]=0;pending[1]=3;pending[10]=15;put32(pending+4,window);
+            }else if(mode==FOCUS_PARENT_CYCLE){
+                put32(pending+12,window==0x300001?0x300002:0x300001);
+            }else{
+                put32(pending+12,window==0x300001?0x200001:0x100);
+                if(mode==FOCUS_PARENT_WRONG_ROOT)put32(pending+8,0x101);
+            }
         }
         if(requests==1){
             if(mode==WRONG_SEQUENCE)put16(pending+2,9);
@@ -89,16 +100,18 @@ static void run(unsigned test,int success){
         assert(!state.error&&state.root==0x100&&state.width==1280&&state.height==800);
         assert(state.children==tree_count&&state.recorded==(tree_count<WINDOW_LIMIT?tree_count:WINDOW_LIMIT));
         if(test==MANY){assert(state.windows[0].id==0x200009&&state.windows[31].id==0x200028&&state.focus_extra&&state.windows[32].id==0x200001);}
-        if(test==FOCUS_NONE)assert(!state.focus&&!state.focus_extra);
-        if(test==FOCUS_EXTRA)assert(state.focus_extra&&state.windows[2].id==0x300001);
+        if(test==FOCUS_NONE)assert(!state.focus&&!state.focus_extra&&!state.focus_tree_queries);
+        if(test==FOCUS_EXTRA)assert(state.focus_extra&&state.windows[2].id==0x300001&&state.focus_root_child==0x200001&&state.focus_tree_queries==2);
+        if(test==FOCUS_PARENT_RACE)assert(!state.focus_root_child&&state.focus_tree_error==3&&state.focus_tree_queries==1);
+        if(test==FOCUS_PARENT_CYCLE)assert(!state.focus_root_child&&state.focus_tree_error==40&&state.focus_tree_queries==FOCUS_TREE_LIMIT);
         if(test==DISAPPEARED)assert(state.windows[1].error==3&&!state.windows[1].attributes_valid&&!state.windows[1].geometry_valid);
         if(test==DRAWABLE_GONE)assert(state.windows[1].error==9&&state.windows[1].attributes_valid&&!state.windows[1].geometry_valid);
         if(test==ROOT_REDIRECT)assert(state.root_state.event_mask==(1U<<20));
-        if(test==NORMAL){assert(state.windows[0].x==-9&&state.windows[1].map_state==0);fputs(emitted,stdout);}
+        if(test==NORMAL){assert(state.windows[0].x==-9&&state.windows[1].map_state==0&&state.focus_root_child==0x200001&&state.focus_tree_queries==1);fputs(emitted,stdout);}
     }else assert(state.error);
 }
 int main(void){
-    for(unsigned i=0;i<=WRONG_ERROR;i++)run(i,i<=DRAWABLE_GONE||i==ROOT_REDIRECT||i==SHORT_WRITES);
+    for(unsigned i=0;i<=FOCUS_PARENT_WRONG_ROOT;i++)run(i,i<=DRAWABLE_GONE||i==ROOT_REDIRECT||i==SHORT_WRITES||i==FOCUS_PARENT_RACE||i==FOCUS_PARENT_CYCLE);
     for(unsigned failure=0;failure<2;failure++){
         memset(&state,0,sizeof state);memset(emitted,0,sizeof emitted);
         used=overflow=pending_size=pending_read=request_size=requests=closes=emitted_size=connect_wait=completed_requests=sleeps=0;

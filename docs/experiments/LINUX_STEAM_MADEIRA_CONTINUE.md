@@ -1,3 +1,124 @@
+## Run83 follow-up — Versioned focus probe and the Windows Steamworks boundary
+
+Build 120 still showed Valve's Big Picture idle artwork on the selected
+Air on the following day, with the same Lab owner. The follow-up was
+read-only. The new focus probe is built privately and has no device run.
+
+The v2 tool and receipt use distinct paths, preserving the old guest
+probe and logs. Six command compile cases and nine real fakefs installer
+cases passed on host. Existing v1 executable and staging bytes survived
+a v2 installation. The v2 installer still rejects conflicting content
+or a symlink at its own reserved path.
+
+Valve's Windows adapter initializes Wine's Unix-call bridge and uses it
+for Steam client calls. Its Unix side opens the native library and
+resolves the interface factory and callback operations. Under Linux
+ARM64 it uses the Linux SDK ELF; its Darwin conditional instead selects
+the native Mac Steam client library. The official Steamworks API also
+requires the active Steam client, matching OS user context and the
+license for the launch App ID. We have no verified interface that makes
+Madeira's Darwin Wine call into the separate LinuxRunner guest while
+retaining that context. A working Linux-side online probe does not
+provide the Windows interface factory or its callback/lifetime contract.
+The existing compatibility wrapper still replies 125 to the original
+Play. [Steamworks API](https://partner.steamgames.com/doc/api/steam_api#SteamAPI_Init),
+[Valve Windows dispatch](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/steamclient_main.c),
+[Valve Unix adapter](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp).
+
+Exact device and host test hashes are in `run83.air120_v2_focus_install_and_steamworks_support_boundary`.
+
+## Run83 follow-up — Identify the X11 focus hierarchy before changing input
+
+Read back 26 samples from the existing focused-window observer in
+the same signed Build 120 process. Its final six samples showed a
+mapped 1280 × 800 keyboard-focus window absent from the direct root
+child list. Two mapped 1280 × 800 root children remained visible to
+the query. A focused descendant can legitimately differ from the
+top-level window ID. The observer did not capture ancestry and cannot
+identify the focused Steam surface or establish an X11 focus fault.
+
+Extended the opt-in, read-only observer to walk at most eight
+`QueryTree` parent links under its existing sampling deadline. It
+reports the root child that contains the focused window, with explicit
+outcomes for disappearance or a depth limit. The 24 ASan/UBSan host
+controls passed with nested focus, disappearance, wrong-root replies,
+cycles and the existing read-only request whitelist. The actual ARM64
+ELF also passed four controlled focus/window transitions in the isolated
+host LinuxRunner Xvfb fixture. It resolved the expected root child in
+all four. These host results do not establish the Air's focus hierarchy.
+
+Earlier host attempts stopped on a copied test-fixture sentinel, a
+preexisting probe, and preexisting one-shot output files. The successful
+run used the isolated copy with those files preserved and fresh outputs.
+
+The new observer is source and host ELF only. The Air remained on the
+same Build 120. No Steam/game files, user session or launch controls
+changed. Record hashes are in `run83.air120_focus_tree_readback_and_host_validated_probe`.
+
+## Run83 follow-up — Build 120 shows Big Picture Home and later enters idle artwork
+
+Build 120 retained the same Air Lab owner that had reported the existing
+Linux Steam user online. An initial matched screenshot showed the loading
+spinner. After one full display request, the AXe physical screenshot at
+23:52 UTC showed genuine Valve Big Picture Home with a selected Ratatan
+tile and the Steam menu hint. The second retained runtime wave appears
+in the later matched native record. The Home screenshot alone establishes
+neither a responsive menu nor a completed game cycle.
+
+The next capture showed black guest pixels. A second full display request
+was followed by the Split Fiction idle artwork. Later captures showed
+Tomb Raider and Phasmophobia idle artwork in the same app process. This
+rules out a persistent black display or a Lab process exit over the
+observed interval. The refresh receipt recorded two new decoded updates
+on the first request and one on the second. The causal role of either
+refresh remains unproven.
+
+One Lab wake and one Escape were each recorded as dispatched. AXe rejected
+the selected-display and expected-process options for its physical touch
+command before sending an event. After rechecking foreground ownership,
+the supported AXe physical touch command returned success for one center
+tap. The captures after each bounded input still showed idle artwork.
+Delivery to the focused Steam window remains unverified. No new Play,
+game execution, or return action occurred.
+
+Keep this session live. Correlate the focused mapped X11 window, bounded
+input receipt and subsequent frames before another navigation attempt.
+The authorized Windows Steamworks boundary is still needed for actual
+Ratatan execution from this Linux login. Exact hashes and visual labels
+are recorded in `run83.air120_physical_big_picture_pixels_and_idle_input`.
+
+## Run83 follow-up — Build 120 reached Steamworks on the selected Air
+
+The signed candidate was installed in place after a fresh SpringBoard
+foreground check, matching old Lab PID and unchanged zero-generation
+Wine receipts. The Ratatan app-manifest hash matched before and after
+the upgrade. The new Lab entered its retained Linux Steam frontend.
+CoreDevice identified Build 120 and matched the same owner at each
+observation boundary.
+
+The first observation saw a new receipt directory while the guest was
+starting. In the follow-up the actual AArch64 guest probe created a
+pipe in that Steam client, acquired the global user interface,
+reported `BLoggedOn=0`, then released the pipe. Later samples also reported SteamUser023 online in the same Lab process.
+This establishes physical guest ELF execution and real Steamworks IPC.
+It does not establish license ownership, interactive Library or Big
+Picture in this attempt, a Windows game or a same-session return.
+
+A static, allowlisted scan of Ratatan's existing unmodified Windows
+`steam_api64.dll` found `SteamClient017`, `SteamClient021`,
+`SteamUser023`, `STEAMAPPS_INTERFACE_VERSION008`, and the Windows
+Steam client DLL names. Valve upstream includes version-specific
+017 and 021 dispatch adapters. A binary string alone does not prove
+which interface Ratatan requests. The next game-side discriminator is
+an actual Windows Steamworks call forwarded to the live Linux client,
+without a second sign-in or a generated license result.
+[Valve's SteamClient017 adapter](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/cppISteamClient_SteamClient017.cpp)
+and [SteamClient021 adapter](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/cppISteamClient_SteamClient021.cpp).
+
+Exact signed artifact links by hash, physical operation receipts,
+observer samples and private diagnostic hashes are recorded in
+`run83.air120_physical_steamworks_session_probe`.
+
 ## Run83 follow-up — Single-login Steamworks boundary on Air
 
 The active acceptance target is one sign-in and one Steam Play in iDeck,

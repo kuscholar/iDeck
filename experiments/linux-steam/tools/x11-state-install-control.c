@@ -48,6 +48,14 @@ int main(int argc,char **argv){
         check("published-regular-executable",!generic_statat(AT_PWD,IDECK_X11_STATE_FILE,&st,false)&&S_ISREG(st.mode)&&st.nlink==1&&(st.mode&0777)==0700);
         check("owned-stage-gone",generic_statat(AT_PWD,IDECK_X11_STATE_STAGE,&st,false)==-2);
         check("same-lifetime-consumed",ideck_x11_state_install_prepared()==-22);
+    }else if(!strcmp(mode,"prior-version")){
+        const char *prior=IDECK_X11_STATE_BASE "/x11-window-state-v1";
+        const char *prior_stage=IDECK_X11_STATE_BASE "/.x11-window-state-v1.installing";
+        if(generic_mkdirat(AT_PWD,IDECK_X11_STATE_BASE,0755)||!put(prior,"prior-version",13)||!put(prior_stage,"prior-stage",11))return 5;
+        check("next-version-installs",!ideck_x11_state_install_prepared());
+        check("next-version-exact",equals(IDECK_X11_STATE_FILE,bytes,size));
+        check("previous-probe-preserved",equals(prior,"prior-version",13));
+        check("previous-stage-preserved",equals(prior_stage,"prior-stage",11));
     }else if(!strcmp(mode,"identical")){
         if(generic_mkdirat(AT_PWD,IDECK_X11_STATE_BASE,0755)||!put(IDECK_X11_STATE_FILE,bytes,size)||generic_setattrat(AT_PWD,IDECK_X11_STATE_FILE,make_attr(mode,S_IFREG|0700),false))return 5;
         check("matching-published-reused",!ideck_x11_state_install_prepared());check("existing-bytes-preserved",equals(IDECK_X11_STATE_FILE,bytes,size));

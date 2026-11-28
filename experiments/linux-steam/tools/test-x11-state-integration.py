@@ -34,7 +34,7 @@ for label,state,frontend,native,tool,big_picture,valid in cases:
         assert './steamrtarm64/steam -clientbeta steamdeck_stable' + ui_arg in script
         assert script.count(' -gamepadui') == big_picture
         assert script.count(' -nobigpicture') == 1 - big_picture
-        assert ('/ideck-diagnostics/x11-window-state-v1 > /tmp/ideck-x11-state.jsonl' in script)==bool(state)
+        assert ('/ideck-diagnostics/x11-window-state-v2 > /tmp/ideck-x11-state-v2.jsonl' in script)==bool(state)
         assert script.count('qpid=$!')==state
         if state:assert script.index('qpid=$!')<script.index('./steamrtarm64/steam') and 'test -z "$qpid" || kill "$qpid"' in script
         (out/(label+'-command.bin')).write_bytes(wire)

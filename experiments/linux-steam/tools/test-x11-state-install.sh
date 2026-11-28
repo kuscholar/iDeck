@@ -18,7 +18,7 @@ python3 - "$out" "$LINUX_LAB_STATE_ELF" <<'PY'
 from pathlib import Path
 import hashlib,json,subprocess,sys
 out,elf=map(Path,sys.argv[1:]);tests=[]
-for mode in ('positive','identical','conflict','base-link','target-link','stale','noninit','invalid'):
+for mode in ('positive','prior-version','identical','conflict','base-link','target-link','stale','noninit','invalid'):
     with (out/(mode+'.log')).open('xb') as log:result=subprocess.run([str(out/'control'),str(out/(mode+'-root')),str(elf),mode],stdout=log,stderr=log,timeout=20)
     lines=[s for s in (out/(mode+'.log')).read_text().splitlines() if s.endswith('=PASS') or s.endswith('=FAIL')]
     tests.append(dict(mode=mode,status=result.returncode,checks=lines,log_sha256=hashlib.sha256((out/(mode+'.log')).read_bytes()).hexdigest()))

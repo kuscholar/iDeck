@@ -21952,6 +21952,911 @@
     }
   },
   "run83": {
+    "air120_v2_focus_install_and_steamworks_support_boundary": {
+      "source_commit": "72c46f3c7fec3b196bdb3b21f4478c668dd8cf1e",
+      "sources": {
+        "app/X11StateInstall.h": "0624d93817bfd6f471b525ba493353d3246ea655873103815cf63f660b9742e4",
+        "app/LinuxSteamSession.h": "beba12adfa3842d18011aa408c27075d0fb76b9803a34a316303ed8bf863dd34",
+        "tools/test-x11-state-integration.py": "549ed02e09c4ec928c95b5b22f98dda1cf4c4433b2ccac4292897251abd3f02b",
+        "tools/test-x11-state-install.sh": "e0aef22587d8376a34af0328e99b43e5e4fb29c99e8aca1790af1db5353a3385",
+        "tools/x11-state-install-control.c": "b3c135e70895907541c69be69439bc5c35c5b2056d2fc5e48d69616e56d1193c"
+      },
+      "shell_control": {
+        "scope": "HOST actual compile-gated Lab command bytes only; no shell/runtime/device execution",
+        "tests": [
+          {
+            "label": "off",
+            "compile_exit": 0,
+            "valid": true
+          },
+          {
+            "label": "on",
+            "compile_exit": 0,
+            "valid": true
+          },
+          {
+            "label": "big-picture",
+            "compile_exit": 0,
+            "valid": true
+          },
+          {
+            "label": "no-frontend",
+            "compile_exit": 1,
+            "valid": false
+          },
+          {
+            "label": "no-log",
+            "compile_exit": 1,
+            "valid": false
+          },
+          {
+            "label": "no-tool",
+            "compile_exit": 1,
+            "valid": false
+          }
+        ],
+        "source_sha256": "beba12adfa3842d18011aa408c27075d0fb76b9803a34a316303ed8bf863dd34",
+        "receipt_sha256": "949d28ea0fcaca75f2175296ca11eace0378f1f31e4531de928ffb351792fd8c"
+      },
+      "installer_control": {
+        "scope": "HOST actual pinned fakefs/VFS own state installer ASan/UBSan, NOT guest observer/Air/UI/game success",
+        "tests": [
+          {
+            "mode": "positive",
+            "status": 0,
+            "checks": [
+              "immutable-payload-copied=PASS",
+              "second-configure-refused=PASS",
+              "owned-copy-install=PASS",
+              "published-exact=PASS",
+              "published-regular-executable=PASS",
+              "owned-stage-gone=PASS",
+              "same-lifetime-consumed=PASS"
+            ],
+            "log_sha256": "2c820a69f0230a2215ae7bd3bda2a42a55408b2ad13826f28dd3064fad0d4de1"
+          },
+          {
+            "mode": "prior-version",
+            "status": 0,
+            "checks": [
+              "immutable-payload-copied=PASS",
+              "second-configure-refused=PASS",
+              "next-version-installs=PASS",
+              "next-version-exact=PASS",
+              "previous-probe-preserved=PASS",
+              "previous-stage-preserved=PASS"
+            ],
+            "log_sha256": "b7d6b60cb9c971a39e1927d0e2997654976137360149a4d51875ba549a1c6d0e"
+          },
+          {
+            "mode": "identical",
+            "status": 0,
+            "checks": [
+              "immutable-payload-copied=PASS",
+              "second-configure-refused=PASS",
+              "matching-published-reused=PASS",
+              "existing-bytes-preserved=PASS"
+            ],
+            "log_sha256": "12c9ce012832a5644f6a86ee10a10d966abedd693b07ada700a24c6fdbcec5b5"
+          },
+          {
+            "mode": "conflict",
+            "status": 0,
+            "checks": [
+              "immutable-payload-copied=PASS",
+              "second-configure-refused=PASS",
+              "foreign-target-refused=PASS",
+              "foreign-preserved=PASS",
+              "note-preserved=PASS"
+            ],
+            "log_sha256": "a274884de934812b76a2d2c4e4b2f6607ff4cd3bf9657f044b618522ddf2df90"
+          },
+          {
+            "mode": "base-link",
+            "status": 0,
+            "checks": [
+              "immutable-payload-copied=PASS",
+              "second-configure-refused=PASS",
+              "base-symlink-refused=PASS",
+              "referent-preserved=PASS"
+            ],
+            "log_sha256": "f699f2524ef1fa3051da0567e974317e38fa987725d5bc376018ad710e189b77"
+          },
+          {
+            "mode": "target-link",
+            "status": 0,
+            "checks": [
+              "immutable-payload-copied=PASS",
+              "second-configure-refused=PASS",
+              "target-symlink-refused=PASS",
+              "referent-preserved=PASS"
+            ],
+            "log_sha256": "e005ae3b562b627947d79214cb5342e7b9ba4db1d0a66183672b1714c133a699"
+          },
+          {
+            "mode": "stale",
+            "status": 0,
+            "checks": [
+              "immutable-payload-copied=PASS",
+              "second-configure-refused=PASS",
+              "stale-refused=PASS",
+              "stale-preserved=PASS",
+              "no-target=PASS"
+            ],
+            "log_sha256": "de820573c650bc0e03b5db4229ec6f99ce9ca8272eea3a55912b0dd3c0822592"
+          },
+          {
+            "mode": "noninit",
+            "status": 0,
+            "checks": [
+              "immutable-payload-copied=PASS",
+              "second-configure-refused=PASS",
+              "guest-install-refused=PASS",
+              "no-directory-change=PASS"
+            ],
+            "log_sha256": "abc4c7d4153f3b07943e1bcb663548716bc6216bcfea07201b4a7c39b94de672"
+          },
+          {
+            "mode": "invalid",
+            "status": 0,
+            "checks": [
+              "null-refused=PASS",
+              "short-refused=PASS",
+              "large-refused=PASS",
+              "wrong-machine-refused=PASS",
+              "shared-object-refused=PASS",
+              "unprepared-refused=PASS",
+              "no-directory-change=PASS"
+            ],
+            "log_sha256": "fae59efd328428a87f66ddce4d6bbed72f168ef8ed62e26920a500bab4747d64"
+          }
+        ],
+        "elf_sha256": "8eba3d4df6cad33c9ebde35fbfbfbd36c8f51356874a3bdd3a78575fc6b457e7",
+        "receipt_sha256": "45bc81156f0c03e7035f3d8e02f94aeb438960723f5068e1132d92bdb5797c5f"
+      },
+      "private_watch_elf_sha256": "853d9b63d3b1eecfeb89dd13eac60126e0beb5b218fd0f656224fee44ee784f6",
+      "public_references": {
+        "public_steamworks_initialization": "https://partner.steamgames.com/doc/api/steam_api#SteamAPI_Init",
+        "valve_windows_wine_unix_dispatch": "https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/steamclient_main.c",
+        "valve_linux_or_darwin_steamclient_loader": "https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp"
+      },
+      "fresh_same_build_visual": {
+        "observed_at_utc": "2026-11-28T19:01:00.482624+00:00",
+        "build": 120,
+        "same_lab_owner": true,
+        "ocr_used": false,
+        "screen_sha256": "97fdacaddde84324092f1e45c942c8bbe21c38df546176c71db088d3d5f7e69f",
+        "receipt_sha256": "90bde429d9fcd9b9f077b65cc8d96f19e35b1ab23f4e0085c0577fd863a09f49",
+        "visual_observation": "Steam Big Picture idle artwork; no new Play or device mutation"
+      },
+      "windows_dispatch_supported_for_embedded_ideck": false,
+      "original_play_game_exit_proved": false,
+      "next": "Verify a real Windows-to-Linux Steamworks dispatch under embedded Wine using a supported transport that retains the original Play and the Linux client. Test V2 X11 focus routing only on the next eligible signed candidate."
+    },
+    "air120_focus_tree_readback_and_host_validated_probe": {
+      "source_commit": "72c46f3c7fec3b196bdb3b21f4478c668dd8cf1e",
+      "device_model": "iPad13,1",
+      "live_build": 120,
+      "build120_x11_readback": {
+        "build": 120,
+        "same_owner": true,
+        "complete_numeric_samples": 26,
+        "latest_mapped_sizes": [
+          [
+            1280,
+            800
+          ],
+          [
+            1280,
+            800
+          ]
+        ],
+        "tail_focus_samples": [
+          {
+            "monotonic_ms": 1978400432,
+            "status": 0,
+            "focus_kind": "window",
+            "focus_mapped": true,
+            "focus_size": [
+              1280,
+              800
+            ],
+            "focus_is_top_mapped_root_child": false,
+            "focus_extra": true
+          },
+          {
+            "monotonic_ms": 1978430443,
+            "status": 0,
+            "focus_kind": "window",
+            "focus_mapped": true,
+            "focus_size": [
+              1280,
+              800
+            ],
+            "focus_is_top_mapped_root_child": false,
+            "focus_extra": true
+          },
+          {
+            "monotonic_ms": 1978460459,
+            "status": 0,
+            "focus_kind": "window",
+            "focus_mapped": true,
+            "focus_size": [
+              1280,
+              800
+            ],
+            "focus_is_top_mapped_root_child": false,
+            "focus_extra": true
+          },
+          {
+            "monotonic_ms": 1978490470,
+            "status": 0,
+            "focus_kind": "window",
+            "focus_mapped": true,
+            "focus_size": [
+              1280,
+              800
+            ],
+            "focus_is_top_mapped_root_child": false,
+            "focus_extra": true
+          },
+          {
+            "monotonic_ms": 1978520482,
+            "status": 0,
+            "focus_kind": "window",
+            "focus_mapped": true,
+            "focus_size": [
+              1280,
+              800
+            ],
+            "focus_is_top_mapped_root_child": false,
+            "focus_extra": true
+          },
+          {
+            "monotonic_ms": 1978550489,
+            "status": 0,
+            "focus_kind": "window",
+            "focus_mapped": true,
+            "focus_size": [
+              1280,
+              800
+            ],
+            "focus_is_top_mapped_root_child": false,
+            "focus_extra": true
+          }
+        ],
+        "x11_sha256": "6b303c4473c43e8741a1e9516f57a2b60034bfe45d6fdbd9e7eed7291b1271d7",
+        "copy_receipt_sha256": "19a92105e2bbbbd9493764c5d4cea0d0d2bae321db32021556a2f96dc9ba191a",
+        "receipt_sha256": "f45ca7b60b8b462d01d9b3770755d0dc39b29afc2a1f54898c5f2a38118b16e6"
+      },
+      "focused_top_level_owner_identified_on_air": false,
+      "host_focus_ancestry_control": {
+        "cases": 24,
+        "scope": "HOST mocked read-only X11 protocol controls and actual static ARM64 Linux ELF build; NOT LinuxRunner execution or Steam/Air/UI validation",
+        "artifacts": {
+          "control": "05cfcc382b5ca0a2d78835a8c99d59eab80fb74497048a1bfb3407e38fdca25d",
+          "x11-window-state.elf": "8eba3d4df6cad33c9ebde35fbfbfbd36c8f51356874a3bdd3a78575fc6b457e7",
+          "1.log": "e26c4284abd567569114527bcdb491d4658fb50b925cee7b30e83e2069928ada"
+        },
+        "sources": {
+          "guest/x11-window-state.c": "e544badf782e1bee0e4e155bd0835379a19e912f47662b4dd52fd532864e3e5d",
+          "tools/x11-state-control.c": "4237cb0766711c9fb5b613c3ec5275d5b30dff151e55f988e68f2c2969a4ed3a",
+          "tools/test-x11-state.py": "fee3487ba91f4b201e2371c6d716dca2c48fd38e4e772689206624672e56b1e8"
+        },
+        "receipt_sha256": "dddea110f2d1cb74f304d5fc031528fd80fdd47db261b0e4543ddfc8536ad588"
+      },
+      "host_real_xvfb": {
+        "cases": 4,
+        "host_real_xvfb": true,
+        "focused_root_child_matched_each": true,
+        "fixture_root_metadata_sha256": {
+          "meta.db": "b27026b21fd443cf1638111f9209915c32494589f647b75820db2c402e59ab84",
+          "meta.db-wal": "899ff859c6c1500f26bf0ecb758adbd090e44698810b646f24acb713dd40507c",
+          "meta.db-shm": "0801df6a07b282932cddcffc970708266d2a61b90889be0eb4cca09b2d82ff4a"
+        },
+        "observation_receipt_sha256": "1cc19bbbead565468256de626576b675dbbdd2c5e9a18d10cf9a7765eb1ef302",
+        "artifacts": {
+          "x11-window-state.elf": "8eba3d4df6cad33c9ebde35fbfbfbd36c8f51356874a3bdd3a78575fc6b457e7",
+          "fixture.elf": "3fd49a3dad559f7514200321eaa398921f32902d1491f9494f41a02c7c34c798",
+          "ish": "935ea1c9291bd8fe870b9a8da3183226d33e5b5c71da8b493978dbab579750a3",
+          "runtime.log": "1cc19bbbead565468256de626576b675dbbdd2c5e9a18d10cf9a7765eb1ef302",
+          "x11-state-0.json": "4804827e41d17358649a931ba635bad870e21ccc81820f4f5f324550d7db3a3c",
+          "x11-state-1.json": "3a0cd9b4b93ddfb1f4a5feb80db8983dac55f7eab84d9884936051aa0efb2bb4",
+          "x11-state-2.json": "348566211a468b38efdedacc1ef38009b4df15eecd6c2daaf53450e20eadcf69",
+          "x11-state-3.json": "012238e063fafeb607b426acdb7472d24cbd1f0e2615e91d7c90d3c76446bcc7",
+          "x11-state-ids.json": "70a3c576f269ed129a4936101f7597caf9db0bff9080a9b7ca725261c9a43b6b"
+        },
+        "dependencies": {
+          "libX11.so.6.4.0": "94938979e2e2030f3471823a186eec66f994b128125ea2f4b4c18b502444b0a0",
+          "libc.so.6": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13"
+        },
+        "previous_attempts": [
+          {
+            "reason": "stale fixture sentinel refused",
+            "sha256": "6bbd3bd73e3a2a85ca112aa95fd8a1f695623b0368da23f26d23be49a6f608e2"
+          },
+          {
+            "reason": "existing probe replacement refused",
+            "sha256": "9d6d61734f10cbfcb14debd2d6b406c5a79141593c543b8dd9d572b379033a48"
+          },
+          {
+            "reason": "Xvfb started, fixture output creation refused preexisting files",
+            "sha256": "45f641b9b3b28ef75c80e7aefea1ef93e95a670719b31433224ea9581b0e15ea"
+          }
+        ],
+        "receipt_sha256": "7ecd085e217248985e333db4dd0b5681d3aa2ebb0b8b787938a2533c78b319a6"
+      },
+      "host_elf_linker_sha256": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+      "installed_focus_ancestry_probe": false,
+      "next": "Preserve the live Lab. When it is positively idle or terminal, use the matched signed candidate to discriminate a descendant of the top mapped Big Picture window from focus in a different window tree. Keep actual Windows Steamworks dispatch and the single original Play as separate acceptance checks."
+    },
+    "air120_physical_big_picture_pixels_and_idle_input": {
+      "source_commit": "72c46f3c7fec3b196bdb3b21f4478c668dd8cf1e",
+      "device_model": "iPad13,1",
+      "build": 120,
+      "same_deployed_owner": true,
+      "signed_madeira_executable_sha256": "d1a5b50dd8cb275dcf41af2f757b75d33cc11465e0880dd10204cc60834186bd",
+      "deployment_receipt_sha256": "a65bce2d8d3e2d1985f9f6192af8449ebb0f0c32ef5b58464b218a876e895da1",
+      "earlier_steamworks_online_receipt_sha256": "08ef77c9c7f29b5062848d93e8bfd236a6eacd11510e3b812b5eb7d1699d5c3d",
+      "screens": [
+        {
+          "observed_at_utc": "2026-11-27T23:50:27.945609+00:00",
+          "build": 120,
+          "same_lab_owner": true,
+          "ocr_used": false,
+          "screen_sha256": "3ab6fb1f7e99e308076728cf202067070747ae21d4d1ccda8335ea3d459005c2",
+          "receipt_sha256": "e2e3c41794ddee94785ce8ddfada06de128a86bfb55e2f3ac54b8b19990bd3c6",
+          "visual_observation": "Steam logo and loading spinner"
+        },
+        {
+          "observed_at_utc": "2026-11-27T23:52:09.427123+00:00",
+          "build": 120,
+          "same_lab_owner": true,
+          "ocr_used": false,
+          "screen_sha256": "3be2719ae5aba5e07599f0b39c9073eaf41722211b5914d137e7dc686e840fea",
+          "receipt_sha256": "129296a5cafc199aff0558fd559246b1bdc0c92eb60503d75e94a0f82cc1c62c",
+          "visual_observation": "Genuine Valve Big Picture Home, visible Ratatan tile and Steam menu hint"
+        },
+        {
+          "observed_at_utc": "2026-11-27T23:54:14.414517+00:00",
+          "build": 120,
+          "same_lab_owner": true,
+          "ocr_used": false,
+          "screen_sha256": "8e3eb7f560084be231125c4b2a744cccdb6f96aa05d82400558953be6b5c35fe",
+          "receipt_sha256": "101fd16dfcca0588d0ff1588007e287499c94c2125de0bbab8bd6d27266e1637",
+          "visual_observation": "Black guest area while iDeck Lab chrome remained visible"
+        },
+        {
+          "observed_at_utc": "2026-11-27T23:55:10.733639+00:00",
+          "build": 120,
+          "same_lab_owner": true,
+          "ocr_used": false,
+          "screen_sha256": "3175cca7d144fe4280a3b8d151539a446426b97d008ce01af1a1c6848675b9cb",
+          "receipt_sha256": "e64255840e9f8c9d5de626e6537899dfc4f313f421cf1b3dcd4de45b6f71d1e4",
+          "visual_observation": "Steam Big Picture idle artwork for Split Fiction"
+        },
+        {
+          "observed_at_utc": "2026-11-27T23:55:42.478072+00:00",
+          "build": 120,
+          "same_lab_owner": true,
+          "ocr_used": false,
+          "screen_sha256": "a33dbc36e802ed937dd5aa6e8ade174c2c8765a4bc8a31bb4a6d5ac7615f4a67",
+          "receipt_sha256": "4a46310d5d16ec3a2ea168153842e2df6a62a35a5747b354a1dba8d16cb20624",
+          "visual_observation": "Steam Big Picture idle artwork for Tomb Raider after one Lab wake"
+        },
+        {
+          "observed_at_utc": "2026-11-27T23:57:00.474004+00:00",
+          "build": 120,
+          "same_lab_owner": true,
+          "ocr_used": false,
+          "screen_sha256": "d51e8e431565be4fcf473218a28caad87251fba83c9160242b1ec07777cc6614",
+          "receipt_sha256": "1350d33c5b7dc2e320857f3d4cdf15fb946d0281284713bc128643e96f40e730",
+          "visual_observation": "Steam Big Picture idle artwork for Phasmophobia after one AXe physical tap"
+        },
+        {
+          "observed_at_utc": "2026-11-27T23:57:24.302336+00:00",
+          "build": 120,
+          "same_lab_owner": true,
+          "ocr_used": false,
+          "screen_sha256": "d92c6333874995b72bd904ef85538877499ff3f45235dc6b375319b0832051c0",
+          "receipt_sha256": "95046a1cbf9e15bbc27437e9d2b2c7ef1093c2dc7bb38e0d0cd824a13c249502",
+          "visual_observation": "Steam Big Picture idle artwork persisted after one Escape"
+        }
+      ],
+      "display_refreshes": [
+        {
+          "receipt_sha256": "d57f565860af23e823ac32915700b4c5c1d53e9abb2acea975e25e9a2cd25911",
+          "refresh_sequence": 1,
+          "full_refresh_written": true,
+          "updates_started_before": 108,
+          "updates_started_after": 110,
+          "updates_decoded_before": 108,
+          "updates_decoded_after": 110,
+          "observation_complete": true
+        },
+        {
+          "receipt_sha256": "2f64a4a51bd5dbb871c79eccbd9767e03ff7c36942b7abb237cb13a155097c76",
+          "refresh_sequence": 2,
+          "full_refresh_written": true,
+          "updates_started_before": 178,
+          "updates_started_after": 179,
+          "updates_decoded_before": 178,
+          "updates_decoded_after": 179,
+          "observation_complete": true
+        }
+      ],
+      "pre_refresh_numeric_x11_receipt_sha256": "6b2a0499e241c906fea67c67864e8b50521bceda5d6d69c901bc6af28081398a",
+      "native_after_idle_input": {
+        "device_model": "iPad13,1",
+        "build": 120,
+        "launch_owner_match": true,
+        "health": {
+          "sequence": 86,
+          "phase": 8,
+          "tracked_guest_entries": 150,
+          "tracked_linux_workers": 0,
+          "cpu_user_us": 2307811016,
+          "cpu_system_us": 190606231,
+          "append_log_capped": false
+        },
+        "markers": {
+          "backend": {
+            "count": 86,
+            "last": "RETAINED_BACKEND_STATE wave=2 phase=2 native_error=0 guest_status=0"
+          },
+          "startup": {
+            "count": 3,
+            "last": "IDECK_LAB_STARTUP_V1 route=linux_frontend_selected"
+          },
+          "frame_count": {
+            "count": 0,
+            "last": null
+          },
+          "browser_ready_markers": {
+            "count": 0,
+            "last": null
+          },
+          "guest_exec_markers": {
+            "count": 207,
+            "last": "kind=exec_committed"
+          },
+          "steam_exec_markers": {
+            "count": 238,
+            "last": "comm=steam "
+          },
+          "bpm_wake_dispatch": {
+            "count": 1,
+            "last": "IDECK_LAB_CLI_INPUT_V1 action=9 dispatch_only=1 physical_touch_test=0"
+          },
+          "bpm_back_dispatch": {
+            "count": 1,
+            "last": "IDECK_LAB_CLI_INPUT_V1 action=7 dispatch_only=1 physical_touch_test=0"
+          }
+        },
+        "receipt_sha256": "3f757740dd3a3f557ab70c7c26e6b200744b11c982e1cc83a808bd3bba77609b"
+      },
+      "input_transport_receipt_sha256": {
+        "lab_wake": "81cc8d28795f75f6121bee2d163a983f1e10f46e6eac2f938a731b975bd23258",
+        "lab_escape": "9279e9e2c5da326fe28e787d61fb2d2d42c0690bdb5ed0e17870002cb98f7448",
+        "axe_rejected": "64a0e4e5f07e6c2bd9bf9502c6a8bf953cca38d4bb96da945ad30b17a8680b80",
+        "axe_touch": "881676bc7d04e3ea96a8bf86416c7658f509a9d0abb25a68379a4be2d3a64bb9"
+      },
+      "big_picture_home_render_observed": true,
+      "interactive_library_and_bpm_verified_in_this_build": false,
+      "play_sent_in_this_observation": false,
+      "licensed_game_and_return_verified": false,
+      "next": "Measure focused mapped X11 window and correlate wake/key receipt, focus and frame changes in one bounded observation. Keep the live Linux user; test the Windows ABI only through a supported authorized boundary."
+    },
+    "air120_physical_steamworks_session_probe": {
+      "source_commit": "72c46f3c7fec3b196bdb3b21f4478c668dd8cf1e",
+      "install": {
+        "installed_build": 120,
+        "prior_build": 118,
+        "signed_sha256": "d1a5b50dd8cb275dcf41af2f757b75d33cc11465e0880dd10204cc60834186bd",
+        "ratatan_manifest_sha256_before_and_after": "a2bea4c8b33548116a21658bc3ea6ac385342b54e4b7cd8c92c652b64e9633ab",
+        "receipt_sha256": "d6be8e1368639276ec3ecdcfa7224435e85c6cabcdf7e9350c164c4065144a7c"
+      },
+      "launch": {
+        "build": 120,
+        "retained_observer": true,
+        "receipt_sha256": "a65bce2d8d3e2d1985f9f6192af8449ebb0f0c32ef5b58464b218a876e895da1"
+      },
+      "native_state": {
+        "device_model": "iPad13,1",
+        "build": 120,
+        "launch_owner_match": true,
+        "health": {
+          "sequence": 21,
+          "phase": 7,
+          "tracked_guest_entries": 21,
+          "tracked_linux_workers": 0,
+          "cpu_user_us": 341575796,
+          "cpu_system_us": 14273389,
+          "append_log_capped": false
+        },
+        "markers": {
+          "backend": {
+            "count": 21,
+            "last": "RETAINED_BACKEND_STATE wave=1 phase=1 native_error=0 guest_status=0"
+          },
+          "startup": {
+            "count": 3,
+            "last": "IDECK_LAB_STARTUP_V1 route=linux_frontend_selected"
+          },
+          "frame_count": {
+            "count": 0,
+            "last": null
+          },
+          "browser_ready_markers": {
+            "count": 0,
+            "last": null
+          },
+          "guest_exec_markers": {
+            "count": 108,
+            "last": "kind=exec_committed"
+          },
+          "steam_exec_markers": {
+            "count": 0,
+            "last": null
+          }
+        },
+        "receipt_sha256": "75b0b02497fe386736974179c7c2486f9361f22de7c84df96a0684118f1b7817"
+      },
+      "bounded_observations": [
+        {
+          "observed_at_utc": "2026-11-27T23:46:07.361823+00:00",
+          "build": 120,
+          "model": "iPad13,1",
+          "duration_limit_s": 180,
+          "last_samples": [
+            {
+              "directories": 1,
+              "list": {
+                "receipt_sha256": "2f9b671148717bf53feea3957579a452465dcb533967e2208b0faf6695e26113"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "9e384de6bbcfcf69645e76dd3981b46e02922317d38f11cef2c1c930fb63154f"
+                }
+              ]
+            },
+            {
+              "directories": 1,
+              "list": {
+                "receipt_sha256": "8bf06a2ee295e6888c18f601b37f734c761082a68ebed579a852968c0a056f5d"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "f10d1e68553a1a4250add767e54a059f49055b453578fcbd8decb5371247b715"
+                }
+              ]
+            },
+            {
+              "directories": 1,
+              "list": {
+                "receipt_sha256": "a0b74f7049c6e5a776bba646d25792ecdaa5f3d89021fd268cfd6ef667c79331"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "00883c768cd71679b47d5b6d7d99bad94c8ba8287f4cf21d203e18cdb23cd6f6"
+                }
+              ]
+            },
+            {
+              "directories": 1,
+              "list": {
+                "receipt_sha256": "458cb65a2c70366d540c1313bb4a7e7b2a4ac2c29e24b557d87428dd7472b611"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "c0c9a25d2994b532b6b3cd12dc80f958ebe27dd4ce1152e1350e155fcf396406"
+                }
+              ]
+            },
+            {
+              "directories": 1,
+              "list": {
+                "receipt_sha256": "21d3309bd8019c7193fe0100d4f99a5e7106751473781f2130b276da898d3cc2"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "481d99dee4277f95082bf10230d797734aec8bda23472e99b4f4ef61dff61f8a"
+                }
+              ]
+            },
+            {
+              "directories": 1,
+              "list": {
+                "receipt_sha256": "726512c1c120b8d31a97043786c1bf3b84755203268ae72b611deb7134cbdd1a"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "b2ddc9445bf125cc05ae114f5217a6e722fc41e6caccf8183419d7eba38275b2"
+                }
+              ]
+            },
+            {
+              "directories": 1,
+              "list": {
+                "receipt_sha256": "3e0fd0707c9f70a7a4b9315ebc681b01b17ef3b79c3194900e7c6bcb71522ccd"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "cdb6a46503f884b8ce4d0dd4e274a43ac62c517507dc94fb6a74df2247cd4b04"
+                }
+              ]
+            },
+            {
+              "directories": 1,
+              "list": {
+                "receipt_sha256": "fd89e04a6fca8275996fc7c05950a6d0dc4ebe3be9c0a446b9a769a55e02b494"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "48b38bd0fbadddd9ffd35e354a7cc808bfe150a342c31b7dbe3d53346a2ef8ac"
+                }
+              ]
+            },
+            {
+              "directories": 1,
+              "list": {
+                "receipt_sha256": "a6d5f02257afff6d206df6036d1766f269ff6ac1bfc54db5d743466e1e872658"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "80063858bd01069a8692d7f47fc6538731929dc22fac4299af8b81d444ca6c07"
+                }
+              ]
+            },
+            {
+              "directories": 1,
+              "list": {
+                "receipt_sha256": "461526e757a9ae8505200b683d2e0dbea218c40a1fc73298d190a4101f62919a"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "2a738c731db5a5f964bde145cc90d9827805f6edef1b0a27486ac658a6439315"
+                }
+              ]
+            },
+            {
+              "directories": 1,
+              "list": {
+                "receipt_sha256": "12eb0fa7205229d12b723b99516559ca3bb304f2e239f459a9f078be59f90211"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "e28f7c2b4c79a5c2453df00a28cf9b800081ddf857c783d5764c31fec28d284e"
+                }
+              ]
+            },
+            {
+              "directories": 1,
+              "list": {
+                "receipt_sha256": "5d07c3bf2c882f15b993cf165dba632a9684036560221a9c7e74088a668643a3"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "d395049f7829790601ce6f7a9b03e7181358e2df8ad44050ee68e6af7dbbb051"
+                }
+              ]
+            }
+          ],
+          "same_owner_at_bounds": true,
+          "deployment_receipt_sha256": "a65bce2d8d3e2d1985f9f6192af8449ebb0f0c32ef5b58464b218a876e895da1",
+          "frontend_was_seen_at_end": true,
+          "steamworks_preexisting_user_online_observed": false,
+          "physical_library_or_gameplay_observed": false,
+          "receipt_sha256": "6b42ba8f4b296c3f5bd1b6e4669b174d394e5bacaab77ea43b8e25938926d14b"
+        },
+        {
+          "observed_at_utc": "2026-11-27T23:48:09.281541+00:00",
+          "build": 120,
+          "model": "iPad13,1",
+          "duration_limit_s": 180,
+          "last_samples": [
+            {
+              "directories": 2,
+              "list": {
+                "receipt_sha256": "dfa6675f939fdf57690df97b6d7790859463825d7b29c58dd8ae1ac0568adbff"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "3dca995fedcedd803847f16e2c12e25ed76c06a5272138accc333a16b80b9062"
+                },
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "802017f1eb54b89c55e3d91901fba39d5abb3ab68697170ec83876b32a883a94"
+                }
+              ]
+            },
+            {
+              "directories": 2,
+              "list": {
+                "receipt_sha256": "c5ffae7d8988f391042d398e5ec5cc7dac45fba2577c2960c1d22bb51914bef3"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "2f8af1153c2d0d2aeaec5eeeb4dec59eae05b7c326fc3b3e3748838f001b9073"
+                },
+                {
+                  "receipt_sha256": "7d0165bbf701e438231311bc2d15a5d4f98d94d904edb7e6a7bc1c6164fa8c54",
+                  "lines": [
+                    "startup_ready=1",
+                    "sample=1 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=2 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1"
+                  ],
+                  "copy_receipt_sha256": "7e52aef6caa3578bffabdc162958ca8368dd629847b67292f18f054371e7d794"
+                }
+              ]
+            },
+            {
+              "directories": 2,
+              "list": {
+                "receipt_sha256": "26595c29b2c8131434d11116a1cd390fae490d15bdbe3090569c5dd6c3b200bb"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "6514bd7e0a1b54f67c6e5151ceb57e52d8eeafe1a3fd304f8c839a9fc862160a"
+                },
+                {
+                  "receipt_sha256": "68d51482e39f6a094c4e9bd8ce9c870b32d4ae8e02235aefceeeb7044acde869",
+                  "lines": [
+                    "startup_ready=1",
+                    "sample=1 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=2 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=3 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=4 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1"
+                  ],
+                  "copy_receipt_sha256": "0981f1432886aced684d9ab806d12c61d3d823ade04671fdd8673fcf61b264a3"
+                }
+              ]
+            },
+            {
+              "directories": 2,
+              "list": {
+                "receipt_sha256": "787fc834dc5fab4c7c8fd884ddffd36cf6932d855ade9f02a9831fe7eae41569"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "c4330c98d90bda87112623987f16c112f6817f994aea9e3e9d7105ff09006f12"
+                },
+                {
+                  "receipt_sha256": "3ff8124e264985c696975684c09ff64002ad7b05d5725cffb286dfaa7426f46e",
+                  "lines": [
+                    "startup_ready=1",
+                    "sample=1 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=2 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=3 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=4 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=5 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=6 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1"
+                  ],
+                  "copy_receipt_sha256": "8cf9c828c6984d8f9fae7ee3b711f6ac2b1f1ef861f5fc93ef6a47fc5d0dbe45"
+                }
+              ]
+            },
+            {
+              "directories": 2,
+              "list": {
+                "receipt_sha256": "bbc45fa24a4d0c245621addeb12253d7dd74f2ed2a0e610320c62add2f8d67d3"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "4591239f51e9200cc6a9d4a4ec8dbbcf194cee12b0c23d603fc5332c6a3b9a11"
+                },
+                {
+                  "receipt_sha256": "4c54ea8945f78e1bfdf78c55e13af95023244dd8b4530c3a08e0ef61dae7e9e0",
+                  "lines": [
+                    "startup_ready=1",
+                    "sample=1 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=2 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=3 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=4 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=5 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=6 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=7 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=8 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=9 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1"
+                  ],
+                  "copy_receipt_sha256": "94d64d4dd0eea15b16c1d13f018da91a3705ac5b9022ee8ecdec3be6c0375d3b"
+                }
+              ]
+            },
+            {
+              "directories": 2,
+              "list": {
+                "receipt_sha256": "86fb8030e0b475074213b2253bdb1dcb93a4d9248e8c117b956dd81f36afa8f4"
+              },
+              "results": [
+                {
+                  "receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "lines": [],
+                  "copy_receipt_sha256": "507253944cc44a932b8f0cb80e59e2dd92febe325ede6824715862d61c1b5978"
+                },
+                {
+                  "receipt_sha256": "e452bbad88fc9b946e31c71e95c9426bcb1be7f20ad405c3f883b27247bcd308",
+                  "lines": [
+                    "startup_ready=1",
+                    "sample=1 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=2 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=3 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=4 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=5 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=6 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=7 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=8 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=9 pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+                    "sample=10 pipe_present=1 user_present=1 user_interface_present=1 logged_on=1 pipe_released=1"
+                  ],
+                  "copy_receipt_sha256": "bab86b69ce459625ecc162cd3deff419b4b705348584acd1c45997987eaa9898"
+                }
+              ]
+            }
+          ],
+          "same_owner_at_bounds": true,
+          "deployment_receipt_sha256": "a65bce2d8d3e2d1985f9f6192af8449ebb0f0c32ef5b58464b218a876e895da1",
+          "frontend_was_seen_at_end": true,
+          "steamworks_preexisting_user_online_observed": true,
+          "physical_library_or_gameplay_observed": false,
+          "receipt_sha256": "08ef77c9c7f29b5062848d93e8bfd236a6eacd11510e3b812b5eb7d1699d5c3d"
+        }
+      ],
+      "observed_physical_pipe_and_user_interface": true,
+      "steamworks_online_observed": true,
+      "licensed_game_and_return_verified": false,
+      "windows_ratatan_sdk_static": {
+        "sha256": "1add7f151fa644870a735ae86e68d1f019f296130d8e7c0a7ed3ecc7482dccbc",
+        "allowlisted_strings": [
+          "CreateInterface",
+          "STEAMAPPS_INTERFACE_VERSION008",
+          "SteamAPI_InitFlat",
+          "SteamClient017",
+          "SteamClient021",
+          "SteamInternal_SteamAPI_Init",
+          "SteamUser023",
+          "steamclient.dll",
+          "steamclient64.dll"
+        ],
+        "runtime_request_trace": false
+      },
+      "next": "Use the actual authorized Linux session to test the unmodified game's Windows Steamworks dispatch, preserving Valve ownership and the original Play lifecycle."
+    },
     "host_single_session_steam_client_023_pipe_without_client": {
       "runs": {
         "missing": {

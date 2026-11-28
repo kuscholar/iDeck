@@ -27,7 +27,7 @@
 #error Window state requires explicit frontend/native-log/compatibility-tool build opt-ins
 #endif
 #include "X11StateInstall.h"
-#define IDECK_X11_STATE_START IDECK_X11_STATE_FILE " > /tmp/ideck-x11-state.jsonl 2> /tmp/ideck-x11-state-error.log & qpid=$!; "
+#define IDECK_X11_STATE_START IDECK_X11_STATE_FILE " > /tmp/ideck-x11-state-v2.jsonl 2> /tmp/ideck-x11-state-v2-error.log & qpid=$!; "
 #else
 #define IDECK_X11_STATE_START ""
 #endif
