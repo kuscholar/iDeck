@@ -21952,6 +21952,111 @@
     }
   },
   "run83": {
+    "linuxrunner_retained_loopback_call_and_terminal_control": {
+      "source_commit": "54c65bc7904b671a4256207732c1273d0a6dca47",
+      "observed_at_utc": "2026-11-28T19:13:26.447537+00:00",
+      "scope": "Host only; two standalone LinuxRunner loopback fixtures with synthetic callback and terminal values. No Wine, Steam, account, game or device claim.",
+      "controls": [
+        {
+          "scope": "Real Darwin loopback to a standalone ARM64 LinuxRunner guest. Synthetic exit only. No Wine, Steam, game, client license or Air qualification.",
+          "observations": [
+            {
+              "case": "terminal",
+              "request_matches": true,
+              "fixture_alive_before_terminal": true,
+              "hold_seconds": 0.714,
+              "guest_exit": 44,
+              "exit_expected": 44,
+              "log_sha256": "801315dceceab5f04caaab2cf4d20c88cb86d1df756fa6dcf9c6cee3b0f406c9"
+            },
+            {
+              "case": "truncated",
+              "request_matches": true,
+              "fixture_alive_before_terminal": true,
+              "hold_seconds": 0.353,
+              "guest_exit": 125,
+              "exit_expected": 125,
+              "log_sha256": "011f2e8a18d2c06a31981dcc53552ea18832bbd9f19556f3b9ec989162de909c"
+            },
+            {
+              "case": "wrong-correlation",
+              "request_matches": true,
+              "fixture_alive_before_terminal": true,
+              "hold_seconds": 0.72,
+              "guest_exit": 125,
+              "exit_expected": 125,
+              "log_sha256": "56952b6f0797816e2fac7497558fc40f81eedfc7604edba8889dd8140d9378bd"
+            }
+          ],
+          "hashes": {
+            "c_source": "bb67e1a085698653f8ad9aa0054c5b310ac805d7779c96416603db710d5ea40d",
+            "elf": "801307980228f3c32264f8e65523be063e7dfb28c23533a15a8a72c5d52d42a9",
+            "host_runner": "935ea1c9291bd8fe870b9a8da3183226d33e5b5c71da8b493978dbab579750a3",
+            "linker": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+            "fixture_prior_receipt": "7ecd085e217248985e333db4dd0b5681d3aa2ebb0b8b787938a2533c78b319a6",
+            "guest_install": "6dc07f22c9cbe09e46d13176a043ec343b2771563b289dcb670b38d27127b87c",
+            "host_driver": "88715f8817c34db85703aeeae7d6c796cfb28368bf75b31399ec7dde71149ba2",
+            "receipt": "18f35bdd8a256d5e159d34d216b5fca2599764fb5d0c232ed5833a44ad187f33"
+          }
+        },
+        {
+          "scope": "Real Darwin loopback and nested synthetic callback to an ARM64 LinuxRunner guest. No Wine, Steam, game, client license or Air qualification.",
+          "observations": [
+            {
+              "case": "terminal",
+              "request_matches": true,
+              "fixture_alive_before_terminal": true,
+              "callback_roundtrip": true,
+              "hold_seconds": 0.71,
+              "guest_exit": 44,
+              "exit_expected": 44,
+              "log_sha256": "b2f621fb97938eb40071212815eefc726394e9503094f13130201fe9b2aa6c8f"
+            },
+            {
+              "case": "no-terminal",
+              "request_matches": true,
+              "fixture_alive_before_terminal": true,
+              "callback_roundtrip": true,
+              "hold_seconds": 0.711,
+              "guest_exit": 125,
+              "exit_expected": 125,
+              "log_sha256": "32991af7be229c4c78b967fe4c1b0c18710c285421d5a0ecd507be7946581923"
+            },
+            {
+              "case": "wrong-callback",
+              "request_matches": true,
+              "fixture_alive_before_terminal": true,
+              "callback_roundtrip": false,
+              "hold_seconds": 0.358,
+              "guest_exit": 125,
+              "exit_expected": 125,
+              "log_sha256": "4d10a12b5ea57bd8ac5f279b39e63ba9b7670f155ae10c9cf24742cfc03d9c5c"
+            },
+            {
+              "case": "early-terminal",
+              "request_matches": true,
+              "fixture_alive_before_terminal": true,
+              "callback_roundtrip": false,
+              "hold_seconds": 0.352,
+              "guest_exit": 125,
+              "exit_expected": 125,
+              "log_sha256": "f7dbc8476804589a0f9ba33351eba099932d61cfa3048721881b4068500da4a8"
+            }
+          ],
+          "hashes": {
+            "c_source": "f179ca7e81daaf7f470ce96f161007e64e927fc68db636c1391b5e5d7c0d9eee",
+            "elf": "efc08448f3ea71024e61288ddb59e9879ea4bb8bff2169508dc2e722985d736b",
+            "host_runner": "935ea1c9291bd8fe870b9a8da3183226d33e5b5c71da8b493978dbab579750a3",
+            "linker": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+            "fixture_prior_receipt": "7ecd085e217248985e333db4dd0b5681d3aa2ebb0b8b787938a2533c78b319a6",
+            "guest_install": "332d7cc90cce010bfd89d4ea9b4cf2419a9b9131a36d5a248870db032fe0053f",
+            "host_driver": "39bb29b8721aa861e4b1797ee6848458c32ba603a3e622c4015841e056186544",
+            "receipt": "efe4a838b97fda9f31dd861b911ca6749c82de00d22a367092272c58b61107bc"
+          }
+        }
+      ],
+      "next": "Invoke the exact Valve Linux SDK through a bounded real call while the parent request is pending. Independently verify embedded Wine can use the transport before any physical Play attempt; lifecycle success still requires Valve authorization and normal exit."
+    },
     "air120_v2_focus_install_and_steamworks_support_boundary": {
       "source_commit": "72c46f3c7fec3b196bdb3b21f4478c668dd8cf1e",
       "sources": {

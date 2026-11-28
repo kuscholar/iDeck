@@ -4,6 +4,39 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Keep a LinuxRunner request open for a native callback and terminal result
+
+The main path starts the real Windows Steam client from `startIDeck`
+via `startSteamUIExperiment`. Its Windows control helper waits on the
+game process before focusing Steam. The hybrid Lab captures the bounded
+Linux Steam request through `/dev/ideck-madeira` and currently returns
+diagnostic 125. Neither the user's login nor Valve's ownership decision
+has moved across the Madeira boundary.
+
+In a private host control, an actual ARM64 Linux ELF made a loopback TCP
+connection from LinuxRunner to a native Darwin listener. The request
+remained pending until the complete matching terminal frame. Truncation
+and a mismatched correlation value returned 125. A second ELF handled
+a native-initiated callback on the same stream before accepting a
+separate terminal message. Receiving a valid callback without a
+terminal frame, a callback for a different request, or a terminal
+frame before the callback each returned 125. The successful synthetic
+terminal status was 44. Both controls used a standalone fixture with
+no Steam or Wine process. Their transaction IDs and values are test data.
+
+This verifies the LinuxRunner side can hold the original process open
+while serving a bidirectional request on the host. It does not prove
+that Madeira's embedded Wine can use the same transport, that Windows
+Steamworks calls reach Valve's running Linux client, or that a game was
+licensed or ran. Next bind a real Linux SDK call to a pending test
+request and test the embedded Wine endpoint independently. Keep all
+public launch and authorization checks intact. The Air remained on the
+same Build 120; CoreDevice and AXe were read-only this round.
+
+Source, exact ELF, runner, and per-case receipt hashes are in
+`run83.linuxrunner_retained_loopback_call_and_terminal_control`. Test source and raw logs remain in the private
+artifact folders.
+
 ## Run83 follow-up — Versioned focus probe and the Windows Steamworks boundary
 
 Build 120 still showed Valve's Big Picture idle artwork on the selected
