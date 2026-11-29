@@ -4,6 +4,42 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Keep concurrent Play inspection receipts tied to their requests
+
+Two actual ARM64 compatibility wrappers ran in independent LinuxRunner
+guest processes, each opening its own `/dev/ideck-madeira` descriptor
+and writing the same controlled AppID and owned PE path. The host control
+allowed the first inspection to capture its request, then let the second
+finish before the first logged its result. In the baseline both native
+events incorrectly reported the second sequence and its busy result.
+The underlying capture still belonged to the first sequence. Both guest
+wrappers returned diagnostic 125.
+
+The bridge now takes its receipt directly from the inspection that
+processed its frame. With the same ordering, the first event reported
+sequence 1, status 0 and an x86-64 PE in the shared library. The second
+reported sequence 2 and busy, with no captured shared sequence. Its
+sequence could not discard the first capture. Both candidate snapshots
+passed, with and without the pre-existing file identity edits. The
+capture-disabled native suite passed 48 checks for each snapshot.
+The first host build stopped before execution because the linker was
+invoked by its resolved generic driver name. The successful rerun
+invoked the same linker by its required `ld.lld` name.
+
+This establishes request-to-inspection attribution under overlap.
+It leaves both wrapper results at diagnostic 125 and does not route a
+Wine exit back to the original descriptor. The next lifecycle control
+must join the native launch and exit to this same request even if a
+new attempt with the same AppID arrives. Only a supported Steam
+authorization path can admit a licensed launch. These controls did
+not execute the PE, start Steam or Wine, or use the iPad renderer.
+
+A fresh read from the same Air 4 Build 121 owner again showed Wine
+generation zero and no probe exchange. The device remains on the
+ordinary user-controlled Madeira JIT path before standalone PE
+validation. The exact source and artifact hashes and observations are
+under `run83.compat_same_appid_attempt_receipts`. Raw artifacts are private.
+
 ## Run83 follow-up — Wait for the compatibility device terminal on host
 
 The actual ARM64 compatibility wrapper submitted one

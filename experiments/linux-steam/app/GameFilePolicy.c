@@ -35,8 +35,12 @@ done:
     pthread_mutex_unlock(&lock);return result;
 }
 int ideck_game_file_policy_start(int descriptor) {return ideck_game_file_policy_start_shared(descriptor,-1);}
-void ideck_game_file_policy_inspect(const struct ideck_launch_request *request) {
-    if(!request)return;
+void ideck_game_file_policy_inspect_with_receipt(const struct ideck_launch_request *request,
+                                               struct ideck_game_file_observation *receipt) {
+    if(!request){
+        if(receipt)*receipt=(struct ideck_game_file_observation){.status=-EINVAL,.library=-1};
+        return;
+    }
     struct ideck_launch_request owned=*request;
     pthread_mutex_lock(&lock);uint64_t sequence=++last.submitted;int descriptor=-1,shared_descriptor=-1;
     int error=root<0?-ENODEV:native_owner!=getpid()?-EXDEV:0;
@@ -65,8 +69,17 @@ void ideck_game_file_policy_inspect(const struct ideck_launch_request *request) 
         }
     }
 #endif
+    if(receipt){
+        *receipt=observation;
+        receipt->submitted=sequence;
+        if(pending_sequence==sequence&&pending_library==IDECK_LIBRARY_SHARED)
+            receipt->pending_shared_sequence=sequence;
+    }
     if(sequence>last.completed_sequence){observation.submitted=last.submitted;last=observation;}
     pthread_mutex_unlock(&lock);
+}
+void ideck_game_file_policy_inspect(const struct ideck_launch_request *request) {
+    ideck_game_file_policy_inspect_with_receipt(request,NULL);
 }
 int ideck_game_file_policy_observation(struct ideck_game_file_observation *out) {
     if(!out)return -EINVAL;

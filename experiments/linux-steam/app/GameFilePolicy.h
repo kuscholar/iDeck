@@ -23,6 +23,12 @@ struct ideck_game_file_observation {
     int status,library;
     unsigned machine;
 };
+/* Snapshot for this inspection only. submitted and completed_sequence identify
+ * the same request. pending_shared_sequence is set only if this request
+ * captured the shared slot at completion. Later global state may have changed.
+ */
+void ideck_game_file_policy_inspect_with_receipt(const struct ideck_launch_request *request,
+                                               struct ideck_game_file_observation *receipt);
 int ideck_game_file_policy_observation(struct ideck_game_file_observation *out);
 /* One bounded owned request snapshot. Diagnostic receipt only, NOT exclusive
  * storage/Wine/licensing permission. A second successful inspection remains
