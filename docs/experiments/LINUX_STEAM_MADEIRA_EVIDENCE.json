@@ -21952,6 +21952,95 @@
     }
   },
   "run83": {
+    "compat_windows_process_handle_fixture": {
+      "scope": "Compiled own x86-64 PE files and ran source-level fake Win32 calls on macOS. Neither PE was executed. No Wine, Steam authorization, rendering, physical device, or game validated.",
+      "source_parent": "23cd3602d90ef91eefa7dc6f00b12e57c5cacb67",
+      "source_sha256": {
+        "windows-exit-probe.c": "5510718f670e442a114c0e7da4b4e8a315a09619b347bd1348274636563b548e",
+        "run.py": "279df08853e0bd67b9d15a2a449af3286df6b5746f132165f5d96b9bc84b98ed",
+        "windows-process-handle-host.c": "7ae36b7d46b490ad77f05c4ee9a439467ac03c99e782e06996abb10423af5df7",
+        "windows-process-handle-probe.c": "a85c579abd40c3f9c35513040ad4e972b069799d42c93d8d9b52587553fb706b",
+        "windows.h": "e1a647b282e49a5c22c8b84fe8b3fbd88b73d87b99cc9a26697efc520eb39b62"
+      },
+      "tools_sha256": {
+        "x86_64-w64-mingw32-clang": "c9b86311ade81d53235c93fafabdf98328d094de344ea9a9038e0dab6695ee9f",
+        "llvm-readobj": "e7991d37d5188a4952ceb7947b81c32acc598a50512ddc72c5369720edbaba2d",
+        "clang": "2d6ac7a1d7a2cb022662b2243859c82cb68ed3691b387eb98a2b68a3d2f89616",
+        "lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa"
+      },
+      "artifact_sha256": {
+        "ideck-owned-parent.exe": "552d6fc6c0527bfd3c539dee39e9a774388a93196027ee5253361c5b9fd1d13f",
+        "ideck-owned-child.exe": "a3e82d4302bbd5762d0454a1adea34bfbedf8b0d5ee2f86594124302f87729d8",
+        "handle-fixture-host": "82fa897896389b7c8a9998bac94562807f8e964c9499b3b2c347269d33affea6"
+      },
+      "log_sha256": {
+        "parent-imports.log": "04a10fb69e6d44e6af648a03b3774913869c03980ea8201ad54070714062590c",
+        "parent-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "host-observations.log": "20017683dddb1b89f0a7e2e70387041481127d90ae95fa6c92a765a27273507b",
+        "host-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "child-imports.log": "002921abf2884be29b740774b6089e33287a25d9e821372bc4188c1f17594984",
+        "child-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "pe_imports": {
+        "parent": [
+          "CloseHandle",
+          "CreateFileW",
+          "CreateProcessW",
+          "ExitProcess",
+          "FlushFileBuffers",
+          "GetCurrentProcessId",
+          "GetExitCodeProcess",
+          "GetModuleFileNameW",
+          "GetProcessId",
+          "MoveFileW",
+          "WaitForSingleObject",
+          "WriteFile"
+        ],
+        "child": [
+          "ExitProcess"
+        ]
+      },
+      "host_observations": [
+        "case=0 parent_status=44 terminal_receipt=1 full_exit=7",
+        "case=1 parent_status=101 terminal_receipt=0 full_exit=0",
+        "case=2 parent_status=101 terminal_receipt=0 full_exit=0",
+        "case=3 parent_status=102 terminal_receipt=0 full_exit=0",
+        "case=4 parent_status=103 terminal_receipt=0 full_exit=0",
+        "case=5 parent_status=104 terminal_receipt=0 full_exit=0",
+        "case=6 parent_status=104 terminal_receipt=0 full_exit=0",
+        "case=7 parent_status=105 terminal_receipt=0 full_exit=0",
+        "case=8 parent_status=105 terminal_receipt=0 full_exit=0",
+        "case=9 parent_status=107 terminal_receipt=1 full_exit=3221225477",
+        "case=10 parent_status=106 terminal_receipt=0 full_exit=0",
+        "case=11 parent_status=106 terminal_receipt=0 full_exit=7",
+        "case=12 parent_status=106 terminal_receipt=0 full_exit=7",
+        "case=13 parent_status=106 terminal_receipt=0 full_exit=7",
+        "case=14 parent_status=103 terminal_receipt=0 full_exit=0"
+      ],
+      "private_evidence_sha256": "ae4823f31afc2330f30c1cee442a037061861459bf364b54ccc5a42baea9586a",
+      "air_same_owner_read_back": {
+        "build": 121,
+        "same_owner": true,
+        "device_model": "iPad13,1",
+        "fixture_exchange": [],
+        "wine_initial": {
+          "generation": 0,
+          "phase": 0,
+          "initial_created": 0,
+          "initial_joined": 0,
+          "body_result_source": 0,
+          "body_exit_code": 0
+        },
+        "wine_initial_sha256": "f85943003042a8a34933d3a46835baa53b3c09a84a354e23368236b9b25a993a",
+        "native_identity_sha256": "d454a6bf8ba243dc227f12e9d8a5a43810459814b3ea94cac36339880206befc",
+        "game_or_auth_qualified": false,
+        "diagnostic_roundtrip_with_exit_44": false
+      },
+      "air_readback_sha256": "0a36f04e901f5eb9251db14e75a029880cb48b23a5f83dee6b0afde37bd60c3d",
+      "fixture_installed": false,
+      "accepted_gameplay_runs": 0,
+      "next": "After ordinary JIT, observe the original embedded owned PE loopback, then run the pinned parent/child pair in the same isolated runtime and compare a genuine handle receipt with the matching native generation. Licensed Steam launch and in-app return still require their own evidence."
+    },
     "compat_initial_wine_observer_terminal": {
       "scope": "Host LinuxRunner executes the ARM64 wrapper in four successive same-AppID invocations. The existing native Wine initial-thread observer joins owned fixture pthreads. No actual Wine, PE execution, Steam, gameplay or iPad UI.",
       "head": "b16b31aa38175b93b754cb8c640af3e6fa7d2dac",

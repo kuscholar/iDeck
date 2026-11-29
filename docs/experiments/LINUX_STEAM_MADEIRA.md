@@ -4,6 +4,51 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Prepare a Windows process-handle exit control
+
+The existing Wine initial-thread receipt describes the bootstrap
+process. The Windows fixture now gives the future in-process test a
+separate child terminal source. The parent starts only its pinned,
+fixed-name sibling PE by full path with `CreateProcessW`. It retains
+the returned process handle, checks its PID, waits on that handle for
+at most 10 seconds and calls `GetExitCodeProcess` after a signaled wait.
+It writes a fixed 20-byte record containing magic, version, parent PID,
+child PID and the full unsigned 32-bit result. The record is published
+from a new temporary file after write, flush and close. A pending or
+failed wait, process mismatch, failed query or unsuccessful publication
+cannot create a qualifying final receipt.
+
+Both x86-64 PE files compiled with the pinned MinGW toolchain. The
+child is the existing controlled `windows-exit-probe.c` and exits 7.
+Import-table inspection showed only Kernel32, with the parent using
+the documented handle, wait, query and file primitives. A live process
+can report STILL_ACTIVE, so the query follows the signaled wait.
+[CreateProcessW](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw),
+[WaitForSingleObject](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject),
+[GetExitCodeProcess](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodeprocess).
+
+Fifteen sanitizer-backed macOS cases exercised the same parent source
+through substituted Win32 calls. The normal fixture produced child
+status 7 and parent status 44; the exception case retained the exact
+`0xc0000005` value and returned the parent's separate failure result.
+Bad path, failed launch, wrong PID, timeout, failed wait, missing
+result, STILL_ACTIVE, temporary-file conflict, short write, flush
+failure, final-file conflict and handle-close failure all withheld the
+final receipt. These are source-level controls. Neither PE ran and no
+license, Windows process, Wine return or Air gameplay was qualified.
+
+The exact Air 4 and Build 121 process still matched. Its Wine
+generation was zero and the existing standalone loopback probe had
+no exchange. The existing user-controlled JIT confirmation remains
+the next physical gate. The parent/child PE pair stays private and
+uninstalled. After the existing loopback produces a valid physical
+result, the next candidate can stage the two pinned files into one
+fresh launch directory and match the binary child receipt to the
+same native launch before considering any owned game's exit.
+
+Source, dependency, import, artifact and result evidence is recorded
+under `run83.compat_windows_process_handle_fixture`.
+
 ## Run83 follow-up — Connect the initial-thread observer to the host terminal control
 
 The macOS-only terminal control now obtains an exit candidate from
