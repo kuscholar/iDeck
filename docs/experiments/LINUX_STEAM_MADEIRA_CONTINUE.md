@@ -1,3 +1,42 @@
+## Run83 follow-up — Wait for the compatibility device terminal on host
+
+The actual ARM64 compatibility wrapper submitted one
+`waitforexitandrun` frame through LinuxRunner's `/dev/ideck-madeira`.
+Its ordinary build returned the diagnostic 125 immediately when the
+device had a complete frame, and returned 126 on the first EAGAIN.
+The host-only diagnostic build waited in guest userspace with a
+400 ms monotonic deadline. A private interposer withheld the existing
+bridge's 125 reply for at least 80 ms and fragmented it. The wrapper
+assembled all 16 bytes and returned 125. It also completed after an
+interrupted read. Wrong AppID, early EOF after three bytes, and a
+missing terminal each returned 126. The missing-terminal control
+returned after 412.6 ms, measured from the host's accepted write.
+
+In the second run a distinct ARM64 guest child waited for a marker
+written only after the bridge accepted the request. The child created
+its own progress marker before the interposer released the response.
+The parent received the full 125 reply after 89.1 ms and reaped the
+child. This rejects the hypothesis that a guest-side wait necessarily
+prevents another guest process from running. The interposer and the
+waiting build were used only in private host controls. The installed
+build policy still rejects unavailable responses and the actual native
+bridge still reports 125. These controls did not run Steam, Wine, an
+iPad renderer, or a game, and do not cover delayed real game completion,
+same-AppID attempt identity, cancellation, or focus.
+
+The same Air 4 Build 121 owner again showed Wine generation zero,
+no initial Wine thread and no fixture exchange. The last observed
+diagnostic UI was Settings at the normal Enable JIT control. This
+physical gate still must complete before measuring the embedded PE
+loopback. Once admitted, collect the matched Wine exit and Linux-facing
+response. A separate supported Steamworks boundary to the existing
+Linux Steam session remains required for licensed Play. No new Air
+session was launched during these host controls.
+
+Exact source, dependency, artifact and receipt hashes are in
+`run83.compat_device_bounded_terminal_host_control`. The fixture
+sources and raw logs remain on private easystore.
+
 ## Run83 follow-up — Prepare the embedded Wine loopback control
 
 Build 121 is an isolated Build 120 source and payload copy with an

@@ -21952,6 +21952,155 @@
     }
   },
   "run83": {
+    "compat_device_bounded_terminal_host_control": {
+      "scope": "Host LinuxRunner executes ARM64 wrapper against the diagnostic character device under a private timing/fault interposer. No Steam, Wine or physical rendering in the host runs.",
+      "source_parent": "8721b46f0f38839f9c5f503ab3b31201f64bca3c",
+      "linuxrunner": "d1419782da2e299fe22f1ddb85c70ae3d1e276b1",
+      "source_sha256": {
+        "LinuxLabRuntime.c": "1280096b7deec54bf34c4c1ad2bc3701d4d40d97ae3989e8e42fde45f9aedb04",
+        "LabDeviceFS.c": "a11988cd786f8cadde9c991d8fb9482ade6a3ecf99a8cc2713d362362fdc17cd",
+        "LaunchProtocol.c": "7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b",
+        "delayed-device-control.c": "14575861c93c0844f7fc14b59d69c65dbaad32367e7480a80f49396773bef4c2",
+        "LabBridge.c": "df2b098c870b29c98285a69baf498292b5931755efd3d6a0c7dc4f6919b17a1a",
+        "run-control.py": "c146a8450a5922e62d7316ff6dba8f6b63f4bdeaea61acf6cad85a3653d5b365",
+        "compat-start.S": "a9ae83caf55a7cf7da485912430622f784fcfa4dfdf9ec1b59e41e63abc295bf",
+        "compatibility.c": "1eaaef1783642accf66a33d283c11b1fa6427a7991a97e2c8c1f9cb8d424c1e4",
+        "LaunchProtocol.h": "d8faa83407f7be2eadeabaa2c2267d10d4246e4d5fa52ce288d1a817ebedc02e",
+        "sibling-start.S": "2a03123b737a8dd68d1cf1ce4878be36f695e8c020cbf33f3f1bde7ab0458285",
+        "sibling-start.c": "f9e483ae1ef70cce4adb82d9452fbb7feec5b1fd1eb91b878be6b9f5c3a90fab"
+      },
+      "dependency_sha256_before_and_after": {
+        "libish.a": "dbe9c22a57e4ab266269a0a8d7d51ae19aa68b06568431122084c5a3b7c7c79b",
+        "libish_emu.a": "4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4",
+        "libfakefs.a": "298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368",
+        "lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+        "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9"
+      },
+      "artifact_sha256": {
+        "ordinary": "d523cb292ef6153baf58ab39175bf6792debcc0b3692b8da8449560640b5cd77",
+        "wait-control": "5469fdd099dc9b94c53fbb8dfff9e14b0b43d6d88f9a2f4dec32aa68436bb47a",
+        "sibling-control": "5041b72b5a9ddf271793e9ebf0b088ffa2118eed9cf420b97501a7117b7813cb",
+        "control": "f3d69139bc54e3f5ec6c6e8ad17d6b1ca1065864a151ce7d6f8d7f8a807482d2",
+        "bridge.o": "40aa53d81d68469e63b4aab40b625e053d31e01ea0c43d6981c0996b9d5fe37a"
+      },
+      "private_evidence_sha256": {
+        "without_sibling": "551c81e93e3a639be57e914a69f70958fc867be8a1a888bc453a2baad76abd8f",
+        "with_sibling": "23cbc55158497b53f4dc1b72b7efa9b89926d13271f362b0c56716c25d802753"
+      },
+      "private_raw_log_sha256": {
+        "wait-control-truncated.log": "043a04c44942fab574a616fc0747f1174f3eeb43c68ad690e8123a1f5d82d24d",
+        "wait-control-delayed.log": "0b681a80eca2323eb21188a92a103b3bda0da9c81cf0f3c9714da8a663cbfe95",
+        "sibling-control-sibling.log": "db6ee8db0b39f32f19f76df241620d27be285ce31e97fc761450a70febba62ec",
+        "ordinary-delayed.log": "7aed800c8b3ad97ddc964625e6b12f0c23ba3063de4310f012a421b8d9dbfecc",
+        "wait-control-no-terminal.log": "8de35f2548c4de1c35366f43082dcca2f23eec710856f6f6eb217c511c7a89ad",
+        "wait-control-interrupted.log": "0aab4152d6fb6b2d8524a3de4d78125b19a8f9d9a4feba6ddf197f73ac587683",
+        "wait-control-wrong-app.log": "9d8eb8823e92e2e26eb2e3db7373b431d6edb0c00915c1bf8081dd3943fd0f97",
+        "ordinary-immediate.log": "bc8f01a1ea09e4f19616c35beee8542a88ce957645077f2839a9c3497c0ff6ef"
+      },
+      "observations": {
+        "ordinary-immediate": {
+          "raw_status": 32000,
+          "requests": 1,
+          "reads": 1,
+          "pending": 0,
+          "interrupts": 0,
+          "frame_bytes": 16,
+          "sibling_before_terminal": 0,
+          "terminal_after_ns": 11000,
+          "elapsed_after_write_ns": 392000
+        },
+        "ordinary-delayed": {
+          "raw_status": 32256,
+          "requests": 1,
+          "reads": 1,
+          "pending": 1,
+          "interrupts": 0,
+          "frame_bytes": 0,
+          "sibling_before_terminal": 0,
+          "terminal_after_ns": 0,
+          "elapsed_after_write_ns": 106000
+        },
+        "wait-control-delayed": {
+          "raw_status": 32000,
+          "requests": 1,
+          "reads": 12,
+          "pending": 6,
+          "interrupts": 0,
+          "frame_bytes": 16,
+          "sibling_before_terminal": 0,
+          "terminal_after_ns": 84193000,
+          "elapsed_after_write_ns": 84384000
+        },
+        "wait-control-interrupted": {
+          "raw_status": 32000,
+          "requests": 1,
+          "reads": 12,
+          "pending": 5,
+          "interrupts": 1,
+          "frame_bytes": 16,
+          "sibling_before_terminal": 0,
+          "terminal_after_ns": 88620000,
+          "elapsed_after_write_ns": 89039000
+        },
+        "wait-control-wrong-app": {
+          "raw_status": 32256,
+          "requests": 1,
+          "reads": 7,
+          "pending": 6,
+          "interrupts": 0,
+          "frame_bytes": 16,
+          "sibling_before_terminal": 0,
+          "terminal_after_ns": 80466000,
+          "elapsed_after_write_ns": 80974000
+        },
+        "wait-control-truncated": {
+          "raw_status": 32256,
+          "requests": 1,
+          "reads": 8,
+          "pending": 6,
+          "interrupts": 0,
+          "frame_bytes": 3,
+          "sibling_before_terminal": 0,
+          "terminal_after_ns": 86943000,
+          "elapsed_after_write_ns": 87511000
+        },
+        "wait-control-no-terminal": {
+          "raw_status": 32256,
+          "requests": 1,
+          "reads": 29,
+          "pending": 29,
+          "interrupts": 0,
+          "frame_bytes": 0,
+          "sibling_before_terminal": 0,
+          "terminal_after_ns": 0,
+          "elapsed_after_write_ns": 412561000
+        },
+        "sibling-control-sibling": {
+          "raw_status": 32000,
+          "requests": 1,
+          "reads": 12,
+          "pending": 6,
+          "interrupts": 0,
+          "frame_bytes": 16,
+          "sibling_before_terminal": 1,
+          "terminal_after_ns": 89075000,
+          "elapsed_after_write_ns": 89737000
+        }
+      },
+      "retry_deadline_ms": 400,
+      "normal_wrapper_requires_ready_terminal": true,
+      "native_bridge_diagnostic_result": 125,
+      "air_same_owner_read_back": {
+        "product": "iPad13,1",
+        "build": 121,
+        "wine_generation": 0,
+        "fixture_exchange": [],
+        "wine_initial_sha256": "f85943003042a8a34933d3a46835baa53b3c09a84a354e23368236b9b25a993a",
+        "native_identity_sha256": "d454a6bf8ba243dc227f12e9d8a5a43810459814b3ea94cac36339880206befc",
+        "no_install_or_restart_in_this_control": true
+      },
+      "limits": "Guest scheduling and framing only; no live game, renderer, Linux Steam account, authorization, production async bridge, or return claim."
+    },
     "air121_owned_wine_loopback_deployed_control": {
       "source_commit": "ac056141ca1044823db81e3997fc9a96a23ab5ec",
       "device_model": "iPad13,1",

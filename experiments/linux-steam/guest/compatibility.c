@@ -7,6 +7,44 @@ static long call(long n, long a, long b, long c, long d) {
     __asm__ volatile("svc #0" : "+r"(x0) : "r"(x1), "r"(x2), "r"(x3), "r"(x8) : "memory", "cc");
     return x0;
 }
+#ifdef IDECK_COMPAT_TEST_WAIT
+// Only the host lifecycle control uses a short deadline. The installed tool
+// still fails closed when the bridge has no terminal response ready.
+struct guest_timespec { int64_t seconds, nanoseconds; };
+static int64_t monotonic_ns(void) {
+    struct guest_timespec now;
+    if (call(113, 1, (long)&now, 0, 0) != 0) return -1;
+    return now.seconds * 1000000000 + now.nanoseconds;
+}
+#endif
+static int read_response(long fd, struct ideck_launch_response *response) {
+    unsigned char *output = (unsigned char *)response;
+    size_t received = 0;
+#ifdef IDECK_COMPAT_TEST_WAIT
+    const int64_t start = monotonic_ns();
+    if (start < 0) return -1;
+    const int64_t deadline = start + 400000000;
+    const struct guest_timespec delay = {0, 10000000};
+#endif
+    while (received < sizeof *response) {
+        size_t remaining = sizeof *response - received;
+#ifdef IDECK_COMPAT_TEST_WAIT
+        int64_t now = monotonic_ns();
+        if (now < 0 || now >= deadline) return -1;
+#endif
+        long count = call(63, fd, (long)(output + received), remaining, 0);
+#ifdef IDECK_COMPAT_TEST_WAIT
+        if (count == -11 || count == -4) { // Linux EAGAIN or EINTR
+            long sleep_result = call(101, (long)&delay, 0, 0, 0);
+            if (sleep_result != 0 && sleep_result != -4) return -1;
+            continue;
+        }
+#endif
+        if (count <= 0 || (unsigned long)count > remaining) return -1;
+        received += (size_t)count;
+    }
+    return 0;
+}
 static int copy(char *out, size_t cap, const char *in) {
     if (!in) return -1;
     for (size_t i = 0; i < cap; i++) { out[i] = in[i]; if (!in[i]) return (int)i; }
@@ -53,9 +91,9 @@ int compatibility_main(unsigned long *stack) {
     if (fd < 0) return 126;
     if (call(64, fd, (long)&r, sizeof r, 0) != sizeof r) { call(57, fd, 0, 0, 0); return 126; }
     struct ideck_launch_response response;
-    long count = call(63, fd, (long)&response, sizeof response, 0);
+    int read_result = read_response(fd, &response);
     call(57, fd, 0, 0, 0);
-    if (count != sizeof response || response.magic != IDECK_LAUNCH_MAGIC ||
+    if (read_result || response.magic != IDECK_LAUNCH_MAGIC ||
         response.version != IDECK_LAUNCH_VERSION || response.appid != r.appid) return 126;
     return (int)(response.result <= 255 ? response.result : 126);
 }
