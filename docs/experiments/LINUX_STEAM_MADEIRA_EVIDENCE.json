@@ -21952,6 +21952,294 @@
     }
   },
   "run83": {
+    "air121_owned_wine_loopback_deployed_control": {
+      "source_commit": "ac056141ca1044823db81e3997fc9a96a23ab5ec",
+      "device_model": "iPad13,1",
+      "device_live_build": 121,
+      "device_mutated": true,
+      "host_peer": {
+        "source_sha256": "4c9b264461fc8f16884a91f8f0317fbcd76314b67252d85de617aeca8ce2228e",
+        "native_control_sha256": "a4ff2c70c25cd3350bde2f94fb91509744cd6bc8077bbc5dcb844b40a0d9c33f",
+        "host_test_source_sha256": "ab9d9f8544163dfb44bcdde610713ceb68bf0cfa5b34bb2d2257ba1b46251c38",
+        "driver_sha256": "9696cfd778e7311ff12dc0cc502ee23c07f7109a4886c97c0e78c55411c0f834",
+        "windows_fixture_pe_sha256": "809305b0d60e189e025e6b7b62d55f542ee1ecad575405818e89262cabad150e",
+        "iOS_arm64_typecheck": true,
+        "observations": [
+          {
+            "case": "full",
+            "outcome": "matched",
+            "elapsed_ms": 54
+          },
+          {
+            "case": "fragmented",
+            "outcome": "matched",
+            "elapsed_ms": 45
+          },
+          {
+            "case": "wrong",
+            "outcome": "wrongRequest",
+            "elapsed_ms": 3
+          },
+          {
+            "case": "truncated",
+            "outcome": "closedEarly",
+            "elapsed_ms": 2
+          },
+          {
+            "case": "idle-connected",
+            "outcome": "timedOut",
+            "elapsed_ms": 955
+          },
+          {
+            "case": "never-connected",
+            "outcome": "timedOut",
+            "elapsed_ms": 957
+          }
+        ],
+        "executed_under_embedded_wine": false,
+        "scope": "Native Darwin loopback peer control only; no device, Wine, Steam or game."
+      },
+      "host_peer_receipt_sha256": "37756d07fd04979a8b9447389d339afce115f79fc2aae5e4e5959fb3467952f4",
+      "initial_host_compile_refusal_sha256": "62c07dad43986d7b49b84f3b999fcbd60b25b876f71b2b5ec3e94c772ffd4828",
+      "candidate": {
+        "source_commit": "ac056141ca1044823db81e3997fc9a96a23ab5ec",
+        "build": 121,
+        "baseline_build": 120,
+        "old_project_sha256": "8cea092d5f501aee391ffdfea274d272b0696c65eec6db34aa8a3cea5ed599f4",
+        "private_project_sha256": "b9d47ba8972e1d519e95c5acd8bd276559207428b2745a76e508945bdc6f4bf1",
+        "frontend_archive_sha256": "74e7360cb92283156e0cda2d390f0f5d025b96021e0262592670e08a711a75f8",
+        "old_content_sha256": "e394b5bcbe37bc6f225beba594ec21bb4187fe301bc6c5e49d06937b6bcc1336",
+        "private_content_sha256": "efdb1de27136235bd255e0c31b6d4bf66222f3befc756c78075d390f9adebcaa",
+        "payloads": {
+          "LabWineLoopbackPeer.swift": "4c9b264461fc8f16884a91f8f0317fbcd76314b67252d85de617aeca8ce2228e",
+          "LabWineLoopbackLaunch.swift": "56ba45b6fcd42d09f429d7208685225af7bd2f7ba814f90e6a668b7f812e2923",
+          "wine-loopback-control.exe": "809305b0d60e189e025e6b7b62d55f542ee1ecad575405818e89262cabad150e",
+          "evidence.json": "37756d07fd04979a8b9447389d339afce115f79fc2aae5e4e5959fb3467952f4"
+        },
+        "xcode_exit": 0,
+        "xcode_log_sha256": "4261b51d9aa1f453f9b1c883d1d4676a769644af324ca269fafc29785d6c0cb7",
+        "signed": false,
+        "installed": false,
+        "wine_runtime_qualified": false,
+        "first_build_receipt_sha256": "e6a5a071cccba5edfd52cad2bee2d92336d9a88459f55d8304d83a5e6795e1b3",
+        "first_build_exit": 0,
+        "refinement": "Canonicalize trusted application-support parent before refusing aliased Lab descendants.",
+        "packaged_pe_sha256": "809305b0d60e189e025e6b7b62d55f542ee1ecad575405818e89262cabad150e",
+        "unsigned_mach_o_sha256": "7addaeba20c9e04f336542922af0cd4de608d1f2b7f046221c188f6ff6c32836"
+      },
+      "candidate_signing": {
+        "build": 121,
+        "signed": true,
+        "installed": false,
+        "deep_strict": true,
+        "unchanged_text": true,
+        "signed_sha256": "9c4c2ba79064536815515a0dce53964d842699d9b404c6170ccf9f16cd124e37",
+        "text_sha256": "65c78cc80976c080d50022fdf0d703e936849ae64918602323bea0c2df88bdff",
+        "packaged_pe_sha256": "809305b0d60e189e025e6b7b62d55f542ee1ecad575405818e89262cabad150e",
+        "receipt_sha256": "b01ba07cd7a0664b9d237d5cc842940b9a516db60d04858d8c8f1d61f38e89fa"
+      },
+      "candidate_receipt_sha256": "9ccf38f329082249188d5eb96152871a79bf6a2d1dfb212ff38a44da6ac62415",
+      "build_driver_sha256": "e17cf6c0521d779bfff869f52b53b73458fe2520fdb87e60eceab01d5eb07612",
+      "ownership_reference": "https://partner.steamgames.com/doc/api/ISteamApps#BIsSubscribedApp",
+      "next": "Read the same cold diagnostic owner and its normal JIT readiness. Require a matched loopback and observed initial Wine exit for the owned fixture before evaluating supported Steamworks dispatch to the retained Linux client.",
+      "device_deployment": {
+        "current_build": 121,
+        "retained_ratatan_manifest": true,
+        "wine_generation": 0,
+        "ratatan_manifest_sha256": "d12a14270f9c05448a8a3a2bf349f1ebeacb870bd49226bbdd772ffb59ae10e1",
+        "health_receipt_sha256": "4216c62cdccd1ee03e05802aa7d038566bee53dc9807fd5f9e638e6a636e10f4",
+        "receipt_sha256": "a7381282566485aa75dad8ac6a3aeaf471ee2b5b27941522a1dbcba5db02eeea"
+      },
+      "device_control_observation": {
+        "build": 121,
+        "same_owner": true,
+        "device_model": "iPad13,1",
+        "fixture_exchange": [],
+        "wine_initial": {
+          "generation": 0,
+          "phase": 0,
+          "initial_created": 0,
+          "initial_joined": 0,
+          "body_result_source": 0,
+          "body_exit_code": 0
+        },
+        "wine_initial_sha256": "f85943003042a8a34933d3a46835baa53b3c09a84a354e23368236b9b25a993a",
+        "native_identity_sha256": "d454a6bf8ba243dc227f12e9d8a5a43810459814b3ea94cac36339880206befc",
+        "game_or_auth_qualified": false,
+        "diagnostic_roundtrip_with_exit_44": false,
+        "receipt_sha256": "0a36f04e901f5eb9251db14e75a029880cb48b23a5f83dee6b0afde37bd60c3d"
+      },
+      "native_cold_screen": {
+        "observed_at_utc": "2026-11-29T05:37:54.502370+00:00",
+        "build": 121,
+        "same_lab_owner": true,
+        "ocr_used": false,
+        "screen_sha256": "13ff90884cd8c2770b5a9fc62079bb1c1ce592ba1ca6976c63a89478dc9d879d",
+        "summary_sha256": "0b941fcf50af9be49b6a00e11ad44eac51f7dbf8be412df4563da8093422cca2",
+        "visual_label": "Windows Steam setup shows Install Steam64 and 7415 MiB free for its legacy Windows Steam check."
+      },
+      "native_ui_navigation": [
+        {
+          "build": 121,
+          "same_owner": true,
+          "action": "read",
+          "visible_controls": [
+            {
+              "label": "iDeck Linux Lab",
+              "role": "AXApplication",
+              "enabled": true
+            },
+            {
+              "label": "Set up and play",
+              "role": "AXStaticText",
+              "enabled": true
+            },
+            {
+              "label": "Enable JIT",
+              "role": "AXStaticText",
+              "enabled": true
+            }
+          ],
+          "ax_tree_sha256": "7ea83b7415f7134b83bdaee0acd6745ce47df94bb68f6d5ad41b9ccb1cab3b22",
+          "receipt_sha256": "bbbbb7a9bc47b65d380e9a08387495f38d4eacecbaa250adb9721272b6df89e7"
+        },
+        {
+          "build": 121,
+          "same_owner": true,
+          "action": "scroll-setup",
+          "visible_controls": [
+            {
+              "label": "iDeck Linux Lab",
+              "role": "AXApplication",
+              "enabled": true
+            },
+            {
+              "label": "Enable JIT",
+              "role": "AXStaticText",
+              "enabled": true
+            },
+            {
+              "label": "Advanced options",
+              "role": "AXButton",
+              "enabled": true
+            }
+          ],
+          "ax_tree_sha256": "9dc8ea666170e71fa84b19d0e53db75ae388e48e78d44641a981261e24414c20",
+          "receipt_sha256": "a96a8e5163d2f4cfaf9b0273bb5c0f81cd15be55dc9a0ef91851b8aee2f12e5a"
+        },
+        {
+          "build": 121,
+          "same_owner": true,
+          "action": "advanced",
+          "visible_controls": [
+            {
+              "label": "iDeck Linux Lab",
+              "role": "AXApplication",
+              "enabled": true
+            },
+            {
+              "label": "Enable JIT",
+              "role": "AXStaticText",
+              "enabled": true
+            },
+            {
+              "label": "Advanced options",
+              "role": "AXButton",
+              "enabled": true
+            },
+            {
+              "label": "JIT settings / Import pairing file",
+              "role": "AXButton",
+              "enabled": true
+            }
+          ],
+          "ax_tree_sha256": "488ce99b8af51b61941cd0931760ffad4260cb9a09504e1eabd247f9b888c10c",
+          "receipt_sha256": "f40de7732a7288a4c84ec6b2dba5c47d811a789d5a3cebfd7cd38e85a74221e0"
+        },
+        {
+          "build": 121,
+          "same_owner": true,
+          "action": "scroll-advanced",
+          "visible_controls": [
+            {
+              "label": "iDeck Linux Lab",
+              "role": "AXApplication",
+              "enabled": true
+            },
+            {
+              "label": "Enable JIT",
+              "role": "AXStaticText",
+              "enabled": true
+            },
+            {
+              "label": "Advanced options",
+              "role": "AXButton",
+              "enabled": true
+            },
+            {
+              "label": "JIT settings / Import pairing file",
+              "role": "AXButton",
+              "enabled": true
+            },
+            {
+              "label": "Runtime diagnostics",
+              "role": "AXButton",
+              "enabled": true
+            }
+          ],
+          "ax_tree_sha256": "ac978e43d980f3ad5ccfd7f7a181a6217e5137f661087b73d5e3ebfbed906e89",
+          "receipt_sha256": "bb435f52ae62e75b1716713f13c39cd4536ba41f86ce68f4ab3e44a5dc99fbfe"
+        },
+        {
+          "build": 121,
+          "same_owner": true,
+          "action": "diagnostics",
+          "visible_controls": [
+            {
+              "label": "iDeck Linux Lab",
+              "role": "AXApplication",
+              "enabled": true
+            },
+            {
+              "label": "Settings",
+              "role": "AXRadioButton",
+              "enabled": true
+            }
+          ],
+          "ax_tree_sha256": "92d5f9783b78e0b1e98650be0708fbe91eb488d06b057b8511f52a05609f2060",
+          "receipt_sha256": "c3c2e2cdeb8a27a7fecf8a9fa41ce2827b0d1906c9897f2d1efa6888541847c1"
+        },
+        {
+          "build": 121,
+          "same_owner": true,
+          "action": "settings",
+          "visible_controls": [
+            {
+              "label": "iDeck Linux Lab",
+              "role": "AXApplication",
+              "enabled": true
+            },
+            {
+              "label": "Enable JIT",
+              "role": "AXButton",
+              "enabled": true
+            },
+            {
+              "label": "JIT setup",
+              "role": "AXButton",
+              "enabled": true
+            },
+            {
+              "label": "Settings",
+              "role": "AXRadioButton",
+              "enabled": true
+            }
+          ],
+          "ax_tree_sha256": "0f2007cad2fc24b8835f5f5f26e87c05dfb5954606a3d072f7660a2f61bf7d93",
+          "receipt_sha256": "83759b9f6df1698d3fd8065c1c1d20d895beadd1875c0b6ce9b0d180a9ad02de"
+        }
+      ]
+    },
     "linuxrunner_retained_callback_with_real_steam_client": {
       "observed_at_utc": "2026-11-29T00:37:32.357319+00:00",
       "host_exit": 0,

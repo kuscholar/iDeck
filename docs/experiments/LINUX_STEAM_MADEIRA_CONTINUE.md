@@ -1,3 +1,52 @@
+## Run83 follow-up — Prepare the embedded Wine loopback control
+
+Build 121 is an isolated Build 120 source and payload copy with an
+explicit cold Lab-only diagnostic. It stages a hash-pinned owned x86-64
+PE into a fresh directory inside the Lab's dedicated Wine prefix and
+uses the existing Madeira Wine launch sequence. It requires the
+ordinary Madeira JIT readiness and idle Wine checks. The listener binds
+only to IPv4 loopback, accepts one fixed matching fixture request, and
+records its socket outcome independently of Wine process exit. It
+contains no Steam SDK dispatch or credential handling.
+
+Six Darwin host controls passed for complete and fragmented matching
+requests, a mismatched request, a truncated request, an idle peer and
+no peer. The listener source passed an iOS ARM64 type check. The first
+Swift compile refused a mismatched closure return type and no listener
+ran in that attempt.
+
+The unsigned iOS ARM64 app built successfully and packaged the exact
+owned x86-64 PE. All previous LabCompatibility resource hashes matched. A disposable copy also passed deep-strict signing
+with the existing matching Air 4 development profiles.
+
+A fresh physical screensaver view and same-owner receipt established an
+idle Build 120 with Wine generation zero and no Play submitted or
+pending. Only that Lab was stopped. The exact Air accepted the in-place
+Build 121 upgrade, the Ratatan install manifest matched before and
+after, and the same Lab launched its cold standalone diagnostic.
+The first same-owner read showed Wine generation zero and no fixture
+exchange. No Windows execution or licensing conclusion follows.
+The cold iDeck setup showed Install Steam64 and the Windows Steam
+check reported 7415 MiB free. This check belongs to that installer
+path and does not measure admitted standalone Wine execution.
+The normal diagnostic UI exposed an enabled Enable JIT button. This
+record stops at the user-controlled action; no approval was automated.
+The standalone fixture does not exercise game execution or
+game-authorized Play. Candidate compile, signing and launch status
+remain separate from the Wine endpoint and game qualification.
+
+The next discriminator is one matched loopback and exit from the
+actual embedded Windows process on the exact Air, subject to fresh
+owner/profile checks and the normal Madeira JIT flow. A later real Windows Steamworks
+call must still reach the existing authorized Linux Steam using a
+supported boundary. Valve documents `BIsSubscribedApp` as a query
+about another related app. It provides no general launch authorization
+or reusable Windows session and was not called in this control.
+[Steamworks ISteamApps](https://partner.steamgames.com/doc/api/ISteamApps#BIsSubscribedApp).
+
+Exact source, dependency and artifact hashes are
+in `run83.air121_owned_wine_loopback_deployed_control`.
+
 ## Run83 follow-up — Call Valve's Linux SDK while the retained request is open
 
 An ARM64 LinuxRunner process accepted a fixed callback from a local
