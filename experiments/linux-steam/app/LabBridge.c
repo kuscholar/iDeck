@@ -6,6 +6,13 @@
 #include <string.h>
 #include <stdatomic.h>
 #include <pthread.h>
+#if IDECK_LAB_TERMINAL_CONTROL
+#include <TargetConditionals.h>
+#if !TARGET_OS_OSX || !IDECK_LAB_GAME_FILE_POLICY || !IDECK_LAB_CAPTURE_LAUNCH
+#error Deferred terminal control requires the macOS host and shared capture
+#endif
+#include "LabBridgeTerminalControl.h"
+#endif
 #if IDECK_LAB_GAME_FILE_POLICY
 #include "GameFilePolicy.h"
 #if IDECK_LAB_NATIVE_LOG
@@ -15,7 +22,78 @@
 #endif
 
 #define LAB_BRIDGE_MAJOR 242
-struct transaction { struct ideck_launch_response response; size_t offset; int consumed; pthread_mutex_t lock; };
+struct transaction {
+    struct ideck_launch_response response;
+    size_t offset;
+    int consumed;
+    pthread_mutex_t lock;
+#if IDECK_LAB_TERMINAL_CONTROL
+    uint64_t terminal_sequence;
+#endif
+};
+#if IDECK_LAB_TERMINAL_CONTROL
+/* The fixture retains a capture sequence, never a guest fd or pointer.
+ * Finish takes only terminal_lock. The fd paths may take it with t->lock held.
+ */
+static pthread_mutex_t terminal_lock = PTHREAD_MUTEX_INITIALIZER;
+static struct {
+    uint64_t sequence;
+    unsigned result;
+    bool complete;
+} terminal;
+
+uint64_t ideck_lab_terminal_control_sequence(void) {
+    pthread_mutex_lock(&terminal_lock);
+    uint64_t sequence = terminal.sequence;
+    pthread_mutex_unlock(&terminal_lock);
+    return sequence;
+}
+
+int ideck_lab_terminal_control_complete(uint64_t sequence, unsigned result) {
+    if (!sequence || result > 255) return -EINVAL;
+    pthread_mutex_lock(&terminal_lock);
+    int error = terminal.sequence != sequence ? -ESTALE : terminal.complete ? -EALREADY : 0;
+    if (!error) {
+        terminal.complete = true;
+        terminal.result = result;
+    }
+    pthread_mutex_unlock(&terminal_lock);
+    return error;
+}
+
+static void bind_terminal(struct transaction *t, uint64_t sequence) {
+    if (!sequence) return;
+    pthread_mutex_lock(&terminal_lock);
+    if (!terminal.sequence) {
+        terminal.sequence = sequence;
+        t->terminal_sequence = sequence;
+    } else {
+        ideck_game_file_policy_discard(sequence);
+    }
+    pthread_mutex_unlock(&terminal_lock);
+}
+
+static int collect_terminal(struct transaction *t) {
+    if (!t->terminal_sequence) return 0;
+    pthread_mutex_lock(&terminal_lock);
+    int error = terminal.sequence != t->terminal_sequence ? _EIO :
+        terminal.complete ? 0 : _EAGAIN;
+    if (!error) t->response.result = terminal.result;
+    pthread_mutex_unlock(&terminal_lock);
+    return error;
+}
+
+static void retire_terminal(uint64_t sequence) {
+    if (!sequence) return;
+    pthread_mutex_lock(&terminal_lock);
+    if (terminal.sequence == sequence) {
+        ideck_game_file_policy_discard(sequence);
+        terminal.sequence = 0;
+        terminal.complete = false;
+    }
+    pthread_mutex_unlock(&terminal_lock);
+}
+#endif
 static atomic_uint requests;
 unsigned ideck_lab_bridge_requests(void) { return atomic_load(&requests); }
 static int open_bridge(int major, int minor, struct fd *fd) {
@@ -36,13 +114,18 @@ static ssize_t write_bridge(struct fd *fd, const void *bytes, size_t size) {
     pthread_mutex_lock(&t->lock);
     if (t->consumed) { pthread_mutex_unlock(&t->lock); return _EBUSY; }
 #if IDECK_LAB_GAME_FILE_POLICY
-#if IDECK_LAB_CAPTURE_LAUNCH && IDECK_LAB_NATIVE_LOG
+#if IDECK_LAB_CAPTURE_LAUNCH && (IDECK_LAB_NATIVE_LOG || IDECK_LAB_TERMINAL_CONTROL)
     struct ideck_game_file_observation observation;
     ideck_game_file_policy_inspect_with_receipt(&r,&observation);
+#if IDECK_LAB_TERMINAL_CONTROL
+    bind_terminal(t, observation.pending_shared_sequence);
+#endif
+#if IDECK_LAB_NATIVE_LOG
     char category[180];
     snprintf(category,sizeof category,"IDECK_NATIVE_LAUNCH_CAPTURE_V1 submitted=%llu completed=%llu status=%d library=%d machine=%u wrapper_result=125 game_started=0",
         (unsigned long long)observation.submitted,(unsigned long long)observation.completed_sequence,observation.status,observation.library,observation.machine);
     ideck_native_log_line(category);
+#endif
 #else
     ideck_game_file_policy_inspect(&r);
 #endif
@@ -58,6 +141,10 @@ static ssize_t read_bridge(struct fd *fd, void *bytes, size_t size) {
     struct transaction *t = fd->data;
     pthread_mutex_lock(&t->lock);
     if (!t->consumed) { pthread_mutex_unlock(&t->lock); return _EAGAIN; }
+#if IDECK_LAB_TERMINAL_CONTROL
+    int terminal_error = collect_terminal(t);
+    if (terminal_error) { pthread_mutex_unlock(&t->lock); return terminal_error; }
+#endif
     size_t left = sizeof t->response - t->offset;
     if (size > left) size = left;
     memcpy(bytes, (const char *)&t->response + t->offset, size);
@@ -67,6 +154,9 @@ static ssize_t read_bridge(struct fd *fd, void *bytes, size_t size) {
 }
 static int close_bridge(struct fd *fd) {
     struct transaction *t = fd->data;
+#if IDECK_LAB_TERMINAL_CONTROL
+    retire_terminal(t->terminal_sequence);
+#endif
     pthread_mutex_destroy(&t->lock);
     free(t); fd->data = NULL; return 0;
 }

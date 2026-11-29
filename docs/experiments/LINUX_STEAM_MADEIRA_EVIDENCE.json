@@ -21952,6 +21952,102 @@
     }
   },
   "run83": {
+    "compat_same_appid_terminal_delivery": {
+      "scope": "Host LinuxRunner executes the production ARM64 wrapper in two successive same-AppID invocations with a macOS-only terminal fixture. No PE execution, Steam, Wine, gameplay or iPad session.",
+      "head": "6340b254fc843698dad986cfbc0ca55f3b253975",
+      "linuxrunner_head": "d1419782da2e299fe22f1ddb85c70ae3d1e276b1",
+      "source_sha256": {
+        "experiments/linux-steam/guest/compatibility.c": "1eaaef1783642accf66a33d283c11b1fa6427a7991a97e2c8c1f9cb8d424c1e4",
+        "experiments/linux-steam/app/LaunchProtocol.h": "d8faa83407f7be2eadeabaa2c2267d10d4246e4d5fa52ce288d1a817ebedc02e",
+        "experiments/linux-steam/app/LaunchProtocol.c": "7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b",
+        "experiments/linux-steam/app/LinuxLabRuntime.c": "1280096b7deec54bf34c4c1ad2bc3701d4d40d97ae3989e8e42fde45f9aedb04",
+        "experiments/linux-steam/app/LabDeviceFS.c": "a11988cd786f8cadde9c991d8fb9482ade6a3ecf99a8cc2713d362362fdc17cd",
+        "run.py": "6fce636975c9b8f7fd37e18dab59aa66e625a8b1427e8e723878951f5a679cb1",
+        "terminal-host-control.c": "406bdb40f51e7ba294f9b6b5c5ddd65dc080d771623f9606637a00d4e334203c",
+        "terminal-supervisor.c": "67407d6a9078eff8f9f70c2c58dcbf99e5c0d60285a070d931ce69bb2ff19ee9",
+        "compat-start.S": "a9ae83caf55a7cf7da485912430622f784fcfa4dfdf9ec1b59e41e63abc295bf",
+        "LabBridge.c": "d5055c33cb1f4640b83c2e35906c698d68550c73419258aecd467741bbad2586",
+        "LabBridgeTerminalControl.h": "9b64aacb4374f45c7745a06b333ea52a1811dce22845dbb8dc42682747084e0e",
+        "legacy-src/GameFilePolicy.c": "3dd17eb06fec5f8c8a229e3ee219027c0c014492dd19f604a4be8fe16fbfd2e2",
+        "legacy-src/GameFilePolicy.h": "f34d83f6aaab6c6fffa3900067b71ae2005b0d2371d9de06de730941397d8f13",
+        "legacy-src/GameFiles.c": "968bafde6f9bb7f54a28cee3900aa2d58025e0cf735a9c0527e5526e92d4350a",
+        "legacy-src/GameFiles.h": "11018eeff7f902829ef204194d5b78b0592a4f852602c589678317da3fb45e5a",
+        "deferred-working-src/GameFilePolicy.c": "3dd17eb06fec5f8c8a229e3ee219027c0c014492dd19f604a4be8fe16fbfd2e2",
+        "deferred-working-src/GameFilePolicy.h": "f34d83f6aaab6c6fffa3900067b71ae2005b0d2371d9de06de730941397d8f13",
+        "deferred-working-src/GameFiles.c": "968bafde6f9bb7f54a28cee3900aa2d58025e0cf735a9c0527e5526e92d4350a",
+        "deferred-working-src/GameFiles.h": "11018eeff7f902829ef204194d5b78b0592a4f852602c589678317da3fb45e5a",
+        "deferred-committed-src/GameFilePolicy.c": "129f41a4c9ca6e9848e38c1c8f2b002d74d32f302ebbf2c670d6402280e6826d",
+        "deferred-committed-src/GameFilePolicy.h": "f34d83f6aaab6c6fffa3900067b71ae2005b0d2371d9de06de730941397d8f13",
+        "deferred-committed-src/GameFiles.c": "b61a915090bf07981ca37653182dc7e2ed33d25df996b67411ca07d1ac2653f5",
+        "deferred-committed-src/GameFiles.h": "5ba7b8147bf393b1723e11e39d0c9b511356d56d5d2317462aa2af14a13268de"
+      },
+      "dependency_sha256_before_and_after": {
+        "libish.a": "dbe9c22a57e4ab266269a0a8d7d51ae19aa68b06568431122084c5a3b7c7c79b",
+        "libish_emu.a": "4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4",
+        "libfakefs.a": "298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368",
+        "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+        "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+        "own-windows-probe.exe": "63c4e795a9891025043021d5a03c291e594e2de8919746ba02f24681c2c6259c"
+      },
+      "artifact_sha256": {
+        "wrapper": "5469fdd099dc9b94c53fbb8dfff9e14b0b43d6d88f9a2f4dec32aa68436bb47a",
+        "legacy-supervisor": "54267c7aa88abd28faac6a57ce70a416666453ec1e93fef82b62375c47af760e",
+        "deferred-supervisor": "99aa78c9d15c3786f5c062fc4b6aa0be48cc1275b60b30dde4e19c0e58b3d526",
+        "legacy-host": "e0b11b9ffee802d8070ac60e2b4f73fade61804dd017ae1a961779019ee4f2a5",
+        "deferred-working-host": "56befb4f5d689c492e06d6d930b3d6189d4bb9b8a2cb0c72a0908161bf2eca0b",
+        "deferred-committed-host": "35d86c51a04c07a0b5b949b7a15dd6b121230cae0c71bc5e58952c852226da0d"
+      },
+      "raw_log_sha256": {
+        "legacy-observed.log": "c51400dd626585d79f8bce4a76cadd5b21ee9fe86a1228d2db9545ba2e1ef1de",
+        "deferred-committed-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "legacy-supervisor-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "deferred-supervisor-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "legacy-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "deferred-working-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ios-reject-test-switch.log": "cabb4d12723b3edcb7d06e7790e935de223ebbf876f6b1e16ffc56b7fdf5c59e",
+        "deferred-committed-observed.log": "6a8a7bcb0e80805010295613204fbdc2c7ab9cc6c015f2ca82f766e1e69a1837",
+        "deferred-working-observed.log": "fd901b090df4a6267d526f38676ba04b54c4e44d474bfb6edd1e7dd38fa498b7",
+        "ios-default-admission.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wrapper-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observations": {
+        "legacy": [
+          "wrapper_first=125 wrapper_second=125 legacy_capture=retained"
+        ],
+        "deferred-working": [
+          "first=1 second=2 same_appid=480 stale=-70 bad_result=-22 accepted=0 duplicate=-37 retired_after_ms=413",
+          "wrapper_first=126 wrapper_second=44 after_close=stale pending=none"
+        ],
+        "deferred-committed": [
+          "first=1 second=2 same_appid=480 stale=-70 bad_result=-22 accepted=0 duplicate=-37 retired_after_ms=417",
+          "wrapper_first=126 wrapper_second=44 after_close=stale pending=none"
+        ]
+      },
+      "ios_default_typecheck": true,
+      "ios_terminal_control_refused": true,
+      "private_evidence_sha256": "8787edf1f1180dd9397bba8a7ea44f2b52d7d48d8b85aeba5ea2f64b5167489b",
+      "air_same_owner_read_back": {
+        "build": 121,
+        "same_owner": true,
+        "device_model": "iPad13,1",
+        "fixture_exchange": [],
+        "wine_initial": {
+          "generation": 0,
+          "phase": 0,
+          "initial_created": 0,
+          "initial_joined": 0,
+          "body_result_source": 0,
+          "body_exit_code": 0
+        },
+        "wine_initial_sha256": "f85943003042a8a34933d3a46835baa53b3c09a84a354e23368236b9b25a993a",
+        "native_identity_sha256": "d454a6bf8ba243dc227f12e9d8a5a43810459814b3ea94cac36339880206befc",
+        "game_or_auth_qualified": false,
+        "diagnostic_roundtrip_with_exit_44": false
+      },
+      "air_readback_sha256": "0a36f04e901f5eb9251db14e75a029880cb48b23a5f83dee6b0afde37bd60c3d",
+      "accepted_gameplay_runs": 0,
+      "next": "After user-controlled normal JIT admission, observe one matched native fixture PE result from the same Air owner, then link a proven process-exit source to the retained request. Steam licensing remains a separate interface requirement."
+    },
     "compat_same_appid_attempt_receipts": {
       "scope": "Two real ARM64 compatibility wrapper process calls inside host LinuxRunner. Actual policies inspect owned PE fixture only. No Steam/Wine/game/iPad in host control.",
       "source_parent": "c8c1e9eba5aefac80b89dcc06dd25049f40e61e6",

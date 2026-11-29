@@ -1,3 +1,41 @@
+## Run83 follow-up — Bind terminal delivery to the original descriptor
+
+The real ARM64 wrapper ran twice through the same LinuxRunner instance.
+Both invocations submitted the same controlled AppID 480 and the same
+owned PE path through separate `/dev/ideck-madeira` descriptors. The
+legacy build returned diagnostic 125 for both, leaving the first file
+capture on record.
+
+In the macOS-only deferred control the first wrapper timed out and
+closed its descriptor, and that close retired capture sequence 1.
+The next wrapper owned sequence 2. A delayed completion for sequence 1
+returned stale, an out-of-range exit status was refused, and sequence 2
+received the injected test exit 44. A second completion was refused.
+The final close left no pending sequence and another late completion
+was refused. The working and committed-source file-policy variants both
+passed, observing the first retirement after 413 and 417 ms respectively.
+These timings describe the 400 ms test deadline and host scheduling.
+Address and undefined-behavior sanitizers covered the host bridge and
+control sources. The linked LinuxRunner archives were unchanged.
+
+The control binds the terminal by the exact file-capture sequence owned
+by the original descriptor. The normal iOS bridge passed syntax checking,
+with its original diagnostic result. The iOS compiler refused the
+host-only terminal option. The test status was injected by the host
+control; these tests did not execute the PE, start Wine or consult any
+Steam session. A real native process-exit source, supported authorization,
+rendering, focus and account continuity are still unverified.
+
+The same Air 4 Build 121 owner again reported Wine generation zero and
+no loopback exchange. The normal user-controlled Madeira JIT step remains
+before physical PE execution. The next experiment should correlate the
+owned PE's real Wine process exit with the retained launch attempt before
+considering licensed Play. The local main process path waits for a real
+game handle before requesting focus on the same Steam client.
+
+Exact sources, dependencies, artifacts and raw log digests are recorded
+under `run83.compat_same_appid_terminal_delivery`. Raw evidence remains private.
+
 ## Run83 follow-up — Keep concurrent Play inspection receipts tied to their requests
 
 Two actual ARM64 compatibility wrappers ran in independent LinuxRunner
