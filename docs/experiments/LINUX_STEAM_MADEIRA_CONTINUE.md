@@ -1,3 +1,47 @@
+## Run83 follow-up — Call Valve's Linux SDK while the retained request is open
+
+An ARM64 LinuxRunner process accepted a fixed callback from a local
+Darwin listener and invoked the unchanged Steamworks observer in that
+guest process. The guest used the pinned ARM64 SDK ELF from the Air.
+Only boolean status left the Valve-facing diagnostic. No account
+identifier, ticket, login data, or SDK pointer crossed the connection.
+
+The first callback, before starting Steam, returned no pipe and no
+user interface. The second, after the original Valve client reached
+its launch-service marker, created a real pipe, acquired its user
+interface, reported `BLoggedOn=0`, and released the pipe. In both cases
+the calling ARM64 process received its terminal frame only after
+the SDK result was observable. The fixture completed the ordinary
+Valve shutdown and its original client exited 0. The runner, actual
+Steam executable, both SDK binaries and guest probe hashes matched
+before and after the run.
+
+The first attempt expired before the launch-service marker, after its
+successful pre-client callback. The retry preserved the exact probe
+bytes, used fresh private receipt paths and allowed a longer startup.
+
+In the longer attempt the official updater completed and the original
+client exited with its restart status 42 before the service marker.
+The guest supervisor exited 21. The outer listener's final packet
+receipt is unavailable, so the result is supported by matched host
+and Steam logs. The final attempt checked the resulting installed
+manifest and used the same exact guest probe and Air SDK bytes.
+
+A separate x86-64 Windows loopback fixture was cross-compiled. Its
+PE imports the Winsock calls used by the test and was inspected without
+execution. It is available for the next eligible embedded Madeira
+control. This is an artifact check, not a Wine runtime result.
+
+The terminal status 44 is a fixture result. This test never invoked
+embedded Wine or Ratatan, and verified no account ownership or game
+license. The user's existing Air Build 120 stayed live. The actual
+Windows compatibility adapter, original authorized Play, game and
+return remain on the acceptance path.
+[Valve Steamworks ISteamClient](https://partner.steamgames.com/doc/api/ISteamClient).
+
+Exact source, dependency and receipt hashes are recorded in
+`run83.linuxrunner_retained_callback_with_real_steam_client`.
+
 ## Run83 follow-up — Keep a LinuxRunner request open for a native callback and terminal result
 
 The main path starts the real Windows Steam client from `startIDeck`

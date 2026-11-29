@@ -21952,6 +21952,120 @@
     }
   },
   "run83": {
+    "linuxrunner_retained_callback_with_real_steam_client": {
+      "observed_at_utc": "2026-11-29T00:37:32.357319+00:00",
+      "host_exit": 0,
+      "error_class": null,
+      "callback_observations": [
+        {
+          "label": "before",
+          "real_sdk_return": 0,
+          "sdk_booleans": "pipe_present=0 user_present=0 user_interface_present=0 logged_on=0 pipe_released=0",
+          "matched_same_request": true,
+          "terminal_sent_after_callback": true,
+          "receipt_sha256": "f38f0af719c0ba99039c397de72e3f4d1c0ac53e145f303db8c08f7f47af44c6"
+        },
+        {
+          "label": "live",
+          "real_sdk_return": 0,
+          "sdk_booleans": "pipe_present=1 user_present=1 user_interface_present=1 logged_on=0 pipe_released=1",
+          "matched_same_request": true,
+          "terminal_sent_after_callback": true,
+          "receipt_sha256": "de1835c59a3a24d6a407f9f36a93195ce590e575343e6ded7d75373c1afca83f"
+        }
+      ],
+      "markers": [
+        "probe_before_exit=44",
+        "steam_launch_service_ready=1",
+        "probe_live_exit=44",
+        "steam_shutdown_request_exit=0",
+        "steam_client_exit=0"
+      ],
+      "fixture_binary_hashes_before": {
+        "host_ish": "5190da4b55c269c8b7a73f573364bf533e79293dc3d43444af4379713762976b",
+        "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+        "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+        "exact_air_elf_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+        "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+        "guest_probe": "3d9eb6a491d9c4a2483368548b821f3101377fa257a244bc830c273ed462721c"
+      },
+      "fixture_binary_hashes_after": {
+        "host_ish": "5190da4b55c269c8b7a73f573364bf533e79293dc3d43444af4379713762976b",
+        "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+        "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+        "exact_air_elf_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+        "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+        "guest_probe": "3d9eb6a491d9c4a2483368548b821f3101377fa257a244bc830c273ed462721c"
+      },
+      "private_artifact_hashes": {
+        "ideck-retained-sdk-probe.c": "b40ca09b342cf5800cc122fa25b8b806443115c9b9c6d47b853b604a1b1b1e58",
+        "steam-existing-user-probe.cpp": "7dc28b651a333cd08f671867d4169610cbfc0dae046c1aefeeb0fe7abb43b148",
+        "xlib-glibc-start.S": "83dfd00f6627928523d3a9a15b9be609475c6b9fe55dc91f26e5a8e1ec5b9b59",
+        "sdk-wrapper.cpp": "9d635b8cdd5ed241036a8d9b1768a514c322b70a0ca95baf1b4edf307adeaaa9",
+        "verify-ideck-retained-sdk-after-updater.py": "f765aeed34db593007a1148a6d803975f1f092fdd07fdb5496b176940fba00dd",
+        "summary.json": "915c74702eb9873248b23a97c8c717b1bbee867a91205adfa19f2743e3ab09d6",
+        "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+        "probe.elf": "3d9eb6a491d9c4a2483368548b821f3101377fa257a244bc830c273ed462721c",
+        "guest.sh": "be11d05fb40c1e79196ecf6e15bc1dfff5ed4931cb13ac95d4e93f53ba6d90d7",
+        "host.log": "788ec24ae3dd41266da8f07ee34b1f9dff8edc07288fd60a6d2cc33959f266f9"
+      },
+      "previous_short_startup_receipt_sha256": "2780756d4c50f156b013a71a3826a35f051b0b23e6742cf933e7714118c3cb0b",
+      "previous_updater_guest_exit": 21,
+      "previous_updater_steam_exit": 42,
+      "previous_updater_host_log_sha256": "11a65bbdb964c0da6fca8f3c4af27222adf8cd90414b5e45abc5453ea0bc2b8d",
+      "previous_updater_steam_log_sha256": "82e3c916a4f2ae6ea3bf31940b236cbf688a1b3e4694ac88fd788550477bcbd2",
+      "installed_manifest_sha256_before": "72e7c569209f4214a5c0082ff44e9e33e38e5f98ee7590a3f2d0559bad3014d3",
+      "installed_manifest_sha256_after": "72e7c569209f4214a5c0082ff44e9e33e38e5f98ee7590a3f2d0559bad3014d3",
+      "same_real_host_client_probe": true,
+      "wine_or_air_or_licensing_qualified": false,
+      "source_commit": "508e603eff3ddf36b61772e90159163fdc57151d",
+      "receipt_sha256": "46ef24482b71bcf4311044d9178ae26892264af00b5aa27280183d6dae987624",
+      "updater_host_driver_sha256": "0e2c6032da961dced777ae2b85c8d59d523a315e3f44013ee86805785188ca2b",
+      "updater_guest_script_sha256": "99db77d846bff5b8e8026d901790294d50dea1ca7769ae7977548046b3c11afb",
+      "live_client_ipc_positive": true,
+      "paired_host_clean_shutdown": true,
+      "short_startup_attempt": {
+        "receipt_sha256": "2780756d4c50f156b013a71a3826a35f051b0b23e6742cf933e7714118c3cb0b",
+        "host_exit": 1,
+        "error_class": "timeout",
+        "markers": [
+          "probe_before_exit=44"
+        ],
+        "callback_observations": [
+          {
+            "label": "before",
+            "real_sdk_return": 0,
+            "sdk_booleans": "pipe_present=0 user_present=0 user_interface_present=0 logged_on=0 pipe_released=0",
+            "matched_same_request": true,
+            "terminal_sent_after_callback": true,
+            "receipt_sha256": "f38f0af719c0ba99039c397de72e3f4d1c0ac53e145f303db8c08f7f47af44c6"
+          }
+        ]
+      },
+      "next": "Exercise an owned Windows endpoint under embedded Madeira. Keep the authorized Play and terminal boundary intact; verify the still-open Linux Steamworks dispatch before licensing or launch claims.",
+      "optional_windows_transport_fixture": {
+        "compile_and_import_qualified": true,
+        "executed_under_madeira": false,
+        "expected_imports": [
+          "WSAStartup",
+          "connect",
+          "send",
+          "recv",
+          "closesocket",
+          "WSACleanup"
+        ],
+        "hashes": {
+          "source.c": "c35b57b1f75052d33a11b2bd0569eaf86ac5c1c1d736760f429895e12c9c3df7",
+          "fixture.exe": "809305b0d60e189e025e6b7b62d55f542ee1ecad575405818e89262cabad150e",
+          "imports-private.txt": "aa38734ce5fba2d5f439f3fd0f036a898bea38a413524fc9e042d472514995c2"
+        },
+        "toolchain_sha256": {
+          "x86_64-w64-mingw32-clang": "c9b86311ade81d53235c93fafabdf98328d094de344ea9a9038e0dab6695ee9f",
+          "clang": "2d6ac7a1d7a2cb022662b2243859c82cb68ed3691b387eb98a2b68a3d2f89616",
+          "llvm-readobj": "e7991d37d5188a4952ceb7947b81c32acc598a50512ddc72c5369720edbaba2d"
+        }
+      }
+    },
     "linuxrunner_retained_loopback_call_and_terminal_control": {
       "source_commit": "54c65bc7904b671a4256207732c1273d0a6dca47",
       "observed_at_utc": "2026-11-28T19:13:26.447537+00:00",
