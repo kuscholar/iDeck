@@ -4,6 +4,46 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Connect the initial-thread observer to the host terminal control
+
+The macOS-only terminal control now obtains an exit candidate from
+the existing Madeira initial-thread observer. The requested capture
+sequence, report UUID and Wine generation must match its process-local
+snapshot. Delivery also requires creation and join of that initial
+thread, a known body result source, and a status representable by the
+guest wrapper. No native completion API was enabled on iOS.
+
+Four successive invocations used the real ARM64 compatibility wrapper,
+the same controlled AppID, separate descriptors, and real
+`WineInitialJoin.c` observers joining owned host fixture pthreads. The
+unmodified bridge reported 125 four times. With the host option, the
+first wrapper timed out before its initial thread finished, and the
+actual late join could not deliver to sequence 2. The second matching
+join delivered 44. A wrong token, wrong generation, duplicate delivery
+and foreign-thread attempt to report the body result were each refused.
+A joined body with an unknown result and the full-width exception value
+`0xc0000005` left their wrappers uncompleted. Their own deadlines returned
+126, and close released each capture. Both committed and current
+working-tree observer snapshots produced wrapper results 126, 44, 126,
+126. The unchanged iOS option passed syntax checking and the fixture
+option was refused by the iOS build.
+
+This uses real pthread provenance and a real ARM64 guest descriptor.
+The fixture bodies supplied the exit values; Wine and the PE were not
+executed in these host controls. A known initial Wine body exit still
+does not prove a launched game's process-handle exit or all-worker
+teardown. The main branch waits on an actual Windows process handle
+before returning focus to Steam. The next physical discriminator is
+the existing Build 121 owned-PE match plus its actual initial body
+receipt, then a same-attempt game process-handle result on a supported
+authorization path.
+
+A fresh read matched Build 121 to the same Air 4 Lab owner. Wine
+generation remained zero and no loopback exchange was recorded. The
+ordinary Madeira JIT confirmation remains user-controlled. All source,
+archive, fixture and result digests are in
+`run83.compat_initial_wine_observer_terminal`.
+
 ## Run83 follow-up — Bind terminal delivery to the original descriptor
 
 The real ARM64 wrapper ran twice through the same LinuxRunner instance.

@@ -10,4 +10,10 @@
  */
 uint64_t ideck_lab_terminal_control_sequence(void);
 int ideck_lab_terminal_control_complete(uint64_t sequence, unsigned result);
+/* Read the real native initial-thread observer, matching all three fields
+ * before delivering an owned host fixture result. Control only. An initial
+ * body result cannot represent a child game or authorize a runtime return.
+ */
+int ideck_lab_terminal_control_complete_initial(uint64_t sequence, const char *token,
+                                               uint64_t generation);
 #endif

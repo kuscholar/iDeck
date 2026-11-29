@@ -12,6 +12,7 @@
 #error Deferred terminal control requires the macOS host and shared capture
 #endif
 #include "LabBridgeTerminalControl.h"
+#include "WineInitialJoin.h"
 #endif
 #if IDECK_LAB_GAME_FILE_POLICY
 #include "GameFilePolicy.h"
@@ -59,6 +60,31 @@ int ideck_lab_terminal_control_complete(uint64_t sequence, unsigned result) {
     }
     pthread_mutex_unlock(&terminal_lock);
     return error;
+}
+
+int ideck_lab_terminal_control_complete_initial(uint64_t sequence, const char *token,
+                                               uint64_t generation) {
+    struct ideck_wine_report_identity expected;
+    if (!generation || ideck_lab_wine_report_identity(&expected, sequence, token)) return -EINVAL;
+
+    struct ideck_wine_initial_snapshot observed;
+    int error = ideck_lab_wine_initial_snapshot(&observed);
+    if (error) return -error;
+    if (observed.generation != generation || observed.report.capture_sequence != sequence ||
+        memcmp(observed.report.report_token, expected.report_token, sizeof expected.report_token))
+        return -ESTALE;
+    if (observed.create_error || observed.observer_error ||
+        observed.phase == IDECK_WINE_INITIAL_START_FAILED ||
+        observed.phase == IDECK_WINE_INITIAL_OBSERVER_FAILED)
+        return -EIO;
+    if (observed.phase != IDECK_WINE_INITIAL_JOINED ||
+        observed.initial_created != 1 || observed.initial_joined != 1)
+        return -EAGAIN;
+    if (observed.body_result_source != IDECK_WINE_BODY_NORMAL_RETURN &&
+        observed.body_result_source != IDECK_WINE_BODY_LONGJMP)
+        return -ENODATA;
+    if (observed.body_exit_code > 255) return -ERANGE;
+    return ideck_lab_terminal_control_complete(sequence, observed.body_exit_code);
 }
 
 static void bind_terminal(struct transaction *t, uint64_t sequence) {
