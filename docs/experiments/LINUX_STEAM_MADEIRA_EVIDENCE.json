@@ -21952,6 +21952,84 @@
     }
   },
   "run83": {
+    "air122_unsigned_windows_handle_control": {
+      "head": "1a8ba9e3b8ade7b4dce877dbe3c0bf56fc5c14e7",
+      "build": 122,
+      "previous_build": 121,
+      "signed": false,
+      "installed": false,
+      "previous_build_evidence_sha256": "9ccf38f329082249188d5eb96152871a79bf6a2d1dfb212ff38a44da6ac62415",
+      "previous_project_sha256": "b9d47ba8972e1d519e95c5acd8bd276559207428b2745a76e508945bdc6f4bf1",
+      "previous_content_sha256": "efdb1de27136235bd255e0c31b6d4bf66222f3befc756c78075d390f9adebcaa",
+      "source_project_sha256": "32845ca08083831ae4fb1d8ea37edbfd80731199524721854c40ab0959acef81",
+      "source_content_sha256": "61a9d4e4f78c01b83b179b15308c550e8f2044d42bd9bd7df0f522128c399edc",
+      "native_observer_sources": {
+        "WineInitialJoin.c": "0ba5e6a63e0925ea2187dea0f2925ca00542b1441e6ca2da1c0be8625a4ac8fb",
+        "WineInitialJoin.h": "264650a15e88716d7c617287995d5a0527f589cdf3bc17f86b786f58099e3b92"
+      },
+      "sources": {
+        "LabWindowsExitFixture.swift": "770e5a450eb59670742266cc23190a5f30f93825b349f18dffff916511340219",
+        "LabWindowsExitFixtureObservation.swift": "33980c19fefc36b50a711c04479d61d2dc5607b584b5dd690e216304b1b908dc",
+        "LabWindowsExitFixtureLaunch.swift": "7475c5f7000e3ecfb08630537f4a7d92a75dad1446eb00cbf707029a1cbf1207",
+        "build.py": "569893cfde9727c5ea194772660cb0dd5d1f6fdcb4c3460538580fe21c4251c9"
+      },
+      "planned_pe_sha256": {
+        "ideck-owned-parent.exe": "552d6fc6c0527bfd3c539dee39e9a774388a93196027ee5253361c5b9fd1d13f",
+        "ideck-owned-child.exe": "a3e82d4302bbd5762d0454a1adea34bfbedf8b0d5ee2f86594124302f87729d8"
+      },
+      "xcode_exit": 0,
+      "xcode_log_sha256": "f95ddd558af995bce34c5e14a8ff3639d5fa202b7cfafa34c86018ba81c6bad4",
+      "xcodebuild_sha256": "c493a97b720c6afabad03b00577d4387fe9b01d44e57be26caae81511e5820bb",
+      "compiled_arm64": true,
+      "unsigned_macho_sha256": "5b81f3fe4c50476930c5067c67c2fafc98b19b87ccf08505f7c122b5157a9e48",
+      "packaged_resource_sha256": {
+        "ideck-madeira": "5d18e8d929ee79c76ca00927850760e4605ba369161e43e72466447e169c4072",
+        "x11-window-state": "9fca248acfe0180079a157b7de152bc7a312127554d1d0114d3c5fb6767f9e60",
+        "ideck-owned-child.exe": "a3e82d4302bbd5762d0454a1adea34bfbedf8b0d5ee2f86594124302f87729d8",
+        "wine-loopback-control.exe": "809305b0d60e189e025e6b7b62d55f542ee1ecad575405818e89262cabad150e",
+        "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+        "steam-existing-user-probe": "c7ce5dcf7c5ecb07222294b1b26f2b3b85d6c48fbdbb45ba1c3af1406b960955",
+        "ideck-owned-parent.exe": "552d6fc6c0527bfd3c539dee39e9a774388a93196027ee5253361c5b9fd1d13f",
+        "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8"
+      },
+      "accepted_gameplay_runs": 0,
+      "private_evidence_sha256": "034ee64f3117453f136f12a450e8512e0beb99582db0a456336963c6433b2294",
+      "linked_dependencies": {
+        "archives": {
+          "libarchive.a": "dc87b84d30b06853b54b49f20ffefa9e81148171c5a5aa09afec22fdde548d33",
+          "liblabrootfs.a": "83dc7dfc8161ca8f41376581d0e0e9e38fb50f27a412f3a7e294f8c9eff08ed5",
+          "libish.a": "22a3d9b10c3c683e6e3f5fd9baf625e3b539accacc466ee0bc60b420f839c795",
+          "libideck_linux_frontend.a": "74e7360cb92283156e0cda2d390f0f5d025b96021e0262592670e08a711a75f8",
+          "libfakefs.a": "d88dc582fce84197f6bd6a5c7b2ceb69690bd861cd11402b4411efe6942b2f73",
+          "libish_emu.a": "57b36b214d639df66d8fa1a246c6fe4f88868bd5109c59109286f6074ea26fab"
+        },
+        "xcode": [
+          "Xcode 27.0",
+          "Build version 27A266a"
+        ]
+      },
+      "linked_dependencies_sha256": "ba26fb76b56008961fb69f3eadbd2713f10380b9c3349fa11b1dfb12ecce0bf5",
+      "air_same_owner_read_back": {
+        "build": 121,
+        "same_owner": true,
+        "device_model": "iPad13,1",
+        "fixture_exchange": [],
+        "wine_initial": {
+          "generation": 0,
+          "phase": 0,
+          "initial_created": 0,
+          "initial_joined": 0,
+          "body_result_source": 0,
+          "body_exit_code": 0
+        },
+        "wine_initial_sha256": "f85943003042a8a34933d3a46835baa53b3c09a84a354e23368236b9b25a993a",
+        "native_identity_sha256": "d454a6bf8ba243dc227f12e9d8a5a43810459814b3ea94cac36339880206befc",
+        "game_or_auth_qualified": false,
+        "diagnostic_roundtrip_with_exit_44": false
+      },
+      "air_readback_sha256": "0a36f04e901f5eb9251db14e75a029880cb48b23a5f83dee6b0afde37bd60c3d",
+      "next": "Observe the already installed Build 121 owned-PE loopback after ordinary JIT. Only a current matching app/helper profile pair permits preparing Build 122 for an in-place install."
+    },
     "compat_windows_fixture_joined_owner": {
       "source_parent": "ea366dac9faa738acb1238116fc948f53a959af1",
       "scope": "Actual macOS pthread joins and owned fixture file operations, using simulated native Wine-body returns and simulated child-report writes. No Wine, PE or Steam execution.",

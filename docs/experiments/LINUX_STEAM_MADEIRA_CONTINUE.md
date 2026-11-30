@@ -1,3 +1,34 @@
+## Run83 follow-up — Package the isolated owned Windows handle control
+
+An unsigned ARM64 Build 122 was built in a new private copy of the
+verified Build 121 source. Existing Lab compatibility assets retained
+their hashes. The two added Windows files match the pinned parent and
+child PE artifacts. The existing Build 121 process remains installed
+and running on Air 4, with Wine generation zero and no loopback exchange.
+
+The new mode requires the exact isolated bundle, cold native Lab setup
+and one explicit diagnostic argument. It is mutually exclusive with
+the standalone loopback and Linux guest modes. It uses the ordinary
+Madeira JIT, pool, and idle guards, stages the pinned pair, and takes
+the existing Wine startup path. The additional launch uses the native
+report entry point with the fixture UUID and expects generation 1 from
+a verified generation-zero start. The observer waits for no more than
+90 seconds and writes the matched parent and child status to one
+attempt-specific private receipt. The control starts only the owned
+diagnostic. No separate Steam client, Dock login, license check
+substitution, or Linux Steam handoff is involved.
+
+This package check proves ARM64 compilation and exact contents.
+It did not exercise the PE, Wine or game rendering and did not change
+the Air installation. The prior profile read found no current matching
+app/helper pair for signing another candidate. The existing Build 121
+loopback remains the next useful physical discriminator after the
+ordinary user-controlled JIT confirmation. A later handle control
+requires a valid matching provisioning pair and fresh device evidence.
+
+Sources, dependencies, app binary, PE resources and device receipt
+hashes are recorded under `run83.air122_unsigned_windows_handle_control`.
+
 ## Run83 follow-up — Join the child process receipt to its native Wine attempt
 
 The Swift observer reads Madeira's process-local C initial-thread
