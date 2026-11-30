@@ -4,6 +4,51 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Stage pinned PE files and bind child reports to an attempt
+
+The new Swift control stages the two exact previously compiled owned
+PE files under a fresh report UUID inside an explicitly supplied Lab
+drive_c. It retains that launch directory descriptor and reads only
+its final 20-byte child report. It preserves the full unsigned Windows
+exit status and leaves native generation, join, and foreground
+correlation to the launch owner. The fixture remains uninstalled.
+
+The macOS test performed 20 real staging and file-read checks using
+simulated Windows file writes. It accepted exit 7 and preserved
+`0xc0000005`. A temporary unpublished result, an unrelated attempt,
+malformed frames, already used UUID, altered PE, links and a FIFO
+were refused or remained pending as applicable. Swift also passed
+iOS ARM64 type checking. The first run's harness expected 19 checks
+while the log showed 20. Correcting the expected count and rerunning
+in a new directory passed. No Wine, Windows gameplay, or Steam
+authorization was exercised in these controls.
+
+Current readback matched the same Air 4 Build 121 owner, Wine
+generation zero, and no loopback exchange. The exact cached embedded
+app and helper profiles expired on 2026-11-29 at 06:20:56 UTC. Five
+profiles were inspected, including those embedded in the signed copy.
+No current matching app/helper profile was found in the local
+provisioning directories. This is a constraint on another signed
+deployment; the current live process was observed and was preserved.
+
+Valve documents Steamworks initialization under the running client,
+its OS user context, and the license of the active account. The
+upstream Windows adapter initializes the Wine Unix-call interface.
+Its Unix adapter loads `steamclient.dylib` on Apple and
+`steamclient.so` in the Linux guest. The sources do not document a
+supported call path from a Windows Steamworks process in Madeira to
+the existing Linux Steam client's factory and callbacks. Steam Play's
+observed tool invocation still provides the original launch boundary.
+[Steamworks API](https://partner.steamgames.com/doc/sdk/api),
+[Valve Windows adapter](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/steamclient_main.c),
+[Valve Unix adapter](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp).
+
+The next physical discriminator is the already installed Build 121
+owned-PE loopback after the ordinary user-controlled Enable JIT
+confirmation. Another installation requires a current matching
+provisioning pair. Exact input, source, artifact, and receipt hashes
+are recorded under `run83.compat_windows_exit_staging`.
+
 ## Run83 follow-up — Prepare a Windows process-handle exit control
 
 The existing Wine initial-thread receipt describes the bootstrap

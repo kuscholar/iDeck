@@ -21952,6 +21952,97 @@
     }
   },
   "run83": {
+    "compat_windows_exit_staging": {
+      "source_parent": "ccdf30013901edbf0415c33f2dd65d9972263e05",
+      "scope": "ARM64 iOS typecheck and actual macOS staged file and receipt operations with simulated Wine file writes. No Wine or Windows execution.",
+      "sources": {
+        "LabWindowsExitFixture.swift": "770e5a450eb59670742266cc23190a5f30f93825b349f18dffff916511340219",
+        "main.swift": "b1e05dd3cf8a20a2eb719ae3cdb6f5cab841506f9ee7f84b063dde259ce28894",
+        "run.py": "96f4f831fa3e25b7073b5d3b01c4a06679b479ee244fbfef462f7d1ae2c49310"
+      },
+      "dependencies": {
+        "swiftc": "cf81104bf554eef05e28a8bb5285c763f1323b4511b944d755d8bdd6cb8db717",
+        "ideck-owned-parent.exe": "552d6fc6c0527bfd3c539dee39e9a774388a93196027ee5253361c5b9fd1d13f",
+        "ideck-owned-child.exe": "a3e82d4302bbd5762d0454a1adea34bfbedf8b0d5ee2f86594124302f87729d8",
+        "evidence.json": "ae4823f31afc2330f30c1cee442a037061861459bf364b54ccc5a42baea9586a"
+      },
+      "artifacts": {
+        "control": "30e6ac33d04c9efcc2666d8a4dbaba63b3504d93ecdce5fa812b2fb593c86a34"
+      },
+      "host_observations": [
+        "staged_path_names_original_request",
+        "pinned_assets_match",
+        "missing_result",
+        "pending_result_not_published",
+        "terminal_result_matches",
+        "wide_status_preserved",
+        "refused_short",
+        "refused_extended",
+        "refused_magic",
+        "refused_version",
+        "refused_zero_pid",
+        "refused_same_pid",
+        "refused_still_active",
+        "refused_reused_attempt_directory",
+        "refused_unpinned_payload",
+        "staged_path_names_original_request",
+        "different_attempt_cannot_observe_first",
+        "refused_symlink_result",
+        "refused_hardlink_result",
+        "refused_fifo_without_wait",
+        "checks=20"
+      ],
+      "ios_typecheck": true,
+      "raw_log_sha256": {
+        "ios-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "host-run.log": "fe4c02700f9d6a27b6ebbf3f240efc45a07a40941ef4dbc6cc3b3e828384a247",
+        "host-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "private_evidence_sha256": "adb40c53bd3ece8fc4dd9a3ffead1977055a19159c769f47a39e958a064eb39d",
+      "air_same_owner_read_back": {
+        "build": 121,
+        "same_owner": true,
+        "device_model": "iPad13,1",
+        "fixture_exchange": [],
+        "wine_initial": {
+          "generation": 0,
+          "phase": 0,
+          "initial_created": 0,
+          "initial_joined": 0,
+          "body_result_source": 0,
+          "body_exit_code": 0
+        },
+        "wine_initial_sha256": "f85943003042a8a34933d3a46835baa53b3c09a84a354e23368236b9b25a993a",
+        "native_identity_sha256": "d454a6bf8ba243dc227f12e9d8a5a43810459814b3ea94cac36339880206befc",
+        "game_or_auth_qualified": false,
+        "diagnostic_roundtrip_with_exit_44": false
+      },
+      "air_readback_sha256": "0a36f04e901f5eb9251db14e75a029880cb48b23a5f83dee6b0afde37bd60c3d",
+      "local_profile_observation": {
+        "observed_utc": "2026-11-30T06:08:04.548612+00:00",
+        "checked_profiles": 5,
+        "decoding_errors": 0,
+        "installed_copy_profiles": [
+          {
+            "expiry_utc": "2026-11-29T06:20:56+00:00",
+            "sha256": "cffb9be62ecdda7bd1d4746315b1e6ab1357cdfc7cabfc367059e3fc2cb85ab2"
+          },
+          {
+            "expiry_utc": "2026-11-29T06:20:57+00:00",
+            "sha256": "8c6640a4a8109c57a31cc7dee64a97e378946abf57b46ba598310c2edcf339aa"
+          }
+        ],
+        "active_matching_app_profiles": 0,
+        "active_matching_helper_profiles": 0,
+        "shared_certificates": 0,
+        "matching_local_signing_certificates": null
+      },
+      "local_profile_receipt_sha256": "1bedb84a30b3faec5b606235688b8e9d9e165f1f2999521636e0b61b64c480d5",
+      "profile_scan_source_sha256": "5f728f584d675ab8ecb45c9bda8006904b9ac67e16755a817bba2599b84b6a90",
+      "initial_test_log_sha256": "fe4c02700f9d6a27b6ebbf3f240efc45a07a40941ef4dbc6cc3b3e828384a247",
+      "fixture_installed": false,
+      "accepted_gameplay_runs": 0
+    },
     "compat_windows_process_handle_fixture": {
       "scope": "Compiled own x86-64 PE files and ran source-level fake Win32 calls on macOS. Neither PE was executed. No Wine, Steam authorization, rendering, physical device, or game validated.",
       "source_parent": "23cd3602d90ef91eefa7dc6f00b12e57c5cacb67",
