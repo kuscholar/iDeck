@@ -21952,6 +21952,100 @@
     }
   },
   "run83": {
+    "compat_windows_fixture_joined_owner": {
+      "source_parent": "ea366dac9faa738acb1238116fc948f53a959af1",
+      "scope": "Actual macOS pthread joins and owned fixture file operations, using simulated native Wine-body returns and simulated child-report writes. No Wine, PE or Steam execution.",
+      "source_sha256": {
+        "LabWindowsExitFixtureObservation.swift": "33980c19fefc36b50a711c04479d61d2dc5607b584b5dd690e216304b1b908dc",
+        "main.swift": "101877e4180bdf935f0ccd2fdfcdad3d26f752a642671821b5f4c234398ffe39",
+        "FixtureBridge.h": "cc72a6c9be1feee0fa23265920c1d94c5bad0c9a9819f4d51f9263a3b589b700",
+        "fixture-native.c": "4c8fbd0963d38fbdb271dc5ce20a3e39924edf3ff6848b1e0b0cbc1914e0d53b",
+        "run.py": "2cd5c5543797f55ecbb244857d688b23c27f103d5df6534f8740407f69524548",
+        "experiments/linux-steam/app/LabWindowsExitFixture.swift": "770e5a450eb59670742266cc23190a5f30f93825b349f18dffff916511340219",
+        "committed/WineInitialJoin.c": "991242aa1c00e327a9a1fb63c57d6983ed6091b05cc1adfdedad055e16e21fc9",
+        "committed/WineInitialJoin.h": "088e3de860226d66c125a19e08e3d5cdf8260e661fd5e2be991cb469b7894108",
+        "working/WineInitialJoin.c": "37ae9aeb54bc37982a6d9aea3b8be3690db42b31f0396ff8b5e7f55bd17f58d1",
+        "working/WineInitialJoin.h": "1761151e5b668ad16a811003bb535c77105a23aa1ee2f3cfe62dc20a4ea10aa8"
+      },
+      "dependency_sha256": {
+        "swiftc": "cf81104bf554eef05e28a8bb5285c763f1323b4511b944d755d8bdd6cb8db717",
+        "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+        "ideck-owned-parent.exe": "552d6fc6c0527bfd3c539dee39e9a774388a93196027ee5253361c5b9fd1d13f",
+        "ideck-owned-child.exe": "a3e82d4302bbd5762d0454a1adea34bfbedf8b0d5ee2f86594124302f87729d8"
+      },
+      "artifact_sha256": {
+        "committed/observer.o": "ebbc3f9dab0a58277c8a3f8195ff2fcbcd8e2f128da0b7a139f2df98b374e669",
+        "committed/fixture.o": "6d24908dc5766a5e9e717c20652dae96ebfa2b8723d89e1b77174de33e68618b",
+        "committed/hold-and-observe": "4e9cc951ebc0a4e21d58590aa6970ba9d3e1f6718c06384563b2d48abbed775b",
+        "working/observer.o": "c11e4ed63e6d72b7a604998abfd7e79945b8781a6312f99a3432be0961474858",
+        "working/fixture.o": "6997b57c5120f1a9c25423389e29440f731d579e910d15282ed9184ca97b8833",
+        "working/hold-and-observe": "ddb856e71fbb0031e77d2404bfc202fdade340925e5525b0f16b144bce9491c6"
+      },
+      "observations": {
+        "committed": [
+          "prejoin_remains_pending",
+          "wrong_sequence",
+          "wrong_generation",
+          "wrong_report_uuid",
+          "matched_generation_child_7_parent_44",
+          "old_snapshot_rejected",
+          "missing_child_report",
+          "parent_child_disagreement",
+          "wide_child_error_not_success",
+          "unknown_parent_source",
+          "checks=10"
+        ],
+        "working": [
+          "prejoin_remains_pending",
+          "wrong_sequence",
+          "wrong_generation",
+          "wrong_report_uuid",
+          "matched_generation_child_7_parent_44",
+          "old_snapshot_rejected",
+          "missing_child_report",
+          "parent_child_disagreement",
+          "wide_child_error_not_success",
+          "unknown_parent_source",
+          "checks=10"
+        ]
+      },
+      "ios_arm64_typecheck": true,
+      "raw_log_sha256": {
+        "committed-host-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "working-ios-arm64.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "committed-host-run.log": "8a50ace3a5d7cd7af0f922e8d63f100a4ec4f438be456fa33b75500b856a9ee8",
+        "working-host-run.log": "8a50ace3a5d7cd7af0f922e8d63f100a4ec4f438be456fa33b75500b856a9ee8",
+        "working-fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "working-host-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "committed-ios-arm64.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "committed-observer.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "committed-fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "working-observer.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "private_evidence_sha256": "ff5c72e4b1b572b2381ac6783eab90be0d2f18b348d0f34f4ca4efc376cd8b1c",
+      "air_same_owner_read_back": {
+        "build": 121,
+        "same_owner": true,
+        "device_model": "iPad13,1",
+        "fixture_exchange": [],
+        "wine_initial": {
+          "generation": 0,
+          "phase": 0,
+          "initial_created": 0,
+          "initial_joined": 0,
+          "body_result_source": 0,
+          "body_exit_code": 0
+        },
+        "wine_initial_sha256": "f85943003042a8a34933d3a46835baa53b3c09a84a354e23368236b9b25a993a",
+        "native_identity_sha256": "d454a6bf8ba243dc227f12e9d8a5a43810459814b3ea94cac36339880206befc",
+        "game_or_auth_qualified": false,
+        "diagnostic_roundtrip_with_exit_44": false
+      },
+      "air_readback_sha256": "0a36f04e901f5eb9251db14e75a029880cb48b23a5f83dee6b0afde37bd60c3d",
+      "fixture_installed": false,
+      "accepted_gameplay_runs": 0,
+      "next": "Observe the existing Build 121 transport control after user-controlled JIT. Any newly deployed fixture needs matched app and helper profiles and must correlate the actual Windows exit with native join."
+    },
     "compat_windows_exit_staging": {
       "source_parent": "ccdf30013901edbf0415c33f2dd65d9972263e05",
       "scope": "ARM64 iOS typecheck and actual macOS staged file and receipt operations with simulated Wine file writes. No Wine or Windows execution.",

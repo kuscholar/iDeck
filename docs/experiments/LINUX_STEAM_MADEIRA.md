@@ -4,6 +4,37 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Join the child process receipt to its native Wine attempt
+
+The Swift observer reads Madeira's process-local C initial-thread
+snapshot before reading a fixture's descriptor-bound child report.
+It requires the expected capture sequence, generation and report UUID.
+An active initial thread leaves the result pending. A completed snapshot
+must show a joined initial thread and the owned parent's explicit exit
+result. Parent exit 44 must agree with child exit 7. Parent exit 107
+preserves the child's nonmatching full-width result as failure.
+
+Each of the committed and current working-tree Wine observer sources
+passed ten macOS cases. The cases used the actual C observer and joined
+fixture pthreads, plus simulated Windows child file writes. Checks
+covered pending join, mismatched capture, generation or UUID, a prior
+generation after reuse, missing report, disagreement between the
+parent and child results, an exact `0xc0000005` child status, and unknown
+initial-body status. The same Swift code type checked for iOS ARM64
+with both C headers. Neither Wine nor the Windows files executed.
+
+The same Build 121 on Air 4 again produced no fixture exchange or Wine
+generation. The existing process and scheduler were preserved. The
+ordinary user-controlled Enable JIT step remains before the already
+installed PE can run. The preceding checked profile cache had no
+valid matching provisioning pair for another signed deployment.
+A future fixture run must collect the real matched child and parent
+observations in the same process. Steam authorization and interactive
+in-app return remain independent requirements for an actual game.
+
+Exact sources, dependencies, linked controls and raw receipt hashes
+are recorded under `run83.compat_windows_fixture_joined_owner`.
+
 ## Run83 follow-up — Stage pinned PE files and bind child reports to an attempt
 
 The new Swift control stages the two exact previously compiled owned
