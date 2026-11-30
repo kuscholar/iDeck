@@ -21952,6 +21952,63 @@
     }
   },
   "run83": {
+    "compat_windows_handle_readback": {
+      "source_parent": "a3baac7d03b57f938cdfe01eea54e9608a285739",
+      "source_sha256": {
+        "run.py": "ae94dcece81c92d5c1b500d3b1303934f101c4bda644c15b5cb36a365ee4e3bf",
+        "verify-wine-handle-receipts.py": "65dd2fd6b154382634d8feef30ea686570f1e4992905534593181b9f8e9f8eee"
+      },
+      "python_sha256": "dff595035109e19c43c4b3e73ee08b5f4651e719f25f8b4713f819d28964dc19",
+      "python_version": "3.9.6",
+      "native_121_baseline_sha256": "f85943003042a8a34933d3a46835baa53b3c09a84a354e23368236b9b25a993a",
+      "build_122_package_evidence_sha256": "034ee64f3117453f136f12a450e8512e0beb99582db0a456336963c6433b2294",
+      "observations": {
+        "expected": 0,
+        "wide": 0,
+        "timedout": 0,
+        "evidence-refused": 0,
+        "pid-mismatch": 2,
+        "stale-generation": 2,
+        "stale-sequence": 2,
+        "token-mismatch": 2,
+        "native-not-joined": 2,
+        "wrong-exit-origin": 2,
+        "mismatched-parent": 2,
+        "false-child-label": 2,
+        "still-active": 2,
+        "same-win-pid": 2,
+        "bool-pid": 2,
+        "game-claim": 2,
+        "real-121-negative": 2,
+        "wrong-filename": 2,
+        "duplicate-json-field": 2,
+        "oversize": 2,
+        "fifo-no-wait": 2
+      },
+      "scope": "Synthetic Build 122 pairs using exact verifier CLI. Actual fresh Build 121 readback is a negative control. No device mutation, Windows launch or qualified gameplay.",
+      "private_evidence_sha256": "9da04bacbdb84993a33cb32bb444fd64f81441132edd6c7204333404e558ce69",
+      "air_same_owner_read_back": {
+        "build": 121,
+        "same_owner": true,
+        "device_model": "iPad13,1",
+        "fixture_exchange": [],
+        "wine_initial": {
+          "generation": 0,
+          "phase": 0,
+          "initial_created": 0,
+          "initial_joined": 0,
+          "body_result_source": 0,
+          "body_exit_code": 0
+        },
+        "wine_initial_sha256": "f85943003042a8a34933d3a46835baa53b3c09a84a354e23368236b9b25a993a",
+        "native_identity_sha256": "d454a6bf8ba243dc227f12e9d8a5a43810459814b3ea94cac36339880206befc",
+        "game_or_auth_qualified": false,
+        "diagnostic_roundtrip_with_exit_44": false
+      },
+      "air_readback_sha256": "0a36f04e901f5eb9251db14e75a029880cb48b23a5f83dee6b0afde37bd60c3d",
+      "accepted_gameplay_runs": 0,
+      "next": "After ordinary JIT, read the existing Build 121 owned-PE control. Later validate the actual Build 122 PID, device, build and paired receipts only after a valid build is signed and installed."
+    },
     "air122_unsigned_windows_handle_control": {
       "head": "1a8ba9e3b8ade7b4dce877dbe3c0bf56fc5c14e7",
       "build": 122,

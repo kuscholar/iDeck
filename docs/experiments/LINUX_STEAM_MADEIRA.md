@@ -4,6 +4,36 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Verify collected Windows handle diagnostics together
+
+The offline CLI checks a Build 122 fixture receipt against the native
+Wine receipt and a process owner independently verified by CoreDevice.
+It requires agreement on build, owner PID, generation, capture sequence,
+UUID, and the UUID-specific filename. Matching observed child status
+requires the native initial thread's actual join and explicit result.
+A wide Windows failure result retains all 32 bits. Timeout or an
+explicit evidence refusal stays inconclusive. The output carries
+receipt digests and diagnostic status, with gameplay qualification false.
+
+Twenty-one CLI controls passed. The two synthetic terminal pairs
+distinguished child exit 7 from full-width failure. Timeout and
+refusal remained inconclusive. Invalid ownership, join, outcome,
+schema data, filename, or file type was refused. Pairing the
+positive fixture sample with the exact real Build 121 native receipt
+read during this continuation was also refused. No Build 122 receipt
+was collected from Air. Raw files and inputs remain private.
+
+The current Air 4 Build 121 process is the same owner, with zero Wine
+generation and no loopback exchange. Build 122 remains unsigned and
+uninstalled. The saved profile check has no current matching app and
+helper pair. The existing loopback after user-controlled JIT still
+precedes the Windows process-handle diagnostic. Neither advances
+gameplay qualification without an actual Steam-authorized game
+and responsive return.
+
+Exact source, input, and readback hashes and the controls are in
+`run83.compat_windows_handle_readback`.
+
 ## Run83 follow-up — Package the isolated owned Windows handle control
 
 An unsigned ARM64 Build 122 was built in a new private copy of the
