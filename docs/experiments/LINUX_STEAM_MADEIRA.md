@@ -4,6 +4,43 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Separate callback release from its return register
+
+In the exact cached Valve ARM64 Linux SDK ELF, the internal routine
+reached by `Steam_FreeLastCallback` updates its queue and tail-branches
+to `pthread_mutex_unlock`. Both cleanup exits share that return
+mechanism. The reported zero from the previous probe is compatible
+with the mutex operation and supplies no callback success flag.
+Valve's public manual-dispatch release API returns void. Its Unix
+adapter's internal result declaration did not establish the semantics
+of the exact loaded ARM64 ELF.
+[Steamworks API header](https://raw.githubusercontent.com/rlabrecque/SteamworksSDK/master/public/steam/steam_api.h).
+[Valve Unix adapter](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp).
+
+A smaller owned AArch64 probe reused the stopped, signed-out host
+fixture. It received 3 real callback headers from the
+running Steam client and recorded 3 completed release calls.
+More than one distinct header was observed while the original
+client stayed live. The probe released its pipe, recorded
+`dlclose=0` and exited normally. The subsequent Valve shutdown
+request and client also exited normally. No payload, user handle,
+account identifier or credential crossed a process boundary. The
+earlier long run's precise cause of timeout remains unknown.
+The cached Valve binaries matched before and after this test.
+
+This proves Linux-side fetch then release with queue progress in the
+signed-out fixture. The numeric IDs have no verified public game
+callback schema in this test. The Windows SDK's actual callback consumption,
+authorization under a genuine Linux Play, embedded runtime execution
+and responsive return still need proof. The latest Air 4 receipt
+matched Build 121 with Wine generation zero and no fixture exchange.
+No Air input or install was performed. The existing Lab's normal
+Enable JIT confirmation is still user-controlled.
+
+Zero of two full runs qualify. Exact source, dependency, disassembly,
+fixture and readback hashes are under `run83.dec01_live_linux_callback_release_stages`.
+Raw logs and Valve files remain private.
+
 ## Run83 follow-up — Observe real Linux Steam callback queue lifetime
 
 The recursive copy and the APFS directory clone reached their 90- and
