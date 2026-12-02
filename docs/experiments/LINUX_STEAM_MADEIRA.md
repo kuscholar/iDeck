@@ -4,6 +4,59 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Observe real Linux Steam callback queue lifetime
+
+The recursive copy and the APFS directory clone reached their 90- and
+240-second bounds before starting LinuxRunner. After both terminated,
+the stopped, unauthenticated private host fixture was reused under a
+new probe path and receipt prefix. The first compile rejected missing
+static-assert messages under its default C++ mode. The corrected build
+used the same ABI offsets. The pre- and post-run Valve binary and
+dependency hashes matched. The host fakefs database changed as expected
+for the new diagnostic and this host session.
+
+The owned ARM64 probe called Valve's real SteamClient023 factory and
+the callback queue functions used by Valve's Unix adapter. Before
+launching the client, no pipe was available. Once the genuine client
+reported its launch service, the probe acquired a pipe and a
+SteamUser023 interface with logged-on state false. Only header
+metadata was checked, with no payload or user value read out or
+forwarded.
+[Valve callback conversion and free operations](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp).
+
+In the first run, the fixture requested normal shutdown before the
+probe finished. There were six fetched callbacks, zero nonzero free
+returns, and a transport disconnect and broken pipe in the Valve log.
+The initial collector refused the mixed stdout. The exact markers
+were recovered from the terminal logs. The second run wrote probe
+receipts to fd 3, separate from Valve stdout, and waited for the
+probe to return before asking Steam to shut down. While the client
+remained live, this sample reported 3 callbacks, 0
+nonzero callback free returns, 0 SteamShutdown events and
+0 invalid callback headers. The final pipe release reported
+1. The wrapper returned 124 after the receipt was printed, so the
+sample does not establish a normal probe exit. The client still ran
+when the wrapper returned. Both the later shutdown request and the
+original Steam client exited normally. This distinguishes callback
+fetch from verified release and shows the zero result also occurs
+while the client is alive. It does not establish the meaning of the
+zero result or the cause of the probe timeout. A smaller pass with
+separate poll, free and library-close receipts can distinguish them.
+
+This is a native Linux observer in a signed-out
+host fixture. It exercised no Windows manual dispatch, callback payload
+conversion or authorized game, and it adds no runtime route to iPad.
+The next interface discriminator remains delivery to a Windows
+consumer under the original Linux Play in embedded Madeira, including
+game-side initialization and release under the same authorized client.
+[Steamworks shutdown event](https://partner.steamgames.com/doc/api/ISteamUtils#SteamShutdown_t).
+
+The read-only Air receipt still matched Build 121 with Wine generation
+zero and no fixture exchange. The ordinary Enable JIT action in the
+existing Air Lab remains user-controlled. Zero of two full runs
+qualify. Exact source, dependency, fixture, and receipt hashes are
+recorded under `run83.dec01_live_linux_callback_queue`; raw logs remain private.
+
 ## Run83 follow-up — Check the Air's current Ratatan Steamworks ABI
 
 Read-only CoreDevice copies from the selected Air's existing Ratatan
