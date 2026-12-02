@@ -21952,6 +21952,206 @@
     }
   },
   "run83": {
+    "dec01_air_ratatan_updated_steamworks_abi": {
+      "scope": "Current exact Air Ratatan static ABI and actual cached ARM64 Valve library calls in a fresh unauthenticated macOS LinuxRunner fixture. No game, client GUI, pipe, account or ownership queries.",
+      "source_parent": "07eb932df02ad8fc6215100740c5303f2f3fa19a",
+      "air_input_evidence_sha256": "48bffc4a389435f3c43e7d507110be6dce94aba4557377f394ac4817a5ce2e78",
+      "air": {
+        "model": "iPad13,1",
+        "build": 121,
+        "same_owner": true,
+        "wine_generation": 0,
+        "wine_body_result_source": 0
+      },
+      "air_artifacts": {
+        "native-identity": {
+          "artifact_sha256": "d454a6bf8ba243dc227f12e9d8a5a43810459814b3ea94cac36339880206befc",
+          "bytes": 317,
+          "copy_receipt_sha256": "308d324cb6846ea6018d6f127df9e654878f7bc08483c98522e97806e0b7d606"
+        },
+        "wine-initial": {
+          "artifact_sha256": "f85943003042a8a34933d3a46835baa53b3c09a84a354e23368236b9b25a993a",
+          "bytes": 677,
+          "copy_receipt_sha256": "068494d1f5c5815be83e5ef142578352aa91a1aa1781799923b99a1c9cbf2a5e"
+        },
+        "runtime-init": {
+          "artifact_sha256": "6570eb4c842fd51389f03eeb6df85f23a6866e0ad55ab5119013b2cc7e9532da",
+          "bytes": 6431,
+          "copy_receipt_sha256": "ac818da01463c28eaf8f2776dc38fe2df0f042b479a597e904e0ecbd7a2b43e2"
+        },
+        "assemblies": {
+          "artifact_sha256": "3bc79a655681fba9e76522fd0daf32918ee06fd9b96d7a3d573f4e7e69b400bc",
+          "bytes": 5931,
+          "copy_receipt_sha256": "c5e003d7ca7e46fa8d7e43ad8659492ac7643cdc5cd0822221fad44811fa2559"
+        },
+        "metadata": {
+          "artifact_sha256": "b19468886b343dcab0d9eb4a44c03631fc0148e6aae496b6e3dadda71433ee4b",
+          "bytes": 20634768,
+          "copy_receipt_sha256": "377255a4c4b31dd9682529e128c48475790582830d54e983d1c6b08e96a1a8f4"
+        },
+        "steam-api": {
+          "artifact_sha256": "e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d",
+          "bytes": 319128,
+          "copy_receipt_sha256": "727936be2032e48841bab37dab8500380b3d1f402e0f59a3212f26cd316b531c"
+        }
+      },
+      "metadata_header_version": 39,
+      "metadata_allowlisted_symbols": [
+        "SteamAPI_RestartAppIfNecessary",
+        "SteamInternal_SteamAPI_Init",
+        "SteamAPI_Shutdown",
+        "SteamAPI_ManualDispatch_Init",
+        "SteamAPI_ManualDispatch_RunFrame",
+        "SteamAPI_ManualDispatch_GetNextCallback",
+        "SteamAPI_ManualDispatch_FreeLastCallback",
+        "SteamAPI_ManualDispatch_GetAPICallResult"
+      ],
+      "steamworks_net_present": true,
+      "steam_named_registered_initializers": 0,
+      "windows_sdk": {
+        "build121": {
+          "file_sha256": "e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d",
+          "interface_version_strings": [
+            "STEAMAPPS_INTERFACE_VERSION009",
+            "SteamClient017",
+            "SteamClient023",
+            "SteamUser023",
+            "SteamUtils011"
+          ],
+          "allowlisted_exports": [
+            "SteamAPI_RestartAppIfNecessary",
+            "SteamInternal_SteamAPI_Init",
+            "SteamAPI_Shutdown",
+            "SteamAPI_ManualDispatch_Init",
+            "SteamAPI_ManualDispatch_RunFrame",
+            "SteamAPI_ManualDispatch_GetNextCallback",
+            "SteamAPI_ManualDispatch_FreeLastCallback",
+            "SteamAPI_ManualDispatch_GetAPICallResult",
+            "SteamAPI_ISteamApps_BIsSubscribed",
+            "SteamAPI_ISteamApps_BIsSubscribedApp"
+          ]
+        },
+        "build118": {
+          "file_sha256": "1add7f151fa644870a735ae86e68d1f019f296130d8e7c0a7ed3ecc7482dccbc",
+          "interface_version_strings": [
+            "STEAMAPPS_INTERFACE_VERSION008",
+            "SteamClient017",
+            "SteamClient021",
+            "SteamUser023",
+            "SteamUtils010"
+          ],
+          "allowlisted_exports": [
+            "SteamAPI_RestartAppIfNecessary",
+            "SteamInternal_SteamAPI_Init",
+            "SteamAPI_Shutdown",
+            "SteamAPI_ManualDispatch_Init",
+            "SteamAPI_ManualDispatch_RunFrame",
+            "SteamAPI_ManualDispatch_GetNextCallback",
+            "SteamAPI_ManualDispatch_FreeLastCallback",
+            "SteamAPI_ManualDispatch_GetAPICallResult",
+            "SteamAPI_ISteamApps_BIsSubscribed",
+            "SteamAPI_ISteamApps_BIsSubscribedApp"
+          ]
+        }
+      },
+      "linux_abi_cases": {
+        "missing": {
+          "exit": 3,
+          "receipt_sha256": "b887bc6bf4ca69a7aa8ee1bd699ef162afaefdd826ed7384e413bb917b744e21",
+          "observations": {}
+        },
+        "unrelated": {
+          "exit": 4,
+          "receipt_sha256": "0a4325fffb815d230c5e922251b6bb509cd6772318fb482a8828bedfeae370cf",
+          "observations": {}
+        },
+        "official": {
+          "exit": 0,
+          "receipt_sha256": "bcded58dea6585850e3ee87668323427347d455c577f914ad06c8649e9662af1",
+          "observations": {
+            "known SteamClient017": 0,
+            "known SteamClient021": 0,
+            "known SteamClient023": 0,
+            "known SteamClient999": 0,
+            "known SteamUser023": 1,
+            "known SteamUser999": 0,
+            "known STEAMAPPS_INTERFACE_VERSION008": 1,
+            "known STEAMAPPS_INTERFACE_VERSION009": 1,
+            "known STEAMAPPS_INTERFACE_VERSION999": 0,
+            "known SteamUtils010": 1,
+            "known SteamUtils011": 1,
+            "known SteamUtils999": 0,
+            "factory SteamClient017": [
+              1,
+              0
+            ],
+            "factory SteamClient021": [
+              1,
+              0
+            ],
+            "factory SteamClient023": [
+              1,
+              0
+            ],
+            "factory SteamClient999": [
+              0,
+              1
+            ],
+            "export Steam_BGetCallback": 1,
+            "export Steam_GetAPICallResult": 1,
+            "export Steam_FreeLastCallback": 1
+          }
+        }
+      },
+      "source_and_artifact_sha256": {
+        "steam-known-interfaces": "0d0d1173e30dd4939fd493fe95360a7c39c626e1b7cf691cf780ab97bf0306ec",
+        "probe.c": "f76a0900041a18922624a8e48fc8b9af87bc4ceee375f5c34b75ba747b131e4f",
+        "control.py": "bd2a0778f89bfc6c4b76e35688c3a47a33ba09ab2bf2721854edca945e873aea",
+        "inspect.py": "ad470abe3646e925fa5e573f2ff8a4a6525cf761b91f17f50dd41aacbbc7aec3"
+      },
+      "dependencies_sha256": {
+        "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+        "llvm-objdump": "83b32f39e5475ee168927eb1509c82978e08e0100ec8c6fafeca588d9960773c",
+        "ish": "935ea1c9291bd8fe870b9a8da3183226d33e5b5c71da8b493978dbab579750a3",
+        "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+        "steamclient.so": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+        "xlib-glibc-start.S": "83dfd00f6627928523d3a9a15b9be609475c6b9fe55dc91f26e5a8e1ec5b9b59",
+        "create_fakefs.py": "9fa1903e7e08cbf4ff7e92a1a74513d5bc1224a23aa98e87508970a39812d7b3",
+        "ld-linux-aarch64.so.1": "1b882eddacd494b060413a8aa4f0a4754ee3f84775e68cecbf8a86092b59cca6",
+        "libc.so.6": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+        "libm.so.6": "a8afb2d1f4a0c5e14c0fc82f794ec839eafe29738907aa92895410f57630bbe2",
+        "libdl.so.2": "8023ba7cb6ecabb57d1910ecd24ce347cba5653d1b547d9c7950301ed59716ca",
+        "librt.so.1": "a4b07c4b8bf45da4ec97170e6cd15097c42af1f94124a9ab251551a9a0a79556",
+        "libpthread.so.0": "b4f0bcbb029e42861545757592356a490d87ef42cfa8a7f2d4295846e42698b5"
+      },
+      "accepted_gameplay_runs": 0,
+      "private_evidence_sha256": "b7424b3831f8bc1ace66764aa3065141fb7b430a1163927d01b5225e8ad520ce",
+      "air_followup": {
+        "build": 121,
+        "same_owner": true,
+        "device_model": "iPad13,1",
+        "fixture_exchange": [],
+        "wine_initial": {
+          "generation": 0,
+          "phase": 0,
+          "initial_created": 0,
+          "initial_joined": 0,
+          "body_result_source": 0,
+          "body_exit_code": 0
+        },
+        "wine_initial_sha256": "f85943003042a8a34933d3a46835baa53b3c09a84a354e23368236b9b25a993a",
+        "native_identity_sha256": "d454a6bf8ba243dc227f12e9d8a5a43810459814b3ea94cac36339880206befc",
+        "game_or_auth_qualified": false,
+        "diagnostic_roundtrip_with_exit_44": false
+      },
+      "air_followup_sha256": "0a36f04e901f5eb9251db14e75a029880cb48b23a5f83dee6b0afde37bd60c3d",
+      "upstream_reference_urls": [
+        "https://partner.steamgames.com/doc/api/steam_api",
+        "https://partner.steamgames.com/doc/api/ISteamApps",
+        "https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp",
+        "https://raw.githubusercontent.com/rlabrecque/Steamworks.NET/master/com.rlabrecque.steamworks.net/Runtime/CallbackDispatcher.cs"
+      ]
+    },
     "dec01_shared_terminal_slot": {
       "scope": "Host-only playback using real ARM64 LinuxRunner wrappers, trusted fixture roots and injected terminal values. No Wine/PE execution, Steam authorization, gameplay, or iOS installation.",
       "source_parent": "f38776d4dca537cb61443dcdf5d35bbc6ca4057b",

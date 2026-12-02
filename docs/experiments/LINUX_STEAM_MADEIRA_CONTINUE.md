@@ -1,3 +1,55 @@
+## Run83 follow-up — Check the Air's current Ratatan Steamworks ABI
+
+Read-only CoreDevice copies from the selected Air's existing Ratatan
+installation gave a different x86-64 `steam_api64.dll` from the one
+saved when the Lab ran Build 118. The fresh DLL contains
+`SteamClient023`, `SteamUser023`, `STEAMAPPS_INTERFACE_VERSION009`
+and `SteamUtils011`. The older copy contained SteamClient021, Apps008
+and Utils010. Both contain SteamClient017. Use the current copy for
+the next diagnostic. The Lab build numbers identify the readbacks,
+and do not identify Ratatan depot versions.
+
+The Unity assembly list includes Steamworks.NET. Bounded literal
+checks in the shipped metadata matched the SDK's client init,
+relaunch check, shutdown and all five manual-dispatch names. The
+Unity startup list had no Steam-named entries. None of those static
+observations identifies the taken game code path, what rights are
+checked, or any callback actually delivered to the game.
+[Steamworks.NET dispatcher](https://raw.githubusercontent.com/rlabrecque/Steamworks.NET/master/com.rlabrecque.steamworks.net/Runtime/CallbackDispatcher.cs).
+
+A fresh sparse macOS LinuxRunner fakefs ran an owned AArch64 ELF
+against the unmodified Valve ARM64 SDK library previously read from
+Air. The library's `CreateInterface` returned success for
+SteamClient017, 021 and 023 and refused 999. Its separate
+`Steam_IsKnownInterface` query reported false for all four client
+factory names. That query recognized User023, Apps008/009 and
+Utils010/011 and refused the three 999 versions. The three callback
+backend symbols resolved. The missing-library and glibc cases returned
+the expected load and missing-export statuses. This test opened no
+Steam pipe or client GUI and made no ownership, callback or account
+call. These results rule out missing version recognition as the
+entire explanation in this cached library. They also rule out using
+the known-interface predicate to gate the client factory names.
+
+A working cross-runtime path still needs a real Windows factory call,
+plus versioned object lifetimes and callback buffer conversion tied
+to the original Play and the live authorized Linux client. Valve's
+published Unix adapter illustrates the in-process conversion and
+separate Darwin and Linux library loads. The documented subscription
+queries do not supply this transport or a launch grant. No Windows
+game runtime path changed in this checkpoint.
+[Valve Unix adapter](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp).
+[Steamworks initialization](https://partner.steamgames.com/doc/api/steam_api).
+[Steamworks subscription queries](https://partner.steamgames.com/doc/api/ISteamApps).
+
+The latest Air readback matched the same Build 121 process, zero
+Wine generation and no fixture exchange. The user-controlled Enable
+JIT action in the existing Lab remains the next physical control.
+No package, app or live session was changed. Zero of two full runs
+qualify. The private raw bytes were preserved outside Git; exact
+source, dependency and receipt hashes are under
+`run83.dec01_air_ratatan_updated_steamworks_abi`.
+
 ## Run83 follow-up — Keep the pending terminal slot tied to the native shared library
 
 The deferred macOS-only terminal control could inspect a valid owned PE
