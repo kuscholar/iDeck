@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
 #ifndef IDECK_GAME_FILE_POLICY_H
 #define IDECK_GAME_FILE_POLICY_H
+#include <stdbool.h>
 #include <stdint.h>
 struct ideck_launch_request;
 /* Host-only registration API; a guest cannot register a native descriptor.
@@ -25,9 +26,12 @@ struct ideck_game_file_observation {
 };
 /* Snapshot for this inspection only. submitted and completed_sequence identify
  * the same request. pending_shared_sequence is set only if this request
- * captured the shared slot at completion. Later global state may have changed.
+ * captured the shared slot at completion. With shared_capture_only, only an
+ * inspection through the native shared capability can retain the slot.
+ * Later global state may have changed.
  */
 void ideck_game_file_policy_inspect_with_receipt(const struct ideck_launch_request *request,
+                                               bool shared_capture_only,
                                                struct ideck_game_file_observation *receipt);
 int ideck_game_file_policy_observation(struct ideck_game_file_observation *out);
 /* One bounded owned request snapshot. Diagnostic receipt only, NOT exclusive

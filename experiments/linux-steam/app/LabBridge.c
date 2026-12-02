@@ -142,9 +142,11 @@ static ssize_t write_bridge(struct fd *fd, const void *bytes, size_t size) {
 #if IDECK_LAB_GAME_FILE_POLICY
 #if IDECK_LAB_CAPTURE_LAUNCH && (IDECK_LAB_NATIVE_LOG || IDECK_LAB_TERMINAL_CONTROL)
     struct ideck_game_file_observation observation;
-    ideck_game_file_policy_inspect_with_receipt(&r,&observation);
 #if IDECK_LAB_TERMINAL_CONTROL
+    ideck_game_file_policy_inspect_with_receipt(&r,true,&observation);
     bind_terminal(t, observation.pending_shared_sequence);
+#else
+    ideck_game_file_policy_inspect_with_receipt(&r,false,&observation);
 #endif
 #if IDECK_LAB_NATIVE_LOG
     char category[180];

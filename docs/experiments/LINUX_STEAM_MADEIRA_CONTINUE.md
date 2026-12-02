@@ -1,3 +1,52 @@
+## Run83 follow-up — Keep the pending terminal slot tied to the native shared library
+
+The deferred macOS-only terminal control could inspect a valid owned PE
+in the default Linux library and leave its capture in the global slot.
+The wrapper returned diagnostic 125, while later shared-library Plays
+were still refused as busy. The default-library wrapper had never
+owned a deferred terminal, so closing its descriptor could not retire
+that capture. The absence of a native shared descriptor also allowed a
+fakefs path with the shared prefix to enter the deferred wait.
+
+With the host terminal option enabled, a valid inspection can now
+retain the slot only when it used the native shared-library descriptor.
+The exact sequence and executable-identity checks still apply to
+shared captures. The inspected file alone grants no play authority.
+The normal diagnostic behavior is unchanged.
+
+Five host runs used the actual ARM64 compatibility wrapper and
+LinuxRunner, with owned PE copies under both test roots and the same
+synthetic AppID. With the original bridge, default, shared and shared
+returned 125, and the default capture remained pending. With the host
+option and this change, the same calls returned 125, 44 and 45 and the
+slot was empty at the end. The two injected terminal results went to
+their exact separate descriptors; a result for the earlier default
+request was refused as stale. Without the native shared descriptor,
+the original bridge timed out with 126, and the changed bridge
+returned 125 immediately without binding a terminal. The changed
+bridge with the terminal option off reproduced the original diagnostic
+behavior. The host sources ran with ASan and UBSan. The standard iOS
+path passed syntax checking and the iOS build still rejects the
+host-only switch. No PE was executed.
+
+A new read-only CoreDevice receipt matched the same Air 4 Build 121 Lab
+owner with Wine generation zero and no fixture exchange. The existing
+Build 121 own-PE loopback still awaits the user-controlled Enable JIT
+action and any system confirmation on the Air. A newer private variant
+still needs a valid matching provisioning pair. The supported interface
+from Windows Steamworks in Madeira to the existing Linux Steam client,
+actual game rendering and input, and same-session return all remain
+unverified. Zero of two complete runs qualify.
+
+The same five cases also passed against the exact scoped source
+change on the committed baseline. The first snapshot harness used
+a compositor stub present only in the working-tree interface.
+Removing that stub for the committed interface resolved the compile
+error. Snapshot source and artifact hashes are in the same entry.
+
+Exact source, dependency, runner, device receipt and log digests are in
+`run83.dec01_shared_terminal_slot`.
+
 ## Run83 follow-up — Verify collected Windows handle diagnostics together
 
 The offline CLI checks a Build 122 fixture receipt against the native
