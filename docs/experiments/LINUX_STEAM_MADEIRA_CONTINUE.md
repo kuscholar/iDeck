@@ -1,3 +1,49 @@
+## Run83 follow-up — Correlate a typed async result from genuine Linux Steam
+
+The host control reused the stopped, signed-out LinuxRunner fixture
+and pinned Valve ARM64 ELF under a new diagnostic path. Its owned
+HTTP endpoint bound only to loopback and accepted a single request
+for a freshly generated path with neither cookies nor authorization
+headers. It returned fixed fixture bytes. The prerequisite control
+before starting the genuine client again had no Steam pipe.
+
+After the original client reported its launch service, the owned
+AArch64 probe opened a pipe, confirmed signed-out status and invoked
+`ISteamHTTP` version 003. The live client accepted the request and
+returned a nonzero async call handle. The probe read Valve's 16-byte
+completion header (703), bound it to that exact call, checked the
+24-byte Linux `HTTPRequestCompleted_t` result (2101), and called
+`Steam_GetAPICallResult` before freeing its callback. The result
+matched the owned request and context, reported HTTP 200, and
+returned the expected response bytes. The host listener independently
+recorded the one matching request.
+[Steamworks HTTP](https://partner.steamgames.com/doc/api/ISteamHTTP#SendHTTPRequest).
+[Steamworks completion structure](https://partner.steamgames.com/doc/api/ISteamUtils#SteamAPICallCompleted_t).
+
+The HTTP request, callback and Steam pipe were released. The SDK
+closed and the probe returned zero while the same Steam client
+remained live. A separate normal shutdown of the disposable host
+client came afterward. The pinned Valve binaries matched before
+and after the test. Only validated booleans and lengths are in
+the evidence. Live SDK pointers, handles, the generated path
+and account data are absent from the record.
+
+This demonstrates one documented, typed asynchronous result through
+the genuine Linux client. It gives a concrete input for a future
+cross-runtime control with defined callback layout and lifetime.
+Valve's adapter treats conversion of the nested completion size
+and result as separate operations. Windows SDK consumption and
+licensing of a specific Play remain unverified. No game or game
+ownership query was used in this test.
+[Valve Unix callback conversion](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp).
+
+The selected Air 4 still reported the same Build 121 owner, zero
+Wine generation and no fixture exchange. The normal Enable JIT
+action in the existing Air Lab remains user-controlled. No device
+input, install or account changes were made. Zero of two complete
+physical runs qualify. Exact source, dependency, artifact and
+receipt hashes are under `run83.dec01_typed_linux_steamworks_call_result`.
+
 ## Run83 follow-up — Separate callback release from its return register
 
 In the exact cached Valve ARM64 Linux SDK ELF, the internal routine

@@ -21952,6 +21952,129 @@
     }
   },
   "run83": {
+    "dec01_typed_linux_steamworks_call_result": {
+      "fixture_reused_after_verified_idle": true,
+      "scope": "Isolated signed-out host LinuxRunner with real Valve HTTP API and an owned loopback response. No account, Windows execution, game or return.",
+      "owned_loopback_http_requests": [
+        {
+          "loopback": true,
+          "matched_owned_request": true
+        }
+      ],
+      "source_parent": "572da9cf5221dd5181e612eacf1c188ab2e701c3",
+      "started_utc": "2026-12-02T04:16:03.427990+00:00",
+      "host_status": 0,
+      "markers": [
+        "pre_client_no_pipe=1",
+        "steam_launch_service_ready=1",
+        "client_alive_after_probe=1",
+        "probe_exit=0",
+        "shutdown_request_exit=0",
+        "steam_client_exit=0"
+      ],
+      "cases": {
+        "before": {
+          "stdout_sha256": "f4f8932a97503fa2e6d04ca79cac4d49e2fe661c6d6a54035bda95557351affb",
+          "observations": [
+            "pipe_present=0"
+          ]
+        },
+        "live": {
+          "stdout_sha256": "4020f68a39bb496ceea23697c2349d15fa2566cb7d049294a05ad9b63c0a7320",
+          "observations": [
+            "pipe_present=1 user_interface=1 logged_on=0",
+            "http_interface=1 request_created=1 request_sent=1 call_handle_present=1",
+            "matching_completion=1 expected_result_shape=1 unrelated_callbacks=0 callbacks_released=1",
+            "result_read=1 api_failed=0 matching_request_context=1 http_200=1 body_matches=1",
+            "http_request_released=1 pipe_released=1 dlclose_exit=0"
+          ]
+        }
+      },
+      "artifact_sha256_before": {
+        "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+        "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+        "exact_air_elf_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+        "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+        "xvfb": "d7e34c84456cb0325bc663121ac9b39d990ecfdab0854d834d4bb56c72118810"
+      },
+      "artifact_sha256_after": {
+        "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+        "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+        "exact_air_elf_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+        "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+        "xvfb": "d7e34c84456cb0325bc663121ac9b39d990ecfdab0854d834d4bb56c72118810"
+      },
+      "host_dependencies_sha256": {
+        "ish": "5190da4b55c269c8b7a73f573364bf533e79293dc3d43444af4379713762976b",
+        "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+        "llvm-objdump": "83b32f39e5475ee168927eb1509c82978e08e0100ec8c6fafeca588d9960773c",
+        "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+        "xlib-glibc-start.S": "83dfd00f6627928523d3a9a15b9be609475c6b9fe55dc91f26e5a8e1ec5b9b59",
+        "callback.elf": "c1580ec1f2efb66f430644190aaa7cd214b05497679edb9e3a4e090f72ab2801",
+        "guest.sh": "d53ca6a89826e57ae2b0a1d726de2743298aac2098d7eab7af1c75858d60b830",
+        "run.py": "5b585d465179c616a544d8ee15b65f73de075f8202fceadf6f263c4fccf34c5d",
+        "probe.cpp": "607c0dbb03a8cb074d36068fde09483fe3e1d3630bd287feca18fb0fd4074bac"
+      },
+      "raw_log_sha256": {
+        "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "install.log": "c67f62bfdf7f37691cf2b4a64b964d3fd5722199a5c85c7234a18c1936ee3205",
+        "host.log": "e16561ba903ee44f4d35b17481d1086a208b9510d0b4901c1796ad4ef19ffa6d",
+        "ideck-dec01-http-callback.live.stdout": "6e6d5526da7aee62253fbea21656cf4be23e37cb0af7eee3540f2456d15e9ed8",
+        "ideck-dec01-http-callback.shutdown": "0e172386cbc3d8cdb732dea9d80176494e3e862b80d7fabcd0ed7b10851f0f10",
+        "ideck-dec01-http-callback.before": "f4f8932a97503fa2e6d04ca79cac4d49e2fe661c6d6a54035bda95557351affb",
+        "ideck-dec01-http-callback.live.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ideck-dec01-http-callback.xvfb": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ideck-dec01-http-callback.steam": "fe89fa920eefda3271e835502fc35e7f6515252883b493f56890981bfa64cf04",
+        "ideck-dec01-http-callback.live": "4020f68a39bb496ceea23697c2349d15fa2566cb7d049294a05ad9b63c0a7320",
+        "ideck-dec01-http-callback.before.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ideck-dec01-http-callback.before.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fixture_fakefs_meta_sha256_before": {
+        "meta.db": "8b976bfc83f0fa1e904bc01d72e5a6dcd42ed45eb304d5c9a9fd6c2102af33fc",
+        "meta.db-wal": "4fecac5816d7c1390c6b9a286b326a30f3974e680cec039b2c38eaaa39f219a4",
+        "meta.db-shm": "2fbf4735554648f6c9c75a9314d97f60ba0601793ec1ccdc426d943773f4a03a"
+      },
+      "fixture_fakefs_meta_sha256_after": {
+        "meta.db": "0d69b25df3914e731c77067042ac04c6b42236d46c3b8fa14bb3eddca4a504d4",
+        "meta.db-wal": "635d1e3ba15013589e387fd3e60bb55a50576015cf8ad67308cba931a321f295",
+        "meta.db-shm": "5de22790b6e1eb7988031a9e93ef4c69f7f792ceda9556e2e02b070c8a35c72d"
+      },
+      "prior_host_reference_sha256": "46ef24482b71bcf4311044d9178ae26892264af00b5aa27280183d6dae987624",
+      "air_readonly": {
+        "build": 121,
+        "same_owner": true,
+        "device_model": "iPad13,1",
+        "fixture_exchange": [],
+        "wine_initial": {
+          "generation": 0,
+          "phase": 0,
+          "initial_created": 0,
+          "initial_joined": 0,
+          "body_result_source": 0,
+          "body_exit_code": 0
+        },
+        "wine_initial_sha256": "f85943003042a8a34933d3a46835baa53b3c09a84a354e23368236b9b25a993a",
+        "native_identity_sha256": "d454a6bf8ba243dc227f12e9d8a5a43810459814b3ea94cac36339880206befc",
+        "game_or_auth_qualified": false,
+        "diagnostic_roundtrip_with_exit_44": false
+      },
+      "air_receipt_sha256": "0a36f04e901f5eb9251db14e75a029880cb48b23a5f83dee6b0afde37bd60c3d",
+      "accepted_gameplay_runs": 0,
+      "private_evidence_sha256": "3092e19ebf22a1cd3791b2e784b6a6a30ba88c9c93a4b0324d68893a0c6a8069",
+      "dec02_air_followup_matches": true,
+      "dec02_air_followup_sha256": "0a36f04e901f5eb9251db14e75a029880cb48b23a5f83dee6b0afde37bd60c3d",
+      "result_contract": {
+        "completion_callback": 703,
+        "result_callback": 2101,
+        "linux_completion_bytes": 16,
+        "linux_http_result_bytes": 24
+      },
+      "upstream_reference_urls": [
+        "https://partner.steamgames.com/doc/api/ISteamHTTP#SendHTTPRequest",
+        "https://partner.steamgames.com/doc/api/ISteamUtils#SteamAPICallCompleted_t",
+        "https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp"
+      ]
+    },
     "dec01_live_linux_callback_release_stages": {
       "fixture_reused_after_verified_idle": true,
       "scope": "Isolated unauthenticated host LinuxRunner, real Valve library callback queue. No callback payload, identity, ownership, Windows process, game or return.",
