@@ -4,6 +4,45 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Verify the typed result's Linux and Windows layouts
+
+Valve's published SDK declarations were pinned to revision `df2baabf574a738ef1ea90a7e89339107fc0a279`.
+The Linux ARM64 ELF object and Windows x64 COFF object were compiled
+from those declarations. Both report a 16-byte
+`SteamAPICallCompleted_t` (703), with the nested result size at offset
+12. The same public HTTP result (2101) is 24 bytes on Linux and
+32 on Windows. The result's 64-bit context is at offset 4 on Linux
+and offset 8 on Windows. This confirms that the actual result shape
+observed in the previous Linux control cannot be copied as a block
+into a Windows SDK buffer.
+[Valve SDK callback definitions](https://github.com/rlabrecque/SteamworksSDK/blob/df2baabf574a738ef1ea90a7e89339107fc0a279/public/steam/isteamhttp.h).
+[Valve SDK platform packing](https://github.com/rlabrecque/SteamworksSDK/blob/df2baabf574a738ef1ea90a7e89339107fc0a279/public/steam/steamclientpublic.h).
+
+A private host-only conversion control used synthetic callback data
+with the compiled offsets. It preserved the 64-bit context, request,
+boolean, status and body length, then emitted a nested size of 32.
+It zeroed alignment padding and refused nine malformed or mismatched
+inputs, including stale call, unknown type, short or trailing data,
+and invalid boolean. The host control never tried to decode unknown
+callback schemas or reuse SDK pointers or account data. Valve's
+published adapter also converts the nested completion length and the
+result bytes as two operations.
+[Valve Unix callback conversion](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp).
+
+This verifies the Windows ABI and a bounded conversion model. The
+Windows object was compiled only. It did not run in Madeira or
+consume a live callback. The next discriminator is a Windows
+consumer on the verified embedded runtime, with live Steamworks
+dispatch still tied to the original authorized Play. This control
+adds no Windows Steam login or game authorization path.
+
+The selected Air 4 read-only receipt again matched Build 121 and
+Wine generation zero. No installation, touch or account change was
+performed. Its own Windows fixture still needs the user-controlled
+Enable JIT step. Zero of two full physical runs qualify. Exact SDK
+source, tools, output objects and device receipt hashes are under
+`run83.dec02_steamworks_http_cross_abi_layout`.
+
 ## Run83 follow-up — Correlate a typed async result from genuine Linux Steam
 
 The host control reused the stopped, signed-out LinuxRunner fixture

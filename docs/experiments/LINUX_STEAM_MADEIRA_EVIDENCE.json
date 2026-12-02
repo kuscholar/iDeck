@@ -21952,6 +21952,125 @@
     }
   },
   "run83": {
+    "dec02_steamworks_http_cross_abi_layout": {
+      "scope": "Actual pinned SDK declarations compiled for ARM64 Linux and x64 Windows. Synthetic, isolated field conversion host tests only. No Windows runtime or effect on Steam.",
+      "source_parent": "9a4992d0f95fd1c5aa23968fd2837e1f078b19ce",
+      "sdk_header_commit": "df2baabf574a738ef1ea90a7e89339107fc0a279",
+      "previous_genuine_linux_result_sha256": "3092e19ebf22a1cd3791b2e784b6a6a30ba88c9c93a4b0324d68893a0c6a8069",
+      "explicit_fields": [
+        "outer_id",
+        "outer_size",
+        "outer_call_offset",
+        "outer_nested_id_offset",
+        "outer_nested_size_offset",
+        "result_id",
+        "result_size",
+        "request_offset",
+        "context_offset",
+        "success_offset",
+        "status_offset",
+        "body_length_offset"
+      ],
+      "layouts": {
+        "linux": [
+          703,
+          16,
+          0,
+          8,
+          12,
+          2101,
+          24,
+          0,
+          4,
+          12,
+          16,
+          20
+        ],
+        "windows": [
+          703,
+          16,
+          0,
+          8,
+          12,
+          2101,
+          32,
+          0,
+          8,
+          16,
+          20,
+          24
+        ]
+      },
+      "conversion": {
+        "matching_typed_input_accepted": true,
+        "canonical_false_preserved": true,
+        "padding_zeroed": true,
+        "refused": [
+          "wrong_outer_id",
+          "wrong_call",
+          "zero_call",
+          "wrong_result_id",
+          "windows_size_claim_from_linux",
+          "short_outer_header",
+          "short_result",
+          "trailing_result_bytes",
+          "noncanonical_bool"
+        ],
+        "synthetic_output_sha256": "918e8d35d904b1fb4244e9d06d4b064a3fe0213e0e259fa1b0ebcd398380b9ac"
+      },
+      "source_and_artifact_sha256": {
+        "control.py": "17eaaea4a5e4f8d737fac9a1df103abfc75b2a4ee13c2b799207c682b825a55d",
+        "layout.cpp": "a6cca04b64716d5f86c8de5b6a27c3387b510affb72ee48c3e14e0f685d73ea0",
+        "freestanding/string.h": "ae8cc7f2f1f9203cb317d27fc5d1bf2a5f4316ad30c8b93cd54e2b075d9120ff",
+        "sdk/isteamhttp.h": "e33e78d53aa95ac46da7959b037abdc2985a2832f75a8c1948f9b7484487f979",
+        "sdk/isteamutils.h": "a39cbf2bde67911257cab629a296fa85b7236e6b3c80e7fbcb258609bcc70369",
+        "sdk/steam_api_common.h": "522cc68a017c5ac8bdd753cbbf61acad65821912467dd858674e5ccfb662d556",
+        "sdk/steam_api_internal.h": "27420df3f59d50a98b8c11baa56f2ef1c216c637fa9135ef4a1a9d2e2d414d8f",
+        "sdk/steamclientpublic.h": "188b3b3283d22aaec07a791d0fdea9e37ee15122cbbb370a7e209ea66a0dfcc3",
+        "sdk/steamhttpenums.h": "2dfff323f223f15be3503a18b467bb9e3fbce844b7bcc8e680b037fa3bae299a",
+        "sdk/steamtypes.h": "0a552bba9618e70619f15f1f49fcebb23aac848ba38ecdb16e6a2811ccd1f79c",
+        "sdk/steamuniverse.h": "2b9c0834ae5a71eac07e6d415ded853c0d0ce3bd91f3e6991597973ed3dee394",
+        "ref.json": "254e83129b0ddb06a811a1a61ede8ab9422b6f24f23d0ec113163ae3e863d126",
+        "linux.o": "ebe51b01f0f5f9ff428ee621d38862c25a525be387b17f9d987f9d1702a5f789",
+        "windows.o": "72b4548603f65f373eda54bff83214cf7ce2c82b6a151fef04dd047c335522b8",
+        "linux.ll": "093fee11e3fd2d29080e88e62ec702f282bdb559dbd51933c5b593dc41ef69ca",
+        "windows.ll": "a99de0b56713a6f74f1c8f6b2540feb5a21168a6f6157786a81f758378402f7b",
+        "linux.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "windows.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tool_sha256": {
+        "clang++": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+        "x86_64-w64-mingw32-clang++": "c9b86311ade81d53235c93fafabdf98328d094de344ea9a9038e0dab6695ee9f",
+        "clang": "2d6ac7a1d7a2cb022662b2243859c82cb68ed3691b387eb98a2b68a3d2f89616",
+        "llvm-objdump": "83b32f39e5475ee168927eb1509c82978e08e0100ec8c6fafeca588d9960773c"
+      },
+      "air_readonly": {
+        "build": 121,
+        "same_owner": true,
+        "device_model": "iPad13,1",
+        "fixture_exchange": [],
+        "wine_initial": {
+          "generation": 0,
+          "phase": 0,
+          "initial_created": 0,
+          "initial_joined": 0,
+          "body_result_source": 0,
+          "body_exit_code": 0
+        },
+        "wine_initial_sha256": "f85943003042a8a34933d3a46835baa53b3c09a84a354e23368236b9b25a993a",
+        "native_identity_sha256": "d454a6bf8ba243dc227f12e9d8a5a43810459814b3ea94cac36339880206befc",
+        "game_or_auth_qualified": false,
+        "diagnostic_roundtrip_with_exit_44": false
+      },
+      "air_receipt_sha256": "0a36f04e901f5eb9251db14e75a029880cb48b23a5f83dee6b0afde37bd60c3d",
+      "accepted_gameplay_runs": 0,
+      "private_evidence_sha256": "ed9ae679797db12674dcb295ac803072d534aec4a2e29795930ddd6757653629",
+      "upstream_reference_urls": [
+        "https://github.com/rlabrecque/SteamworksSDK/blob/df2baabf574a738ef1ea90a7e89339107fc0a279/public/steam/isteamhttp.h",
+        "https://github.com/rlabrecque/SteamworksSDK/blob/df2baabf574a738ef1ea90a7e89339107fc0a279/public/steam/steamclientpublic.h",
+        "https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp"
+      ]
+    },
     "dec01_typed_linux_steamworks_call_result": {
       "fixture_reused_after_verified_idle": true,
       "scope": "Isolated signed-out host LinuxRunner with real Valve HTTP API and an owned loopback response. No account, Windows execution, game or return.",
