@@ -1,3 +1,15 @@
+## Run83 follow-up — Keep Steamworks completion tied to its call handle
+
+Overlapping callback results remain unverified. The second failure occurred during client startup, before HTTP dispatch.
+See `run83.dec03_linux_http_overlapped_callback_pair` for the signed-out host
+control and the fresh Air readback. Its current host fixture carries a
+pending ARM64 update. Resume callback testing on a clean pinned fixture
+that first passes the existing single-request control. Retest the owned Windows fixture on
+the selected Air once matching development provisioning is available.
+A supported Steamworks dispatch path under the original Linux Play
+remains required for real game adoption. Air Build 121 still has Wine
+generation zero and no Windows fixture receipt.
+
 ## Run83 follow-up — Build 123 CLI signing prerequisite
 
 Manual Xcode profile acquisition is blocked for both Lab identifiers.

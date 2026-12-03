@@ -4,6 +4,49 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Correlate two overlapping Linux Steamworks results
+
+On main, `startIDeck` enters `startSteamUIExperiment` and starts the
+real Windows Steam client. Its control helper waits for the game's
+process handle before calling the Steam focus helper. The hybrid
+wrapper receives Linux Steam's compatibility invocation and captures
+the request, with diagnostic status 125 on the ordinary device path.
+
+The first disposable host run reached Steam's launch-service marker.
+The probe's 55-second guest timeout fired before it wrote any live
+diagnostic output or the listener received a request. Its host
+LinuxRunner stayed in cleanup and was terminated after its identity
+was verified. The next run added markers before library load, client
+factory, pipe creation and user-context checks, with a bounded host
+cleanup.
+
+Without a running client, the staged ELF loaded the pinned SDK,
+created its factory interface and then observed no Steam pipe. When
+the genuine client started, its log reported a pending update and
+package extraction. The launch-service marker did not appear within
+the run's deadline, so the live probe was never invoked. Neither run
+delivered an owned request to the listener. The selected Valve binary
+hashes matched before and after both runs.
+
+Overlapping callback results remain unverified. The second failure occurred during client startup, before HTTP dispatch.
+A host-only check now refuses to start this fixture while the pending
+ARM64 manifest is present. It passed four file-state controls and the
+guarded harness returned 2 on the current fixture before creating a
+new run directory or starting Steam. A clean pinned fixture with a
+working single-request baseline is required for this callback test.
+
+The Windows Steamworks dispatch boundary remains open. We have no supported path for the Windows SDK in Madeira
+to initialize against the same live LinuxRunner Steam client under the
+original licensed Play.
+[Valve HTTP completion contract](https://partner.steamgames.com/doc/api/ISteamHTTP#SendHTTPRequest).
+[Valve Steamworks initialization](https://partner.steamgames.com/doc/api/steam_api#SteamAPI_Init).
+
+Fresh CoreDevice receipts match the installed Build 121 owner, with
+Wine generation zero and no Windows fixture receipt. Build 123 still
+requires the two matching development profiles before a verified
+in-place test. Zero of two full Air runs qualify. Source, artifacts
+and bounded observations are in `run83.dec03_linux_http_overlapped_callback_pair`.
+
 ## Run83 follow-up — Build 123 manual provisioning remains blocked
 
 Xcode 27.0 (27A266a) ran a small manual-signing target for each exact
