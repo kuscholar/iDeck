@@ -21952,6 +21952,114 @@
     }
   },
   "run83": {
+    "dec03_build123_manual_signing_profile_discovery": {
+      "scope": "Manual Xcode development profile acquisition or discovery, host only. No automatic provisioning, device registration, candidate signing or device mutation.",
+      "source_parent": "9a64e409fcbcec3543ad71db6018e3fd18ba8eec",
+      "observed_at_utc": "2026-12-03T05:40:48.044952+00:00",
+      "xcode": "27.0 (27A266a)",
+      "candidate_build": 123,
+      "candidate_evidence_sha256": "4b6112c006280b21f231ff4daed22be7e0b80c742ecc80b56b6fe55aa42a3e75",
+      "candidate_app_macho_sha256": "08f3e71da77f229303279df63edc3fff540ab4694b095e946903e4fc3a7c18fb",
+      "candidate_jit_helper_macho_sha256": "1b7053b555f1a8d72582754e1b4b97063ff5a34ec51286dae7ca7e925ad0fe85",
+      "candidate_dependency_sha256": {
+        "x86_64-w64-mingw32-clang++": "c9b86311ade81d53235c93fafabdf98328d094de344ea9a9038e0dab6695ee9f",
+        "clang": "2d6ac7a1d7a2cb022662b2243859c82cb68ed3691b387eb98a2b68a3d2f89616",
+        "clang++": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+        "swiftc": "cf81104bf554eef05e28a8bb5285c763f1323b4511b944d755d8bdd6cb8db717",
+        "llvm-objdump": "83b32f39e5475ee168927eb1509c82978e08e0100ec8c6fafeca588d9960773c",
+        "xcodebuild": "c493a97b720c6afabad03b00577d4387fe9b01d44e57be26caae81511e5820bb",
+        "lipo": "f9fefcc95e50e31a65e72f7c186d9da5938a6ec267f3c3fa4bf5074b6a20f020",
+        "vtool": "0ac654efe667ee9fb542f929884918e91c0d166bcfb75f128c35479a2a57c71c",
+        "SDKSettings.json": "2227b37c40c85b24d2b9ade62cdf8f6a889f1ff36e79019a2d5136264768f112"
+      },
+      "named_manual": {
+        "probe_source_sha256": "c73310d35c012e17990a91f9f4958197dd6e3813d0fad28a1e362d00c26ea3c5",
+        "private_result_sha256": "da0bef0472f7175e6521efbb128298be055bcf5d6745fc9c2f72ab453fa06164",
+        "scanned_after": {
+          "paths": 47,
+          "unique": 9,
+          "decode_errors": 0
+        },
+        "exact_profile_matches_before": {
+          "com.kuschqin.ideck.freshtest": 0,
+          "com.kuschqin.ideck.freshtest.JITHelper": 0
+        },
+        "exact_profile_matches_after": {
+          "com.kuschqin.ideck.freshtest": 0,
+          "com.kuschqin.ideck.freshtest.JITHelper": 0
+        },
+        "exit_and_log_hashes": {
+          "app": {
+            "exit": 65,
+            "diagnostics": [
+              "manual_mode_readback"
+            ],
+            "log_sha256": "f92acb4e7dc7d38cc453c511467eb8a77f709b17c84fc8402035a25ae4dc3e0d"
+          },
+          "helper": {
+            "exit": 65,
+            "diagnostics": [
+              "manual_mode_readback"
+            ],
+            "log_sha256": "081f7f55091b1bb9a4b874db99a3e4ed14ec5a63e743fe0644e5e4b29d27dd10"
+          }
+        },
+        "valid_login_signing_identities": 6,
+        "expired_profiles_with_an_available_identity": 2
+      },
+      "unnamed_manual": {
+        "probe_source_sha256": "cbab0172e6df49ba6bf382da4b064ac4cf9da99f601b6b45db2c880a58f51f41",
+        "private_result_sha256": "5b37957bf568248817dc606ee9d6eb225e23936c98b3da93a8746e64f1c52c6c",
+        "scanned_after": {
+          "paths": 120,
+          "unique": 10,
+          "decode_errors": 0
+        },
+        "exact_profile_matches_before": {
+          "com.kuschqin.ideck.freshtest": 0,
+          "com.kuschqin.ideck.freshtest.JITHelper": 0
+        },
+        "exact_profile_matches_after": {
+          "com.kuschqin.ideck.freshtest": 0,
+          "com.kuschqin.ideck.freshtest.JITHelper": 0
+        },
+        "exit_and_log_hashes": {
+          "app": {
+            "exit": 65,
+            "diagnostics": [
+              "requires_profile_selection",
+              "manual_mode_readback"
+            ],
+            "log_sha256": "8317942d4afd6bedb47f4824ef27da65e80037a30d886c807c448823e04d1294"
+          },
+          "helper": {
+            "exit": 65,
+            "diagnostics": [
+              "requires_profile_selection",
+              "manual_mode_readback"
+            ],
+            "log_sha256": "354852570ca96328baf871c2f9744555da7b2b706dc8fd3f94dadb46589799fc"
+          }
+        },
+        "valid_login_signing_identities": 6,
+        "expired_profiles_with_an_available_identity": 2
+      },
+      "named_refusal": "Xcode-managed profiles cannot be used with manual signing settings, for both exact identifiers.",
+      "unnamed_refusal": "Manual target requires an explicitly selected provisioning profile, for both exact identifiers.",
+      "probe_limit": "A minimal application target was used for each identifier to isolate profile selection. No candidate entitlement or runtime admission followed.",
+      "air": {
+        "device_model": "iPad13,1",
+        "build": 121,
+        "lab_process_count": 1,
+        "axe_foreground_verified": false,
+        "axe_error": "deviceOperationFailed",
+        "previous_native_readback_sha256": "0a36f04e901f5eb9251db14e75a029880cb48b23a5f83dee6b0afde37bd60c3d"
+      },
+      "candidate_signed": false,
+      "candidate_installed": false,
+      "candidate_startup_receipt": false,
+      "accepted_gameplay_runs": 0
+    },
     "dec02_steamworks_http_cross_abi_layout": {
       "scope": "Actual pinned SDK declarations compiled for ARM64 Linux and x64 Windows. Synthetic, isolated field conversion host tests only. No Windows runtime or effect on Steam.",
       "source_parent": "9a4992d0f95fd1c5aa23968fd2837e1f078b19ce",

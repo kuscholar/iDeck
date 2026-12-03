@@ -1,3 +1,16 @@
+## Run83 follow-up — Build 123 CLI signing prerequisite
+
+Manual Xcode profile acquisition is blocked for both Lab identifiers.
+The old profiles are expired and Xcode-managed. An expanded local scan
+found zero current exact matches. The next signing test requires current
+development profiles for `com.kuschqin.ideck.freshtest` and
+`com.kuschqin.ideck.freshtest.JITHelper` that list the selected Air and
+share a local development certificate. Sign the existing Build 123
+candidate on a disposable copy and verify app and helper before device
+admission. CoreDevice observed installed Build 121. AXe foreground
+readback failed, so collect fresh owner and screen evidence again before
+any replacement. See `run83.dec03_build123_manual_signing_profile_discovery`.
+
 ## Run83 follow-up — Verify the typed result's Linux and Windows layouts
 
 Valve's published SDK declarations were pinned to revision `df2baabf574a738ef1ea90a7e89339107fc0a279`.

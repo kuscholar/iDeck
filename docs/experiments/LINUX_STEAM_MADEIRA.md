@@ -4,6 +4,30 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Build 123 manual provisioning remains blocked
+
+Xcode 27.0 (27A266a) ran a small manual-signing target for each exact
+Lab identifier with existing-profile downloads enabled. With the
+previous profile names, both exited 65 because Xcode-managed profiles
+cannot be used with manual signing. With the names omitted, both
+exited 65 because manual signing required an explicit profile. The
+expanded local scan covered Xcode's profile caches and archives,
+Downloads and private signed builds. It found 120 paths, ten distinct
+decoded profiles and zero current exact matches for either identifier.
+Signing identities are available in the login keychain. The two expired
+profiles each contain an available identity.
+
+CoreDevice reported Build 121 and one Lab process on the selected Air.
+AXe could not verify the foreground. This was a host provisioning
+check. The Build 123 candidate was neither signed nor installed and
+produced no device startup receipt.
+
+Resume when two current Apple development profiles match the exact Lab
+and JIT Helper identifiers, selected Air and a shared local certificate.
+Verify a disposable signed copy before checking the Air for in-place
+admission. Probe and candidate hashes are under
+`run83.dec03_build123_manual_signing_profile_discovery`.
+
 ## Run83 follow-up — Verify the typed result's Linux and Windows layouts
 
 Valve's published SDK declarations were pinned to revision `df2baabf574a738ef1ea90a7e89339107fc0a279`.
