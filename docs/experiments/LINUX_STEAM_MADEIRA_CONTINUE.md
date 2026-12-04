@@ -1,3 +1,12 @@
+## Run83 follow-up — Fresh Build 123 development profiles
+
+Both exact development profiles were recovered after Xcode opened the
+isolated workspace. Signing and physical device observations are in
+`run83.dec03_build123_native_xcode_profile_recovery`. Build 123 is installed in place. The owner must confirm
+developer trust on the Air before the next standalone control. A real
+licensed Play under the existing Linux Steam session and interactive
+return remain unverified.
+
 ## Run83 follow-up — Keep Steamworks completion tied to its call handle
 
 Overlapping callback results remain unverified. The second failure occurred during client startup, before HTTP dispatch.

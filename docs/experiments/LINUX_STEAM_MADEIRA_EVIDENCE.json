@@ -21952,6 +21952,267 @@
     }
   },
   "run83": {
+    "dec03_build123_native_xcode_profile_recovery": {
+      "observed_at_utc": "2026-12-04T04:43:32.576650+00:00",
+      "source_parent": "0e64f865b87cb6f1fe25488b2a0321ca560c204f",
+      "scope": "User-authorized Xcode provisioning for two exact existing Lab identifiers, CLI coding signature on a disposable copy, and paired Air readback.",
+      "native_destination_enumeration_match": true,
+      "native_destination_readback_verified": false,
+      "standard_open_readback_error": -1728,
+      "standard_open_private_sha256": "030afa50486006c5f40bfd478410684088f3c82aeb653c12c29a5931a5047705",
+      "xcode_mcp_server_permission": "disabled",
+      "xcode_mcp_build_dispatched": false,
+      "native_attempts": [
+        {
+          "started_at_utc": "2026-12-03T22:54:12.204979+00:00",
+          "command_exit": 0,
+          "build_dispatched": false,
+          "status": "admission: exact Air unavailable",
+          "diagnostics": {
+            "no_accounts": 0,
+            "signing_profile_device_excluded": 0,
+            "apple_authentication": 0,
+            "access_denied": 0,
+            "device_registration_required": 0
+          },
+          "raw_result_sha256": "ce6dbf16b2a07b0f45ca204ca66ba220f5bf69f1bda5cc1cbba519fe262d24b5",
+          "target_project_sha256": "51bee11d7ffc349ed9290c552e91cbb1428a3a03a151f4e30b45420c574cd63f",
+          "script_sha256": "9b8d0401c02fd4916bd0f75fef2c683c19ffb6c18dba3851126ee9f00eefeb46",
+          "probe_profile_count": 0,
+          "install_dispatched": false,
+          "device": "iPad13,1",
+          "receipt_sha256": "5346c33bfb48708085d0f055e249b2147e4392fa363017e6c833c5875bde218c"
+        },
+        {
+          "started_at_utc": "2026-12-03T22:55:13.932452+00:00",
+          "command_exit": 1,
+          "build_dispatched": false,
+          "status": "scripting command error",
+          "diagnostics": {
+            "no_accounts": 0,
+            "signing_profile_device_excluded": 0,
+            "apple_authentication": 0,
+            "access_denied": 0,
+            "device_registration_required": 0
+          },
+          "raw_result_sha256": "d3b18695e2d2c27d168579968870268d8acdbf93b6bdaf8be0cb5c7170141a69",
+          "target_project_sha256": "b797862891e410816af0a4397cc306e86f64f3aa8424a16f2860441609e47f55",
+          "script_sha256": "d9257ab44e60b526fd704f4774267fc0b763b6b0c9aec4d51011d920f736ce6b",
+          "probe_profile_count": 0,
+          "install_dispatched": false,
+          "device": "iPad13,1",
+          "scripting_error_number": "-1728",
+          "receipt_sha256": "4b745d5e8c9e47b9284e5349741e00cf9655f02d71aec2988cac2655bc7e99e1"
+        },
+        {
+          "started_at_utc": "2026-12-03T22:56:02.650288+00:00",
+          "command_exit": 0,
+          "build_dispatched": false,
+          "status": "admission: destination readback mismatch",
+          "diagnostics": {
+            "no_accounts": 0,
+            "signing_profile_device_excluded": 0,
+            "apple_authentication": 0,
+            "access_denied": 0,
+            "device_registration_required": 0
+          },
+          "raw_result_sha256": "2f119e0eab1f53a38359223e91ad7bb55e5fcf32704ee4319db8e9f328434012",
+          "target_project_sha256": "57b463d6284b6bc7237dca1f299e968870afc7b8e08d6f38b295f3591d29af9c",
+          "script_sha256": "5675d8961ee6b7e6bc8d11a623126ba834cdb0c8c201e9b64ed169b9523576fd",
+          "probe_profile_count": 0,
+          "install_dispatched": false,
+          "device": "iPad13,1",
+          "receipt_sha256": "7e9289b201a84d648cf2d49a1e97a26145f2020dfc764a4230b5672a8b489941"
+        },
+        {
+          "started_at_utc": "2026-12-03T22:56:29.650471+00:00",
+          "command_exit": 0,
+          "build_dispatched": false,
+          "status": "admission: destination readback mismatch",
+          "diagnostics": {
+            "no_accounts": 0,
+            "signing_profile_device_excluded": 0,
+            "apple_authentication": 0,
+            "access_denied": 0,
+            "device_registration_required": 0
+          },
+          "raw_result_sha256": "2f119e0eab1f53a38359223e91ad7bb55e5fcf32704ee4319db8e9f328434012",
+          "target_project_sha256": "fd9d9579796c4832d5aac2a7af8a7ced0d264fe13e32bcedc51c450ca64ff296",
+          "script_sha256": "25ce385523aab450b5062fc5739bea60bcd41f29337bc834eb40e93e1ab85301",
+          "probe_profile_count": 0,
+          "install_dispatched": false,
+          "device": "iPad13,1",
+          "receipt_sha256": "003be3a6fdda10c7ddf99f846f1a1a628bab34d73f50e94235008ec1b7b26c0a"
+        }
+      ],
+      "post_open_profile_inventory": {
+        "build": 123,
+        "before": {
+          "paths": 120,
+          "distinct": 10,
+          "decode_errors": 0,
+          "local_development_identities": 6,
+          "unexpired_exact": {
+            "app": 1,
+            "helper": 1
+          },
+          "expired_exact": {
+            "app": 3,
+            "helper": 2
+          },
+          "pairs_with_local_shared_certificate": 1
+        },
+        "after": {
+          "paths": 120,
+          "distinct": 10,
+          "decode_errors": 0,
+          "local_development_identities": 6,
+          "unexpired_exact": {
+            "app": 1,
+            "helper": 1
+          },
+          "expired_exact": {
+            "app": 3,
+            "helper": 2
+          },
+          "pairs_with_local_shared_certificate": 1
+        },
+        "historical_probe_attempt": null,
+        "unsigned_macho_sha256": {
+          "app": "08f3e71da77f229303279df63edc3fff540ab4694b095e946903e4fc3a7c18fb",
+          "helper": "1b7053b555f1a8d72582754e1b4b97063ff5a34ec51286dae7ca7e925ad0fe85"
+        },
+        "candidate_evidence_sha256": "4b6112c006280b21f231ff4daed22be7e0b80c742ecc80b56b6fe55aa42a3e75",
+        "driver_sha256": "8f84e86e67b250cc627f3bac45ce3e418121e67d13e8fdf730a416bea5d6b14d",
+        "source_parent": "0e64f865b87cb6f1fe25488b2a0321ca560c204f",
+        "signed": true,
+        "installed": false,
+        "launched": false,
+        "deep_strict": true,
+        "text_and_compat_resources_match": true,
+        "signed_macho_sha256": {
+          "app": "f34037ee74b98c1a90b616b9405306f1f3a9d0bf31c20414d700ebbe8ee6ee8b",
+          "helper": "4137cefa0a03f86d4b386599c4388a8a4a2bb8e1144c81ea84eda0b95153b20f"
+        },
+        "outer_recovery_state_sha256": "8ba43920fd60d3c834be14dccfd126f04590d9e2d2c48c07b5ef6c6482173e47",
+        "profile_match_summary": {
+          "app_expires_utc": "2026-12-10T22:54:17Z",
+          "helper_expires_utc": "2026-12-10T22:54:14Z"
+        }
+      },
+      "selected_profile_dates": {
+        "app": {
+          "sha256": "7ac70b0e29a28e378c84122864c020d6af846d9716b40fe3aeee19ed7e15f8c9",
+          "creation_utc": "2026-12-03T22:54:17+00:00",
+          "expiration_utc": "2026-12-10T22:54:17+00:00"
+        },
+        "helper": {
+          "sha256": "6abd8b69895fb97f7c678c29d223026beef7f250bcd136bedcb1767d30d40de3",
+          "creation_utc": "2026-12-03T22:54:14+00:00",
+          "expiration_utc": "2026-12-10T22:54:14+00:00"
+        }
+      },
+      "post_open_private_receipt_sha256": "a1f7487b337d242a1e22f406bfd239f92646041689c76af9986224fc999ae1d6",
+      "outer_recovery": {
+        "start_utc": "2026-12-03T23:08:37.414406+00:00",
+        "phase": "verified",
+        "nested_helper_verified": true,
+        "same_certificate_for_old_and_embedded_profiles": true,
+        "driver_sha256": "bd6791f2a97de1f404e18fa2135743eafc0a495cd5ead20b2de1d0551e28a1d2",
+        "outer-signing": {
+          "status": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_total_seconds": 659.3
+        },
+        "deep-strict-verification": {
+          "status": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_total_seconds": 735.06
+        }
+      },
+      "outer_recovery_state_sha256": "8ba43920fd60d3c834be14dccfd126f04590d9e2d2c48c07b5ef6c6482173e47",
+      "air_build121_terminal_screen": {
+        "at": "2026-12-03T23:00:27.260494+00:00",
+        "screen_capture_exit": 0,
+        "png_available": true,
+        "screen_sha256": "112c6c6b6eaf66e4dfbf0591cad7941cd0c1d62aa8d194314443706a562bb9ff",
+        "raw_log_sha256": "373af91d1a786b46f6a9ac065463ee4571d04a7139070e78a929299f2f3b9883"
+      },
+      "device_followup": {
+        "build_before": 121,
+        "same_prior_owner": true,
+        "wine_generation": 0,
+        "play_submissions": 0,
+        "ratatan_manifest_before_sha256": "d12a14270f9c05448a8a3a2bf349f1ebeacb870bd49226bbdd772ffb59ae10e1",
+        "exact_terminal_modal_crop_match": true,
+        "signed_build": 123,
+        "profile_matching": {
+          "app": {
+            "profile_sha256": "7ac70b0e29a28e378c84122864c020d6af846d9716b40fe3aeee19ed7e15f8c9",
+            "expires_utc": "2026-12-10T22:54:17+00:00",
+            "creation_utc": "2026-12-03T22:54:17+00:00",
+            "leaf_certificate_sha256": "8a710e87eff74be344335e9e2075fc441b321b8b8ceba050269acb6159249441"
+          },
+          "helper": {
+            "profile_sha256": "6abd8b69895fb97f7c678c29d223026beef7f250bcd136bedcb1767d30d40de3",
+            "expires_utc": "2026-12-10T22:54:14+00:00",
+            "creation_utc": "2026-12-03T22:54:14+00:00",
+            "leaf_certificate_sha256": "8a710e87eff74be344335e9e2075fc441b321b8b8ceba050269acb6159249441"
+          }
+        },
+        "preinstall_screen_sha256": "0e223433b8433e237b98ff7654fcc237c165b18197ddf40942f2e0a47142ef4f",
+        "preinstall_terminal_crop_sha256": "579d3f6f2324167b46a73dede9b7f74b52646c1183f136ae3469bde72fbbf12f",
+        "signing_receipt_sha256": "a1f7487b337d242a1e22f406bfd239f92646041689c76af9986224fc999ae1d6",
+        "source_sha256": "157e2fc5ae36242bb1c2686b0f1464603c8c37e7b51b0fa1a4f0b5e0130dd12f",
+        "readback_sha256": {
+          "app": "bbe90e026461014f09ff543f97fcddd8ca095cf7c5b4e3733885ae7f2171618f",
+          "owner": "673571c104b4b2d8d9182b36f3ce66ff8fe2d52194d8eb52979d08c248987b1c",
+          "native": "d454a6bf8ba243dc227f12e9d8a5a43810459814b3ea94cac36339880206befc",
+          "wine": "f85943003042a8a34933d3a46835baa53b3c09a84a354e23368236b9b25a993a",
+          "health": "c298fc98d813202255b3f58105d446b6b4e299c7a978f9a2c9dab09e021631b1"
+        },
+        "installed_build": 123,
+        "in_place": true,
+        "ratatan_manifest_retained": true,
+        "install_receipt_sha256": "ebff06f0ecffbcafe15ba99fe5f4bfbefc6a0539221230c41ade91d6575c40a1",
+        "launch_receipt_available": true,
+        "launch_succeeded": false,
+        "launch_error": "launch-build123-owned-abi: CoreDevice com.apple.dt.CoreDeviceError 10002",
+        "private_admission_sha256": "1fbf79558d62304c295ab18d252b30f88b1a1cff500a946d5c4f7b957f87ea91",
+        "launch_refusal_observation": {
+          "at": "2026-12-04T04:42:30.313828+00:00",
+          "error_chain": [
+            [
+              "com.apple.dt.CoreDeviceError",
+              10002
+            ],
+            [
+              "FBSOpenApplicationServiceErrorDomain",
+              1
+            ],
+            [
+              "FBSOpenApplicationErrorDomain",
+              3
+            ]
+          ],
+          "diagnostics": {
+            "explicit_untrusted": false,
+            "code_signature_or_entitlement": true,
+            "request_denied": true,
+            "passcode": false
+          },
+          "screen_capture_exit": 0,
+          "screen_sha256": "5112cd21dc8968bbf47f4eb0cbfbc59320d92b029c74c7ffe71ab90aa29ddcc7",
+          "coredevice_launch_json_sha256": "98874884eed5b91aeff2a25a68186e2c5ac5baec92bdce0b00fa5fc14f6364ae"
+        },
+        "launch_refusal_observation_sha256": "e8428ec637b4cb39618420218b885941f872897a7860c73ce28a668808f1c08c",
+        "screen_showed_untrusted_developer": true,
+        "final_installed_build": 123,
+        "final_lab_process_count": 0
+      },
+      "installed_build123": true,
+      "new_gameplay_runs": 0
+    },
     "dec03_linux_http_overlapped_callback_pair": {
       "fixture_reused_after_verified_idle": true,
       "scope": "Isolated signed-out host LinuxRunner with real Valve HTTP API and two simultaneously outstanding owned loopback requests. No account, Windows execution, game or return.",

@@ -4,6 +4,34 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Recover matching Build 123 provisioning from Xcode
+
+Opening the isolated ExistingProfiles project in Xcode was followed
+by two fresh development profiles, created at 22:54:14 and 22:54:17
+UTC. Both expire on December 10 and matched the original Team, exact
+Air and shared local certificate. The scripted Build remained gated
+because its active destination could not be read back. The CLI
+recovered directly from the verified profiles.
+
+The first signing wrapper expired while the outer app signer was
+reading resources. Open-file samples showed different resource paths
+over time. The nested signature verified and the recovery used the
+standard outer signing command with the same certificate.
+Deep-strict verification passed. Both Mach-O text sections and the
+Lab compatibility resources matched the preserved original.
+
+The fresh terminal JIT failure screen and matched Build 121 receipt
+showed zero Wine initialization or Play. CoreDevice installed Build 123
+in place. The Ratatan manifest matched before and after.
+CoreDevice launch returned 10002. The Air screenshot showed the
+Untrusted Developer dialog and the final app and process query found
+Build 123 installed with no Lab process. The iPad user must complete
+the ordinary developer trust step. The CLI has no qualifying Windows
+or Steam runtime receipt from this launch.
+
+Zero of two complete gameplay cycles qualify. Artifact, source and
+readback hashes are recorded at `run83.dec03_build123_native_xcode_profile_recovery`.
+
 ## Run83 follow-up — Correlate two overlapping Linux Steamworks results
 
 On main, `startIDeck` enters `startSteamUIExperiment` and starts the
