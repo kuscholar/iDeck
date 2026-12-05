@@ -4,6 +4,25 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Air Build 123 JIT Helper starts and reports a connection failure
+
+The user authorized the ordinary in-app Enable JIT action. AXe's label
+selection expired before reaching its broker. A fresh accessibility
+read verified the same Lab and button, then one coordinate tap was
+delivered. Matched app log events show one main UI enable request, the
+Helper starting, and a failed Helper operation. The physical screen
+showed the in-app request to connect LocalDevVPN. CoreDevice's installed
+app inventory matched no LocalDevVPN app. The same Lab process reported
+Wine generation zero and no owned ABI fixture receipt.
+
+This attempt clears the earlier Helper-start failure for this Build
+123 process. It leaves the local connection and normal JIT handshake
+unverified. The device owner handles installation and connection of the
+indicated app and any system consent. Keep this Lab launch for a matched
+retry and re-read Wine initialization and the owned fixture receipt.
+No complete Steam Play and game return cycle qualifies. Exact hashes
+are at `run83.dec05_air123_axe_enable_jit_connectivity_gate`. Raw device artifacts remain private.
+
 ## Run83 follow-up — Build 123 starts on Air after the trust refusal
 
 Air showed SpringBoard with one installed Build 123 and no running Lab.

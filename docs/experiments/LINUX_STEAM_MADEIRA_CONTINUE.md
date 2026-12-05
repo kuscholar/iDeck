@@ -1,3 +1,13 @@
+## Run83 follow-up — Build 123 waits for LocalDevVPN connectivity
+
+One approved AXe tap reached Enable JIT and started the Helper. The
+Helper returned a failure and the physical screen requested a
+LocalDevVPN connection. CoreDevice found no matching installed app.
+Provide the standard connection with user-controlled VPN consent,
+return to the existing Build 123 process and retest the ordinary JIT
+control. Wine generation is zero and the diagnostic has no new ABI
+receipt. See `run83.dec05_air123_axe_enable_jit_connectivity_gate`.
+
 ## Run83 follow-up — Build 123 is running on the Air
 
 A normal CoreDevice launch now succeeded on the selected Air. A native

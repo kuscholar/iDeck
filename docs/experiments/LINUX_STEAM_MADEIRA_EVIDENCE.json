@@ -21952,6 +21952,76 @@
     }
   },
   "run83": {
+    "dec05_air123_axe_enable_jit_connectivity_gate": {
+      "source_parent": "14a18ec332e212d4407f5f1a0503215fa83653ee",
+      "scope": "User-authorized single ordinary Enable JIT action on the live Build 123 Lab. No settings consent was accepted.",
+      "initial_ax_selector_timed_out_before_dispatch": true,
+      "initial_event_sha256": "35bcb7e1dc563618772ace652ce31139efb2cc66c95cd02867d60077e64586b2",
+      "completed_tap_sha256": "881676bc7d04e3ea96a8bf86416c7658f509a9d0abb25a68379a4be2d3a64bb9",
+      "same_owner_ax_summary_sha256": "8e17c1263eee74fd77de0e897f08e79b6b6d9f25b99d55031945fb301fe91d86",
+      "post_action_wine": {
+        "build": 123,
+        "same_owner": true,
+        "device_model": "iPad13,1",
+        "fixture_exchange": [],
+        "wine_initial": {
+          "generation": 0,
+          "phase": 0,
+          "initial_created": 0,
+          "initial_joined": 0,
+          "body_result_source": 0,
+          "body_exit_code": 0
+        },
+        "wine_initial_sha256": "d4024288a5faf1a124d8a35f6c8c3bd749ae5a99f5f163d4e96f28e2037b7aec",
+        "native_identity_sha256": "7bb4c53975423e734d9e8f2739c428a4701081f5e7e46d3b39773a24c8cabf55",
+        "game_or_auth_qualified": false,
+        "owned_abi_parent_and_child_exit_44": false
+      },
+      "post_action_wine_sha256": "a91fbb3cc52946e11ef63606daed5c9152e660a80528d3d1d7a42c4b378886e5",
+      "scoped_jit_log": {
+        "build": 123,
+        "device_model": "iPad13,1",
+        "same_lab_owner": true,
+        "app_log_sha256": "97d34be46a4ea627d07c81d7a84d54b56636cdfa3bde69c832d82e92f41f5bb2",
+        "app_log_bytes": 2156,
+        "coredevice_tool_sha256": "05a638489cc6dad93bb1ed73e90ee1e55af6d103f2b70387c5c6a800e5f09cec",
+        "coredevice_receipts_sha256": {
+          "app-owner": "1e0f7d13f2704b556b6ac8d0e86dda79234ddf531ff9fdebf2b223048141344e",
+          "process-before": "b4392b429f7d54a5dfc205595dc5169d6a63d1dd33ce21a3f44e1ce1934637b5",
+          "scoped-log-index": "4f37994598cffdd8424ba67d117f9456d019b6d99beb1c7564552a78d697eccc",
+          "scoped-log-copy": "9d67be9e33da596a9d92286d585dc871d112a134650c278c166bc32c3d886fa1",
+          "process-after": "837a001632feab8d25279e13d82ce6ac0ddef755c51be1d351731ec7d17d33eb",
+          "final-owner": "9da1d0ea9f167f6433b5b2fcb0550823444ba267f04c0fbea1cde26a2e493cdb"
+        },
+        "source_sha256": "931741c4a148fd86d03cb778054765ae6ab94551fa3fc0ef313260afaa1eb3ca",
+        "classified_count": {
+          "main_ui_enable_requested": 1,
+          "enable_started": 1,
+          "enable_finished_failure": 1
+        },
+        "recent_classified_events": [
+          "main_ui_enable_requested",
+          "enable_started",
+          "enable_finished_failure"
+        ],
+        "scope": "Read-only, only existing app log and a fixed event classifier",
+        "screen_sha256": "2db1401a97bd8d1c5a84ae008d05076acb08963ff97bb75aba44fa46ff0f8934"
+      },
+      "scoped_jit_log_sha256": "9394e6a8e26e9b864621d088125579711ea11f3fb1a465148a19c76d9b8db5d4",
+      "visible_error": "Could not reach this device; connect LocalDevVPN",
+      "localdevvpn_inventory": {
+        "cli_exit": 0,
+        "localdevvpn_matches": 0,
+        "receipt_sha256": "74a16e3e10c86e2b2537541505eb3eeb895815a96e8cf1ac290baf5ce88c9ff0"
+      },
+      "localdevvpn_inventory_sha256": "067c017998d6d0a1dff7eda52b0a70c8e49c6320f4cc1fe64db1c416470177ea",
+      "source_sha256": {
+        "JITSetup.swift": "9aa04f129e686f24fd2ab8c2ab53b2f80a9e74ae0ea1c8ee0ca87054a99b6aa0",
+        "StikJITHelper.swift": "abd86c3ea23703f8d367d771488ee8da89b5a0a9698f29bfd249a7d4bf348c01",
+        "ContentView.swift": "908f574410d99521c82717b9accbde98c6cd365a44c36f1c0016103cb87a7ee9"
+      },
+      "qualified_gameplay_cycles": 0
+    },
     "dec05_air123_launch_after_trust_refusal": {
       "scope": "One physical CoreDevice launch of installed Build 123 in its standalone owned Windows ABI diagnostics mode. No Steam or Windows execution observed.",
       "source_parent": "9dca7eccf5ae800ea913b84b54c90a8cabb02a1c",
