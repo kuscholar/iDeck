@@ -9,7 +9,15 @@
  * It is not a Steam license, a Wine admission decision or a game launch.
  */
 uint64_t ideck_lab_terminal_control_sequence(void);
+/* Legacy status injection is limited to unclaimed host fixtures. */
 int ideck_lab_terminal_control_complete(uint64_t sequence, unsigned result);
+/* One serialized host launch coordinator claims before attempting creation.
+ * descriptor close then retains the shared capture until this native owner
+ * becomes terminal. This records identity only and grants no launch authority.
+ */
+int ideck_lab_terminal_control_claim(uint64_t sequence, const char *token, uint64_t *generation);
+int ideck_lab_terminal_control_abort_unstarted(uint64_t sequence, const char *token,
+                                               uint64_t generation);
 /* Read the real native initial-thread observer, matching all three fields
  * before delivering an owned host fixture result. Control only. An initial
  * body result cannot represent a child game or authorize a runtime return.

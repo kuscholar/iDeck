@@ -44,10 +44,21 @@ struct transaction {
  */
 static pthread_mutex_t terminal_lock = PTHREAD_MUTEX_INITIALIZER;
 static struct {
-    uint64_t sequence;
+    uint64_t sequence, generation;
+    char report_token[37];
     unsigned result;
-    bool complete;
+    bool complete, guest_closed, native_finished;
 } terminal;
+
+static void clear_terminal_locked(void) {
+    ideck_game_file_policy_discard(terminal.sequence);
+    memset(&terminal, 0, sizeof terminal);
+}
+
+static bool owner_matches_locked(const struct ideck_wine_report_identity *owner, uint64_t generation) {
+    return terminal.sequence == owner->capture_sequence && terminal.generation == generation &&
+           !memcmp(terminal.report_token, owner->report_token, sizeof terminal.report_token);
+}
 
 uint64_t ideck_lab_terminal_control_sequence(void) {
     pthread_mutex_lock(&terminal_lock);
@@ -56,10 +67,59 @@ uint64_t ideck_lab_terminal_control_sequence(void) {
     return sequence;
 }
 
+int ideck_lab_terminal_control_claim(uint64_t sequence, const char *token, uint64_t *generation) {
+    struct ideck_wine_report_identity identity;
+    if (!generation || ideck_lab_wine_report_identity(&identity, sequence, token)) return -EINVAL;
+    pthread_mutex_lock(&terminal_lock);
+    int error = 0;
+    struct ideck_wine_initial_snapshot observed;
+    if (terminal.sequence != sequence) error = -ESTALE;
+    else if (terminal.generation || terminal.complete) error = -EBUSY;
+    else if ((error = -ideck_lab_wine_initial_snapshot(&observed)) == 0) {
+        if (observed.phase == IDECK_WINE_INITIAL_ACTIVE ||
+            observed.phase == IDECK_WINE_INITIAL_OBSERVER_FAILED) error = -EBUSY;
+        else if (observed.generation == UINT64_MAX) error = -EOVERFLOW;
+        else {
+            terminal.generation = observed.generation + 1;
+            memcpy(terminal.report_token, identity.report_token, sizeof terminal.report_token);
+            *generation = terminal.generation;
+        }
+    }
+    pthread_mutex_unlock(&terminal_lock);
+    return error;
+}
+
+/* Only for the single launch coordinator before it has attempted native
+ * creation. An attempted creation must be resolved through its own observer.
+ */
+int ideck_lab_terminal_control_abort_unstarted(uint64_t sequence, const char *token,
+                                               uint64_t generation) {
+    struct ideck_wine_report_identity identity;
+    if (!generation || ideck_lab_wine_report_identity(&identity, sequence, token)) return -EINVAL;
+    pthread_mutex_lock(&terminal_lock);
+    int error = 0;
+    struct ideck_wine_initial_snapshot observed;
+    if (!owner_matches_locked(&identity, generation)) error = -ESTALE;
+    else if (terminal.native_finished) error = -EALREADY;
+    else if ((error = -ideck_lab_wine_initial_snapshot(&observed)) == 0 &&
+             observed.generation >= generation) error = -EBUSY;
+    if (!error) {
+        if (terminal.guest_closed) clear_terminal_locked();
+        else {
+            terminal.native_finished = true;
+            terminal.result = 125;
+            terminal.complete = true;
+        }
+    }
+    pthread_mutex_unlock(&terminal_lock);
+    return error;
+}
+
 int ideck_lab_terminal_control_complete(uint64_t sequence, unsigned result) {
     if (!sequence || result > 255) return -EINVAL;
     pthread_mutex_lock(&terminal_lock);
-    int error = terminal.sequence != sequence ? -ESTALE : terminal.complete ? -EALREADY : 0;
+    int error = terminal.sequence != sequence ? -ESTALE :
+        terminal.generation ? -EPERM : (terminal.complete || terminal.native_finished) ? -EALREADY : 0;
     if (!error) {
         terminal.complete = true;
         terminal.result = result;
@@ -79,18 +139,43 @@ int ideck_lab_terminal_control_complete_initial(uint64_t sequence, const char *t
     if (observed.generation != generation || observed.report.capture_sequence != sequence ||
         memcmp(observed.report.report_token, expected.report_token, sizeof expected.report_token))
         return -ESTALE;
-    if (observed.create_error || observed.observer_error ||
-        observed.phase == IDECK_WINE_INITIAL_START_FAILED ||
-        observed.phase == IDECK_WINE_INITIAL_OBSERVER_FAILED)
-        return -EIO;
-    if (observed.phase != IDECK_WINE_INITIAL_JOINED ||
-        observed.initial_created != 1 || observed.initial_joined != 1)
-        return -EAGAIN;
-    if (observed.body_result_source != IDECK_WINE_BODY_NORMAL_RETURN &&
-        observed.body_result_source != IDECK_WINE_BODY_LONGJMP)
-        return -ENODATA;
-    if (observed.body_exit_code > 255) return -ERANGE;
-    return ideck_lab_terminal_control_complete(sequence, observed.body_exit_code);
+
+    /* An observer error never proves a started thread has stopped. A failed
+     * create with no thread, or an exact native join, is terminal even when
+     * there is no exit status the guest wrapper can represent. */
+    int result = 0;
+    if (observed.observer_error || observed.phase == IDECK_WINE_INITIAL_OBSERVER_FAILED) return -EIO;
+    if (observed.phase == IDECK_WINE_INITIAL_START_FAILED && observed.create_error &&
+        !observed.initial_created && !observed.initial_joined) {
+        result = -EIO;
+    } else {
+        if (observed.create_error) return -EIO;
+        if (observed.phase != IDECK_WINE_INITIAL_JOINED ||
+            observed.initial_created != 1 || observed.initial_joined != 1)
+            return -EAGAIN;
+        if (observed.body_result_source != IDECK_WINE_BODY_NORMAL_RETURN &&
+            observed.body_result_source != IDECK_WINE_BODY_LONGJMP) result = -ENODATA;
+        else if (observed.body_exit_code > 255) result = -ERANGE;
+    }
+
+    pthread_mutex_lock(&terminal_lock);
+    if (terminal.sequence != sequence ||
+        (terminal.generation && !owner_matches_locked(&expected, generation))) {
+        result = -ESTALE;
+    } else if (terminal.complete || terminal.native_finished) {
+        result = -EALREADY;
+    } else {
+        terminal.native_finished = true;
+        if (terminal.guest_closed) {
+            clear_terminal_locked();
+            if (!result) result = -ECANCELED;
+        } else if (!result) {
+            terminal.complete = true;
+            terminal.result = observed.body_exit_code;
+        }
+    }
+    pthread_mutex_unlock(&terminal_lock);
+    return result;
 }
 
 static void bind_terminal(struct transaction *t, uint64_t sequence) {
@@ -119,9 +204,8 @@ static void retire_terminal(uint64_t sequence) {
     if (!sequence) return;
     pthread_mutex_lock(&terminal_lock);
     if (terminal.sequence == sequence) {
-        ideck_game_file_policy_discard(sequence);
-        terminal.sequence = 0;
-        terminal.complete = false;
+        if (terminal.generation && !terminal.native_finished) terminal.guest_closed = true;
+        else clear_terminal_locked();
     }
     pthread_mutex_unlock(&terminal_lock);
 }

@@ -1,3 +1,14 @@
+## Run83 follow-up — Hold the native claim after the guest closes
+
+The host bridge now holds a claimed request until its exact native
+generation is terminal, even if the original Linux wrapper closes.
+Two real ARM64 wrapper runs blocked a duplicate while the first
+native fixture was live and then delivered only the later owner's
+own result. The iOS default stays diagnostic. CoreDevice inventory
+still timed out on the paired Air. Read the Build 130 terminal
+receipt before considering the signed Build 132 candidate.
+See `run83.dec05_claimed_native_terminal_lifetime`.
+
 ## Run83 follow-up — Verify and stage the exact Debian dependency for offline use
 
 The normal Build 130 dependency command passed from the pinned

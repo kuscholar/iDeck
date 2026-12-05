@@ -21952,6 +21952,150 @@
     }
   },
   "run83": {
+    "dec05_claimed_native_terminal_lifetime": {
+      "recorded_utc": "2026-12-05T22:17:08.611640+00:00",
+      "source_parent": "2a3b8667addff0c5ef47e03998c9cc27af1208b2",
+      "pinned_linuxrunner": "d1419782da2e299fe22f1ddb85c70ae3d1e276b1",
+      "private_host_artifact_dir": "run83/dec05-claimed-native-terminal-control-v1",
+      "host_evidence_sha256": "0464557d3ffc162c8049d6bc6df975cd6344bbc525a25ba07775b766d13b615d",
+      "source_sha256": {
+        "run.py": "c0f328b071bd492f175f0f5d48c1374dbd9317dc9b670000396c728cf51cd929",
+        "claimed-control.c": "482f390a6c42f38fffe6a22199754447ff68b8dd0e4fa66dd435656330ecdc3d",
+        "unclaimed-control.c": "78e3595ff62efe7746d09ae7145a582580a3a32201579da9692bef4b5c2d36cd",
+        "claimed-supervisor.c": "3d93d9535739f323cc5141037a0a216fe7404af535e4950184cd136ff84638f4",
+        "unclaimed-supervisor.c": "2e47144a236596c1dc66c2b494c51f2b3528d9e2319acf441550603f02ba1ee0",
+        "compat-start.S": "a9ae83caf55a7cf7da485912430622f784fcfa4dfdf9ec1b59e41e63abc295bf",
+        "compatibility.c": "1eaaef1783642accf66a33d283c11b1fa6427a7991a97e2c8c1f9cb8d424c1e4",
+        "claimed-checkpoint/GameFilePolicy.c": "4a627b294968c8323d96936bea310f1e95d7847d79302f66788c90c645257b18",
+        "claimed-checkpoint/GameFilePolicy.h": "edd1aa747165f49dfb875bbe2b6923fff0eab967782252610e20d55705b550e4",
+        "claimed-checkpoint/GameFiles.c": "b61a915090bf07981ca37653182dc7e2ed33d25df996b67411ca07d1ac2653f5",
+        "claimed-checkpoint/GameFiles.h": "5ba7b8147bf393b1723e11e39d0c9b511356d56d5d2317462aa2af14a13268de",
+        "claimed-checkpoint/WineInitialJoin.c": "991242aa1c00e327a9a1fb63c57d6983ed6091b05cc1adfdedad055e16e21fc9",
+        "claimed-checkpoint/WineInitialJoin.h": "088e3de860226d66c125a19e08e3d5cdf8260e661fd5e2be991cb469b7894108",
+        "claimed-checkpoint/LinuxLabRuntime.c": "a445a62d1515b56ca31b821489de1b57648a01be909bfc7e7d6173a95b7f42fe",
+        "claimed-checkpoint/LinuxLabRuntime.h": "6bc59f86bf403f92a2e6f76cab73042eeaaba7d9a1f0a573a9751e4e431c80b2",
+        "claimed-checkpoint/LabDeviceFS.c": "a11988cd786f8cadde9c991d8fb9482ade6a3ecf99a8cc2713d362362fdc17cd",
+        "claimed-checkpoint/LaunchProtocol.c": "7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b",
+        "claimed-checkpoint/LaunchProtocol.h": "d8faa83407f7be2eadeabaa2c2267d10d4246e4d5fa52ce288d1a817ebedc02e",
+        "claimed-checkpoint/LabBridge.c": "91a1337a292238104c8b0079a96772c50c5456d3185adf9438201eebcee80d4f",
+        "claimed-checkpoint/LabBridgeTerminalControl.h": "68bb99dd3bc1cdef831242702f92fea87a2d6ba15f47f1e46711e8df16e2dec9",
+        "claimed-working/GameFilePolicy.c": "dedd00fbe593a74520442d02098e488455f26a062b58d5cf0607bb9eb3aba0a7",
+        "claimed-working/GameFilePolicy.h": "edd1aa747165f49dfb875bbe2b6923fff0eab967782252610e20d55705b550e4",
+        "claimed-working/GameFiles.c": "968bafde6f9bb7f54a28cee3900aa2d58025e0cf735a9c0527e5526e92d4350a",
+        "claimed-working/GameFiles.h": "11018eeff7f902829ef204194d5b78b0592a4f852602c589678317da3fb45e5a",
+        "claimed-working/WineInitialJoin.c": "37ae9aeb54bc37982a6d9aea3b8be3690db42b31f0396ff8b5e7f55bd17f58d1",
+        "claimed-working/WineInitialJoin.h": "1761151e5b668ad16a811003bb535c77105a23aa1ee2f3cfe62dc20a4ea10aa8",
+        "claimed-working/LinuxLabRuntime.c": "f86e89efb1be37b79c09766a86f5fea801983ca6396348d1d4d8be2b80344b48",
+        "claimed-working/LinuxLabRuntime.h": "6bc59f86bf403f92a2e6f76cab73042eeaaba7d9a1f0a573a9751e4e431c80b2",
+        "claimed-working/LabDeviceFS.c": "a11988cd786f8cadde9c991d8fb9482ade6a3ecf99a8cc2713d362362fdc17cd",
+        "claimed-working/LaunchProtocol.c": "7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b",
+        "claimed-working/LaunchProtocol.h": "d8faa83407f7be2eadeabaa2c2267d10d4246e4d5fa52ce288d1a817ebedc02e",
+        "claimed-working/LabBridge.c": "91a1337a292238104c8b0079a96772c50c5456d3185adf9438201eebcee80d4f",
+        "claimed-working/LabBridgeTerminalControl.h": "68bb99dd3bc1cdef831242702f92fea87a2d6ba15f47f1e46711e8df16e2dec9",
+        "unclaimed-regression/GameFilePolicy.c": "4a627b294968c8323d96936bea310f1e95d7847d79302f66788c90c645257b18",
+        "unclaimed-regression/GameFilePolicy.h": "edd1aa747165f49dfb875bbe2b6923fff0eab967782252610e20d55705b550e4",
+        "unclaimed-regression/GameFiles.c": "b61a915090bf07981ca37653182dc7e2ed33d25df996b67411ca07d1ac2653f5",
+        "unclaimed-regression/GameFiles.h": "5ba7b8147bf393b1723e11e39d0c9b511356d56d5d2317462aa2af14a13268de",
+        "unclaimed-regression/WineInitialJoin.c": "991242aa1c00e327a9a1fb63c57d6983ed6091b05cc1adfdedad055e16e21fc9",
+        "unclaimed-regression/WineInitialJoin.h": "088e3de860226d66c125a19e08e3d5cdf8260e661fd5e2be991cb469b7894108",
+        "unclaimed-regression/LinuxLabRuntime.c": "a445a62d1515b56ca31b821489de1b57648a01be909bfc7e7d6173a95b7f42fe",
+        "unclaimed-regression/LinuxLabRuntime.h": "6bc59f86bf403f92a2e6f76cab73042eeaaba7d9a1f0a573a9751e4e431c80b2",
+        "unclaimed-regression/LabDeviceFS.c": "a11988cd786f8cadde9c991d8fb9482ade6a3ecf99a8cc2713d362362fdc17cd",
+        "unclaimed-regression/LaunchProtocol.c": "7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b",
+        "unclaimed-regression/LaunchProtocol.h": "d8faa83407f7be2eadeabaa2c2267d10d4246e4d5fa52ce288d1a817ebedc02e",
+        "unclaimed-regression/LabBridge.c": "91a1337a292238104c8b0079a96772c50c5456d3185adf9438201eebcee80d4f",
+        "unclaimed-regression/LabBridgeTerminalControl.h": "68bb99dd3bc1cdef831242702f92fea87a2d6ba15f47f1e46711e8df16e2dec9",
+        "legacy-regression/GameFilePolicy.c": "4a627b294968c8323d96936bea310f1e95d7847d79302f66788c90c645257b18",
+        "legacy-regression/GameFilePolicy.h": "edd1aa747165f49dfb875bbe2b6923fff0eab967782252610e20d55705b550e4",
+        "legacy-regression/GameFiles.c": "b61a915090bf07981ca37653182dc7e2ed33d25df996b67411ca07d1ac2653f5",
+        "legacy-regression/GameFiles.h": "5ba7b8147bf393b1723e11e39d0c9b511356d56d5d2317462aa2af14a13268de",
+        "legacy-regression/WineInitialJoin.c": "991242aa1c00e327a9a1fb63c57d6983ed6091b05cc1adfdedad055e16e21fc9",
+        "legacy-regression/WineInitialJoin.h": "088e3de860226d66c125a19e08e3d5cdf8260e661fd5e2be991cb469b7894108",
+        "legacy-regression/LinuxLabRuntime.c": "a445a62d1515b56ca31b821489de1b57648a01be909bfc7e7d6173a95b7f42fe",
+        "legacy-regression/LinuxLabRuntime.h": "6bc59f86bf403f92a2e6f76cab73042eeaaba7d9a1f0a573a9751e4e431c80b2",
+        "legacy-regression/LabDeviceFS.c": "a11988cd786f8cadde9c991d8fb9482ade6a3ecf99a8cc2713d362362fdc17cd",
+        "legacy-regression/LaunchProtocol.c": "7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b",
+        "legacy-regression/LaunchProtocol.h": "d8faa83407f7be2eadeabaa2c2267d10d4246e4d5fa52ce288d1a817ebedc02e",
+        "legacy-regression/LabBridge.c": "91a1337a292238104c8b0079a96772c50c5456d3185adf9438201eebcee80d4f",
+        "legacy-regression/LabBridgeTerminalControl.h": "68bb99dd3bc1cdef831242702f92fea87a2d6ba15f47f1e46711e8df16e2dec9"
+      },
+      "dependency_sha256_before_and_after": {
+        "host/libish.a": "dbe9c22a57e4ab266269a0a8d7d51ae19aa68b06568431122084c5a3b7c7c79b",
+        "host/libish_emu.a": "4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4",
+        "host/libfakefs.a": "298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368",
+        "run83/capture-file-identity-dock-v1/own-windows-probe.exe": "63c4e795a9891025043021d5a03c291e594e2de8919746ba02f24681c2c6259c",
+        "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+        "tool-bin/ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa"
+      },
+      "artifact_sha256": {
+        "wrapper": "5469fdd099dc9b94c53fbb8dfff9e14b0b43d6d88f9a2f4dec32aa68436bb47a",
+        "claimed-working.macho": "c87615cefba675f79cbf8e6535940a07fde81f1ea68b25fefb49b0b6ba7300ac",
+        "legacy-supervisor": "530b6e01735dc4ae24b0777a53805bbddef7b702e6a23e1650a989318c81ac8b",
+        "claimed-supervisor": "10c6993518878a7c09b44dde5ad5c77bf98815fe3b31763c10c9900e13b8b2fc",
+        "unclaimed-supervisor": "3b401da446635bb135311180ed4414108d3254e4c41288dc9ab14ea721666ed5",
+        "unclaimed-regression.macho": "532ce35bed1dc1618017320becfd40b75ee5d7ab5de049ef47ba4bc94be7794f",
+        "claimed-checkpoint.macho": "bea0e794adf397d7139bdcad9bd33b98031bb970ffccc4a23a6022a98f784937",
+        "legacy-regression.macho": "f3011da742cabd581dcbcc5ad1c2b7f3d2676b35e44f6775870b65fa130a6cf0"
+      },
+      "raw_log_sha256": {
+        "claimed-checkpoint-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unclaimed-supervisor-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "claimed-working-observed.log": "185595b5d780a00e14514e829b8e45b5d7dc5cbb8dcec1f15bfa4f1edb324398",
+        "legacy-supervisor-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "legacy-regression-observed.log": "55797dd23538b059f7ab794ed0628382b0dd7bb8da0fe267cdae6a98978e7d6c",
+        "claimed-checkpoint-observed.log": "185595b5d780a00e14514e829b8e45b5d7dc5cbb8dcec1f15bfa4f1edb324398",
+        "ios-default-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "claimed-supervisor-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "claimed-working-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unclaimed-regression-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ios-host-mode-rejected.log": "a1c230ebaf4e6a8d5487817362f6d2ba7f1ef00d10e22d0dde7c401baa988758",
+        "unclaimed-regression-observed.log": "963d6bf9b3907aae1c235a11a6626daebc3377e70a3d020c43983635fafdf92e",
+        "legacy-regression-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wrapper-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cases": {
+        "claimed-checkpoint": {
+          "cases": "126,125,44,125",
+          "terminal_markers": [
+            "native_owner_held_after_close=1 duplicate_while_native_live_refused=1 late_join_retired=1 exact_native_result=44 aborted_before_create=1",
+            "wrapper_exit_codes=126,125,44,125 pending=none"
+          ]
+        },
+        "claimed-working": {
+          "cases": "126,125,44,125",
+          "terminal_markers": [
+            "native_owner_held_after_close=1 duplicate_while_native_live_refused=1 late_join_retired=1 exact_native_result=44 aborted_before_create=1",
+            "wrapper_exit_codes=126,125,44,125 pending=none"
+          ]
+        },
+        "unclaimed-regression": {
+          "cases": "126,44,126,126",
+          "terminal_markers": [
+            "late=-70 wrong_token=-70 wrong_generation=-70 foreign_thread=1 duplicate=-37 unknown=-96 wide=-34 generations=1,2,3,4",
+            "wrapper_exit_codes=126,44,126,126 pending=none"
+          ]
+        },
+        "legacy-regression": {
+          "cases": "125,125,125,125",
+          "terminal_markers": [
+            "wrapper_exit_codes=125,125,125,125 legacy_capture=retained"
+          ]
+        }
+      },
+      "ios_default_typecheck_passed": true,
+      "ios_host_only_option_refused": true,
+      "prior_physical_checkpoint": {
+        "model": "iPad13,1",
+        "last_verified_build": 130
+      },
+      "current_Air": {
+        "paired_wired_inventory": true,
+        "connection_epoch_utc": "2026-12-05T22:09:00.000Z",
+        "CoreDevice_app_inventory_timed_out": true,
+        "no_app_or_session_mutation": true
+      },
+      "proof_limits": "Actual ARM64 guest wrapper and real host pthread joins only. No Windows executable, Steam authorization, or Air execution."
+    },
     "dec05_offline_owned_libnm_host_and_candidate": {
       "recorded_utc": "2026-12-05T22:08:03.918355+00:00",
       "source_parent": "7cdee506993a252653c5542ff7e48f6b0d12acbc",

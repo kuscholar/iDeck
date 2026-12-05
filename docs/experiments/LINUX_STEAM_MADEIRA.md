@@ -4,6 +4,49 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Hold the native claim after the guest closes
+
+The existing macOS terminal control released a capture when its
+guest wrapper closed the descriptor. A previously started native
+thread could still be live when another request for the same AppID
+captured the reopened slot. That ordering remains reproducible in
+the explicit unclaimed fixture.
+
+The host control can now claim the original capture before native
+creation, binding its report UUID and next native generation. A
+wrapper timeout or close keeps the claim while that generation is
+live. The exact native join retires a disconnected claim without
+delivering a result to any later descriptor. If the coordinator
+abandons before native creation, it can retire the unused claim
+with the diagnostic result and without advancing the Wine generation.
+
+Two host snapshots ran the real ARM64 compatibility wrapper through
+LinuxRunner with the same AppID and PE path four times. Wrapper
+results were 126, 125, 44, 125. The first timed out and closed. The
+second was refused while the first native pthread still owned the
+capture. The late join released that original slot. The third
+received only its own joined result, 44. The fourth was abandoned
+before thread creation. Wrong identities, raw status injection into
+a claimed slot, and early abandonment after a thread had started
+were refused. The explicit unclaimed and old diagnostic tests
+retained their expected results.
+
+The iOS default compiled and still refuses the macOS fixture switch.
+The fixture used real pthread joins with test body results. It did
+not execute the owned PE or observe an actual Wine game exit. Valve
+handles the launch process lifetime in its compatibility code and
+requires the running client, user context and active license for
+Steamworks initialization. This lifecycle control supplies no
+license handoff. [Valve compatibility launcher](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/proton)
+[Steamworks initialization](https://partner.steamgames.com/doc/api/steam_api#SteamAPI_Init)
+
+The same Air was still listed as wired and paired. CoreDevice app
+inventory timed out after the renewed connection epoch. Build 132
+remains available as the strictly verified private candidate. The
+last confirmed Air installation is Build 130. No new device test
+or qualified licensed Play cycle occurred. See
+`run83.dec05_claimed_native_terminal_lifetime`.
+
 ## Run83 follow-up — Verify and stage the exact Debian dependency for offline use
 
 The hash-pinned image was imported into a fresh private Mac fakefs.
