@@ -1,3 +1,13 @@
+## Run83 follow-up — Keep the Steam launch AppID consistent
+
+The host ran both wrappers through the real ARM64 interpreter and
+native bridge. Conflicting AppID aliases now exit 126 before the
+bridge receives any request. Normal single-field and matching aliases
+still produce the diagnostic 125. Build 133 remains the earlier signed
+candidate. Verify the real environment during an authorized physical
+Play and prove the supported Steamworks session binding before native
+game execution. See `run83.dec05_compat_appid_pair_consistency`.
+
 ## Run83 follow-up — Observe Steam Apps on the original live Linux client
 
 The genuine Linux client supplied Apps 008 to the ARM64 control while

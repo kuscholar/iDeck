@@ -4,6 +4,34 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Keep the Steam launch AppID consistent
+
+The old ARM64 compatibility wrapper preferred `STEAM_COMPAT_APP_ID`
+even when the same environment supplied a different `SteamAppId`.
+The updated wrapper accepts either field alone and checks their parsed
+values when both are present. Duplicate recognized keys, invalid or
+zero IDs and a truncated environment now fail before the native write.
+The existing diagnostic protocol and normal single-field fallback
+remain compatible.
+
+The Mac ran both real ARM64 wrappers against the same LinuxRunner-native
+bridge and isolated file policy. In the conflict case, the old code
+submitted one request under AppID 2949320 and returned 125. The updated
+code returned 126 and the bridge observed zero requests. All 15 cases
+passed against each wrapper's expected behavior. This includes identical
+numeric aliases with leading zeroes, one-field inputs, the unsigned
+32-bit limit and the 512-entry boundary after LinuxRunner's environment
+injection. The owned PE only supplied file identity and was never executed.
+
+The earlier genuine Air Play records show the selected AppID and tool
+invocation. They do not independently report both environment fields.
+An explicit AppID remains launch metadata. Valve's game-side Steamworks
+initialization still needs the original owning Steam session in the
+appropriate user context. The current Air connection epoch did not
+change and Build 133 is still the earlier signed baseline. See `run83.dec05_compat_appid_pair_consistency`.
+[Valve launcher reference](https://github.com/ValveSoftware/Proton/blob/e78e12322b45bb31e95420a98d41e9aa13c2c07f/proton)
+[Steamworks initialization requirements](https://partner.steamgames.com/doc/api/steam_api#SteamAPI_Init)
+
 ## Run83 follow-up — Observe Steam Apps on the original live Linux client
 
 A cloned, stopped and signed-out LinuxRunner fixture started the real Valve

@@ -51,11 +51,30 @@ static int copy(char *out, size_t cap, const char *in) {
     return -1;
 }
 static int equal(const char *a, const char *b) { while (*a && *a == *b) {a++; b++;} return *a == *b; }
-static const char *env(char **vars, const char *key) {
-    for (unsigned i = 0; vars[i] && i < 512; i++) {
-        unsigned n = 0; while (key[n] && key[n] == vars[i][n]) n++;
-        if (!key[n] && vars[i][n] == '=') return vars[i] + n + 1;
+static int env(char **vars, const char *key, const char **value) {
+    unsigned i = 0;
+    *value = NULL;
+    for (; i < 512 && vars[i]; i++) {
+        unsigned n = 0;
+        while (key[n] && key[n] == vars[i][n]) n++;
+        if (!key[n] && vars[i][n] == '=') {
+            if (*value) return -1;
+            *value = vars[i] + n + 1;
+        }
     }
+    return vars[i] ? -1 : 0;
+}
+
+static int parse_appid(const char *text, uint32_t *result) {
+    if (!*text) return -1;
+    uint64_t value = 0;
+    for (unsigned i = 0; text[i]; i++) {
+        if (i >= 10 || text[i] < '0' || text[i] > '9') return -1;
+        value = value * 10 + (unsigned)(text[i] - '0');
+        if (value > UINT32_MAX) return -1;
+    }
+    if (!value) return -1;
+    *result = (uint32_t)value;
     return 0;
 }
 int compatibility_main(unsigned long *stack) {
@@ -66,20 +85,21 @@ int compatibility_main(unsigned long *stack) {
     r.magic = IDECK_LAUNCH_MAGIC; r.version = IDECK_LAUNCH_VERSION;
     r.verb = equal(argv[1], "waitforexitandrun") ? 1 : equal(argv[1], "run") ? 2 : 0;
     if (!r.verb) return 126;
-    const char *id = env(vars, "STEAM_COMPAT_APP_ID");
-    if (!id) id = env(vars, "SteamAppId");
-    if (!id || !*id) return 126;
-    uint64_t appid = 0;
-    for (unsigned i = 0; id[i]; i++) {
-        if (i >= 10 || id[i] < '0' || id[i] > '9') return 126;
-        appid = appid * 10 + (unsigned)(id[i] - '0');
-        if (appid > 0xffffffffu) return 126;
-    }
-    r.appid = (uint32_t)appid;
-    if (!r.appid || copy(r.install, sizeof r.install, env(vars, "STEAM_COMPAT_INSTALL_PATH")) < 0 ||
+    const char *compat_id, *app_id, *install, *compat;
+    if (env(vars, "STEAM_COMPAT_APP_ID", &compat_id) || env(vars, "SteamAppId", &app_id) ||
+        env(vars, "STEAM_COMPAT_INSTALL_PATH", &install) ||
+        env(vars, "STEAM_COMPAT_DATA_PATH", &compat)) return 126;
+    uint32_t compat_appid = 0, steam_appid = 0;
+    // Both fields describe this launch. An alias can be absent, but a
+    // conflicting value must not get past the wrapper into the native slot.
+    if ((compat_id && parse_appid(compat_id, &compat_appid)) ||
+        (app_id && parse_appid(app_id, &steam_appid)) ||
+        (!compat_appid && !steam_appid) ||
+        (compat_appid && steam_appid && compat_appid != steam_appid)) return 126;
+    r.appid = compat_appid ? compat_appid : steam_appid;
+    if (copy(r.install, sizeof r.install, install) < 0 ||
         copy(r.executable, sizeof r.executable, argv[2]) < 0 ||
         call(17, (long)r.working, sizeof r.working, 0, 0) < 0) return 126;
-    const char *compat = env(vars, "STEAM_COMPAT_DATA_PATH");
     if (compat && copy(r.compatdata, sizeof r.compatdata, compat) < 0) return 126;
     r.argc = (uint32_t)argc - 2;
     for (unsigned i = 2; i < argc; i++) {

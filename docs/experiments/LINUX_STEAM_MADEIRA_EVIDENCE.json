@@ -21952,6 +21952,65 @@
     }
   },
   "run83": {
+      "dec05_compat_appid_pair_consistency": {
+        "utc": "2026-12-05T23:06:52.138804+00:00",
+        "source_parent": "e1b3d45180466731581ccffe26109e3c26dbb8c3",
+        "private_artifacts": "run83/dec05-compat-appid-consistency-v4",
+        "scope": "Host LinuxRunner executes real AArch64 wrapper and native bridge. Fake PE header is never executed. No genuine Play, login, license or device completion measured.",
+        "hypothesis": "The diagnostic compatibility wrapper can silently prefer its compatibility AppID over a conflicting game-side AppID.",
+        "outcome": "Equal parsed IDs or an unambiguous single identifier are accepted for diagnostics. Conflicting, duplicate, malformed and truncated recognized inputs are refused before native bridge submission.",
+        "observed_before_conflict": {
+          "guest_exit": 125,
+          "bridge_requests": 1,
+          "native_submitted": 1,
+          "observed_appid": 2949320,
+          "log_sha256": "6ac36442ae8d76d3f675cee2512dd63930370d3bfc86f401cc2107de012a33ec"
+        },
+        "observed_after_conflict": {
+          "guest_exit": 126,
+          "bridge_requests": 0,
+          "native_submitted": 0,
+          "observed_appid": 0,
+          "log_sha256": "453990370a637fa28c6b7ead6cbba757b94e204d72edc6ebff448694ecac1e50"
+        },
+        "qualification": "An explicit AppID is launch metadata. It cannot establish a signed-in Steamworks session, subscription or a legitimate Play.",
+        "source_sha256": {
+          "LinuxLabRuntime.c": "f86e89efb1be37b79c09766a86f5fea801983ca6396348d1d4d8be2b80344b48",
+          "LabDeviceFS.c": "a11988cd786f8cadde9c991d8fb9482ade6a3ecf99a8cc2713d362362fdc17cd",
+          "LabBridge.c": "91a1337a292238104c8b0079a96772c50c5456d3185adf9438201eebcee80d4f",
+          "LaunchProtocol.c": "7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b",
+          "GameFiles.c": "968bafde6f9bb7f54a28cee3900aa2d58025e0cf735a9c0527e5526e92d4350a",
+          "GameFilePolicy.c": "dedd00fbe593a74520442d02098e488455f26a062b58d5cf0607bb9eb3aba0a7",
+          "NativeKernelLog.c": "1511c13c8c82ecf9e22569d92f4a88e72bcae62bde00fcb725e0e83e6fa068d4",
+          "before.c": "1eaaef1783642accf66a33d283c11b1fa6427a7991a97e2c8c1f9cb8d424c1e4",
+          "after.c": "152e141ed815f77499ab53d455387d49f2b22af719e34201c512aceeaca14f17"
+        },
+        "dependency_sha256": {
+          "libish.a": "dbe9c22a57e4ab266269a0a8d7d51ae19aa68b06568431122084c5a3b7c7c79b",
+          "libish_emu.a": "4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4",
+          "libfakefs.a": "298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368",
+          "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+          "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa"
+        },
+        "artifact_sha256": {
+          "before.elf": "5e196ef60bce0e357c3b029006d14792125c60cb5eb50e00d53374b0eadbf082",
+          "after.elf": "581fe6908b11dad64c7865b177787b3ac798d0988aa254983ec6ef9ce9ea4bb2",
+          "driver": "bda27f76f1996bb904cd80aa2e74acaf85c91f97d983c44e746d7232a4b3fdd0",
+          "probe.c": "439b3a333a3ff1ef8946c0d0378d57e0d2cd4e4696e167599f3a4791503db82d",
+          "driver.c": "cdaa4632fa03215acc3cb4cf47fbabcf85a78854f0ac1709e0ef65390568ea39"
+        },
+        "experimental_runner_sha256": "8ce69f49b793bd596d3a4649fdcf1184bfb2af9671fca1cea15b1f4815fe910b",
+        "evidence_sha256": "78db4d1b7852af03f2b09cf3170fe50d00c1f7b2c7ac9c71216aa7eb6202c655",
+        "cases_each": 15,
+        "physical": {
+          "device": "iPad13,1",
+          "connection_epoch": "2026-12-05T22:40:00.000Z",
+          "new_launch_or_input": false,
+          "signed_candidate_with_previous_wrapper": 133,
+          "qualified_cycles": 0
+        },
+        "next": "On the recovered Air, sample the two recognized AppID fields as booleans only for the exact genuine compatibility invocation; validate its launch context within an actual same-session Windows Steamworks call."
+      },
       "dec05_steam_apps_signed_out_session_boundary": {
         "scope": "Host real Valve ARM64 Steam SDK app interface in one signed-out controlled client lifetime. Boolean diagnostics only.",
         "started_utc": "2026-12-05T22:58:49.249949+00:00",
