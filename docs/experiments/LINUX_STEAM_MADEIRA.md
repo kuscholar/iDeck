@@ -4,6 +4,23 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Verify the Air signing for Build 133
+
+Build 133 was signed on a disposable copy with the same existing
+development identity and profiles as verified Build 132. Both profiles
+matched the configured Air, their exact bundle identifiers and the
+certificate. Deep-strict verification, the effective entitlements, the
+main and helper executable text sections, and the pinned packaged
+resources passed. The source package and previous signed build
+retained their verified hashes.
+
+Air enumerated as paired and wired at a new connection epoch, but the
+app inventory failed again. Build 130 remains the last verified Air
+installation. Before installing 133, recover current owner and terminal
+receipts. The signed build exercises the isolated Wine lifecycle
+fixture only. Licensed Play and real renderer return still require
+physical evidence. See `run83.dec05_retained_input_owner_signed133`.
+
 ## Run83 follow-up — Hold Linux Steam input across the owned Wine fixture
 
 Main starts Steam from `startIDeck` and reports focus return through

@@ -1,3 +1,11 @@
+## Run83 follow-up — Verify the Air signing for Build 133
+
+Build 133 is now CLI-signed and strictly verified using the same
+matching Air profiles as Build 132. The current device app inventory
+failed again. Recover the on-Air Build 130 state and inspect the fresh
+screen before admitting 133 in place. No new physical run was observed.
+See `run83.dec05_retained_input_owner_signed133`.
+
 ## Run83 follow-up — Hold Linux Steam input across the owned Wine fixture
 
 The Mac loopback peer saw pointer release in FIFO order, frame

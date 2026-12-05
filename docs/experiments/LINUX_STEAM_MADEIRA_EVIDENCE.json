@@ -21952,6 +21952,46 @@
     }
   },
   "run83": {
+      "dec05_retained_input_owner_signed133": {
+        "source_checkpoint": "026db2b98c94fbce536cacbc1382da98b49680b8",
+        "utc": "2026-12-05T22:46:25.804312+00:00",
+        "scope": "Real CLI signature and package integrity. Air roster observation and refused app inventory only.",
+        "source_sign_script_sha256": "366e458786854c7b84edc6b5c07bd63199d0d88ab9ba80aa77286b783c085ede",
+        "private_preflight_script_sha256": "36cbdb2361d378d39cee56b56fe6e8e07bbb32307026ef125076814393fe417c",
+        "private_verification_sha256": "8e979d187cea83fa6387d4a4ea43daf7f320c9f92fe3a3ec9ee3b01153fefd74",
+        "artifact_path": "run83/dec05-retained-input-owner-v1/signed-build133",
+        "build": 133,
+        "matching_existing_air_profiles": true,
+        "same_effective_entitlements_as_signed_build_132": true,
+        "deep_strict": true,
+        "unsigned_mach_o_sha256": "124b5cc84c36d966775a393af48928e3ee8f60789bc0dc1e2b3850467aa183d3",
+        "signed_mach_o_sha256": "b50aa7e2618c4732332326333d37781c5a883627505a9274696969290b3665a8",
+        "text_section_sha256": {
+          ".": "e07f7d80ab8af637b1e5d8d9ca42a1eb9ea28f3bcb177abc29f0f1a76a0656b7",
+          "PlugIns/MadeiraJITHelper.appex": "d282ac5659cbdfd9c531dcf07989b5bd53adbd58ee549d1daa3898df2b042e90"
+        },
+        "packaged_resource_sha256": {
+          "ideck-madeira": "d523cb292ef6153baf58ab39175bf6792debcc0b3692b8da8449560640b5cd77",
+          "libnm0_1.52.1-1_arm64.deb": "084202c4c7b53f30352bc2ad5048479a246198e1a1ef205763a18cb5e907b861",
+          "ideck-live-http-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+          "owned-steam-http-mailbox": "1602ed649317d7474926ece9314f6ace0958baef2b2c29f3f35b940cb9129d9f",
+          "ideck-live-http-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4",
+          "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+          "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8"
+        },
+        "rootfs_pin": "8afdfb2b9dfa76eef305865ec64994451a7cf953fd1bc2eb3a53fd10d066d84a",
+        "physical": {
+          "model": "iPad13,1",
+          "wired_and_paired": true,
+          "connection_epoch_utc": "2026-12-05T22:40:00.000Z",
+          "current_app_inventory": "CoreDevice apps ArgumentParserInternal.ExitCode 2",
+          "last_verified_installed_build": 130,
+          "installed": false,
+          "launched": false,
+          "qualified_cycles": 0
+        },
+        "next": "Recover device details, terminal Build 130 receipt and current screen; admit one matching signed build only after confirming the original Lab owner is idle or terminal. Measure same-wave embedded Wine join and Linux response. Licensed Play and actual renderer focus remain separate required observations."
+      },
       "dec05_retained_steam_input_owner": {
         "current_source_parent": "46fc6c0db87e8b0a259d30cf7535c346269e475b",
         "utc": "2026-12-05T22:38:15.372097+00:00",
