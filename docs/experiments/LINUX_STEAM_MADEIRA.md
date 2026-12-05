@@ -4,6 +4,31 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Use the versioned Steamworks result method in the Lab callback probe
+
+The exact Air ARM64 SDK returned a typed result through
+`SteamUtils011::GetAPICallResult` for an owned loopback request with the
+real client running and signed out. The interface is listed in the previously
+copied Ratatan SDK. The probe matched the submitted handle, callback type,
+request, context, status and response body. The unknown interface was
+refused. The before and after probes found no Steam pipe.
+
+The opt-in ARM64 Lab callback probe now uses this versioned method. The real
+Lab descriptor received a 20-byte submission and 40-byte result while the
+same Steam client remained alive. Its normal exit was recorded. Current
+Swift staging passed 18 checks. The new receipt and an independent earlier
+sample matched the reference conversion and the Windows-layout host consumer.
+The Swift stage also compiled as an iOS ARM64 object. Build 134 does not
+include this change. The Windows game-side initialization and authorized
+same-session Play remain open.
+
+The selected Air reported a newer wired connection timestamp. App inventory
+still failed, and AXe could not retrieve current screen data. No device
+input or upgrade took place. Full qualifying cycles remain zero.
+See `run83.dec05_steam_utils011_live_lab_owned_callback`.
+[Valve SDK 1.65 interface](https://github.com/ValveSoftware/Proton/blob/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient/steamworks_sdk_165/isteamutils.h)
+[Valve call-result semantics](https://partner.steamgames.com/doc/api/ISteamUtils#GetAPICallResult)
+
 ## Run83 follow-up — Check the game’s newer Steam Apps factory against the live ARM64 client
 
 Both bounded copies of the original signed-out fixture reached their

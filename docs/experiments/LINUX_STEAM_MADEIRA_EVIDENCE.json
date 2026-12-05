@@ -21952,6 +21952,119 @@
     }
   },
   "run83": {
+      "dec05_steam_utils011_live_lab_owned_callback": {
+        "recorded_utc": "2026-12-05T23:48:14.879377+00:00",
+        "source_parent": "bee63cfe2539d255dea249ff11fe3fad0d42451a",
+        "scope": "Replace the opt-in owned callback fixture result lookup with the documented versioned SteamUtils011 method. Isolated signed-out ARM64 Steam and native file staging only.",
+        "valve_sdk_header_commit": "e78e12322b45bb31e95420a98d41e9aa13c2c07f",
+        "valve_sdk_header_sha256": "a39cbf2bde67911257cab629a296fa85b7236e6b3c80e7fbcb258609bcc70369",
+        "get_api_call_result_vtable_slot": 12,
+        "direct_result_export_used": false,
+        "previously_copied_ratatan_sdk_sha256": "e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d",
+        "source_sha256": {
+          "experiments/linux-steam/guest/owned-steam-http-mailbox.cpp": "7d3f68dbb6fe6b6616b64bc315d01dcb9dc96fc70c9cb6f5cef9ad094e7ba35e",
+          "app/LabOwnedHTTP.h": "4bcb70880bca3c7d41226956fdb5c8cb192596ad410b3023bafc8165ac2010b6",
+          "app/LabWindowsExitFixture.swift": "c9a4a218295467d1e7717be41843314f76cbfcd684eb8a9d965a76d6d275f93c"
+        },
+        "standalone_host_evidence_sha256": "d2d0de2a1223886bdccd2042129974336c0bd75944081f029b402377021ae935",
+        "mailbox_host_evidence_sha256": "ef85e078eecb489a516ab0fb256151c263d3b50982b2c918088c8b7d46933d3f",
+        "swift_stage_evidence_sha256": "a7ca6b5d49307f86eb98b54393513800071f5b5eae8ea3ebd8068af39965c27a",
+        "first_preflight_failure": "Interface-name inspection missed the pointer-return declaration. No guest was started. The fixed verifier found all 13 entries through the method.",
+        "first_preflight_driver_sha256": "800466b42e7cedc2c2b9fb815da1a18ce1caeef34e54c02b2f2b4678af5adea9",
+        "swift_preparation_corrections": [
+          "Pass the Swift source to the iOS compile instead of the last fixture data file.",
+          "Require the first input hash to match the new live mailbox receipt before staging."
+        ],
+        "fixture_dependencies_sha256": {
+          "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+          "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+          "exact_air_elf_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+          "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+          "xvfb": "d7e34c84456cb0325bc663121ac9b39d990ecfdab0854d834d4bb56c72118810"
+        },
+        "standalone_host_tools_and_source_sha256": {
+          "ish": "5190da4b55c269c8b7a73f573364bf533e79293dc3d43444af4379713762976b",
+          "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+          "llvm-objdump": "83b32f39e5475ee168927eb1509c82978e08e0100ec8c6fafeca588d9960773c",
+          "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+          "xlib-glibc-start.S": "83dfd00f6627928523d3a9a15b9be609475c6b9fe55dc91f26e5a8e1ec5b9b59",
+          "callback.elf": "af2aa66a9486817275af41ad8d30dface938bf4b775348d1bd1b3d31b5dafb20",
+          "guest.sh": "649bca0632604112b564f47c8deea870f143f9aced4bf23e540692b5d164cde6",
+          "run.py": "3ac3b748cc2712ef14c284ba8491ed22535c1900772a5f2d2ea885bfe8519f49",
+          "probe.cpp": "ec9b5942245c2ba9725669d9d77afc75a5235dcfeedfdd92123b6ca0b72cf9d7"
+        },
+        "mailbox_host_tools_and_source_sha256": {
+          "ish": "5190da4b55c269c8b7a73f573364bf533e79293dc3d43444af4379713762976b",
+          "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+          "llvm-objdump": "83b32f39e5475ee168927eb1509c82978e08e0100ec8c6fafeca588d9960773c",
+          "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+          "xlib-glibc-start.S": "83dfd00f6627928523d3a9a15b9be609475c6b9fe55dc91f26e5a8e1ec5b9b59",
+          "callback.elf": "f4a2701b1d783067e0684b1d39429069d29dca3d38d1d0df47653084322cc8d9",
+          "guest.sh": "b3a6052f8fe625495de71d3aacdde6c7f62051cb3f0bd687ce473b76d4965b44",
+          "run.py": "1b5be0ae07a8bd7c8c81a539b3c95bb7e1b2bca1eee017da5a641ff7353eef42",
+          "probe.cpp": "7d3f68dbb6fe6b6616b64bc315d01dcb9dc96fc70c9cb6f5cef9ad094e7ba35e"
+        },
+        "native_mailbox_capture_sha256": "dfbb806d7f8a909a3019e6f402b1a9891219feae18173f436b58f4496e794093",
+        "native_mailbox_capture_bytes": 60,
+        "native_mailbox_cli_build_evidence_sha256": "1f68068f9bddf28940e910f32ac102b3cb01f4fddeec5c5c1e2f95a6aca52aa4",
+        "host_client_events": [
+          "pre_client_no_pipe=1",
+          "fresh_xvfb_ready=1",
+          "steam_launch_service_ready=1",
+          "native_live_mailbox_submission=1",
+          "native_live_mailbox_result=1",
+          "client_alive_after_probe=1",
+          "probe_exit=0",
+          "shutdown_request_exit=0",
+          "steam_client_exit=0",
+          "post_client_no_pipe=1"
+        ],
+        "signed_out_steamworks_observations": [
+          "pipe_present=1 user_interface=1 logged_on=0",
+          "utils011_interface=1 unknown_utils_refused=1",
+          "http_interface=1 request_created=1 request_sent=1 call_handle_present=1",
+          "owned_mailbox_submission=1",
+          "matching_completion=1 expected_result_shape=1 unrelated_callbacks=0 callbacks_released=1",
+          "result_read=1 api_failed=0 matching_request_context=1 http_200=1 body_matches=1",
+          "owned_mailbox_result=1 mailbox_closed=1",
+          "http_request_released=1 pipe_released=1 dlclose_exit=0"
+        ],
+        "swift_stage_checks": [
+          "submission_precedes_result",
+          "result_absent_before_completion",
+          "different_live_call_refused",
+          "wrong_call_leaves_no_result",
+          "truncated_result_refused",
+          "invalid_boolean_refused",
+          "fixture_released_after_completion",
+          "windows_result_exact_size",
+          "second_publication_refused",
+          "first_result_retained",
+          "existing_attempt_refused",
+          "second_live_result_bound_to_own_report",
+          "short_submission_refused",
+          "wrong_pe_refused",
+          "invalid_admission_creates_no_attempt",
+          "result_symlink_refused",
+          "symlink_target_preserved",
+          "fixture_symlink_refused"
+        ],
+        "matching_windows_layout_host_consumers": 2,
+        "swift_ios_object_sha256": "262b7862404cca0b9eaf2a724083b430c0cb4b9622449456a548824983cc6fa7",
+        "windows_layout_host_twin_sha256": "ab004dac181fab02d29c8a3434cd104362d4f1cab44ab5f122b013a78c32403e",
+        "physical": {
+          "model": "iPad13,1",
+          "last_connection_timestamp_utc": "2026-12-05T23:28:00.000Z",
+          "axe_error_stage": "CoreDevice device info details",
+          "screenshot_available": false,
+          "axe_summary_sha256": "8410d6c61d683dbfe4d9ebeef972e2f7a60f24377de029a08d54e2dd3e87f373",
+          "last_verified_installed_build": 130,
+          "modified_code_packaged_or_deployed": false,
+          "new_input_installation_or_launch": false,
+          "qualified_cycles": 0
+        },
+        "next": "Recover the selected Air screen, app owner and terminal receipt before verified in-place Build 134. Establish that Windows Steamworks initialization can use the legitimate existing Linux Steam session for the original Play, then verify actual game and return."
+      },
       "dec05_steam_apps009_factory_with_legacy_control": {
         "recorded_utc": "2026-12-05T23:39:01.929707+00:00",
         "source_parent": "0d43648df2caaed2eda358b035887ec1ec4c7c4d",

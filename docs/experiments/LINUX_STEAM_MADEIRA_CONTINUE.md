@@ -1,3 +1,13 @@
+## Run83 follow-up — Use the versioned Steamworks result method in the Lab callback probe
+
+The genuine Linux client returned an owned async result through
+`SteamUtils011`. The updated opt-in probe passed the real Lab descriptor,
+current Swift staging and Windows-layout host checks. Build 134 remains
+the previously signed candidate. Air owner, fresh terminal receipt and
+AXe screen are still unavailable. The original Play still needs supported
+Windows Steamworks initialization in the legitimate Linux session.
+See `run83.dec05_steam_utils011_live_lab_owned_callback`.
+
 ## Run83 follow-up — Check the game’s newer Steam Apps factory against the live ARM64 client
 
 In the matched signed-out ARM64 host probe, the Linux client returned an Apps009 object alongside Apps008. The original Play,

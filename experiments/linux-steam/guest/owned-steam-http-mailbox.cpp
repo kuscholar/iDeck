@@ -25,7 +25,28 @@ enum EAccountType : int;
 struct SteamIPAddress_t;
 class ISteamGameServer;
 class ISteamFriends;
-class ISteamUtils;
+enum EUniverse : int;
+enum ENotificationPosition : int;
+enum ESteamAPICallFailure : int;
+
+// Slot order through GetAPICallResult matches the Valve SDK 1.65
+// declaration for SteamUtils011. Only the last method is called.
+class ISteamUtils {
+public:
+    virtual uint32_t GetSecondsSinceAppActive() = 0;
+    virtual uint32_t GetSecondsSinceComputerActive() = 0;
+    virtual EUniverse GetConnectedUniverse() = 0;
+    virtual uint32_t GetServerRealTime() = 0;
+    virtual const char *GetIPCountry() = 0;
+    virtual bool GetImageSize(int, uint32_t *, uint32_t *) = 0;
+    virtual bool GetImageRGBA(int, uint8_t *, int) = 0;
+    virtual uint8_t GetCurrentBatteryPower() = 0;
+    virtual uint32_t GetAppID() = 0;
+    virtual void SetOverlayNotificationPosition(ENotificationPosition) = 0;
+    virtual bool IsAPICallCompleted(uint64_t, bool *) = 0;
+    virtual ESteamAPICallFailure GetAPICallFailureReason(uint64_t) = 0;
+    virtual bool GetAPICallResult(uint64_t, void *, int, int, bool *) = 0;
+};
 class ISteamMatchmaking;
 class ISteamMatchmakingServers;
 
@@ -142,11 +163,9 @@ int main(int argc, char **argv) {
     auto get = reinterpret_cast<int8_t (*)(int32_t, CallbackPrefix *, int32_t *)>(
         dlsym(library, "Steam_BGetCallback"));
     auto release = reinterpret_cast<void (*)(int32_t)>(dlsym(library, "Steam_FreeLastCallback"));
-    auto result = reinterpret_cast<int8_t (*)(int32_t, uint64_t, void *, int, int, int8_t *)>(
-        dlsym(library, "Steam_GetAPICallResult"));
     int code = -1;
     auto *client = create ? static_cast<ISteamClient *>(create("SteamClient023", &code)) : nullptr;
-    if (!client || code != 0 || !get || !release || !result) return 4;
+    if (!client || code != 0 || !get || !release) return 4;
 
     int pipe = client->CreateSteamPipe();
     if (!pipe) {
@@ -157,7 +176,10 @@ int main(int argc, char **argv) {
     auto *steam_user = user ? client->GetISteamUser(user, pipe, "SteamUser023") : nullptr;
     const bool logged_on = steam_user && steam_user->BLoggedOn();
     dprintf(3, "pipe_present=1 user_interface=%d logged_on=%d\n", steam_user != nullptr, logged_on);
-    auto *http = steam_user && !logged_on ? static_cast<ISteamHTTP *>(client->GetISteamGenericInterface(
+    auto *utils = steam_user && !logged_on ? client->GetISteamUtils(pipe, "SteamUtils011") : nullptr;
+    const bool unknown_utils_refused = utils && !client->GetISteamUtils(pipe, "SteamUtils999");
+    dprintf(3, "utils011_interface=%d unknown_utils_refused=%d\n", utils != nullptr, unknown_utils_refused);
+    auto *http = unknown_utils_refused ? static_cast<ISteamHTTP *>(client->GetISteamGenericInterface(
         user, pipe, "STEAMHTTP_INTERFACE_VERSION003")) : nullptr;
     HTTPRequestHandle request = http ? http->CreateHTTPRequest(get_method, argv[2]) : 0;
     uint64_t call = 0;
@@ -180,7 +202,7 @@ int main(int argc, char **argv) {
     SteamAPICallCompleted matched_header{};
     bool matching_event = false, matching_shape = false;
     HTTPRequestCompleted completion{};
-    int8_t failure = -1;
+    bool failure = true;
     bool read = false;
     unsigned suppressed = 0, released = 0;
     for (unsigned i = 0; submitted_recorded && !matching_event && i < 64; ++i) {
@@ -196,7 +218,7 @@ int main(int argc, char **argv) {
                              completed.size == sizeof(HTTPRequestCompleted);
             if (matching_shape) {
                 matched_header = completed;
-                read = result(pipe, call, &completion, sizeof completion, http_completed, &failure);
+                read = utils->GetAPICallResult(call, &completion, sizeof completion, http_completed, &failure);
             }
         } else {
             ++suppressed;
