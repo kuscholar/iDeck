@@ -4,6 +4,44 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Serve the owned Steamworks callback from inside the Lab process
+
+The Swift origin replaces the host-only Python server in the owned HTTP
+control. It binds IPv4 loopback, accepts one matching request with no
+body or authentication headers, sends a fixed response, and closes. The
+optional hybrid app builder includes it with the existing owned HTTP
+sources. The default app path is unaffected. The first host launch
+failed before Linux execution because Network.framework rejected an
+explicit port in both the listener and the local endpoint. Binding
+through the endpoint alone passed seven host socket cases and iOS
+ARM64 compilation.
+
+A genuine signed-out Valve ARM64 Steam client and the Swift endpoint
+then ran in one host process. The matching callback reached the live
+Lab descriptor and Swift staged the same report's Windows files while
+the client remained live. The probe, Steam shutdown requester and
+client exited zero. The pinned Windows-layout host consumer accepted
+the exact staged result and exited 7. The pinned Steam, SDK and guest
+binaries matched their pre-run hashes. The selected Air was inspected
+read-only and retained the Build 123 process with its previous
+standalone owned ABI receipt. No Wine execution occurred in this
+same-process callback test.
+
+Upstream Steamworks still requires the matching client user context,
+launch App ID and license. The owned HTTP response carries none of
+those. The existing custom Play wrapper still has no supported
+Windows Steamworks session dispatch for the retained Linux account.
+Before using embedded Wine with live Linux, its admission must also
+preserve the guest and process-wide runtime state. The ordinary Wine
+entry can reserve JIT, detach its debugger and change process state.
+The retained Linux frontend owns native signal handlers until drain.
+The next device discriminator is one explicitly isolated in-app
+loopback test with matched Wine admission and teardown evidence.
+[Valve Steamworks initialization](https://partner.steamgames.com/doc/api/steam_api#SteamAPI_Init).
+
+Exact source, dependency and evidence hashes are in
+`run83.dec05_same_process_owned_http_origin`.
+
 ## Run83 follow-up — Stage the Windows fixture while Linux Steam stays live
 
 The native Swift receiver arms the owned Lab mailbox with the same UUID that

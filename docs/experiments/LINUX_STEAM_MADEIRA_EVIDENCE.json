@@ -21952,6 +21952,104 @@
     }
   },
   "run83": {
+    "dec05_same_process_owned_http_origin": {
+      "scope": "One signed-out macOS host fixture with genuine Valve ARM64 Linux Steam, native IPv4 loopback origin, Linux Lab descriptor, and Swift stage in the same Mach process. The Windows-layout consumer is a separate host check.",
+      "source_parent": "5b1ba3396a29e4696fe1c9d9deef49dcb7d7097b",
+      "linuxrunner": "d1419782da2e299fe22f1ddb85c70ae3d1e276b1",
+      "source_sha256": {
+        "LabWindowsExitFixture.swift": "a505bdd7d2658bba2258139f45f4a655c5eea0d0f45cdc12814ae9fb117c2d56",
+        "LabOwnedHTTPReceiver.swift": "e6abd1e4ee421374e3eac3c7853ba706e1018c9e2504d12fc371836cf1079c8d",
+        "HostReceiver.swift": "859047e6837790d056655c87318a381b56506a91e12f9be467cdd55b6f0592ad",
+        "LabOwnedHTTPOrigin.swift": "d863103a012c0b91e4087767291546f9abca188c194efcfd3aada23afcbc3489",
+        "main.c": "f9aa19a39092c263742d5dd6790ad567b86e99517c00a8c0c5d035a0ec43582a",
+        "native-observer.c": "89c45dec29a5f2c28d7a6c9ee377a6261393093e88cf95824b72b1769545ccc2",
+        "LabBridge.c": "f40f739b719ce0d94fdc2661524d10ad97111a37b35d752eadcfce07e023dd0d",
+        "LabOwnedHTTP.h": "a33abeedbeb075e0062b575ecb05bb814999abcdc88a101916b0eff3e844d5ec",
+        "LaunchProtocol.c": "7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b"
+      },
+      "linux_runner_archive_sha256": {
+        "libish.a": "b08005d5b2a1466e36e86a0a656652abde4652c68b66c541f3e5e09cf8d2680b",
+        "libish_emu.a": "4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4",
+        "libfakefs.a": "298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368"
+      },
+      "valve_and_guest_sha256_before_after": {
+        "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+        "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+        "exact_air_elf_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+        "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+        "xvfb": "d7e34c84456cb0325bc663121ac9b39d990ecfdab0854d834d4bb56c72118810"
+      },
+      "host_runtime_and_test_sha256": {
+        "ish": "5190da4b55c269c8b7a73f573364bf533e79293dc3d43444af4379713762976b",
+        "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+        "llvm-objdump": "83b32f39e5475ee168927eb1509c82978e08e0100ec8c6fafeca588d9960773c",
+        "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+        "xlib-glibc-start.S": "83dfd00f6627928523d3a9a15b9be609475c6b9fe55dc91f26e5a8e1ec5b9b59",
+        "callback.elf": "6d8cf14969dd15001027489b4e1a2e8239134a0829a25ecdbfcf7839f77d2a4e",
+        "guest.sh": "0da535cbaeef90f1f8ac42e1a88702aee44c7da166d065144e93ad830702508a",
+        "run.py": "9f310d5baba668f58e5f6ae7868493487f1f31f64f96d69f776ae56174a287ba",
+        "probe.cpp": "b5e026e007e061ef4ba51de13d3305cbd9c54df74aced1c69c83c170d5705824"
+      },
+      "host_cli_sha256": "ae8d13590f0e6cbbc8711c5f3394a42e86411b5e452ff3b944d4f23b2f79f958",
+      "host_swift_library_sha256": "0840bc98fc450db463ae38839924715e5969b8060783f0f9115ef27cca2488e4",
+      "ios_arm64_origin_object_sha256": "abf79e2cd19714ed6370d86553674777876ec770c0b104502166b565534aa329",
+      "windows_parent_child_sha256": [
+        "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+        "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4"
+      ],
+      "windows_staged_wire_files_sha256": {
+        "ideck-owned-abi-submission.bin": "33d32cd4567c7c67400cac8a122bbd4b6f162b53f9207df54eb250041901e9f1",
+        "ideck-owned-abi.bin": "f5e036ca8e22a2617da09f2830f0114dbc2ea270b80ae8244889c9b73df955d9"
+      },
+      "windows_layout_host_checker_sha256": "ab004dac181fab02d29c8a3434cd104362d4f1cab44ab5f122b013a78c32403e",
+      "host_parser_check_sha256": "e4c476e2556559232b8daf3a449457c53fd28157c9c4727ee25a5c326872a882",
+      "host_parser_checks": [
+        "valid and listener closed",
+        "empty Cookie refused",
+        "Authorization refused",
+        "different path refused",
+        "different Host refused",
+        "request body refused",
+        "oversize refused"
+      ],
+      "host_markers": [
+        "native_origin_ready=1",
+        "pre_client_no_pipe=1",
+        "fresh_xvfb_ready=1",
+        "steam_launch_service_ready=1",
+        "live_swift_owned_submission_staged=1",
+        "native_origin_served=1",
+        "live_swift_owned_fixture_ready=1",
+        "client_alive_after_probe=1",
+        "probe_exit=0",
+        "shutdown_request_exit=0",
+        "steam_client_exit=0"
+      ],
+      "host_guest_probe_markers": [
+        "pipe_present=1 user_interface=1 logged_on=0",
+        "http_interface=1 request_created=1 request_sent=1 call_handle_present=1",
+        "owned_mailbox_submission=1",
+        "matching_completion=1 expected_result_shape=1 unrelated_callbacks=3 callbacks_released=4",
+        "result_read=1 api_failed=0 matching_request_context=1 http_200=1 body_matches=1",
+        "owned_mailbox_result=1 mailbox_closed=1",
+        "http_request_released=1 pipe_released=1 dlclose_exit=0"
+      ],
+      "locally_observed_windows_layout_consumer_exit": 7,
+      "rejected_hypothesis": "Specifying the explicit fixed port in both NWParameters.requiredLocalEndpoint and NWListener initializer was rejected with EINVAL, before the Linux fixture ran. Specify the IPv4 endpoint in the parameters only.",
+      "first_refusal_private_receipt_sha256": "c28b290feb9d8bff94993c0a79ded2145e8aa1b9b784e1ed99416986dc737dc3",
+      "host_live_private_receipt_sha256": "29692a6f5fb6259d0b596af5e3dfcba8fb6b45ddc99a03f8198cbff2c7c2c249",
+      "host_matching_stage_private_receipt_sha256": "b84eff1709b53f03ca13a8409052ba14818284b780d75ddef1db2da5e40e94d5",
+      "private_receipt_dir": "dec05-live-steam-receiver-native-origin-v2",
+      "air": {
+        "model": "iPad13,1",
+        "installed_build": 123,
+        "same_previous_foreground_owner": true,
+        "prior_standalone_abi_receipt_sha256": "ae8459db46afeb784ad6f373b2090acb12b17362834e6dd7642d221bdb0bc9b8",
+        "this_test_installed_or_launched_on_air": false
+      },
+      "qualifying_runs": 0,
+      "next": "Wire the private app startup to the bounded owned loopback origin and one guest probe under a separate explicit diagnostic. Keep the signed-out control isolated. Establish Wine admission with the live Linux guest, including task-level exception and exit observation, before testing a supported Windows Steamworks connection for licensed Play."
+    },
     "dec05_same_process_live_swift_owned_fixture": {
       "source_parent": "b68b6fc23b75ad5ca0a2e205aa5a0372201dc4eb",
       "scope": "Live signed-out Valve ARM64 guest and native Swift receiver in one host process; owned Wine launch descriptor and exact files prepared. Host Windows-layout consumption only. No new device or Wine launch.",

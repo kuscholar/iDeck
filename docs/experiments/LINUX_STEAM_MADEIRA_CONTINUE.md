@@ -1,3 +1,15 @@
+## Run83 follow-up — Serve the owned Steamworks callback from inside the Lab process
+
+The isolated native loopback origin, genuine signed-out ARM64 Steam,
+Lab mailbox and Swift staging now ran in the same host process. One
+response was served and the matched Windows-layout host consumer
+exited 7. The iOS origin compiled. Air remains on the original Build
+123 and no embedded Wine ran in this callback test. Next connect the
+private app entry and a single guest probe to the origin, then test
+whether the normal Wine admission can coexist with a retained Linux
+guest using the full terminal receipt. The licensed Steamworks
+dispatch remains unresolved. See `run83.dec05_same_process_owned_http_origin`.
+
 ## Run83 follow-up — Stage the Windows fixture while Linux Steam stays live
 
 Real Linux Steam and the Swift receiver ran in the same host process. Swift
