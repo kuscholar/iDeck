@@ -21952,6 +21952,65 @@
     }
   },
   "run83": {
+    "dec05_native_owned_http_submission_result_stage": {
+      "source_parent": "b12b86953495d0db6c26be5d7cf75a490e06b091",
+      "scope": "Actual native Swift staging and offline replay of two prior genuine signed-out host callback captures. Windows host twin consumed both; new iOS object compiled but no app deployment.",
+      "observed_lab": {
+        "model": "iPad13,1",
+        "build": 123,
+        "original_lab_foreground_and_running": true,
+        "prior_synthetic_fixture_generation": 1,
+        "new_device_mutation": false
+      },
+      "native_control": {
+        "scope": "Native Swift staging from two previously captured genuine host Steamworks callbacks. Files checked against independent converter and accepted by pinned Windows-layout host twin. iOS ARM64 object compiled only.",
+        "native_checks": [
+          "submission_precedes_result",
+          "result_absent_before_completion",
+          "different_live_call_refused",
+          "wrong_call_leaves_no_result",
+          "truncated_result_refused",
+          "invalid_boolean_refused",
+          "fixture_released_after_completion",
+          "windows_result_exact_size",
+          "second_publication_refused",
+          "first_result_retained",
+          "existing_attempt_refused",
+          "second_live_result_bound_to_own_report",
+          "short_submission_refused",
+          "wrong_pe_refused",
+          "invalid_admission_creates_no_attempt",
+          "result_symlink_refused",
+          "symlink_target_preserved",
+          "fixture_symlink_refused"
+        ],
+        "paired_consumer_and_reference_checks": 2,
+        "native_source_sha256": "a505bdd7d2658bba2258139f45f4a655c5eea0d0f45cdc12814ae9fb117c2d56",
+        "mac_test_source_sha256": "19ae6c7575ced33aa5eee821796685f81f86f12c16fedf15db2984b3b352de45",
+        "driver_sha256": "c6556cdcf72cbfb978b3413618d97be1b6f83abf254ff47bb0b79acd573b6451",
+        "native_stage_stdout_sha256": "406f0dff086cc5b93abb050e7ddc401415c8226d116772a8d730b4536ff0754f",
+        "native_mac_test_sha256": "664a6c68e68f142dec1fb0d92d2bbf619ef78e28e520956c3a968f035d585ecf",
+        "native_ios_object_sha256": "7d702d67cbea0c67562a1d2fac8b1798986ebf2b4218097ffbe4b8edc75c2102",
+        "swift_compiler_sha256": "cf81104bf554eef05e28a8bb5285c763f1323b4511b944d755d8bdd6cb8db717",
+        "sdk_settings_sha256": "2227b37c40c85b24d2b9ade62cdf8f6a889f1ff36e79019a2d5136264768f112",
+        "owned_pe_sha256": {
+          "parent": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+          "child": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4"
+        },
+        "host_twin_sha256": "ab004dac181fab02d29c8a3434cd104362d4f1cab44ab5f122b013a78c32403e",
+        "reference_converter_sha256": "7b9a3ca038b672aaec1d0a0a224ccc348358c2c5d033f62aed917f4915404a34",
+        "known_callbacks_sha256": [
+          "aaad8f35102d76c7af728dac28c4c076336da49d9249068d1943698b0e0cb365",
+          "9f330d5e97f2b6591ba2f748defe477ab29388afd41571c3eb8ce3186103a376"
+        ],
+        "no_new_air_runtime_observation": true,
+        "licensed_launch_qualified": false,
+        "qualified_gameplay_cycles": 0
+      },
+      "native_control_receipt_sha256": "518013afd3ecddee754a1388537b883c6e719d61d3171b0ee3be74740f88b971",
+      "qualified_gameplay_cycles": 0,
+      "next": "Bind retained LinuxRunner guest submission and callback delivery to the native two-stage fixture; close the separate supported Windows Steamworks authorization gap before original licensed Play."
+    },
     "dec05_reusable_windows_http_abi_consumer": {
       "source_parent": "444a00c4be827da4aeb7f8cabffb3ba17ed59662",
       "scope": "Two actual separate signed-out Valve ARM64 host callback captures. Same Windows-layout host consumer executed twice. Same-source Win64 binary compiled only.",

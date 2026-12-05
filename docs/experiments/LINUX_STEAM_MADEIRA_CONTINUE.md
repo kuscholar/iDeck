@@ -1,3 +1,16 @@
+## Run83 follow-up — Stage the matched Steam HTTP callback using native Lab code
+
+The existing Swift fixture now stages the owned submission ahead of the
+callback and makes the Windows launch descriptor available only when the
+matching result has been written. Host validation used both recorded genuine
+Steamworks callbacks. Eighteen native checks and two independent byte-layout
+and consumer comparisons passed. The source compiled for iOS ARM64. The Air
+still runs Build 123 with its prior synthetic probe; this code has not been
+deployed. The next discriminator is to deliver the live guest records to this
+API and observe their consumption under embedded Wine while Linux Steam stays
+live. Licensed Play authorization and full return remain unverified. See
+`run83.dec05_native_owned_http_submission_result_stage`.
+
 ## Run83 follow-up — Reuse one Windows ABI probe across live Steam requests
 
 A single Windows ABI host twin checked two genuine Linux Steamworks results

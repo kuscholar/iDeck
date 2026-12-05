@@ -4,6 +4,34 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Stage the matched Steam HTTP callback using native Lab code
+
+The existing Swift owned Windows fixture can stage the submission on its
+own, in a new private UUID directory with pinned parent and child binaries.
+It withholds the launch descriptor until the matching Linux completion and
+result are staged. The native converter checks the call, request, context,
+callback type, Linux payload size and owned response fields. It writes the
+Windows layout with the same full UUID and no uninitialized padding. A
+mismatched result leaves no completion file. A repeated write cannot replace
+an earlier result. The existing standalone fixture keeps its original pins.
+
+The native Swift host control replayed the two genuine recorded Steamworks
+captures. All 18 staging checks passed, including stale calls, bad input,
+existing destinations and symlinks. Both pairs of Swift-produced files
+matched the independent converter byte for byte. The pinned Windows-layout
+host twin accepted both pairs with outcome 7. The exact Swift file also
+compiled to an iOS ARM64 Mach-O object with warnings as errors. No iOS app
+was rebuilt or installed. The original Air Build 123 process was observed
+running and its earlier synthetic ABI result remains the physical baseline.
+
+The tested API is the native file staging boundary. The guest still needs a
+live connection to this boundary and the approved embedded Wine launcher
+while the same Linux Steam client remains live. The recorded HTTP results
+carry no Steam account, ownership or Play authorization. A supported Windows
+Steamworks interface under the original licensed Linux Play remains open.
+Full qualifying Air cycles remain zero. Exact digests are in
+`run83.dec05_native_owned_http_submission_result_stage`.
+
 ## Run83 follow-up — Reuse one Windows ABI probe across live Steam requests
 
 The earlier x64 fixture needed recompilation with each Steam call's scalar
