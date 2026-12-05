@@ -21952,6 +21952,103 @@
     }
   },
   "run83": {
+      "dec05_steam_apps_signed_out_session_boundary": {
+        "scope": "Host real Valve ARM64 Steam SDK app interface in one signed-out controlled client lifetime. Boolean diagnostics only.",
+        "started_utc": "2026-12-05T22:58:49.249949+00:00",
+        "host_status": 0,
+        "markers": [
+          "pre_client_no_pipe=1",
+          "fresh_xvfb_ready=1",
+          "steam_launch_service_ready=1",
+          "client_alive_after_probe=1",
+          "probe_exit=0",
+          "shutdown_request_exit=0",
+          "steam_client_exit=0",
+          "post_client_no_pipe=1"
+        ],
+        "observed": {
+          "before": {
+            "pipe": 0,
+            "user_interface": 0,
+            "logged_on": 0,
+            "apps_interface": 0,
+            "unknown_version_refused": 0,
+            "subscription_queried": 0,
+            "subscribed": 0,
+            "pipe_released": 0
+          },
+          "live": {
+            "pipe": 1,
+            "user_interface": 1,
+            "logged_on": 0,
+            "apps_interface": 1,
+            "unknown_version_refused": 1,
+            "subscription_queried": 1,
+            "subscribed": 0,
+            "pipe_released": 1
+          },
+          "after": {
+            "pipe": 0,
+            "user_interface": 0,
+            "logged_on": 0,
+            "apps_interface": 0,
+            "unknown_version_refused": 0,
+            "subscription_queried": 0,
+            "subscribed": 0,
+            "pipe_released": 0
+          }
+        },
+        "fixture_artifact_sha256_before": {
+          "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+          "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+          "exact_air_elf_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+          "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+          "xvfb": "d7e34c84456cb0325bc663121ac9b39d990ecfdab0854d834d4bb56c72118810"
+        },
+        "fixture_binaries_unchanged": true,
+        "source_unchanged": true,
+        "installed_manifest_before_sha256": "72e7c569209f4214a5c0082ff44e9e33e38e5f98ee7590a3f2d0559bad3014d3",
+        "installed_manifest_after_sha256": "72e7c569209f4214a5c0082ff44e9e33e38e5f98ee7590a3f2d0559bad3014d3",
+        "guest_probe_elf_sha256": "2d54fd9c83b7e3292234d32985c14def5c0cd0feb1735f9f05029146525eb798",
+        "tools_sha256": {
+          "ish": "5190da4b55c269c8b7a73f573364bf533e79293dc3d43444af4379713762976b",
+          "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+          "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa"
+        },
+        "source_sha256": {
+          "driver": "0a8fcd1e293b6869a35aa12cd14e4f930d59ead708a3590f17562423f236b212",
+          "probe": "6a82fc214d6c396e70eea8c37f0c763edefd8ccb0c1fe6d56dc2ee8bc5766dd1",
+          "guest": "3ca3e321c3ae2373649aa2d30f17857a03ac61784d6be4407b26548f98d6fde1",
+          "entry": "83dfd00f6627928523d3a9a15b9be609475c6b9fe55dc91f26e5a8e1ec5b9b59"
+        },
+        "raw_log_sha256": "127736256d0eac2ccf6fe3088d0abc71322cdf0b17a59a87f544d3c2c1cd2a69",
+        "auth_data_transferred": false,
+        "launch_authorized": false,
+        "qualified_cycles": 0,
+        "source_parent": "150942a3161e65e192fb5e531a36b54f958bf064",
+        "recorded_utc": "2026-12-05T23:00:16.708146+00:00",
+        "private_artifacts": "run83/dec05-steam-apps-session-boundary-v1",
+        "pinned_valve_reference": {
+          "commit": "e78e12322b45bb31e95420a98d41e9aa13c2c07f",
+          "headers_sha256": {
+            "isteamclient-165.h": "cf409526affe5956b561b40b71feb8600acae5971de91115b42a79974ab08387",
+            "isteamapps-161.h": "f0abe09d0f5c9291634b24a3010ab810f82ba957a7886f5b12526902ccaea0fb"
+          },
+          "client_get_apps_vtable_slot": 15,
+          "apps_subscribed_app_vtable_slot": 6
+        },
+        "authoritative_host_evidence_sha256": "deb312ed7ece83b17e028f957d4654718273680c024c481f9d0ad0b02c2a0387",
+        "physical": {
+          "model": "iPad13,1",
+          "last_connection_epoch_utc": "2026-12-05T22:40:00.000Z",
+          "last_verified_installed_build": 130,
+          "signed_candidate_build": 133,
+          "new_input_or_device_launch": false,
+          "qualified_cycles": 0
+        },
+        "treatment": "A signed-out negative control. A positive subscription from a logged-in client alone still would not bind a Windows Steamworks session to the original Play.",
+        "next": "Recover the Air owner and terminal receipt. Find a supported Windows Steamworks initialization path that reaches the original active Linux Steam session and AppID through the embedded runtime. Keep that admission tied to Valve\u2019s one original Play and verify gameplay and return."
+      },
       "dec05_retained_input_requires_server_join": {
         "utc": "2026-12-05T22:53:52.039735+00:00",
         "source_parent": "0824071a5937c27f892e85b6c7a9854da52780db",

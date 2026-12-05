@@ -4,6 +4,35 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Observe Steam Apps on the original live Linux client
+
+A cloned, stopped and signed-out LinuxRunner fixture started the real Valve
+ARM64 client once. A new ARM64 probe used the pinned Air SDK in the original
+guest. The exact versioned `GetISteamApps` and `BIsSubscribedApp` vtable
+prefixes matched Valve's published SDK declarations. Only boolean
+observations left the guest probe. The control made no account changes
+and published no launch authorization.
+
+Before the client started, the probe found no pipe. While the same
+client lived, it opened a pipe, reached a signed-out user, received
+`STEAMAPPS_INTERFACE_VERSION008` and refused an unknown version.
+The real SDK returned false for `BIsSubscribedApp(2949320)`. The
+probe released its pipe. Valve's ordinary shutdown request and the
+original client exited zero. A fresh post-shutdown probe found no
+pipe and made no ownership query. The original storage, cloned Valve
+executables and installed manifest retained their verified hashes.
+
+The experiment distinguishes a callable app interface from a logged-in
+license. Valve separately documents the active account, AppID and
+user-context requirements for game-side Steamworks initialization.
+The supported cross-runtime initialization and original-Play binding
+remain unresolved. The Air reported the same paired wired epoch with no
+new input, installation or launch. See `run83.dec05_steam_apps_signed_out_session_boundary`.
+[Valve SDK client ABI](https://github.com/ValveSoftware/Proton/blob/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient/steamworks_sdk_165/isteamclient.h)
+[Valve SDK Apps 008 ABI](https://github.com/ValveSoftware/Proton/blob/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient/steamworks_sdk_161/isteamapps.h)
+[Subscription query](https://partner.steamgames.com/doc/api/ISteamApps#BIsSubscribedApp)
+[Game-side initialization](https://partner.steamgames.com/doc/api/steam_api#SteamAPI_Init)
+
 ## Run83 follow-up — Require wineserver exit before returning Steam input
 
 The retained Wine diagnostic previously used the matched Windows child

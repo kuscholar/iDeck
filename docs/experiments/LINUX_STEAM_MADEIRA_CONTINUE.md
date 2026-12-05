@@ -1,3 +1,12 @@
+## Run83 follow-up — Observe Steam Apps on the original live Linux client
+
+The genuine Linux client supplied Apps 008 to the ARM64 control while
+signed out. Ratatan subscription returned false. The before and fresh
+post-shutdown controls had no pipe. Authenticate only through the real
+Linux Steam GUI when a physical test is admitted. A supported game-side
+Steamworks session under that exact original Play remains the launch
+discriminator. Air's wired epoch was unchanged. See `run83.dec05_steam_apps_signed_out_session_boundary`.
+
 ## Run83 follow-up — Require wineserver exit before returning Steam input
 
 The retained fixture now waits for the matched native child/initial join
