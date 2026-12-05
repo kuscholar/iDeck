@@ -21952,6 +21952,71 @@
     }
   },
   "run83": {
+    "dec05_owned_http_to_embedded_wine": {
+      "recorded_utc": "2026-12-05T21:18:41.812277+00:00",
+      "scope": "owned diagnostic in the same iDeck app; no license or game result",
+      "source_parent": "3237b7819246a3c6fda1e74a0228814f59e964b1",
+      "tracked_scoped_source_sha256": {
+        "experiments/linux-steam/app/LabOwnedHTTPControl.swift": "0731e352809e8d382028a513ddf8649c5c1039419fb42abfef863bbcafc26c94",
+        "experiments/linux-steam/app/LabOwnedHTTPWine.swift": "f845bbde672d17505642505cedf0db32ecaa7d0d577e2c51953e6100b15680b1",
+        "experiments/linux-steam/app/LabWindowsExitFixture.swift": "c9a4a218295467d1e7717be41843314f76cbfcd684eb8a9d965a76d6d275f93c",
+        "experiments/linux-steam/tools/build-hybrid-app.py": "64590fb3f01b7eb5ca29869ea0191673b082cf318754e728a1a6289a0fbcbbd5",
+        "experiments/linux-steam/tools/wine-owned-http-launch.py": "1ae7d63fa3a2ecad50f051d17c712592718e1e1d7f45b2831fbd69047ee1231f"
+      },
+      "tested_build_source_sha256": {
+        "experiments/linux-steam/app/LabOwnedHTTPControl.swift": "0731e352809e8d382028a513ddf8649c5c1039419fb42abfef863bbcafc26c94",
+        "experiments/linux-steam/app/LabOwnedHTTPWine.swift": "f845bbde672d17505642505cedf0db32ecaa7d0d577e2c51953e6100b15680b1",
+        "experiments/linux-steam/app/LabWindowsExitFixture.swift": "c9a4a218295467d1e7717be41843314f76cbfcd684eb8a9d965a76d6d275f93c",
+        "experiments/linux-steam/tools/build-hybrid-app.py": "606b8cada6de12eaa8c3aa58d124e421cb846528f3c15c029b830e5010724114",
+        "experiments/linux-steam/tools/wine-owned-http-launch.py": "1ae7d63fa3a2ecad50f051d17c712592718e1e1d7f45b2831fbd69047ee1231f"
+      },
+      "tested_dirty_optional_adapters": {
+        "experiments/linux-steam/app/WineInitialJoin.c": "37ae9aeb54bc37982a6d9aea3b8be3690db42b31f0396ff8b5e7f55bd17f58d1",
+        "experiments/linux-steam/app/WineInitialJoin.h": "1761151e5b668ad16a811003bb535c77105a23aa1ee2f3cfe62dc20a4ea10aa8",
+        "private-adapted/WineProcessBridge.m": "013897cb38a547e52c3aad5a71ec00bce15b4bff76ab3b6faab558438a0605d1",
+        "private-adapted/WineServerBridge.m": "c0a5ad21114eda6135c192b43f805ae58e89e4350f9d3d41a293d5a7ed735a0d",
+        "private-adapted/Winios/Winios.m": "f11fe974a5fbeed20d367a471a4f41f8eb7af3f48bd4bbf92961058499c9f687",
+        "private-adapted/IOSDisplayShim.m": "c0e3b6fa080576aee9d7bf7e1f39bdeb0d7bb0e6ad792ba84c04eec9f4eb0a7f"
+      },
+      "dependency_pins": {
+        "FEX": "f59cab95659e8add0c88f0c76ec1cf483c536dbf",
+        "wine": "9129e9684daaeae70da9435e7c6060e59392634e",
+        "guest_runtime_evidence_sha256": "6663514b15efdd3e929b738d1ca6fc761f2e40c747781346b1adc861bb7b3f28",
+        "guest_rootfs_sha256": "8afdfb2b9dfa76eef305865ec64994451a7cf953fd1bc2eb3a53fd10d066d84a",
+        "glibc_sha256": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13"
+      },
+      "artifact": {
+        "relative_directory": "run83/dec05-ios-owned-http-live-wine-unsigned129-v1",
+        "prepare_evidence_sha256": "caa333195fa248381e952b68105dd68a21f97c9390cadfddeb2c01be7124f208",
+        "package_validation_sha256": "88fbd9b65ef03fca4edde174751ea9eaa2a38777c6c9c40954d9e02647c58e12",
+        "unsigned_macho_sha256": "3ba790612c92b3baae1ff4a9638eb0c822308660581b084705ba80b46051a677",
+        "resources_sha256": {
+          "ideck-madeira": "d523cb292ef6153baf58ab39175bf6792debcc0b3692b8da8449560640b5cd77",
+          "ideck-live-http-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+          "owned-steam-http-mailbox": "1602ed649317d7474926ece9314f6ace0958baef2b2c29f3f35b940cb9129d9f",
+          "ideck-live-http-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4",
+          "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+          "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8"
+        }
+      },
+      "host_checks": {
+        "typed_C_admission_refusals": 8,
+        "typed_C_matching_dispatch_invocations": 1,
+        "mach_getter_uses_actual_current_task": true,
+        "macOS_synthetic_frames_exact_owned_PE_and_inode_accepts": 2,
+        "macOS_synthetic_frames_exact_owned_PE_and_inode_refusals": 3,
+        "runtime_workers_in_these_host_checks": false
+      },
+      "physical": {
+        "observed_build": 123,
+        "same_previous_terminal_owner": true,
+        "AXe_JIT_enabled": true,
+        "prior_terminal_receipt_sha256": "ae8459db46afeb784ad6f373b2090acb12b17362834e6dd7642d221bdb0bc9b8",
+        "qualified_full_runs": 0,
+        "scheduler_disabled": true
+      },
+      "next": "Verify signing independently, recheck terminal owner before in-place upgrade, prepare only isolated dependencies, then observe the owned PE and same live Linux wave. A supported game-to-Linux Steamworks authorization and lifetime boundary is still required for licensed Play."
+    },
     "dec05_keep_shared_sigpipe_across_linux_waves": {
       "scope": "Opt-in same-process shared ignored SIGPIPE. Only the isolated Linux wake signal is restored on wave drain. The normal exact restoration contract is unchanged.",
       "source_parent": "fbbac26852d07404adeceeea44f5ae1d7bfee8eb",

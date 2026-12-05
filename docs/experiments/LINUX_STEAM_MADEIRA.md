@@ -4,6 +4,42 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Wire the retained Linux probe to the embedded owned Wine fixture
+
+The private owned HTTP control now admits exactly one staged Windows
+fixture through embedded Wine when the original Linux startup wave is
+still live. It runs the fixed x64 test parent with the three typed
+arguments from Build 123, checks the staged directory identity and both
+PE hashes before and after prefix seeding, and suppresses the app
+bridge's ordinary fallback Steam AppID for this owned test. The
+demonstration uses a disposable Wine prefix and the pre-existing
+debugger-backed JIT interface. An in-app Enable JIT button uses the
+existing helper and skips the VPN/cellular shortcut.
+
+The in-process observer samples the covered Mach exception classes
+without publishing port names. It binds the Windows child result and
+the native initial-thread join to the callback UUID and reports the
+Linux wave again at the terminal observation. Coverage samples alone
+cannot identify the exception-port owner or establish cleanup.
+
+The extracted C entry passed eight refusals and one exact dispatch
+against a host test sink. The actual Darwin exception getter visibly
+queried only the current task. The Swift file-path control accepted
+two exact fixture reads and refused changed bytes, a symlink and a
+substituted directory. It used synthetic frames and the actual pinned
+PEs. It initially used a noncanonical /private/tmp alias, which the
+production canonical-prefix guard refused. No Wine or Steam ran in
+these host checks.
+
+Build 129 passed iOS packaging. At this checkpoint the CLI signing operation had started and strict signature verification was pending. Readback before signing found the same terminal Build 123 on Air.
+
+The proposal is still diagnostic and carries no Steam Play authority.
+Licensed Play requires the original Linux Steam game's supported
+Windows-to-Linux Steamworks interface and lifetime. Ratatan gameplay and
+interactive return still need physical evidence. See
+`run83.dec05_owned_http_to_embedded_wine` for source, dependency and
+artifact hashes.
+
 ## Run83 follow-up — Keep shared SIGPIPE ignored across Linux waves
 
 The stock Madeira wineserver uses `signal(SIGPIPE, SIG_IGN)`. Its

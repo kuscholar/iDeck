@@ -64,7 +64,12 @@ private func observeOwnedFixture(_ receiver: LabOwnedHTTPReceiver, origin: LabOw
         var ready = false
         do {
             switch try receiver.poll() {
-            case .ready:
+            case .ready(let fixture):
+                #if IDECK_LAB_OWNED_HTTP_WINE
+                LabOwnedHTTPWine.offer(fixture, prefix: run)
+                #else
+                _ = fixture
+                #endif
                 ready = true
                 result = "owned_windows_fixture_ready"
             case .waitingForSubmission, .waitingForResult:
@@ -79,7 +84,7 @@ private func observeOwnedFixture(_ receiver: LabOwnedHTTPReceiver, origin: LabOw
             "schema": 1, "scope": "owned_http_fixture_only", "result": result,
             "pid": getpid(), "build": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
             "report_token": receiver.reportID.uuidString.lowercased(),
-            "fixture_ready": ready, "wine_launched": false, "gameplay_qualified": false
+            "fixture_ready": ready, "gameplay_qualified": false
         ]
         do {
             try JSONSerialization.data(withJSONObject: report).write(

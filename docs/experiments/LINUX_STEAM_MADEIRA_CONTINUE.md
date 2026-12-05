@@ -1,3 +1,13 @@
+## Run83 follow-up — Wire the retained Linux probe to the embedded owned Wine fixture
+
+Build 129 passed iOS packaging. CLI signing was running at this checkpoint. Readback before signing still showed the terminal Build 123 on Air.
+The explicit Lab control uses original-wave admission, exact owned PE
+bytes, ordinary JIT and the embedded Wine thread, then binds an actual
+child exit to the native join if both are observed. Recheck the receipts
+on Air and complete the isolated dependency lifetime before the live
+coexistence test. Licensed Steam Play and return remain unverified.
+See `run83.dec05_owned_http_to_embedded_wine`.
+
 ## Run83 follow-up — Keep shared SIGPIPE ignored across Linux waves
 
 The coexisting Lab leaves the shared ignored SIGPIPE policy in place

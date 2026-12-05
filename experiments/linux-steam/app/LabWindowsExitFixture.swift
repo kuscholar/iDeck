@@ -55,6 +55,25 @@ final class LabWindowsExitFixture {
 
     deinit { close(directory) }
 
+    // The private prefix seeder must preserve the original directory and both
+    // immutable fixture files before the typed native launch can use its path.
+    func stagedPathMatches(directoryIn prefix: URL) -> Bool {
+        let folder = prefix.appendingPathComponent("drive_c/ideck-owned-handle-" + reportID.uuidString.lowercased())
+        guard folder.resolvingSymlinksInPath().path == folder.path else { return false }
+        var original = stat(), current = stat()
+        guard fstat(directory, &original) == 0, lstat(folder.path, &current) == 0,
+              original.st_dev == current.st_dev, original.st_ino == current.st_ino else { return false }
+        for (name, hash) in [(Self.parentName, Self.httpParentHash), (Self.childName, Self.httpChildHash)] {
+            let path = folder.appendingPathComponent(name)
+            var info = stat()
+            guard lstat(path.path, &info) == 0, info.st_mode & S_IFMT == S_IFREG,
+                  info.st_size > 0, info.st_size <= 1_048_576,
+                  let bytes = try? Data(contentsOf: path), Self.matchesHash(bytes, hash) else { return false }
+        }
+        return true
+    }
+
+
     // A returned frame is from this directory and contains a Windows child
     // observation. Matching Wine generation/join and foreground still belong
     // to the caller. This reader never treats a file as a license or gameplay.

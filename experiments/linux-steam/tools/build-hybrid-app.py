@@ -11,6 +11,7 @@ This is private research, not permission to redistribute a combined binary.
 """
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 import plistlib
@@ -27,6 +28,8 @@ p.add_argument('--build',action='store_true')
 p.add_argument('--owned-http-libc', type=Path, help='Pinned AArch64 glibc for the optional owned HTTP probe')
 p.add_argument('--owned-http-parent', type=Path, help='Exact private owned Windows fixture parent')
 p.add_argument('--owned-http-child', type=Path, help='Exact private owned Windows HTTP fixture child')
+p.add_argument('--owned-http-wine-control', action='store_true',
+               help='Run the fixed owned Windows fixture while the private retained Linux guest is live')
 p.add_argument('--build-number',type=int,default=35)
 p.add_argument('--madeira-setup',action='store_true',help='Explicit cold native setup mode, mutually exclusive with Linux experiments')
 p.add_argument('--observe-wine-initial-join',action='store_true',help='Private Lab only: observe actual initial Wine pthread join; not full shutdown or return permission')
@@ -34,7 +37,9 @@ p.add_argument('--lab-bundle-identifier',default='com.kuschqin.ideck.linuxlab',h
 a=p.parse_args();prepared,linux,base,out=(getattr(a,n).resolve() for n in ('prepared','linux_runtime','artifacts','output'))
 assert all(str(x).startswith('/Volumes/easystore/') for x in (prepared,linux,base,out)) and not out.exists()
 assert 1 <= a.build_number <= 2147483647
-assert not a.observe_wine_initial_join or a.madeira_setup,'Wine initial join observer requires explicit native setup'
+assert not a.observe_wine_initial_join or a.madeira_setup or a.owned_http_wine_control, 'Wine join observer requires an explicit native launch mode'
+assert not a.owned_http_wine_control or (a.observe_wine_initial_join and not a.madeira_setup and
+                                        a.lab_bundle_identifier == 'com.kuschqin.ideck.freshtest')
 assert re.fullmatch(r'[A-Za-z][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)+',a.lab_bundle_identifier)
 assert a.lab_bundle_identifier.lower().endswith('.linuxlab') or a.lab_bundle_identifier=='com.kuschqin.ideck.freshtest','Never target the working app identity'
 repo=Path(__file__).resolve().parents[3];lab=repo/'experiments/linux-steam';hashof=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
@@ -44,6 +49,8 @@ assert subprocess.check_output(['git','-C',str(deps/'FEX'),'rev-parse','HEAD'],t
 assert subprocess.check_output(['git','-C',str(deps/'wine'),'rev-parse','HEAD'],text=True).strip()=='9129e9684daaeae70da9435e7c6060e59392634e'
 runtime=linux/'runtime';e=json.loads((linux/'evidence.json').read_text())
 owned_http_enabled = e.get('owned_http_diagnostic_enabled', False)
+assert not a.owned_http_wine_control or (owned_http_enabled and e.get('host_wake_signal') == 'SIGURG' and
+                                       e.get('sigpipe_policy') == 'shared-ignore-for-process')
 assert owned_http_enabled == (a.owned_http_libc is not None), 'Explicit owned HTTP linker input must match the runtime diagnostic flag'
 assert all((path is not None)==owned_http_enabled for path in (a.owned_http_parent,a.owned_http_child)), 'The exact Windows fixtures are required only with the owned HTTP diagnostic'
 assert not a.madeira_setup or e.get('physical_Dock_storage_enabled') is True,'Cold setup requires qualified physical Dock storage'
@@ -161,12 +168,18 @@ anchor='A3000002 /* Sources */ = {\n\t\t\tisa = PBXSourcesBuildPhase;\n\t\t\tbui
 assert text.count(anchor)==1;text=text.replace(anchor,anchor+'\n\t\t\t\tC0E100000000000000000001 /* HybridLinuxMain.m in Sources */,')
 if owned_http_enabled:
     swift_sources = {}
-    for name, build_id, ref_id in (
+    owned_swift = (
         ('LabWindowsExitFixture.swift', 'C0E200000000000000000001', 'C0E200000000000000000002'),
         ('LabOwnedHTTPReceiver.swift', 'C0E200000000000000000003', 'C0E200000000000000000004'),
         ('LabOwnedHTTPControl.swift', 'C0E200000000000000000007', 'C0E200000000000000000008'),
         ('LabOwnedHTTPOrigin.swift', 'C0E200000000000000000005', 'C0E200000000000000000006'),
-    ):
+    )
+    if a.owned_http_wine_control:
+        owned_swift += (
+            ('LabOwnedHTTPWine.swift', 'C0E200000000000000000009', 'C0E20000000000000000000A'),
+            ('LabWindowsExitFixtureObservation.swift', 'C0E20000000000000000000B', 'C0E20000000000000000000C'),
+        )
+    for name, build_id, ref_id in owned_swift:
         assert build_id not in text and ref_id not in text
         target = native/name
         assert not target.exists()
@@ -205,7 +218,6 @@ if a.madeira_setup:
     cold_sources['private-adapted/Madeira-Bridging-Header.h']=hashof(bridging)
     # The pending request chooses Valve's actual option in the SAME normal
     # Dock launch path, never a separate EXE launcher or auth/session shortcut.
-    import importlib.util
     spec=importlib.util.spec_from_file_location('dock_option_hook',lab/'tools/dock-launch-selection.py')
     hook=importlib.util.module_from_spec(spec);spec.loader.exec_module(hook)
     content=native/'ContentView.swift'
@@ -224,24 +236,6 @@ if a.madeira_setup:
     # Plain C startup policy includes its own header, no Linux/Wine header flags.
     (native/'LabStartupMode.h').write_bytes((lab/'app/LabStartupMode.h').read_bytes())
     cold_sources['experiments/linux-steam/app/LabStartupMode.h']=hashof(native/'LabStartupMode.h')
-    if a.observe_wine_initial_join:
-        # Change only this disposable app bridge, never Wine/FEX source or the
-        # working application. The observer owns exactly the original initial
-        # pthread; no other Wine worker or signal policy is changed.
-        for name in ('WineInitialJoin.c','WineInitialJoin.h'):
-            target=native/name;assert not target.exists();target.write_bytes((lab/'app'/name).read_bytes())
-            cold_sources['experiments/linux-steam/app/'+name]=hashof(target)
-        spec=importlib.util.spec_from_file_location('wine_initial_join',lab/'tools/wine-initial-join.py')
-        join_hook=importlib.util.module_from_spec(spec);spec.loader.exec_module(join_hook)
-        bridge=native/'WineProcessBridge.m';bridge.write_text(join_hook.patched(bridge.read_text()))
-        cold_sources['private-adapted/WineProcessBridge.m']=hashof(bridge)
-        server=native/'WineServerBridge.m';server.write_text(join_hook.patched_server(server.read_text()))
-        cold_sources['private-adapted/WineServerBridge.m']=hashof(server)
-        build_id='C0E100000000000000000013';ref_id='C0E100000000000000000014'
-        assert build_id not in text and ref_id not in text
-        text=text.replace('/* End PBXBuildFile section */','\t\t'+build_id+' = {isa = PBXBuildFile; fileRef = '+ref_id+'; };\n/* End PBXBuildFile section */')
-        text=text.replace('/* End PBXFileReference section */','\t\t'+ref_id+' = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = '+json.dumps(str(native/'WineInitialJoin.c'))+'; sourceTree = "<absolute>"; };\n/* End PBXFileReference section */')
-        text=text.replace(anchor,anchor+'\n\t\t\t\t'+build_id+' /* initial Wine pthread observer */,')
     # Adapt only this Lab's known prefix binding at its two native entry roots.
     # Keep all production installer/PE/path checks intact, and ordinary source
     # untouched. Fail preparation if either exact source contract has changed.
@@ -253,6 +247,38 @@ if a.madeira_setup:
         file=native/name;source=file.read_text();assert source.count(expression)==1,(name,'native prefix root changed')
         file.write_text(source.replace(expression,'LabMadeiraPrefix.canonical('+expression+')'))
         cold_sources['private-adapted/'+name]=hashof(file)
+if a.observe_wine_initial_join:
+    # Change only this disposable app bridge, never Wine/FEX source or the
+    # working application. The observer owns exactly the original initial
+    # pthread; no other Wine worker or signal policy is changed.
+    for name in ('WineInitialJoin.c','WineInitialJoin.h'):
+        target=native/name;assert not target.exists();target.write_bytes((lab/'app'/name).read_bytes())
+        cold_sources['experiments/linux-steam/app/'+name]=hashof(target)
+    spec=importlib.util.spec_from_file_location('wine_initial_join',lab/'tools/wine-initial-join.py')
+    join_hook=importlib.util.module_from_spec(spec);spec.loader.exec_module(join_hook)
+    bridge = native/'WineProcessBridge.m'
+    bridge_text = join_hook.patched(bridge.read_text())
+    if a.owned_http_wine_control:
+        spec = importlib.util.spec_from_file_location('owned_http_wine_launch', lab/'tools/wine-owned-http-launch.py')
+        owned_hook = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(owned_hook)
+        bridge_text = owned_hook.patched(bridge_text)
+        bridging = native/'Madeira-Bridging-Header.h'
+        with bridging.open('a') as header:
+            for name in ('RetainedFrontend.h', 'LinuxLabRuntime.h'):
+                header.write('#include '+json.dumps(str(lab/'app'/name))+'\n')
+            header.write('#include "WineInitialJoin.h"\n'
+                         'int ideck_lab_wine_start_owned_typed_fixture(const char *, uint64_t, const char *);\n'
+                         'int ideck_lab_owned_wine_exception_coverage(uint32_t *);\n')
+    bridge.write_text(bridge_text)
+    cold_sources['private-adapted/WineProcessBridge.m']=hashof(bridge)
+    server=native/'WineServerBridge.m';server.write_text(join_hook.patched_server(server.read_text()))
+    cold_sources['private-adapted/WineServerBridge.m']=hashof(server)
+    build_id='C0E100000000000000000013';ref_id='C0E100000000000000000014'
+    assert build_id not in text and ref_id not in text
+    text=text.replace('/* End PBXBuildFile section */','\t\t'+build_id+' = {isa = PBXBuildFile; fileRef = '+ref_id+'; };\n/* End PBXBuildFile section */')
+    text=text.replace('/* End PBXFileReference section */','\t\t'+ref_id+' = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = '+json.dumps(str(native/'WineInitialJoin.c'))+'; sourceTree = "<absolute>"; };\n/* End PBXFileReference section */')
+    text=text.replace(anchor,anchor+'\n\t\t\t\t'+build_id+' /* initial Wine pthread observer */,')
 frontend=runtime/'libideck_linux_frontend.a'
 extra='$(inherited) -Wl,-force_load,'+str(frontend)+' '+ ' '.join(str(runtime/n) for n in ('libish.a','libish_emu.a','libfakefs.a'))
 extra+=' '+str(base/'ios-libarchive-v2/liblabrootfs.a')+' '+str(base/'ios-libarchive-v2/libarchive/libarchive.a')+' -framework MetalKit -framework ImageIO -lz'
@@ -260,6 +286,8 @@ for identifier,name in [('A8000003','Debug'),('A8000004','Release')]:
     anchor=identifier+' /* '+name+' */ = {\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {'
     assert text.count(anchor)==1
     text=text.replace(anchor,anchor+'\n\t\t\t\tOTHER_LDFLAGS = '+json.dumps(extra)+';')
+    if a.owned_http_wine_control:
+        text = text.replace(anchor, anchor+'\n\t\t\t\tOTHER_SWIFT_FLAGS = "$(inherited) -D IDECK_LAB_OWNED_HTTP_WINE";')
 text=text.replace('/* End PBXBuildFile section */','\t\tC0E100000000000000000005 /* LabCompatibility in Resources */ = {isa = PBXBuildFile; fileRef = C0E100000000000000000006; };\n/* End PBXBuildFile section */')
 text=text.replace('/* End PBXFileReference section */','\t\tC0E100000000000000000006 /* LabCompatibility */ = {isa = PBXFileReference; lastKnownFileType = folder; path = '+json.dumps(str(compat))+'; sourceTree = "<absolute>"; };\n/* End PBXFileReference section */')
 resource_anchor='A3000003 /* Resources */ = {\n\t\t\tisa = PBXResourcesBuildPhase;\n\t\t\tbuildActionMask = 2147483647;\n\t\t\tfiles = ('
@@ -278,7 +306,8 @@ record={'scope':'Private isolated FULL source app + Linux frontend build inputs;
  'compiled_payload_source_provenance_not_rebuilt_this_run':True,'compiled_rootfs_pin':root_pin,'scene_manifest':scene_manifest,'scene_contract_source_sha256':hashof(lab/'app/Info.plist'),'cold_madeira_setup_enabled':a.madeira_setup,'cold_setup_callback_scheme':cold_callback,'cold_setup_source_hashes':cold_sources,'wine_initial_join_observer_enabled':a.observe_wine_initial_join,'own_guest_resource_command':resource_cmd,'own_guest_resource_hashes':resource_hashes,'x11_window_state_enabled':e.get('x11_window_state_enabled',False),'own_state_resource_command':state_cmd,'binary_distribution_allowed':False,'build_command':cmd}
 if owned_http_enabled:
     owned_http_resources['bridging_header_sha256']=hashof(native/'Madeira-Bridging-Header.h')
-record.update(owned_http_diagnostic_enabled=owned_http_enabled, owned_http_resources=owned_http_resources)
+record.update(owned_http_diagnostic_enabled=owned_http_enabled, owned_http_resources=owned_http_resources,
+              owned_http_wine_control_enabled=a.owned_http_wine_control)
 (out/'prepare-evidence.json').write_text(json.dumps(record,indent=2)+'\n')
 if a.build:
     env=dict(os.environ,LLVM_MINGW=str(a.llvm_mingw.resolve()))
