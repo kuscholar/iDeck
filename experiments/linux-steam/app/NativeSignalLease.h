@@ -8,6 +8,12 @@
 #define ISH_HOST_WAKE_SIGNAL SIGUSR1
 #endif
 
+/* Optional in a private coexistence build. SIGPIPE then stays ignored for
+ * this process lifetime. Only the Linux wake handler is restored per wave. */
+#ifndef IDECK_LAB_SHARED_SIGPIPE
+#define IDECK_LAB_SHARED_SIGPIPE 0
+#endif
+
 struct ideck_signal_lease;
 /* Native-owner assertions, NOT guest-controlled IPC. Unknown counts must be
  * negative. The caller must actually measure all categories before release.

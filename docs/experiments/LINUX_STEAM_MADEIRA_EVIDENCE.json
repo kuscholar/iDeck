@@ -21952,6 +21952,175 @@
     }
   },
   "run83": {
+    "dec05_keep_shared_sigpipe_across_linux_waves": {
+      "scope": "Opt-in same-process shared ignored SIGPIPE. Only the isolated Linux wake signal is restored on wave drain. The normal exact restoration contract is unchanged.",
+      "source_parent": "fbbac26852d07404adeceeea44f5ae1d7bfee8eb",
+      "staged_source_sha256": {
+        "experiments/linux-steam/app/NativeSignalLease.c": "1b701f036fdfe5e8dfe51e473b1ee7c3c27700a04e804425335bd7eb7bf55e36",
+        "experiments/linux-steam/app/NativeSignalLease.h": "77025fc7c602a10667e458aaebbc2cf51f5181e96f40e067457bd7438f0d8850",
+        "experiments/linux-steam/app/RetainedFrontend.c": "d3b90ccbbcc757166950ef31639ea8425431871a5a6c6b6ae2e458cd71d167f9",
+        "experiments/linux-steam/tests/native-signal-lease-test.c": "35b99ad09146efc63480bf5de2fa5b13759dedf5716009eab3fcb444e86c1024",
+        "experiments/linux-steam/tools/build-hybrid-linux-runtime.py": "1075e8363dbc827f08cae816f9a6e8d075f1e07e6b0406b02b786117fb3e8e67",
+        "experiments/linux-steam/tools/test-native-signal-lease.sh": "b408a4110c00d86da224c54f00d744c0f2b41f8d6f83d893bc78038c6bf083cc"
+      },
+      "wine_references_sha256": {
+        "build/wineserver/main_ios.c": "d2e07f6aebb7472d6ae7765d43e9dfba7fc202944c0f1a697d67c76b9fa2ad2e",
+        "build/ntdll-unix/server_ios.c": "d610f00b5caad6675babe10e3aa5c4cc66834d981a3d8ba18035b4ca2111293a",
+        "build/ntdll-unix/loader_ios.c": "51a60d9700d66f42f3012117d3581bf1781e8de5631b914799edbec8448de80a",
+        "build/ntdll-unix/signal_arm64_ios.c": "eda949b14df7a297c8ecc1bbd5b09edbed8e0c20af5cb9cce97693e8187f5929"
+      },
+      "prior_rejected_strict_pipe_metadata_test_sha256": "137b6e16c51fdf682bba46e748e8497763a4e1c5e72995518610e02d1cee1daf",
+      "native_test_receipt_sha256": "70e085e0aaba20b6957c7cf1e1dc3e865148e2439e97ab45ffcb45e7d4f25ea6",
+      "preserved_default_exact_restoration": true,
+      "host": {
+        "scope": "Real signed-out Valve ARM64 Steam callback in a LinuxRunner host fixture. POSIX handler changes reproduce the two existing Wine ignored dispositions. Wine itself does not run.",
+        "receipt_sha256": "d6f5877bc3e85e59df6c60a49cf30c8d3d5efd749a7d2ed44bfc1b32953e25f1",
+        "build_receipt_sha256": "643491ac17663f8f7123c928d42c00b8d33f7d53fca56dab54c5058f0b6eeaeb",
+        "launcher_sha256": "8dad204a0d0ada7510af1f032d71497f0b7f3da617fcf2ca558a8f984a4a12f0",
+        "host_native_source_sha256": {
+          "main.c": "eda654e3de82a08dbd460e14a2a28aadc13200ece5651f3b296273e96e5167b0",
+          "driver.c": "8344087eafc2f965bc536e2e2e1f4f9edf4af6a1e5982361d8b3ee909b1c7153",
+          "ToolInstall.c": "18276d3049f4299f04cbc313cd3ff933b3ccbd99f1318a602aa736a32444a0b8",
+          "LabBridge.c": "f40f739b719ce0d94fdc2661524d10ad97111a37b35d752eadcfce07e023dd0d",
+          "LaunchProtocol.c": "7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b",
+          "NativeSignalLease.c": "1b701f036fdfe5e8dfe51e473b1ee7c3c27700a04e804425335bd7eb7bf55e36",
+          "wine-like-owner.c": "90cf04c907ceb5095fed2f64e784d4d6668c2f0d83bb69e75882417fec6ccfef",
+          "LabOwnedHTTPOrigin.swift": "050e4a7cab2750e6d65035290c8a887672ca7840220cfe0f507b5716e2efbc68",
+          "LabOwnedHTTPControl.swift": "4902161d6807ae40df51bd0014327656c15aa21d4dfc1814b62080b3cf90661d",
+          "LabOwnedHTTPReceiver.swift": "e6abd1e4ee421374e3eac3c7853ba706e1018c9e2504d12fc371836cf1079c8d",
+          "LabWindowsExitFixture.swift": "a505bdd7d2658bba2258139f45f4a655c5eea0d0f45cdc12814ae9fb117c2d56",
+          "ToolInstall.h": "b951694a41aa4671a02a1359c6738631a96b18aad9ae911640807dd05370f266",
+          "LabOwnedHTTP.h": "4bcb70880bca3c7d41226956fdb5c8cb192596ad410b3023bafc8165ac2010b6",
+          "LinuxSteamSession.h": "4fd9efeb0974fd62eb3163cdbf91986307a8507150b956961ee5de1b5e3fda8a",
+          "HostLinuxSteamSession.h": "6cb67384d835eff53aa71da3dc503ea2946874d538da8727d4a6bb41bf8c7e64",
+          "build-steam-control.py": "cc82105891ff0a200f142af42dcd930f1de81d92c8869b07c61ad52cbb1936c6"
+        },
+        "host_archive_sha256": {
+          "libish.a": "1c9c343db1b3945610311f9db4603e1d4ad8f8c0768392483bb3bbd11317ffa5",
+          "libish_emu.a": "989d4c2e4feb7be0cde239dbf31356ad687fc8960148ec760c0b643899f2e8b4",
+          "libfakefs.a": "f1560f7f82f7c919a4d47d65555680d7476fcbc6908fc6efa9c64b65876f900a"
+        },
+        "host_guest_before_after_sha256": {
+          "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+          "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+          "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+          "xvfb": "d7e34c84456cb0325bc663121ac9b39d990ecfdab0854d834d4bb56c72118810",
+          "x11vnc": "c02e72d9360580206ba69e562ed015f3633284e01188a754317e414d19c78bb2",
+          "guest_lsof": "4a9401b0dd46cef56f310a386364d747dc34f36faa2be1dcb665f19dbe3b8b05",
+          "debian_libnm0": "8fac2126fdeb34a2d99418f17fdd4451271a05c47dfde2bd84e0b1dfb1f02971"
+        },
+        "host_guest_probe_sha256": "6d8cf14969dd15001027489b4e1a2e8239134a0829a25ecdbfcf7839f77d2a4e",
+        "native_markers": [
+          "native_probe_published=1",
+          "steam_linux_boot_preserved_native_usr1=1",
+          "native_shared_pipe_client_ignore_installed=1",
+          "steam_live_native_usr1_preserved=1",
+          "steam_live_native_usr1_count=1",
+          "native_shared_pipe_server_style_while_steam_live=1",
+          "native_shared_pipe_epipe_while_steam_live=1",
+          "steam_alive_after_guest_probe=1",
+          "shutdown_request_exit=0",
+          "steam_client_exit=0"
+        ],
+        "guest_probe_markers": [
+          "pipe_present=1 user_interface=1 logged_on=0",
+          "http_interface=1 request_created=1 request_sent=1 call_handle_present=1",
+          "owned_mailbox_submission=1",
+          "matching_completion=1 expected_result_shape=1 unrelated_callbacks=1 callbacks_released=2",
+          "result_read=1 api_failed=0 matching_request_context=1 http_200=1 body_matches=1",
+          "owned_mailbox_result=1 mailbox_closed=1",
+          "http_request_released=1 pipe_released=1 dlclose_exit=0"
+        ],
+        "windows_layout_receipt_sha256": "d5f20d18c454232d1e3a6af209780db18d3611406cff0ba0692370ee8bcabdeb",
+        "windows_layout_files_sha256": {
+          "ideck-owned-abi-submission.bin": "f5da286ba890fd886232a38cb14c3c21b74631bb5c890488d59e392952db213e",
+          "ideck-owned-abi.bin": "aa3e4db3ac7a2ad60bac8850ba3eb2f312e18103106cc1626b26389742f58544",
+          "ideck-owned-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4",
+          "ideck-owned-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d"
+        },
+        "pinned_windows_layout_consumer_sha256": "ab004dac181fab02d29c8a3434cd104362d4f1cab44ab5f122b013a78c32403e"
+      },
+      "ios": {
+        "build": 128,
+        "unsigned": true,
+        "installed": false,
+        "symbols_checked": [
+          "_shared_pipe_established",
+          "_ideck_signal_lease_capture",
+          "_ideck_signal_lease_release",
+          "_ish_host_wake_signal"
+        ],
+        "executable_sha256": "a1441d8a42b42c4684c06e2c398ee3ee9543c1e47a8d7461a8e154c544743f06",
+        "linked_archive_sha256": {
+          "libfakefs.a": "2449f444cfae6f8b27c496ba6c2fc92ae679d9c49958add333e8be25ff65e51d",
+          "libish.a": "88e54030cd6bd2989b3533cb7797b67398afe92cf4fc1021d9b55d19b12f8236",
+          "libideck_linux_frontend.a": "1123274cd787f04879ef0987b8fe34b795431b37c19a83b242c322c4133e626b",
+          "libish_emu.a": "01ce353fb5fb8a44696326b96e3641e5a4aee59193f30b0cd3cec084bf80361a"
+        },
+        "package_sha256": "aa32130cf3487d9f9024dda474af003813bda9ed4c0ede3bb371d8e91dd23ce6",
+        "build_manifest_sha256": "83633cc8b3141cb2088ff5ebc10ec070057cba943de2de073c8d10ba729583e0",
+        "runtime_evidence_sha256": "6663514b15efdd3e929b738d1ca6fc761f2e40c747781346b1adc861bb7b3f28",
+        "owned_fixture_and_probe_sha256": {
+          "ideck-madeira": "d523cb292ef6153baf58ab39175bf6792debcc0b3692b8da8449560640b5cd77",
+          "ideck-live-http-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+          "owned-steam-http-mailbox": "1602ed649317d7474926ece9314f6ace0958baef2b2c29f3f35b940cb9129d9f",
+          "ideck-live-http-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4",
+          "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+          "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8"
+        }
+      },
+      "air": {
+        "model": "iPad13,1",
+        "installed_build": 123,
+        "same_foreground_owner": true,
+        "device_mutated": false,
+        "previous_standalone_wine_control_sha256": "ae8459db46afeb784ad6f373b2090acb12b17362834e6dd7642d221bdb0bc9b8"
+      },
+      "qualifying_runs": 0,
+      "next": "Use the verified owned fixture for a gated in-app Wine start. Preserve the retained guest and take a read-only before/during/after task exception record, with actual Wine native and Windows child terminal evidence. The licensed game path still needs same-session Steamworks dispatch.",
+      "native_asan_ubsan_cases": [
+        {
+          "mode": "normal",
+          "status": 0,
+          "log_sha256": "bcbad1bba8556a1076be9d1d05e515a23e23563397d7c8f1be7ce38581f2ef6c"
+        },
+        {
+          "mode": "claim-conflict",
+          "status": 0,
+          "log_sha256": "23bfec4fceda45c3cdc4efcd57d657b2fe6975e3360ab1fab876eade779fa6f6"
+        },
+        {
+          "mode": "foreign-handler",
+          "status": 0,
+          "log_sha256": "1d2a8d81d1ddff80f6b7555953f8cc5a5a94bde213ea5ab8c3d690aff4f2428f"
+        },
+        {
+          "mode": "foreign-mask",
+          "status": 0,
+          "log_sha256": "1d2a8d81d1ddff80f6b7555953f8cc5a5a94bde213ea5ab8c3d690aff4f2428f"
+        },
+        {
+          "mode": "foreign-flags",
+          "status": 0,
+          "log_sha256": "1d2a8d81d1ddff80f6b7555953f8cc5a5a94bde213ea5ab8c3d690aff4f2428f"
+        },
+        {
+          "mode": "alternate",
+          "status": 0,
+          "log_sha256": "7c5db7ce5c6353c2cf88f8e4e81d256a401129c1ea97a9e56e276bb649922e20"
+        },
+        {
+          "mode": "shared-pipe",
+          "status": 0,
+          "log_sha256": "5e3069150f439261f74fd5bbce461e4f01cb2d001b132739c0110b65e4120466"
+        },
+        {
+          "mode": "shared-foreign",
+          "status": 0,
+          "log_sha256": "53b348f99037e4485a3e428b102529de2a8d79bd6e8414cd3a99a426204163b9"
+        }
+      ]
+    },
     "dec05_isolate_linux_host_signal_from_wine": {
       "scope": "Isolate LinuxRunner Darwin pthread wakeups from Wine SIGUSR1 in an explicit private build. The Linux guest signal ABI is unchanged. This has no side effect on the installed Air Lab.",
       "source_parent": "eaee1ad1fd6315a9298731041839f93fa7b6b518",

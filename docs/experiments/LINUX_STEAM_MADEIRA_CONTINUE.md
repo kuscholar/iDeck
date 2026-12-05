@@ -1,3 +1,14 @@
+## Run83 follow-up — Keep shared SIGPIPE ignored across Linux waves
+
+The coexisting Lab leaves the shared ignored SIGPIPE policy in place
+and restores only its Linux wake action. The eight native tests
+passed. Real Valve ARM64 Steam completed and shut down normally
+while the host exercised both Wine SIGPIPE forms. Unsigned Build
+128 passed iOS packaging and the Air remains on Build 123. Next
+bind genuine embedded Wine task exception and exit evidence to the
+owned fixture with Linux still live. Licensed Play remains
+unverified. See `run83.dec05_keep_shared_sigpipe_across_linux_waves`.
+
 ## Run83 follow-up — Isolate native Linux wakeups from Wine suspension
 
 An explicit private build assigns only LinuxRunner's host wakeups to

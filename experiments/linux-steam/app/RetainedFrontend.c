@@ -75,7 +75,10 @@ static int reap(unsigned *count){
 static int handlers(void){
     struct sigaction action={0};action.sa_handler=sigusr1_handler;
     sigemptyset(&action.sa_mask);sigaddset(&action.sa_mask,ISH_HOST_WAKE_SIGNAL);
-    if(sigaction(ISH_HOST_WAKE_SIGNAL,&action,NULL)||signal(SIGPIPE,SIG_IGN)==SIG_ERR)return -errno;
+    if(sigaction(ISH_HOST_WAKE_SIGNAL,&action,NULL))return -errno;
+#if !IDECK_LAB_SHARED_SIGPIPE
+    if(signal(SIGPIPE,SIG_IGN)==SIG_ERR)return -errno;
+#endif
     return 0;
 }
 int ideck_retained_frontend_snapshot(struct ideck_frontend_result *out){

@@ -4,6 +4,40 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Keep shared SIGPIPE ignored across Linux waves
+
+The stock Madeira wineserver uses `signal(SIGPIPE, SIG_IGN)`. Its
+Wine client also installs `SIG_IGN` with explicit zero flags. The
+private coexistence build accepts just these ignored actions with
+empty masks and leaves the process-wide action installed when Linux
+drains. It restores the Linux-only wake handler after the existing
+quiescence proof. Reentry verifies the shared action before starting.
+An unexpected handler, flags or mask still stops the lease, and the
+ordinary build retains exact per-wave restoration of both signals.
+
+Eight ASan/UBSan Darwin tests passed. A native peer still received
+EPIPE on a broken-pipe write after Linux-side restoration. A second
+Linux lease preserved the same SIGPIPE action. A late custom mask
+was left alone and a lost shared action was refused on reentry.
+
+The signed-out genuine Valve ARM64 client completed the owned HTTP
+callback with the Wine-client SIGPIPE form installed. While Steam
+was live the host test installed the wineserver form, verified EPIPE,
+and confirmed that the independent Wine-shaped SIGUSR1 handler had
+received only its explicit host signal. The guest probe and normal
+Steam shutdown completed. The matching Windows-layout host consumer
+exited 7. The signal actions came from the native host control.
+
+Unsigned Build 128 compiled and passed package checks. The selected
+Air remained in the same Build 123 Lab. This run did not bind the real
+Wine task exception port, run the owned test PE under Wine, or
+authorize licensed Play. The next discriminator is a gated embedded
+Wine launch with actual task exception, Windows child and native
+terminal receipts while the original Linux guest remains live.
+
+Exact source, artifact and receipt hashes are in
+`run83.dec05_keep_shared_sigpipe_across_linux_waves`.
+
 ## Run83 follow-up — Isolate native Linux wakeups from Wine suspension
 
 LinuxRunner sent Darwin `SIGUSR1` to wake guest pthreads. The existing

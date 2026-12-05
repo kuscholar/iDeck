@@ -7,6 +7,7 @@
 #include <signal.h>
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
 static void previous_owner(int sig){(void)sig;}
 static void runtime_owner(int sig){(void)sig;}
 static void foreign_owner(int sig){(void)sig;}
@@ -71,8 +72,89 @@ static int alternate(void){
 }
 #endif
 
+#if IDECK_LAB_SHARED_SIGPIPE
+static pthread_mutex_t peer_gate=PTHREAD_MUTEX_INITIALIZER;
+static void *peer_write(void *opaque){
+    assert(!pthread_mutex_lock(&peer_gate));
+    const int fd=*(const int *)opaque;
+    assert(write(fd,"x",1)==-1 && errno==EPIPE);
+    assert(!pthread_mutex_unlock(&peer_gate));
+    return NULL;
+}
+static int shared_pipe(int foreign){
+    struct sigaction action={.sa_handler=SIG_DFL};
+    sigemptyset(&action.sa_mask);
+    assert(!sigaction(ISH_HOST_WAKE_SIGNAL,&action,NULL));
+    assert(!sigaction(SIGPIPE,&action,NULL));
+    struct ideck_signal_lease *lease=ideck_signal_lease_capture(runtime_owner);assert(lease);
+    struct sigaction wake=action;
+    wake.sa_handler=runtime_owner;
+    sigaddset(&wake.sa_mask,ISH_HOST_WAKE_SIGNAL);
+    assert(!sigaction(ISH_HOST_WAKE_SIGNAL,&wake,NULL));
+    assert(signal(SIGPIPE,SIG_IGN)!=SIG_ERR);
+    assert(!ideck_signal_lease_claim(lease));
+    struct sigaction pipe_before;
+    assert(!sigaction(SIGPIPE,NULL,&pipe_before)&&(pipe_before.sa_flags&SA_RESTART));
+
+    // The embedded wineserver uses signal(); the Wine client uses sigaction
+    // with zero flags. Both have the same ignored behavior, but the old
+    // lease rejected the metadata change at release.
+    action.sa_handler=SIG_IGN;
+    if(foreign)sigaddset(&action.sa_mask,SIGUSR2);
+    assert(!sigaction(SIGPIPE,&action,NULL));
+    struct ideck_signal_quiescence waiting=complete;waiting.guest_tasks=1;
+    assert(ideck_signal_lease_release(lease,&waiting)==-EAGAIN);
+    struct sigaction readback;
+    assert(!sigaction(ISH_HOST_WAKE_SIGNAL,NULL,&readback)&&readback.sa_handler==runtime_owner);
+
+    if(foreign){
+        assert(ideck_signal_lease_release(lease,&complete)==-ESTALE);
+        assert(!sigaction(ISH_HOST_WAKE_SIGNAL,NULL,&readback)&&readback.sa_handler==runtime_owner);
+        assert(!sigaction(SIGPIPE,NULL,&readback)&&readback.sa_handler==SIG_IGN);
+        assert(sigismember(&readback.sa_mask,SIGUSR2)==1);
+        assert(!ideck_signal_lease_destroy(lease));
+        puts("unexpected-ignored-pipe-mask-preserved=PASS");
+        return 0;
+    }
+
+    int fds[2];
+    assert(!pipe(fds)&&!close(fds[0]));
+    pthread_t peer;
+    assert(!pthread_mutex_lock(&peer_gate));
+    assert(!pthread_create(&peer,NULL,peer_write,&fds[1]));
+    assert(!ideck_signal_lease_release(lease,&complete));
+    assert(!ideck_signal_lease_destroy(lease));
+    assert(!sigaction(ISH_HOST_WAKE_SIGNAL,NULL,&readback)&&readback.sa_handler==SIG_DFL);
+    assert(!sigaction(SIGPIPE,NULL,&readback)&&same(&readback,&action));
+    assert(!pthread_mutex_unlock(&peer_gate));
+    assert(!pthread_join(peer,NULL)&&!close(fds[1]));
+
+    // A later Linux wave may adopt the same running peer's ignored action.
+    lease=ideck_signal_lease_capture(runtime_owner);assert(lease);
+    assert(!sigaction(ISH_HOST_WAKE_SIGNAL,&wake,NULL));
+    assert(!ideck_signal_lease_claim(lease));
+    assert(!ideck_signal_lease_release(lease,&complete));
+    assert(!ideck_signal_lease_destroy(lease));
+    assert(!sigaction(SIGPIPE,NULL,&readback)&&same(&readback,&action));
+
+    // Once established, a foreign loss of the policy cannot silently be
+    // mistaken for process startup on the next wave.
+    action.sa_handler=SIG_DFL;
+    assert(!sigaction(SIGPIPE,&action,NULL));
+    errno=0;
+    assert(!ideck_signal_lease_capture(runtime_owner)&&errno==EBUSY);
+    assert(!sigaction(SIGPIPE,NULL,&readback)&&same(&readback,&action));
+    puts("shared-pipe-kept-across-linux-waves-and-peer-write=PASS");
+    return 0;
+}
+#endif
+
 int main(int argc,char **argv){
     if(argc!=2)return 2;
+#if IDECK_LAB_SHARED_SIGPIPE
+    if(!strcmp(argv[1],"shared-pipe"))return shared_pipe(0);
+    if(!strcmp(argv[1],"shared-foreign"))return shared_pipe(1);
+#endif
 #if ISH_HOST_WAKE_SIGNAL != SIGUSR1
     if(!strcmp(argv[1],"alternate"))return alternate();
 #endif

@@ -159,7 +159,7 @@ flags=['-target','arm64-apple-ios26.0','-isysroot',sdk,'-DGUEST_ARM64=1','-DENGI
  '-I',str(runtime_src),'-I',str(build),'-I',str(lab/'app'),'-I',str(runtime_src/'app/LinuxRunner'),'-I',str(out/'rfb'),
  '-O0','-g','-fvisibility=hidden']
 if wake_signal == 'SIGURG':
-    flags += ['-DISH_HOST_WAKE_SIGNAL=SIGURG', '-DISH_REPORT_HOST_WAKE_SIGNAL=1']
+    flags += ['-DISH_HOST_WAKE_SIGNAL=SIGURG', '-DISH_REPORT_HOST_WAKE_SIGNAL=1', '-DIDECK_LAB_SHARED_SIGPIPE=1']
 sources=[lab/'app'/name for name in ('LinuxLabRuntime.c','LabDeviceFS.c','LabBridge.c','LaunchProtocol.c','ToolInstall.c','NativeKernelLog.c','NativeSignalLease.c','RetainedFrontend.c','LabRootFS.m','LabSocketPrefix.m','LinuxSteamViewController.m','LabRFBClient.m')]
 if a.pthread_stack_soft_limit:flags+=['-DIDECK_LAB_PTHREAD_STACK_SOFT_LIMIT=1']
 if a.pthread_stack_cache_off:flags+=['-DIDECK_LAB_PTHREAD_STACK_CACHE_OFF=1']
@@ -234,6 +234,7 @@ for name,data in original['archives'].items():assert hashof(build/name)==data['s
 (out/'evidence.json').write_text(json.dumps({'scope':'Qualified copied NAMESPACED Linux kernel/engine/frontend link inputs ONLY; NOT combined app/Wine execution/device/game proof',
  'linuxrunner':original['linuxrunner'],'namespace_base_evidence_sha256':hashof(ns/'evidence.json'),
  'namespace_header_sha256':hashof(ns/'LinuxSymbolNamespace.h'),'base_archives_unchanged':True,
+ 'sigpipe_policy':'shared-ignore-for-process' if wake_signal == 'SIGURG' else 'exact-per-wave',
  'host_wake_signal':wake_signal,'host_wake_patch_sha256':original.get('host_wake_patch_sha256'),
  'child_subreaper_patch_sha256':subreaper_patch_sha,
  'steam_big_picture_startup_enabled':a.steam_big_picture,

@@ -11,6 +11,9 @@ xcrun clang -fsanitize=address,undefined -Wall -Wextra -Werror -I "$lab/app" \
     "$lab/app/NativeSignalLease.c" "$lab/tests/native-signal-lease-test.c" -o "$LINUX_LAB_SIGNAL_LEASE_OUT/control"
 xcrun clang -fsanitize=address,undefined -Wall -Wextra -Werror -DISH_HOST_WAKE_SIGNAL=SIGURG -I "$lab/app" \
     "$lab/app/NativeSignalLease.c" "$lab/tests/native-signal-lease-test.c" -o "$LINUX_LAB_SIGNAL_LEASE_OUT/control-alternate"
+xcrun clang -fsanitize=address,undefined -Wall -Wextra -Werror \
+    -DISH_HOST_WAKE_SIGNAL=SIGURG -DIDECK_LAB_SHARED_SIGPIPE=1 -I "$lab/app" \
+    "$lab/app/NativeSignalLease.c" "$lab/tests/native-signal-lease-test.c" -o "$LINUX_LAB_SIGNAL_LEASE_OUT/control-shared"
 if [[ ${LINUX_LAB_SIGNAL_LEASE_REAL_RUNTIME:-0} == 1 ]];then
     : "${LINUX_LAB_ARTIFACTS:?Prepared private host artifacts required}"
     : "${LINUX_LAB_LIFETIME_ARCHIVE:?Copied tracked host archive required}"
@@ -36,6 +39,10 @@ for mode in ('normal','claim-conflict','foreign-handler','foreign-mask','foreign
 with (out/'alternate.log').open('xb') as log:
  result=subprocess.run([str(out/'control-alternate'),'alternate'],stdout=log,stderr=log,timeout=10)
 tests.append(dict(mode='alternate',status=result.returncode,log_sha256=hashlib.sha256((out/'alternate.log').read_bytes()).hexdigest()))
+for mode in ('shared-pipe','shared-foreign'):
+ with (out/(mode+'.log')).open('xb') as log:
+  result=subprocess.run([str(out/'control-shared'),mode],stdout=log,stderr=log,timeout=10)
+ tests.append(dict(mode=mode,status=result.returncode,log_sha256=hashlib.sha256((out/(mode+'.log')).read_bytes()).hexdigest()))
 if (out/'real-runtime').exists():
  root=out/'real-root';root.mkdir();(root/'probe').write_bytes((out/'probe.elf').read_bytes());(root/'probe').chmod(0o700)
  with (out/'real-runtime.log').open('xb') as log:
