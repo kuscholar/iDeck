@@ -271,7 +271,7 @@ if a.observe_wine_initial_join:
         bridge_text = owned_hook.patched(bridge_text)
         bridging = native/'Madeira-Bridging-Header.h'
         with bridging.open('a') as header:
-            for name in ('RetainedFrontend.h', 'LinuxLabRuntime.h'):
+            for name in ('RetainedFrontend.h', 'LinuxLabRuntime.h', 'LinuxSteamViewController.h'):
                 header.write('#include '+json.dumps(str(lab/'app'/name))+'\n')
             header.write('#include "WineInitialJoin.h"\n'
                          'int ideck_lab_wine_start_owned_typed_fixture(const char *, uint64_t, const char *);\n'

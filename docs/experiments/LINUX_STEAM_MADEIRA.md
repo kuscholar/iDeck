@@ -4,6 +4,35 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Hold Linux Steam input across the owned Wine fixture
+
+Main starts Steam from `startIDeck` and reports focus return through
+`SteamUIExperiment`. Its visible return requires the original client.
+The Lab now keeps the original RFB connection and framebuffer active
+while the owned Windows runtime control holds guest input. The input
+queue writes a pointer release after accepted input, then refuses new
+touch and key packets until the exact owner releases it. Normal Wine
+join can release that lease. A missing or rejected terminal receipt
+leaves the lease held. Before native creation, an admission refusal
+can reopen the original viewer. The guard is scoped to the explicit
+owned fixture and supplies no licensed Play authorization.
+
+An ASan/UBSan Mac viewer exercised two ownership leases on the same
+loopback socket. The peer observed the pressed pointer, complete key
+pair and pointer release in order before the first locked refresh. It
+delivered another framebuffer while input remained held and saw the
+expected pointer and key events after resumption. Early release, a
+second owner and a stale owner were refused. The other ten RFB
+regressions also passed. Local release still supplies no server or
+game-renderer acknowledgement.
+
+The private Build 133 passed iOS packaging and remains unsigned and uninstalled.
+The selected Air still enumerated as wired and paired, but the
+current application query failed. The last verified installation
+is Build 130. No new AXe input, installation, native renderer,
+Steam ownership/Play, or return occurred. Recover the exact terminal
+Build 130 receipt before the next physical attempt. See `run83.dec05_retained_steam_input_owner`.
+
 ## Run83 follow-up — Hold the native claim after the guest closes
 
 The existing macOS terminal control released a capture when its

@@ -1,3 +1,15 @@
+## Run83 follow-up — Hold Linux Steam input across the owned Wine fixture
+
+The Mac loopback peer saw pointer release in FIFO order, frame
+delivery during the hold and restored input on the original socket.
+Wrong and stale owners were refused. The owned Wine diagnostic
+restores it only after a matching join or a pre-launch refusal.
+The private Build 133 passed iOS packaging and remains unsigned and uninstalled.
+Air still enumerated as wired and paired; app inventory failed.
+First recover Build 130's receipts, then validate the live guest wave,
+actual joined fixture and restored Linux input on the selected Air.
+Licensed Play and real renderer return remain open. See `run83.dec05_retained_steam_input_owner`.
+
 ## Run83 follow-up — Hold the native claim after the guest closes
 
 The host bridge now holds a claimed request until its exact native

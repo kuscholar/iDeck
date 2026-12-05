@@ -17,6 +17,9 @@ int main(int argc,char **argv){@autoreleasepool{
     BOOL wake=[mode isEqual:@"wake-wire"],partial=[mode isEqual:@"refresh-partial-reply"];
     BOOL silent=[mode isEqual:@"refresh-silent"],empty=[mode isEqual:@"refresh-empty-reply"];
     BOOL repeat=[mode isEqual:@"refresh-repeat"];
+    BOOL ownership=[mode isEqual:@"input-owner-wire"];
+    NSUUID *firstOwner=[NSUUID UUID],*secondOwner=[NSUUID UUID];
+    __block atomic_bool refreshQueued=false;
     BOOL refresh=partial||silent||empty||repeat||[mode isEqual:@"full-refresh"];
     __block atomic_bool repeatedWritten=false;
     __block atomic_bool refreshWritten=false;
@@ -30,6 +33,38 @@ int main(int argc,char **argv){@autoreleasepool{
     };
     client.frameHandler=^(NSData *pixels,uint16_t w,uint16_t h,uint64_t n,uint64_t bytes){
         (void)n;(void)bytes;assert(w==32&&h==16&&pixels.length==2048);
+        if(ownership&&n==1)dispatch_async(dispatch_get_main_queue(),^{
+            [weakClient pointerX:11 y:7 buttons:1];
+            const uint32_t before[]={'a'};
+            [weakClient typeKeysyms:before count:1];
+            assert([weakClient ideckHoldInput:firstOwner x:11 y:7 completion:^(BOOL released){
+                assert(released&&dispatch_get_specific(&mainQueueKey)==&mainQueueKey);
+                [weakClient key:'x' down:YES];
+                [weakClient pointerX:14 y:7 buttons:0];
+                assert(![weakClient ideckResumeInput:secondOwner]);
+                assert([weakClient ideckRequestFullRefreshWithCompletion:^(BOOL written){assert(written);}]);
+                atomic_store(&refreshQueued,true);
+            }]);
+            assert(![weakClient ideckResumeInput:firstOwner]);
+            assert(![weakClient ideckHoldInput:secondOwner x:0 y:0 completion:^(BOOL released){
+                (void)released;abort();
+            }]);
+            [weakClient pointerX:15 y:4 buttons:1];
+            [weakClient key:'y' down:YES];
+        });
+        if(ownership&&n==2)dispatch_async(dispatch_get_main_queue(),^{
+            assert(atomic_load(&refreshQueued));
+            assert([weakClient ideckResumeInput:firstOwner]);
+            [weakClient pointerX:16 y:6 buttons:1];
+            assert([weakClient ideckHoldInput:secondOwner x:16 y:6 completion:^(BOOL released){
+                assert(released);
+                assert(![weakClient ideckResumeInput:firstOwner]);
+                [weakClient pointerX:17 y:7 buttons:1];
+                assert([weakClient ideckResumeInput:secondOwner]);
+                const uint32_t after[]={'b'};
+                [weakClient typeKeysyms:after count:1];
+            }]);
+        });
         if(frame)hold();
         if(input)[weakClient key:0xff50 down:NO];
         if(wake&&!atomic_exchange(&entered,true))ideck_rfb_wake(weakClient,15,7);
@@ -84,6 +119,15 @@ int main(int argc,char **argv){@autoreleasepool{
             }];
         }
     };
+    if(ownership)client.transportMetricsHandler=^(NSDictionary *event){
+        if([event[@"packet_type"] unsignedIntValue]!=4||
+           [event[@"input_sequence"] unsignedLongLongValue]!=4)return;
+        assert([event[@"written"] boolValue]);
+        [weakClient ideckStopWithCompletion:^{
+            puts("RFB_INPUT_OWNER duplicate_refused=1 stale_refused=1 retained_frame=1 resumed=1");
+            exit(0);
+        }];
+    };
     if(input)client.transportMetricsHandler=^(NSDictionary *event){if([event[@"input_sequence"] unsignedLongLongValue])hold();};
     if(wake)client.transportMetricsHandler=^(NSDictionary *event){
         if(![event[@"stage"] isEqual:@"rfb_input_write"])return;
@@ -104,7 +148,7 @@ int main(int argc,char **argv){@autoreleasepool{
             [client start];[client key:0xff50 down:NO];
             puts("RFB_LIFETIME stopped_before_start=1 completion_main=1");exit(0);
         }];
-    }else if(wake||refresh){
+    }else if(wake||refresh||ownership){
         [client start];
     }else{
         [client start];

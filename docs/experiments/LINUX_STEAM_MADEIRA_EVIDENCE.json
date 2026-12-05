@@ -21952,6 +21952,120 @@
     }
   },
   "run83": {
+      "dec05_retained_steam_input_owner": {
+        "current_source_parent": "46fc6c0db87e8b0a259d30cf7535c346269e475b",
+        "utc": "2026-12-05T22:38:15.372097+00:00",
+        "private_artifacts": "run83/dec05-retained-input-owner-v1",
+        "hypothesis": "Queued Linux pointer and keyboard input need a bounded handoff to the embedded Windows runtime while the original viewer is retained",
+        "scope": "Actual Mac loopback RFB sockets with ASan and UBSan and actual iOS arm64 adapter compile. No physical device experiment, Steam authorization, gameplay, or return proof.",
+        "vendor": "d1419782da2e299fe22f1ddb85c70ae3d1e276b1",
+        "worktree_source_sha256": {
+          "app/LabRFBCompletion.h": "4475f86f91c9fd295522f029466258f6cb0d93ec26f28a04118036e09882aff5",
+          "app/LinuxSteamViewController.h": "bf450c17c6d33191ac864f1663b93f5a258a64d459c4c4e353acc36b09e89a0f",
+          "app/LinuxSteamViewController.m": "d1842a95e6a5047a93e08554b06870e447c0a9d3d6e7773044a4fa7767aa3234",
+          "app/LabOwnedHTTPWine.swift": "1cc887b91cc8aae771ea2cd2188e5afadcfb118e564ea3fbfd20d5058d7e9411",
+          "tools/build-rfb-lifetime.py": "f61a29e65a9ea542edde5104e80749339c6bc7453244598ec4c941bed0919da1",
+          "tools/build-hybrid-app.py": "e46837f7610677c219cf4641d6291e669605f279a3b324a18fbf18b44d7e65e3",
+          "tests/rfb-lifetime-control.m": "580a2afc77f32b6a39979d89f9b082af5a24f81c3ddeb248bd8ddaf1012c9aa6",
+          "tests/test_rfb_lifetime.py": "ee972b9e757c96f22f212ddce83c2ef2ef38832092d1fc80e8cc8b66078dec11"
+        },
+        "dependency_and_adapter_archives_sha256": {
+          "libfakefs.a": "2449f444cfae6f8b27c496ba6c2fc92ae679d9c49958add333e8be25ff65e51d",
+          "libish.a": "88e54030cd6bd2989b3533cb7797b67398afe92cf4fc1021d9b55d19b12f8236",
+          "libideck_linux_frontend.a": "ad9486d730226d342605959aaaffb4f2d557d3035cd4543a9074bb72bcb891b5",
+          "libish_emu.a": "01ce353fb5fb8a44696326b96e3641e5a4aee59193f30b0cd3cec084bf80361a"
+        },
+        "evidence_sha256": {
+          "generated/evidence.json": "a2e20f6e40fac1517255c0349c9b1071a8b883f969de9d76249caba499396c1d",
+          "wire/evidence.json": "af4dc5f06a23441f5ff9a59fb471fe6ac6454aa38e09af383c16cc7744648854",
+          "ios-runtime/evidence.json": "339d4f98aa192d7635972b16fdadb96c68ffa8347b80f466984a45ed12721612",
+          "unsigned-build133/prepare-evidence.json": "80a0f6f1c693e17a028f158933e685bbcb633ebffd4b1dd0617a30e2b3a396e4",
+          "unsigned-build133/build-result.json": "6e93a4fa8ba3f90c2773190ace3b48e71a9331ccb0c965644ddc3be7ff9626a6",
+          "unsigned-build133/package-validation.json": "1c51fdf90bf9a582dfb662ed067a8dcd6010d90bb3374ba6fcb2cf4f0d3903a0"
+        },
+        "host_control_sha256": "26df3aa5c64612485d4c8c9015661f53c3284325845b2176d70edc677113fdc0",
+        "host_tests_passed": 11,
+        "same_rfb_peer_input_events": [
+          [
+            "pointer",
+            1,
+            11,
+            7
+          ],
+          [
+            "key",
+            1,
+            97
+          ],
+          [
+            "key",
+            0,
+            97
+          ],
+          [
+            "pointer",
+            0,
+            11,
+            7
+          ],
+          [
+            "pointer",
+            1,
+            16,
+            6
+          ],
+          [
+            "pointer",
+            0,
+            16,
+            6
+          ],
+          [
+            "key",
+            1,
+            98
+          ],
+          [
+            "key",
+            0,
+            98
+          ]
+        ],
+        "observed_hold_frame": true,
+        "rejected_early_duplicate_and_stale_release": true,
+        "limit": "Barrier acknowledges local socket writes. The test peer verifies its own input stream and second framebuffer. A real X11/Steam presentation, Linux-side input response and native renderer lifecycle are still unverified.",
+        "ios_build_133_result": {
+          "exit_code": 0,
+          "signed": false,
+          "installed": false
+        },
+        "ios_build_133": {
+          "number": 133,
+          "mach_o_sha256": "124b5cc84c36d966775a393af48928e3ee8f60789bc0dc1e2b3850467aa183d3",
+          "rootfs_sha256": "8afdfb2b9dfa76eef305865ec64994451a7cf953fd1bc2eb3a53fd10d066d84a",
+          "resource_sha256": {
+            "ideck-madeira": "d523cb292ef6153baf58ab39175bf6792debcc0b3692b8da8449560640b5cd77",
+            "libnm0_1.52.1-1_arm64.deb": "084202c4c7b53f30352bc2ad5048479a246198e1a1ef205763a18cb5e907b861",
+            "ideck-live-http-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+            "owned-steam-http-mailbox": "1602ed649317d7474926ece9314f6ace0958baef2b2c29f3f35b940cb9129d9f",
+            "ideck-live-http-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4",
+            "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+            "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8"
+          },
+          "signed": false,
+          "installed": false
+        },
+        "physical": {
+          "model": "iPad13,1",
+          "paired_wired_enumeration": true,
+          "connection_epoch_utc": "2026-12-05T22:21:00.000Z",
+          "current_owner_probe": "CoreDevice apps ArgumentParserInternal.ExitCode 2",
+          "last_verified_installed_build": 130,
+          "experiment_launched": false,
+          "qualified_complete_runs": 0
+        },
+        "next": "Recheck the exact Air and recover Build 130 receipts after a physical USB reconnect. Admit one signed owned-runtime test if the verified owner is terminal, then observe same-wave native join and Linux input/renderer response. Resolve the supported licensed Play boundary independently."
+      },
     "dec05_claimed_native_terminal_lifetime": {
       "recorded_utc": "2026-12-05T22:17:08.611640+00:00",
       "source_parent": "2a3b8667addff0c5ef47e03998c9cc27af1208b2",

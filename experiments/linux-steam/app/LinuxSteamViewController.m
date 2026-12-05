@@ -152,6 +152,9 @@ static NSDictionary *LabIdentifiedResult(NSDictionary *fields) {
 @property(nonatomic,strong) LabSteamInput *input;
 @property(nonatomic,strong) LRMetalFramebufferView *display;
 @property(nonatomic,strong) LRRFBClient *client;
+#if IDECK_LAB_RFB_LIFETIME
+@property(nonatomic,strong) NSUUID *inputOwner;
+#endif
 @property(nonatomic,strong) NSLock *frameLock;
 #if IDECK_LAB_FRAME_SNAPSHOT_POOL
 @property(nonatomic,strong) IDECKFrameSnapshotPool *framePool;
@@ -395,7 +398,39 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
 }
 #endif
 - (void)showStatus:(NSString *)value {dispatch_async(dispatch_get_main_queue(),^{self.status.text=value;self.status.hidden=NO;});}
-- (void)toggleKeyboard {if(self.input.isFirstResponder)[self.input resignFirstResponder];else[self.input becomeFirstResponder];}
+- (void)toggleKeyboard {
+    if(!self.input.userInteractionEnabled)return;
+    if(self.input.isFirstResponder)[self.input resignFirstResponder];else[self.input becomeFirstResponder];
+}
+#if IDECK_LAB_RFB_LIFETIME
+- (BOOL)holdInputForOwner:(NSUUID *)owner completion:(void (^)(BOOL))completion {
+    NSAssert(NSThread.isMainThread,@"Input ownership belongs to main");
+    LRRFBClient *client=self.client;
+    if(self.inputOwner||self.guestEnded||!self.acceptsFrames||!self.view.window||!client)return NO;
+    CGPoint point=self.input.lastPixel;
+    if(![client ideckHoldInput:owner x:(uint16_t)point.x y:(uint16_t)point.y completion:^(BOOL released){
+        BOOL current=[self.inputOwner isEqual:owner]&&self.client==client;
+        if(current&&!released){
+            self.inputOwner=nil;
+            self.input.userInteractionEnabled=YES;
+        }
+        if(!current&&released)[client ideckResumeInput:owner];
+        completion(current&&released);
+    }])return NO;
+    self.inputOwner=owner;
+    self.input.activeTouch=nil;
+    self.input.userInteractionEnabled=NO;
+    [self.input resignFirstResponder];
+    return YES;
+}
+- (BOOL)resumeInputForOwner:(NSUUID *)owner {
+    NSAssert(NSThread.isMainThread,@"Input ownership belongs to main");
+    if(![self.inputOwner isEqual:owner]||![self.client ideckResumeInput:owner])return NO;
+    self.inputOwner=nil;
+    self.input.userInteractionEnabled=YES;
+    return YES;
+}
+#endif
 - (void)releaseInput {[self.input releaseInput];}
 #if IDECK_LAB_RFB_LIFETIME
 - (void)endDisplayForGuestStatus:(int)status {
@@ -404,6 +439,7 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
 - (void)endDisplayForGuestStatus:(int)status completion:(dispatch_block_t)completion {
     dispatch_async(dispatch_get_main_queue(),^{
         self.acceptsFrames=NO;[self.input releaseInput];self.input.client=nil;
+        self.inputOwner=nil;
 #if IDECK_LAB_NATIVE_SETUP_TRANSITION
         self.pendingPlayHint.hidden=YES;
 #endif
@@ -485,7 +521,7 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
         client.statusHandler=^(NSString *status){if([status hasPrefix:@"Display error:"])[weakSelf showStatus:status];};
         dispatch_async(dispatch_get_main_queue(),^{
             if(self.guestEnded||!self.acceptsFrames||self.retainedNextWave!=wave)return;
-            self.client=client;self.input.client=client;[client start];
+            self.client=client;self.input.client=client;self.input.userInteractionEnabled=YES;[client start];
         });
     });
 }
@@ -914,10 +950,10 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
 #if IDECK_LAB_RFB_LIFETIME
         dispatch_async(dispatch_get_main_queue(),^{
             if(self.guestEnded||!self.acceptsFrames)return;
-            self.client=client;self.input.client=client;[client start];
+            self.client=client;self.input.client=client;self.input.userInteractionEnabled=YES;[client start];
         });
 #else
-        dispatch_async(dispatch_get_main_queue(),^{self.input.client=client;});[client start];
+        dispatch_async(dispatch_get_main_queue(),^{self.input.client=client;self.input.userInteractionEnabled=YES;});[client start];
 #endif
     }
 }
@@ -933,3 +969,22 @@ static int LabDrainRetainedTransport(void *context,int guestStatus){
 - (void)viewDidLoad {[super viewDidLoad];self.view.backgroundColor=UIColor.systemBackgroundColor;UILabel *label=[[UILabel alloc]initWithFrame:self.view.bounds];label.text=@"Linux Steam frontend is not enabled in this build.";label.numberOfLines=0;[self.view addSubview:label];}
 @end
 #endif
+
+BOOL IDECKLabHoldSteamInput(UIViewController *controller, NSUUID *owner, void (^completion)(BOOL)) {
+#if IDECK_LAB_STEAM_FRONTEND && IDECK_LAB_RFB_LIFETIME
+    if([controller isKindOfClass:LinuxSteamViewController.class])
+        return [(LinuxSteamViewController *)controller holdInputForOwner:owner completion:completion];
+#else
+    (void)controller;(void)owner;(void)completion;
+#endif
+    return NO;
+}
+BOOL IDECKLabResumeSteamInput(UIViewController *controller, NSUUID *owner) {
+#if IDECK_LAB_STEAM_FRONTEND && IDECK_LAB_RFB_LIFETIME
+    if([controller isKindOfClass:LinuxSteamViewController.class])
+        return [(LinuxSteamViewController *)controller resumeInputForOwner:owner];
+#else
+    (void)controller;(void)owner;
+#endif
+    return NO;
+}

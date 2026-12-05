@@ -19,5 +19,11 @@ typedef struct {
 /* Connection counters. A decoded message can contain zero rectangles.
  * RFB replies do not identify their originating request. */
 - (IDECKRFBDecodeProgress)ideckDecodeProgress;
+/* Admit one owner, then queue a pointer release behind input already accepted.
+ * Completion on main reports the local write only. Resume requires the exact
+ * owner after successful completion. Frame delivery keeps running. */
+- (BOOL)ideckHoldInput:(NSUUID *)owner x:(uint16_t)x y:(uint16_t)y
+           completion:(void (^)(BOOL released))completion;
+- (BOOL)ideckResumeInput:(NSUUID *)owner;
 @end
 #endif

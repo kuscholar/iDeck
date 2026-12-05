@@ -15,6 +15,7 @@ final class LabOwnedHTTPWine {
     private var machPortsWhileRunning: UInt32 = 0
     private var assessedRunningPorts = false
     @MainActor private var awaitingJITTap = false
+    @MainActor private weak var steamController: UIViewController?
 
     static func offer(_ fixture: LabWindowsExitFixture, prefix: URL) {
         let arguments = ProcessInfo.processInfo.arguments
@@ -52,7 +53,7 @@ final class LabOwnedHTTPWine {
             return
         }
         if jit_check_debugged(), StikJITHelper.ready {
-            launchOnWorker()
+            acquireSteamInput()
             return
         }
         let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
@@ -83,7 +84,7 @@ final class LabOwnedHTTPWine {
             // never invokes a VPN/cellular shortcut or handles device trust.
             JITCoordinator.shared.enableBuiltIn { result in
                 guard case .success = result else { self.finish("jit_helper_refused"); return }
-                self.launchOnWorker()
+                self.acquireSteamInput()
             }
         })
         awaitingJITTap = true
@@ -96,8 +97,25 @@ final class LabOwnedHTTPWine {
         }
     }
 
-    private func launchOnWorker() {
-        DispatchQueue.global(qos: .userInitiated).async { self.launch() }
+    @MainActor
+    private func acquireSteamInput() {
+        let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .filter { $0.activationState == .foregroundActive }.flatMap(\.windows)
+        guard linuxStillLive, let controller = windows.first(where: { $0.isKeyWindow })?.rootViewController else {
+            finish("steam_input_owner_unavailable")
+            return
+        }
+        let started = ProcessInfo.processInfo.systemUptime
+        let accepted = IDECKLabHoldSteamInput(controller, fixture.reportID) { released in
+            guard released else { self.finish("steam_input_release_unconfirmed"); return }
+            self.steamController = controller
+            guard ProcessInfo.processInfo.systemUptime - started <= 3, self.linuxStillLive else {
+                self.finish("steam_input_admission_expired")
+                return
+            }
+            DispatchQueue.global(qos: .userInitiated).async { self.launch() }
+        }
+        if !accepted { finish("steam_input_owner_unavailable") }
     }
 
     private func launch() {
@@ -181,20 +199,37 @@ final class LabOwnedHTTPWine {
                 }
                 Thread.sleep(forTimeInterval: 0.05)
             }
-            finish("joined_terminal_timed_out")
+            finish("joined_terminal_timed_out", requireLiveOwner: true)
         } catch {
-            finish("joined_terminal_refused")
+            finish("joined_terminal_refused", requireLiveOwner: true)
         }
     }
 
     private func finish(_ result: String, terminal: LabWindowsExitFixture.JoinedTerminal? = nil,
-                        stopUnclaimedServer: Bool = false) {
+                        stopUnclaimedServer: Bool = false, requireLiveOwner: Bool = false) {
+        DispatchQueue.main.async {
+            let resumed = !requireLiveOwner && self.steamController.map {
+                IDECKLabResumeSteamInput($0, self.fixture.reportID)
+            } == true
+            self.writeReceipt(result, terminal: terminal, stopUnclaimedServer: stopUnclaimedServer,
+                              inputResumed: resumed, unresolvedOwner: requireLiveOwner)
+            // Record before cleanup because joining the unclaimed server can block.
+            if stopUnclaimedServer {
+                DispatchQueue.global(qos: .utility).async { wineserver_stop() }
+            }
+        }
+    }
+
+    private func writeReceipt(_ result: String, terminal: LabWindowsExitFixture.JoinedTerminal?,
+                              stopUnclaimedServer: Bool, inputResumed: Bool, unresolvedOwner: Bool) {
         var receipt: [String: Any] = [
             "schema": 1, "scope": "owned_http_wine_control_only", "result": result,
             "pid": getpid(), "build": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
             "report_token": fixture.reportID.uuidString.lowercased(),
             "linux_wave_at_callback": wave, "linux_wave_at_receipt": Self.liveWave(),
-            "requires_owned_server_stop": stopUnclaimedServer, "gameplay_qualified": false
+            "requires_owned_server_stop": stopUnclaimedServer,
+            "steam_input_reopened": inputResumed, "steam_input_held_pending_join": unresolvedOwner,
+            "gameplay_qualified": false
         ]
         receipt["exceptions_after_debugger_detach"] = machPortsAtStart
         if assessedRunningPorts { receipt["exceptions_observed_before_join"] = machPortsWhileRunning }
@@ -211,8 +246,5 @@ final class LabOwnedHTTPWine {
         } catch {
             NSLog("IDECK_OWNED_HTTP_WINE_V1 receipt_write_failed=1")
         }
-        // This branch owns a server and never created a Wine client. Record
-        // the admission result first because the existing server join can block.
-        if stopUnclaimedServer { wineserver_stop() }
     }
 }

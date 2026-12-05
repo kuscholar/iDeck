@@ -14,9 +14,9 @@ def exact(s,n):
     return data
 refresh_modes=['full-refresh','refresh-partial-reply','refresh-silent','refresh-empty-reply']
 rows=[]
-for mode in ['before-start','handshake-blocked','frame-held','input-held','wake-wire',*refresh_modes,'refresh-repeat']:
+for mode in ['before-start','handshake-blocked','frame-held','input-held','wake-wire',*refresh_modes,'refresh-repeat','input-owner-wire']:
     server=socket.socket();server.bind(('127.0.0.1',0));server.listen(1);server.settimeout(1);port=server.getsockname()[1];accepted=[];errors=[]
-    received_wake=[];refresh_requests=[];partial_reply_sent=[]
+    received_wake=[];refresh_requests=[];partial_reply_sent=[];owner_events=[]
     def serve():
         try:
             s,_=server.accept();accepted.append(True)
@@ -52,6 +52,21 @@ for mode in ['before-start','handshake-blocked','frame-held','input-held','wake-
                         partial_reply_sent.append(True)
                     elif mode=='refresh-empty-reply':
                         s.sendall(bytes(4))
+                if mode=='input-owner-wire':
+                    while message := s.recv(1):
+                        if message==bytes([3]):
+                            incremental,x,y,w,h=struct.unpack('!BHHHH',exact(s,9))
+                            assert (x,y,w,h)==(0,0,32,16)
+                            if not incremental:
+                                assert owner_events==[('pointer',1,11,7),('key',1,ord('a')),
+                                                      ('key',0,ord('a')),('pointer',0,11,7)]
+                                s.sendall(frame_header+bytes([0x5a])*2048)
+                        elif message==bytes([4]):
+                            down,key=struct.unpack('!B2xI',exact(s,7))
+                            owner_events.append(('key',down,key))
+                        else:
+                            assert message==bytes([5])
+                            owner_events.append(('pointer',*struct.unpack('!BHH',exact(s,5))))
                 if mode=='wake-wire':
                     while len(received_wake)<3:
                         msg=exact(s,1)
@@ -91,6 +106,12 @@ for mode in ['before-start','handshake-blocked','frame-held','input-held','wake-
         assert sorted(refresh_requests[2:])==[0,1]
         assert 'two_explicit_requests=1 same_connection=1 burst_refused=1' in text
         row['post_first_frame_requests']=refresh_requests
+    if mode=='input-owner-wire':
+        assert owner_events==[('pointer',1,11,7),('key',1,ord('a')),('key',0,ord('a')),
+                              ('pointer',0,11,7),('pointer',1,16,6),('pointer',0,16,6),
+                              ('key',1,ord('b')),('key',0,ord('b'))],owner_events
+        assert 'duplicate_refused=1 stale_refused=1 retained_frame=1 resumed=1' in text
+        row['received_input_events']=owner_events
     rows.append(row)
 (out/'evidence.json').write_text(json.dumps(dict(scope='HOST actual socket/GCD lifetime controls; no iOS App/UI/Steam/game proof',tests=rows,control_sha256=hashlib.sha256(a.control.read_bytes()).hexdigest()),indent=2)+'\n')
 print('Four RFB lifetime controls plus wake and full/partial/silent/empty/repeat refresh loopback controls PASS')

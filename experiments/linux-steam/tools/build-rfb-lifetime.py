@@ -33,7 +33,7 @@ if a.frame_snapshot_pool:
 @property(nonatomic,strong) IDECKFrameSnapshotPool *ideckFramePool;
 @end
 @implementation LRRFBClient {''',1)
-replace('@implementation LRRFBClient {','@implementation LRRFBClient {\n    NSRecursiveLock *_ideckAdmission;\n    dispatch_group_t _ideckTasks;\n    BOOL _ideckClosing;\n    unsigned _ideckRefreshCount;\n    BOOL _ideckRefreshWriting;\n    double _ideckLastRefreshWrite;\n    uint64_t _ideckRefreshDecodeBaseline;\n    _Atomic uint32_t _ideckRequestedExtent;\n    _Atomic uint64_t _ideckUpdatesStarted,_ideckUpdatesDecoded;')
+replace('@implementation LRRFBClient {','@implementation LRRFBClient {\n    NSRecursiveLock *_ideckAdmission;\n    dispatch_group_t _ideckTasks;\n    BOOL _ideckClosing;\n    NSUUID *_ideckInputOwner;\n    BOOL _ideckInputReleased;\n    BOOL _ideckInputWriteFailed;\n    unsigned _ideckRefreshCount;\n    BOOL _ideckRefreshWriting;\n    double _ideckLastRefreshWrite;\n    uint64_t _ideckRefreshDecodeBaseline;\n    _Atomic uint32_t _ideckRequestedExtent;\n    _Atomic uint64_t _ideckUpdatesStarted,_ideckUpdatesDecoded;')
 replace('_password=[password copy];_socket=-1;','_password=[password copy];_socket=-1;\n        _ideckAdmission=[NSRecursiveLock new];_ideckTasks=dispatch_group_create();')
 if a.frame_snapshot_pool:
  replace('- (instancetype)initWithPort:', '@synthesize ideckFramePool=_ideckFramePool;\n- (instancetype)initWithPort:')
@@ -97,11 +97,57 @@ replace('    void (^metrics)(NSDictionary *)=self.transportMetricsHandler;\n    
 replace('    if(changed){_frames++;', '    atomic_fetch_add(&_ideckUpdatesDecoded,1);\n    if(changed){_frames++;')
 replace('- (void)enqueue:(NSData *)data keySymbols:(BOOL)keySymbols motion:(BOOL)motion {','''- (void)enqueue:(NSData *)data keySymbols:(BOOL)keySymbols motion:(BOOL)motion {
     [_ideckAdmission lock];
-    if(!_ideckClosing)[self ideckEnqueue:data keySymbols:keySymbols motion:motion];
+    if(!_ideckClosing&&!_ideckInputOwner)[self ideckEnqueue:data keySymbols:keySymbols motion:motion];
     [_ideckAdmission unlock];
 }
 - (void)ideckEnqueue:(NSData *)data keySymbols:(BOOL)keySymbols motion:(BOOL)motion {''')
+replace('- (void)pointerX:(uint16_t)x y:(uint16_t)y buttons:(uint8_t)buttons {','''- (void)pointerX:(uint16_t)x y:(uint16_t)y buttons:(uint8_t)buttons {
+    [_ideckAdmission lock];
+    if(!_ideckClosing&&!_ideckInputOwner)[self ideckPointerX:x y:y buttons:buttons];
+    [_ideckAdmission unlock];
+}
+- (void)ideckPointerX:(uint16_t)x y:(uint16_t)y buttons:(uint8_t)buttons {''')
+replace('- (BOOL)update {','''- (BOOL)ideckHoldInput:(NSUUID *)owner x:(uint16_t)x y:(uint16_t)y
+           completion:(void (^)(BOOL))completion {
+    if(!owner||!completion)return NO;
+    [_ideckAdmission lock];
+    if(_ideckClosing||_ideckInputOwner||!atomic_load(&_ready)||atomic_load(&_stopped)){
+        [_ideckAdmission unlock];return NO;
+    }
+    _ideckInputOwner=owner;
+    // Existing queued motion is still written in order. Refuse coalescing or
+    // updating button state until this ownership transfer is resolved.
+    os_unfair_lock_lock(&_motionLock);
+    _openMotion=nil;
+    _lastButtons=0;
+    os_unfair_lock_unlock(&_motionLock);
+    dispatch_group_async(_ideckTasks,_inputQueue,^{@autoreleasepool{
+        uint8_t packet[6]={5,0,(uint8_t)(x>>8),(uint8_t)x,(uint8_t)(y>>8),(uint8_t)y};
+        BOOL written=[self write:packet count:sizeof packet]&&!self->_ideckInputWriteFailed;
+        dispatch_async(dispatch_get_main_queue(),^{
+            [self->_ideckAdmission lock];
+            BOOL released=written&&!self->_ideckClosing&&atomic_load(&self->_ready)&&!atomic_load(&self->_stopped);
+            self->_ideckInputReleased=released;
+            if(!released)self->_ideckInputOwner=nil;
+            [self->_ideckAdmission unlock];
+            completion(released);
+        });
+    }});
+    [_ideckAdmission unlock];
+    return YES;
+}
+- (BOOL)ideckResumeInput:(NSUUID *)owner {
+    [_ideckAdmission lock];
+    BOOL matched=owner&&[_ideckInputOwner isEqual:owner]&&_ideckInputReleased&&
+                 !_ideckClosing&&atomic_load(&_ready)&&!atomic_load(&_stopped);
+    if(matched){_ideckInputOwner=nil;_ideckInputReleased=NO;}
+    [_ideckAdmission unlock];
+    return matched;
+}
+- (BOOL)update {''')
 replace('dispatch_async(_inputQueue,','dispatch_group_async(_ideckTasks,_inputQueue,')
+replace('        if(metrics)metrics(@{@"stage":@"rfb_input_write",',
+        '        if(!ok)self->_ideckInputWriteFailed=YES;\n        if(metrics)metrics(@{@"stage":@"rfb_input_write",')
 body='/* Pinned GPL LinuxRunner source, notices retained; own opt-in completion additions. */\n'+body
 target=out/'LabRFBJoined.generated.inc';target.write_text(body)
 (out/'evidence.json').write_text(json.dumps(dict(scope='Generated copied RFB lifetime component, NOT execution/App/device proof',checked_frame_snapshot=a.checked_frame_snapshot,frame_snapshot_pool=a.frame_snapshot_pool,linuxrunner=pin,original_sha256=hashlib.sha256(original).hexdigest(),generated_sha256=hashlib.sha256(target.read_bytes()).hexdigest(),generator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()),indent=2)+'\n')

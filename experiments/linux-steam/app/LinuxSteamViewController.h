@@ -3,3 +3,8 @@
 /* Experimental real guest framebuffer. No native replacement Steam UI. */
 @interface LinuxSteamViewController : UIViewController
 @end
+
+/* Main thread, only for the owned runtime control. The viewer stays connected. */
+BOOL IDECKLabHoldSteamInput(UIViewController * _Nonnull controller, NSUUID * _Nonnull owner,
+                           void (^ _Nonnull completion)(BOOL));
+BOOL IDECKLabResumeSteamInput(UIViewController * _Nonnull controller, NSUUID * _Nonnull owner);
