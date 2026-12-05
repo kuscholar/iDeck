@@ -1,5 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
 #include "LaunchProtocol.h"
+#if IDECK_LAB_OWNED_HTTP
+#include "LabOwnedHTTP.h"
+#endif
 #include "fs/dev.h"
 #include "kernel/errno.h"
 #include <stdlib.h>
@@ -28,6 +31,9 @@ struct transaction {
     size_t offset;
     int consumed;
     pthread_mutex_t lock;
+#if IDECK_LAB_OWNED_HTTP
+    bool owned_http;
+#endif
 #if IDECK_LAB_TERMINAL_CONTROL
     uint64_t terminal_sequence;
 #endif
@@ -120,6 +126,110 @@ static void retire_terminal(uint64_t sequence) {
     pthread_mutex_unlock(&terminal_lock);
 }
 #endif
+#if IDECK_LAB_OWNED_HTTP
+_Static_assert(__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__, "owned Steam HTTP wire layout");
+
+static pthread_mutex_t owned_http_lock = PTHREAD_MUTEX_INITIALIZER;
+static struct {
+    enum { HTTP_UNUSED, HTTP_ARMED, HTTP_STARTED, HTTP_COMPLETED, HTTP_ABANDONED } state;
+    enum ideck_lab_http_phase next;
+    uint8_t token[IDECK_LAB_HTTP_TOKEN_BYTES];
+    uint8_t submission[IDECK_LAB_HTTP_SUBMISSION_BYTES];
+    uint8_t result[IDECK_LAB_HTTP_RESULT_BYTES];
+} owned_http;
+
+int ideck_lab_owned_http_arm(const uint8_t token[IDECK_LAB_HTTP_TOKEN_BYTES]) {
+    static const uint8_t empty[IDECK_LAB_HTTP_TOKEN_BYTES];
+    if (!token || !memcmp(token, empty, sizeof empty)) return _EINVAL;
+    pthread_mutex_lock(&owned_http_lock);
+    int error = owned_http.state == HTTP_UNUSED ? 0 : _EBUSY;
+    if (!error) {
+        memcpy(owned_http.token, token, sizeof owned_http.token);
+        owned_http.next = IDECK_LAB_HTTP_SUBMISSION;
+        owned_http.state = HTTP_ARMED;
+    }
+    pthread_mutex_unlock(&owned_http_lock);
+    return error;
+}
+
+int ideck_lab_owned_http_take(const uint8_t token[IDECK_LAB_HTTP_TOKEN_BYTES],
+                             enum ideck_lab_http_phase phase, void *out, size_t size) {
+    if (!token || !out ||
+        (phase == IDECK_LAB_HTTP_SUBMISSION && size != sizeof owned_http.submission) ||
+        (phase == IDECK_LAB_HTTP_RESULT && size != sizeof owned_http.result) ||
+        (phase != IDECK_LAB_HTTP_SUBMISSION && phase != IDECK_LAB_HTTP_RESULT)) return _EINVAL;
+
+    pthread_mutex_lock(&owned_http_lock);
+    int error = 0;
+    if (owned_http.state == HTTP_UNUSED || memcmp(owned_http.token, token, sizeof owned_http.token)) {
+        error = _ESTALE;
+    } else if (owned_http.state == HTTP_ABANDONED) {
+        error = _ECANCELED;
+    } else if (phase < owned_http.next) {
+        error = _EALREADY;
+    } else if (phase != owned_http.next || owned_http.state == HTTP_ARMED ||
+               (phase == IDECK_LAB_HTTP_RESULT && owned_http.state != HTTP_COMPLETED)) {
+        error = _EAGAIN;
+    } else {
+        memcpy(out, phase == IDECK_LAB_HTTP_SUBMISSION ? owned_http.submission : owned_http.result, size);
+        owned_http.next++;
+    }
+    pthread_mutex_unlock(&owned_http_lock);
+    return error;
+}
+
+static int begin_owned_http(const uint8_t *bytes) {
+    const uint8_t *submission = bytes + IDECK_LAB_HTTP_TOKEN_BYTES;
+    uint64_t call, context;
+    uint32_t request;
+    memcpy(&call, submission, sizeof call);
+    memcpy(&request, submission + 8, sizeof request);
+    memcpy(&context, submission + 12, sizeof context);
+    if (owned_http.state == HTTP_UNUSED || memcmp(owned_http.token, bytes, sizeof owned_http.token))
+        return _EACCES;
+    if (owned_http.state != HTTP_ARMED) return _EBUSY;
+    if (!call || !request || context != UINT64_C(0x696465636b6c6162)) return _EINVAL;
+    memcpy(owned_http.submission, submission, sizeof owned_http.submission);
+    owned_http.state = HTTP_STARTED;
+    return 0;
+}
+
+static int collect_owned_http(const uint8_t *bytes, size_t size) {
+    if (owned_http.state != HTTP_STARTED) return _EALREADY;
+    if (size != sizeof owned_http.result) return _EINVAL;
+    uint32_t callback_id, nested_size, status, body_size;
+    memcpy(&callback_id, bytes + 8, sizeof callback_id);
+    memcpy(&nested_size, bytes + 12, sizeof nested_size);
+    memcpy(&status, bytes + 32, sizeof status);
+    memcpy(&body_size, bytes + 36, sizeof body_size);
+    if (callback_id != 2101 || nested_size != 24 || bytes[28] != 1 || status != 200 ||
+        body_size != sizeof "iDeck-owned HTTP result\n" - 1) return _EINVAL;
+    if (memcmp(bytes, owned_http.submission, 8) ||
+        memcmp(bytes + 16, owned_http.submission + 8, 12)) return _ESTALE;
+    memcpy(owned_http.result, bytes, sizeof owned_http.result);
+    memset(owned_http.result + 29, 0, 3); /* Linux SDK alignment padding. */
+    owned_http.state = HTTP_COMPLETED;
+    return 0;
+}
+
+static ssize_t write_owned_http(struct transaction *t, const void *bytes, size_t size) {
+    /* The caller holds the descriptor lock. Native readers take only the
+     * mailbox lock and never execute guest/UI work under it. */
+    if (!bytes) return _EINVAL;
+    if (t->consumed) return _EBUSY;
+    pthread_mutex_lock(&owned_http_lock);
+    int result = t->owned_http ? collect_owned_http(bytes, size) : begin_owned_http(bytes);
+    if (!result) t->owned_http = true;
+    pthread_mutex_unlock(&owned_http_lock);
+    return result ? result : (ssize_t)size;
+}
+
+static void close_owned_http(void) {
+    pthread_mutex_lock(&owned_http_lock);
+    if (owned_http.state == HTTP_STARTED) owned_http.state = HTTP_ABANDONED;
+    pthread_mutex_unlock(&owned_http_lock);
+}
+#endif
 static atomic_uint requests;
 unsigned ideck_lab_bridge_requests(void) { return atomic_load(&requests); }
 static int open_bridge(int major, int minor, struct fd *fd) {
@@ -133,12 +243,24 @@ static int open_bridge(int major, int minor, struct fd *fd) {
 }
 static ssize_t write_bridge(struct fd *fd, const void *bytes, size_t size) {
     struct transaction *t = fd->data;
+#if IDECK_LAB_OWNED_HTTP
+    pthread_mutex_lock(&t->lock);
+    if (t->owned_http || size == IDECK_LAB_HTTP_TOKEN_BYTES + IDECK_LAB_HTTP_SUBMISSION_BYTES) {
+        ssize_t result = write_owned_http(t, bytes, size);
+        pthread_mutex_unlock(&t->lock);
+        return result;
+    }
+    pthread_mutex_unlock(&t->lock);
+#endif
     struct ideck_launch_request r;
     if(!bytes||size!=sizeof r)return _EINVAL;
     memcpy(&r, bytes, sizeof r);
     if (ideck_launch_validate(&r, sizeof r)) return _EINVAL;
     pthread_mutex_lock(&t->lock);
     if (t->consumed) { pthread_mutex_unlock(&t->lock); return _EBUSY; }
+#if IDECK_LAB_OWNED_HTTP
+    if (t->owned_http) { pthread_mutex_unlock(&t->lock); return _EBUSY; }
+#endif
 #if IDECK_LAB_GAME_FILE_POLICY
 #if IDECK_LAB_CAPTURE_LAUNCH && (IDECK_LAB_NATIVE_LOG || IDECK_LAB_TERMINAL_CONTROL)
     struct ideck_game_file_observation observation;
@@ -168,6 +290,9 @@ static ssize_t write_bridge(struct fd *fd, const void *bytes, size_t size) {
 static ssize_t read_bridge(struct fd *fd, void *bytes, size_t size) {
     struct transaction *t = fd->data;
     pthread_mutex_lock(&t->lock);
+#if IDECK_LAB_OWNED_HTTP
+    if (t->owned_http) { pthread_mutex_unlock(&t->lock); return _EBADF; }
+#endif
     if (!t->consumed) { pthread_mutex_unlock(&t->lock); return _EAGAIN; }
 #if IDECK_LAB_TERMINAL_CONTROL
     int terminal_error = collect_terminal(t);
@@ -182,6 +307,9 @@ static ssize_t read_bridge(struct fd *fd, void *bytes, size_t size) {
 }
 static int close_bridge(struct fd *fd) {
     struct transaction *t = fd->data;
+#if IDECK_LAB_OWNED_HTTP
+    if (t->owned_http) close_owned_http();
+#endif
 #if IDECK_LAB_TERMINAL_CONTROL
     retire_terminal(t->terminal_sequence);
 #endif

@@ -21,6 +21,8 @@ p.add_argument('--native-jit',action='store_true',help='Explicit optional emitte
 p.add_argument('--debugger-prepared-jit',action='store_true',help='Default-off exact owned120MiB region handoff from authorized native developer debugger; requires native-jit')
 p.add_argument('--metal-drain',action='store_true',help='Track real Metal command/main bodies before retained transport completion')
 p.add_argument('--shared-library',action='store_true',help='Mount a separate app-private realfs Steam library, preserving default /Steam')
+p.add_argument('--owned-http-diagnostic', action='store_true',
+               help='Compile the explicit one-shot owned Steam HTTP diagnostic mailbox')
 p.add_argument('--capture-launch',action='store_true',help='Capture one checked native request; response remains125, no game execution')
 p.add_argument('--dock-storage',action='store_true',help='New physical drive_c library layout and metadata mapping only')
 p.add_argument('--register-shared-library',action='store_true',help='Register the shared install location before first Steam guest, retaining prior metadata')
@@ -198,6 +200,7 @@ objects=[];rows=[];objdir=out/'adapters';objdir.mkdir()
 if a.stage_dock_request:flags+=['-DIDECK_LAB_STAGE_DOCK_REQUEST=1']
 if a.native_setup_transition:flags+=['-DIDECK_LAB_NATIVE_SETUP_TRANSITION=1']
 if a.cli_input_controls:flags+=['-DIDECK_LAB_CLI_INPUT=1']
+if a.owned_http_diagnostic:flags+=['-DIDECK_LAB_OWNED_HTTP=1']
 if a.steam_big_picture:flags+=['-DIDECK_LAB_STEAM_BIG_PICTURE=1']
 for source in sources:
     assert source.is_file(),source
@@ -219,6 +222,7 @@ for name,data in original['archives'].items():assert hashof(build/name)==data['s
  'namespace_header_sha256':hashof(ns/'LinuxSymbolNamespace.h'),'base_archives_unchanged':True,
  'child_subreaper_patch_sha256':subreaper_patch_sha,
  'steam_big_picture_startup_enabled':a.steam_big_picture,
+ 'owned_http_diagnostic_enabled':a.owned_http_diagnostic,
  'native_jit_compiled':a.native_jit,'native_jit_device_activation_validated':False,
  'debugger_prepared_jit_enabled':a.debugger_prepared_jit,
  'archives_sha256':{p.name:hashof(p) for p in runtime.iterdir()},'native_adapter_objects':rows,'commands':commands,

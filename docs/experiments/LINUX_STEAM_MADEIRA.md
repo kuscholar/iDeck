@@ -4,6 +4,37 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Deliver owned Linux callback records through the Lab device
+
+The optional native mailbox accepts one owned HTTP submission and completion
+through the existing LinuxRunner `/dev/ideck-madeira` descriptor. It is compiled
+only with the explicit runtime build flag. An armed per-attempt token and
+one guest descriptor bind the two writes. The native reader takes the two
+records in order and at most once. The mailbox checks fixed lengths, the
+submitted call and request, the owned context, the callback type and the
+expected loopback result. It clears Linux SDK padding. Closing the writer before
+completion abandons the diagnostic. The mailbox never grants Play permission.
+Ordinary compatibility requests still return diagnostic 125.
+
+In the sanitized host control, real ARM64 LinuxRunner guests replayed both
+previously captured genuine Steamworks results through actual guest syscalls.
+Two matched native deliveries were byte-exact after padding was cleared. The
+guests also exercised a wrong token, second writer, stale result, short write
+and duplicate, while separate controls verified unarmed and abandoned refusal.
+The first harness used an invalid legacy install path and therefore got 126;
+the corrected isolated Steam library path restored the expected 125. The
+matched records from the native reader passed through the existing Swift fixture
+and both emitted pairs were accepted by the Windows-layout host twin. iOS ARM64
+objects compiled with and without the feature and only the enabled object
+exposed the mailbox entry points. The original Air Build 123 owner was observed
+running. No new device input, launch or install occurred.
+
+The retained Linux guest still needs a live Steamworks producer wired directly
+to this mailbox and a same-process Wine consumer. This test replayed owned HTTP
+records and did not run Valve or Wine within the test itself. Licensed Windows
+play through the original Linux Steam authority remains unverified. No full Air
+cycles qualify. See `run83.dec05_owned_http_guest_device_to_swift` for digests.
+
 ## Run83 follow-up — Stage the matched Steam HTTP callback using native Lab code
 
 The existing Swift owned Windows fixture can stage the submission on its

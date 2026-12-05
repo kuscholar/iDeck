@@ -1,3 +1,14 @@
+## Run83 follow-up — Deliver owned Linux callback records through the Lab device
+
+The optional Lab mailbox transported two replayed genuine Steamworks records
+from real ARM64 LinuxRunner guests into the native reader. Its same-descriptor
+and per-attempt checks rejected stale or abandoned delivery. The native records
+then passed the Swift staging checks and Windows-layout host consumer. The
+current Air remains on Build 123. Next have an owned probe drive that same
+mailbox directly from a running Linux Steam client, then validate runtime
+overlap with embedded Wine. This path does not establish licensed Play or
+return. See `run83.dec05_owned_http_guest_device_to_swift`.
+
 ## Run83 follow-up — Stage the matched Steam HTTP callback using native Lab code
 
 The existing Swift fixture now stages the owned submission ahead of the
