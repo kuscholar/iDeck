@@ -3,6 +3,8 @@
 #define IDECK_TOOL_INSTALL_H
 #include <stddef.h>
 #if IDECK_LAB_OWNED_HTTP
+/* Exact authenticated Debian archive in the fixed cache path, before exec. */
+int ideck_cache_owned_libnm(const void *data, size_t size);
 #define IDECK_OWNED_HTTP_PROBE_FILE "/ideck-diagnostics/owned-steam-http-v1"
 /* Zero means the diagnostic was never activated, one means installed. */
 int ideck_owned_http_probe_install(void);

@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
 #ifndef IDECK_LINUX_LAB_RUNTIME_H
 #define IDECK_LINUX_LAB_RUNTIME_H
+#include <stddef.h>
 /* Consumes one runtime lifetime. Returns Linux errno or guest wait status.
  * Run on a worker thread. This does not establish all-task quiescence. */
 int ideck_linux_lab_run(const char *root_path);
@@ -14,6 +15,8 @@ int ideck_linux_lab_distro_probe(const char *root_path);
 int ideck_linux_lab_steam_frontend(const char *root_path);
 /* Explicit fixed, signed-Debian dependency repair in this Lab root only. */
 int ideck_linux_lab_dependencies(const char *root_path);
+/* Signed private dependency control. Fails closed without the exact archive. */
+int ideck_linux_lab_owned_offline_dependencies(const char *, const void *, size_t);
 /* Optional copied-archive count includes queued guest starts until outer cleanup.
  * Negative means unsupported/invalid. Zero is not a Wine/restart permission. */
 int ideck_linux_lab_live_guest_threads(void);

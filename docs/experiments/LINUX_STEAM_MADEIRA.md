@@ -4,6 +4,41 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Verify and stage the exact Debian dependency for offline use
+
+The hash-pinned image was imported into a fresh private Mac fakefs.
+The host adapter used Build 130's exact dependency shell command.
+APT fetched and installed the official Debian arm64 libnm0
+1.52.1-1. The guest exited zero and the genuine ARM64
+`steamclient.so` dependency listing contained no missing library.
+This comparison does not identify the cause of the Air exit code 2.
+
+The pinned guest keyring verified Debian's InRelease signature.
+The signed SHA-256 entry matched the Packages index, and its exact
+libnm0 stanza matched the cached archive's SHA-256 and length.
+The offline preparation now accepts that exact signed-bundle
+resource into the isolated guest's fixed APT cache path and runs
+the ordinary package installation with downloads disabled. A
+conflicting cache file stays untouched and an exact cached file
+can be reused. The existing root pin and ldd gate still apply.
+[Debian apt-get manual](https://manpages.debian.org/trixie/apt/apt-get.8.en.html)
+
+A second fresh Mac fakefs refused a one-byte archive mutation
+before guest launch. The real offline AArch64 APT/dpkg run
+installed the one pinned package, then passed the exact ldd check.
+A fresh invocation with the same archive observed the installed
+version and exited normally again. The installed library hash
+matched the normal online run.
+
+Build 132 passed iOS packaging. Its disposable copy passed strict CLI signing.
+The latest device checks still failed at CoreDevice app inventory
+and AXe service access. The last verified Air installation is
+Build 130. Read that terminal dependency log after the USB link
+recovers, then use the explicit offline flag only for the isolated
+owned test. No new physical Linux Steam or Wine run was observed
+at this checkpoint. Licensed Play and return remain unverified.
+See `run83.dec05_offline_owned_libnm_host_and_candidate`.
+
 ## Run83 follow-up — Package the native dependency-log diagnostic
 
 Unsigned Build 131 passed iOS packaging with the same pinned root

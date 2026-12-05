@@ -11,6 +11,7 @@
 #include <stdatomic.h>
 #include <stdlib.h>
 #include "LabOwnedHTTP.h"
+#include <CommonCrypto/CommonDigest.h>
 #endif
 static const char *names[]={"ideck-madeira","compatibilitytool.vdf","toolmanifest.vdf"};
 static int text(const void *data,size_t size) {
@@ -55,6 +56,29 @@ static int write_new(const char *path,const void *data,size_t size,int executabl
     return error;
 }
 #if IDECK_LAB_OWNED_HTTP
+int ideck_cache_owned_libnm(const void *data, size_t size) {
+    static const unsigned char expected[] = {
+        0x08, 0x42, 0x02, 0xc4, 0xc7, 0xb5, 0x3f, 0x30, 0x35, 0x2b, 0xc2, 0xad, 0x50, 0x48, 0x47, 0x9a,
+        0x24, 0x61, 0x98, 0xe1, 0xa1, 0xef, 0x20, 0x57, 0x63, 0xa1, 0x8c, 0xb5, 0xe9, 0x07, 0xb8, 0x61
+    };
+    if (!current || current->pid != 1 || !data || size != 426116) return _EINVAL;
+    unsigned char digest[CC_SHA256_DIGEST_LENGTH];
+    CC_SHA256(data, (CC_LONG)size, digest);
+    if (memcmp(digest, expected, sizeof expected)) return _EINVAL;
+
+    static const char *const parents[] = {"/var", "/var/cache", "/var/cache/apt", "/var/cache/apt/archives"};
+    for (unsigned index=0; index<sizeof parents/sizeof parents[0]; index++) {
+        int checked = directory(parents[index], 0);
+        if (checked) return checked;
+    }
+    const char *path = "/var/cache/apt/archives/libnm0_1.52.1-1_arm64.deb";
+    int created = 0;
+    int error = write_new(path, data, size, 0, &created);
+    if (!error || error == _EEXIST) error = matches(path, data, size, 0);
+    if (error && created) (void)generic_unlinkat(AT_PWD, path);
+    return error;
+}
+
 static struct {
     void *bytes;
     size_t size;

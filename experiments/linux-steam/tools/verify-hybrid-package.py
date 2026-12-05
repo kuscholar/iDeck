@@ -28,6 +28,13 @@ else:
  for name in owned_http_names:
   resource=a.app/'LabCompatibility'/name
   assert not resource.exists() and not resource.is_symlink(), 'Unexpected disabled owned HTTP resource: '+name
+if e.get('owned_http_offline_dependency_enabled'):
+ assert e.get('owned_http_diagnostic_enabled')
+ names.add('libnm0_1.52.1-1_arm64.deb')
+ assert expected['libnm0_1.52.1-1_arm64.deb']=='084202c4c7b53f30352bc2ad5048479a246198e1a1ef205763a18cb5e907b861'
+else:
+ deb=a.app/'LabCompatibility/libnm0_1.52.1-1_arm64.deb'
+ assert not deb.exists() and not deb.is_symlink(), 'Unexpected disabled owned Debian archive'
 assert set(expected)==names
 for name,sha in expected.items():
  f=a.app/'LabCompatibility'/name;assert f.is_file() and not f.is_symlink(),name

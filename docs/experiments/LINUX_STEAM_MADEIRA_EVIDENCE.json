@@ -21952,6 +21952,99 @@
     }
   },
   "run83": {
+    "dec05_offline_owned_libnm_host_and_candidate": {
+      "recorded_utc": "2026-12-05T22:08:03.918355+00:00",
+      "source_parent": "7cdee506993a252653c5542ff7e48f6b0d12acbc",
+      "tested_working_sha256": {
+        "experiments/linux-steam/app/LinuxLabRuntime.c": "f86e89efb1be37b79c09766a86f5fea801983ca6396348d1d4d8be2b80344b48",
+        "experiments/linux-steam/app/LinuxLabRuntime.h": "6bc59f86bf403f92a2e6f76cab73042eeaaba7d9a1f0a573a9751e4e431c80b2",
+        "experiments/linux-steam/app/LinuxSteamViewController.m": "4e03ef06d3a8171e9a4a640848cca34bc1513391f49855a95d61636747c20a2e",
+        "experiments/linux-steam/app/ToolInstall.c": "d2b07d1e4e3c3a284f791d49d8246cb85eda04938f8ba4a1e78c72ae43de98b3",
+        "experiments/linux-steam/app/ToolInstall.h": "cf1dc8ae5f6e22eaffb6435a8080692db9e789df65dcfc410cacc9ffaecec0b2",
+        "experiments/linux-steam/tools/build-hybrid-app.py": "513c59ee1a1ec01c0fe81de8234a6fd310b6b77304a675b61c2b922f3c02577a",
+        "experiments/linux-steam/tools/verify-hybrid-package.py": "503b5f806cef601056cf1798775e2fa269e2f6480821fa6482abba7e9fbc8b15"
+      },
+      "scoped_source_sha256": {
+        "experiments/linux-steam/app/LinuxLabRuntime.c": "a445a62d1515b56ca31b821489de1b57648a01be909bfc7e7d6173a95b7f42fe",
+        "experiments/linux-steam/app/LinuxLabRuntime.h": "6bc59f86bf403f92a2e6f76cab73042eeaaba7d9a1f0a573a9751e4e431c80b2",
+        "experiments/linux-steam/app/LinuxSteamViewController.m": "b3e82ad5e4d8eb86b36d35277cbb6b2e96943885cb6ca8e2c3b19eabfb55e56f",
+        "experiments/linux-steam/app/ToolInstall.c": "90219cbf244781d19f77f077aee59b1ba87eac0c6225f53af9fad6b00f6dddad",
+        "experiments/linux-steam/app/ToolInstall.h": "8096d5dc65391d814997a69ac25f8f140a91db1d9231a7c70ae7a6348d2dcc87",
+        "experiments/linux-steam/tools/build-hybrid-app.py": "7fe23b69ae469011b4b2333342dbd42b6f00900e71142f02a333e50c528e1042",
+        "experiments/linux-steam/tools/verify-hybrid-package.py": "470c3a2b554b121acced616d33aac0b4cef40b90931821ed1a8fef64ec2fdc3c"
+      },
+      "rootfs_pin": "8afdfb2b9dfa76eef305865ec64994451a7cf953fd1bc2eb3a53fd10d066d84a",
+      "source_component_pins": {
+        "FEX": "f59cab95659e8add0c88f0c76ec1cf483c536dbf",
+        "wine": "9129e9684daaeae70da9435e7c6060e59392634e"
+      },
+      "private_host_online_dir": "run83/dec05-pinned-dependency-host-v1",
+      "host_online": {
+        "build130_exact_shell_sha256": "a6bab13baea44c77769939d2d99bd8210b95ba6f16c32a1ceb4c24ac314d82ae",
+        "host_binary_sha256": "706d94bbf6483014b004f0650a1d0f828601231098fc40c3e4b2cb138acb05f9",
+        "host_import_driver_sha256": "fdfcca71271fb18c3a69d253320734eba5c1f1e4d0daded6fab83b54a055425d",
+        "runtime_log_sha256": "cdbb0849f0e583cac6be3dddb3c6dbd45d44694b34c1a3b46a37fb8897dce583",
+        "ldd_sha256": "b87b414a1e7b5aaad65d26c198fecc17b6fb5a1051b8d7b4343761d2e55db0cc",
+        "terminal": 0,
+        "unresolved_ldd": 0
+      },
+      "debian_archive_chain": {
+        "signature_process_exit": 0,
+        "signed_release_sha256": "0584fba32e13e0ab8285fb16c27adea1ec03a73669c18702821094fd6ca86675",
+        "trusted_keyring_sha256": "66def4d7e7615c4941ac7b3b987388f734c9bd624dc1de48ce2836db0152bb30",
+        "packages_sha256": "f97011263173eaccb1a215a28a6ec7ba1f6e5cebd8bb68e8fa0475b1d4021161",
+        "recorded_size": 56162922,
+        "archive_sha256": "084202c4c7b53f30352bc2ad5048479a246198e1a1ef205763a18cb5e907b861",
+        "archive_package": "libnm0",
+        "archive_version": "1.52.1-1",
+        "signature_log_sha256": "f19a03f55bdbe8a0f996b608f8d1d79e2956f3e5270cdc51a4ef016181350d86"
+      },
+      "private_host_offline_dir": "run83/dec05-owned-dependency-cache-control-v1",
+      "host_offline": {
+        "changed_package_errno": -22,
+        "installed_wait_status": 0,
+        "reuse_wait_status": 0,
+        "unresolved_ldd": 0,
+        "ordinary_debian_installed_library_sha256": "8fac2126fdeb34a2d99418f17fdd4451271a05c47dfde2bd84e0b1dfb1f02971",
+        "steam_sdk_elf_sha256": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+        "logs_sha256": {
+          "import.log": "c4fa81f854a6c175d33c5b78b71ff89e9cb42a9e7a9c15ec7795e3041b48e03c",
+          "bad-input.log": "184e248327e6a9c9c87f58e60eb9f3a1d9ec8595be00224c86340308511e5e5c",
+          "actual-offline.log": "0505c7832424a39fdc3c3916b56535214c3224829a531bba9ff19cc1225027c0",
+          "guest-offline-first.log": "234ac53a96b9b60842a57e212bf77c33d759e1f2182f7a231614381b2f299250",
+          "guest-offline-first-ldd.log": "b87b414a1e7b5aaad65d26c198fecc17b6fb5a1051b8d7b4343761d2e55db0cc",
+          "reuse-cache.log": "a03d2714d5c4c89a484f9198c448bec7505f6ebaec144d4324b5fa363e43adae",
+          "guest-offline-reuse.log": "d7505d6facf41663dfa2c5ad260082188c1d49002492967135f22986910dec5f"
+        },
+        "host_dependency_builder_provenance_sha256": "bda9e3b7b979925e462fe789c5e5f28881d215ba23f43b955c46b733813d49d1"
+      },
+      "ios": {
+        "private_package_dir": "run83/dec05-ios-owned-http-offline-unsigned132-v1",
+        "unsigned_macho_sha256": "f868e3d95480ab99c54a7a623587f4818f1662563c996b6836e1ac74e13fb03b",
+        "unsigned_package_verification_sha256": "e456900cb332f9d98a0e8846b92566b77db5c38f3acd69bb532ed4139d7a0615",
+        "package_preparation_sha256": "af6356aeb2fdddc45d760d1b731ab6ef487375c91324f12c5d84cece936b8fb6",
+        "runtime_evidence_sha256": "e8216474e477c13f6900c4ea31ef34e2c5cefa3399e2d6a55a51bef48fcad4b5",
+        "resource_sha256": {
+          "ideck-madeira": "d523cb292ef6153baf58ab39175bf6792debcc0b3692b8da8449560640b5cd77",
+          "libnm0_1.52.1-1_arm64.deb": "084202c4c7b53f30352bc2ad5048479a246198e1a1ef205763a18cb5e907b861",
+          "ideck-live-http-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+          "owned-steam-http-mailbox": "1602ed649317d7474926ece9314f6ace0958baef2b2c29f3f35b940cb9129d9f",
+          "ideck-live-http-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4",
+          "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+          "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8"
+        },
+        "signed_macho_sha256": "bf9e4b86398ae7ce9e13632b01367f6e33aa702ff79095464cbd620814936c4c",
+        "strict_signing_receipt_sha256": "374fa58dfa7315602d3a4cd71b376a7fdded7afda44e4132dbfd9a256ae247ec"
+      },
+      "device": {
+        "last_verified_build": 130,
+        "new_device_mutation": false,
+        "new_coredevice_apps_error": 2,
+        "signed_candidate_readback_timed_out": true,
+        "axe_doctor_error": "commandFailed",
+        "axe_describe_error": "deviceOperationFailed"
+      }
+    },
     "dec05_ios_dependency_log_build131": {
       "latest_air_readback": {
         "receipt_sha256": "cf30b8542ebaef69869bb0a3402efe5a2768346d2ea45f304ce63c5252115b01",

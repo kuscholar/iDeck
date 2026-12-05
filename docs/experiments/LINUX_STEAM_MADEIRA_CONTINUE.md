@@ -1,3 +1,18 @@
+## Run83 follow-up — Verify and stage the exact Debian dependency for offline use
+
+The normal Build 130 dependency command passed from the pinned
+image on Mac. A separate fresh guest verified the fixed Debian
+archive, installed it with downloads disabled and passed the real
+Steam SDK ldd check. Tampering was refused and a repeated use
+succeeded. Build 132 passed iOS packaging. Its disposable copy passed strict CLI signing.
+Air's last verified installation is Build 130. CoreDevice and AXe
+readback still need the physical USB link to recover. Read the
+existing terminal receipt before any upgrade. If admitted, use
+`linux-steam-owned-http-offline-dependency` with the existing owned
+prepare arguments and verify the preparation pin before starting
+live Steam and the embedded Wine control. See
+`run83.dec05_offline_owned_libnm_host_and_candidate`.
+
 ## Run83 follow-up — Package the native dependency-log diagnostic
 
 Unsigned Build 131 passed iOS packaging with the same pinned root

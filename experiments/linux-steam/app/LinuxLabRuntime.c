@@ -172,7 +172,10 @@ static void *run_guest(void *unused) {
     task_run_current();
     return NULL;
 }
-static int run(const char *root_path, int mode, const struct ideck_tool_payload *tool,const struct ideck_x11_trace_payload *trace) {
+struct ideck_dependency_archive { const void *bytes; size_t size; };
+
+static int run(const char *root_path, int mode, const struct ideck_tool_payload *tool,
+               const struct ideck_x11_trace_payload *trace, const struct ideck_dependency_archive *offline) {
     int steam_probe = mode == 1, compat_probe = mode == 2, distro_probe = mode == 3;
     int frontend = mode == 4, dependencies = mode == 5, tool_probe = mode == 6;
     int fake_root = distro_probe || frontend || dependencies || tool_probe;
@@ -238,6 +241,9 @@ static int run(const char *root_path, int mode, const struct ideck_tool_payload 
             if(err<0&&err!=-2)return err;
         }
     }
+#if IDECK_LAB_OWNED_HTTP
+    if (offline && (err = ideck_cache_owned_libnm(offline->bytes, offline->size))) return err;
+#endif
     if ((err = do_mount(&procfs, "proc", "/proc", "", 0)) < 0) return err;
     atomic_store(&phase, 4);
     char devices_path[4096];
@@ -345,12 +351,12 @@ static int run(const char *root_path, int mode, const struct ideck_tool_payload 
         "set -eu; umask 077; "
         "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; "
         "export DEBIAN_FRONTEND=noninteractive; mkdir -p /var/log/apt; "
-        "apt-get -y --no-install-recommends -o Acquire::Retries=0 -o Acquire::http::Timeout=30 "
+        "apt-get ${1:+--no-download} -y --no-install-recommends -o Acquire::Retries=0 -o Acquire::http::Timeout=30 "
         "-o Acquire::https::Timeout=30 install libnm0=1.52.1-1; "
         "export LD_LIBRARY_PATH=/Steam/steamrtarm64:/Steam/steamrtarm64/libs:/Steam/steamrtarm64/panorama; "
         "ldd /Steam/steamrtarm64/steamclient.so > /tmp/ideck-client-ldd.txt; "
         "if grep -F '=> not found' /tmp/ideck-client-ldd.txt; then exit 1; fi; "
-        "echo dependencies-complete=PASS\0";
+        "echo dependencies-complete=PASS\0ideck-dependencies\0offline\0";
     const char distro_args[] = "/bin/sh\0-c\0"
         "set -eu; umask 077; exec > /distro-probe-results.txt; "
         "test \"$(uname -m)\" = aarch64; echo distro-arm64=PASS; "
@@ -380,7 +386,7 @@ static int run(const char *root_path, int mode, const struct ideck_tool_payload 
     if(frontend)ideck_native_log_line("IDECK_GUEST_GLIBC_POLICY_V1 stack_cache_off=1 retained_restart=0 requested_only=1");
 #endif
     atomic_store(&phase, 6);
-    if ((err = do_execve(program, frontend ? frontend_argc : distro_probe || dependencies || tool_probe ? 3 : steam_probe ? 4 : compat_probe ? 3 : 1,
+    if ((err = do_execve(program, frontend ? frontend_argc : offline ? 5 : distro_probe || dependencies || tool_probe ? 3 : steam_probe ? 4 : compat_probe ? 3 : 1,
                          frontend ? frontend_arguments : tool_probe ? tool_args : dependencies ? dependency_args : distro_probe ? distro_args : args, compat_probe ? compat_env : frontend ? ideck_guest_steam_environment() : env)) < 0) return err;
     exit_hook = observe_exit;
     current = NULL;
@@ -399,13 +405,13 @@ static int run(const char *root_path, int mode, const struct ideck_tool_payload 
     atomic_store(&phase, 8);
     return wait_status;
 }
-int ideck_linux_lab_run(const char *root_path) { return run(root_path,0,NULL,NULL); }
-int ideck_linux_lab_steam_probe(const char *root_path) { return run(root_path,1,NULL,NULL); }
-int ideck_linux_lab_compat_probe(const char *root_path) { return run(root_path,2,NULL,NULL); }
-int ideck_linux_lab_distro_probe(const char *root_path) { return run(root_path,3,NULL,NULL); }
+int ideck_linux_lab_run(const char *root_path) { return run(root_path,0,NULL,NULL,NULL); }
+int ideck_linux_lab_steam_probe(const char *root_path) { return run(root_path,1,NULL,NULL,NULL); }
+int ideck_linux_lab_compat_probe(const char *root_path) { return run(root_path,2,NULL,NULL,NULL); }
+int ideck_linux_lab_distro_probe(const char *root_path) { return run(root_path,3,NULL,NULL,NULL); }
 int ideck_linux_lab_steam_frontend(const char *root_path) {
 #if IDECK_LAB_STEAM_FRONTEND
-    return run(root_path,4,NULL,NULL);
+    return run(root_path,4,NULL,NULL,NULL);
 #else
     (void)root_path; return -95;
 #endif
@@ -413,9 +419,19 @@ int ideck_linux_lab_steam_frontend(const char *root_path) {
 
 int ideck_linux_lab_dependencies(const char *root_path) {
 #if IDECK_LAB_STEAM_FRONTEND
-    return run(root_path,5,NULL,NULL);
+    return run(root_path,5,NULL,NULL,NULL);
 #else
     (void)root_path; return -95;
+#endif
+}
+
+int ideck_linux_lab_owned_offline_dependencies(const char *root_path, const void *deb, size_t size) {
+#if IDECK_LAB_STEAM_FRONTEND && IDECK_LAB_OWNED_HTTP
+    const struct ideck_dependency_archive package = {deb, size};
+    return run(root_path,5,NULL,NULL,&package);
+#else
+    (void)root_path; (void)deb; (void)size;
+    return -95;
 #endif
 }
 
@@ -439,7 +455,7 @@ int ideck_linux_lab_native_worker_entries(void) {
 int ideck_linux_lab_steam_frontend_with_tool(const char *root_path,const struct ideck_tool_payload *tool) {
 #if IDECK_LAB_STEAM_FRONTEND && IDECK_LAB_COMPAT_TOOL
     if(!tool)return -22;
-    return run(root_path,4,tool,NULL);
+    return run(root_path,4,tool,NULL,NULL);
 #else
     (void)root_path;(void)tool;return -95;
 #endif
@@ -447,7 +463,7 @@ int ideck_linux_lab_steam_frontend_with_tool(const char *root_path,const struct 
 int ideck_linux_lab_compatibility_tool_probe(const char *root_path,const struct ideck_tool_payload *tool) {
 #if IDECK_LAB_STEAM_FRONTEND && IDECK_LAB_COMPAT_TOOL
     if(!tool)return -22;
-    return run(root_path,6,tool,NULL);
+    return run(root_path,6,tool,NULL,NULL);
 #else
     (void)root_path;(void)tool;return -95;
 #endif
@@ -456,7 +472,7 @@ int ideck_linux_lab_compatibility_tool_probe(const char *root_path,const struct 
 int ideck_linux_lab_steam_frontend_with_trace(const char *root_path,const struct ideck_tool_payload *tool,const struct ideck_x11_trace_payload *trace) {
 #if IDECK_LAB_X11_TRACE && IDECK_LAB_STEAM_FRONTEND && IDECK_LAB_COMPAT_TOOL
     if(!tool||!trace)return -22;
-    return run(root_path,4,tool,trace);
+    return run(root_path,4,tool,trace,NULL);
 #else
     (void)root_path;(void)tool;(void)trace;return -95;
 #endif

@@ -28,6 +28,7 @@ p.add_argument('--build',action='store_true')
 p.add_argument('--owned-http-libc', type=Path, help='Pinned AArch64 glibc for the optional owned HTTP probe')
 p.add_argument('--owned-http-parent', type=Path, help='Exact private owned Windows fixture parent')
 p.add_argument('--owned-http-child', type=Path, help='Exact private owned Windows HTTP fixture child')
+p.add_argument('--owned-http-libnm0', type=Path, help='Exact authenticated arm64 Debian archive for isolated offline preparation')
 p.add_argument('--owned-http-wine-control', action='store_true',
                help='Run the fixed owned Windows fixture while the private retained Linux guest is live')
 p.add_argument('--build-number',type=int,default=35)
@@ -49,6 +50,7 @@ assert subprocess.check_output(['git','-C',str(deps/'FEX'),'rev-parse','HEAD'],t
 assert subprocess.check_output(['git','-C',str(deps/'wine'),'rev-parse','HEAD'],text=True).strip()=='9129e9684daaeae70da9435e7c6060e59392634e'
 runtime=linux/'runtime';e=json.loads((linux/'evidence.json').read_text())
 owned_http_enabled = e.get('owned_http_diagnostic_enabled', False)
+assert not a.owned_http_libnm0 or (owned_http_enabled and a.lab_bundle_identifier=='com.kuschqin.ideck.freshtest')
 assert not a.owned_http_wine_control or (owned_http_enabled and e.get('host_wake_signal') == 'SIGURG' and
                                        e.get('sigpipe_policy') == 'shared-ignore-for-process')
 assert owned_http_enabled == (a.owned_http_libc is not None), 'Explicit owned HTTP linker input must match the runtime diagnostic flag'
@@ -147,6 +149,10 @@ if owned_http_enabled:
     bridging.write_text(bridging.read_text()+'\n#define IDECK_LAB_OWNED_HTTP 1\n#include "LabOwnedHTTP.h"\n')
     owned_http_resources = {'build_command':owned_http_cmd,'libc_sha256':glibc_hash,
                             'guest_source_sha256':hashof(guest),'header_sha256':hashof(header)}
+if a.owned_http_libnm0:
+    deb = a.owned_http_libnm0.resolve()
+    assert str(deb).startswith('/Volumes/easystore/') and hashof(deb)=='084202c4c7b53f30352bc2ad5048479a246198e1a1ef205763a18cb5e907b861'
+    shutil.copy2(deb, compat/'libnm0_1.52.1-1_arm64.deb')
 for name in ('compatibilitytool.vdf','toolmanifest.vdf'):shutil.copy2(lab/name,compat/name)
 resource_hashes={x.name:hashof(x) for x in compat.iterdir()}
 project=stage/'app/Madeira.xcodeproj/project.pbxproj';text=project.read_text()
@@ -307,7 +313,8 @@ record={'scope':'Private isolated FULL source app + Linux frontend build inputs;
 if owned_http_enabled:
     owned_http_resources['bridging_header_sha256']=hashof(native/'Madeira-Bridging-Header.h')
 record.update(owned_http_diagnostic_enabled=owned_http_enabled, owned_http_resources=owned_http_resources,
-              owned_http_wine_control_enabled=a.owned_http_wine_control)
+              owned_http_wine_control_enabled=a.owned_http_wine_control,
+              owned_http_offline_dependency_enabled=a.owned_http_libnm0 is not None)
 (out/'prepare-evidence.json').write_text(json.dumps(record,indent=2)+'\n')
 if a.build:
     env=dict(os.environ,LLVM_MINGW=str(a.llvm_mingw.resolve()))

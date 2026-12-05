@@ -697,6 +697,11 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
         BOOL retained=[NSProcessInfo.processInfo.arguments containsObject:@"linux-steam-retained-frontend"];
         BOOL ownedHTTP = [NSProcessInfo.processInfo.arguments containsObject:@"linux-steam-owned-http-diagnostics"];
         BOOL ownedPrepare = [NSProcessInfo.processInfo.arguments containsObject:@"linux-steam-owned-http-prepare"];
+        BOOL ownedOffline = [NSProcessInfo.processInfo.arguments containsObject:@"linux-steam-owned-http-offline-dependency"];
+        if (ownedOffline && (!ownedHTTP || !ownedPrepare)) {
+            [self showStatus:@"Offline dependencies require the isolated owned preparation mode."];
+            return;
+        }
         if (ownedPrepare && !ownedHTTP) {
             [self showStatus:@"Owned HTTP preparation requires its isolated diagnostic mode. No guest started."];
             return;
@@ -756,12 +761,21 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
         extern const char *sock_tmp_prefix;sock_tmp_prefix=ownedPrefix;
         if(ownedPrepare||[NSProcessInfo.processInfo.arguments containsObject:@"linux-steam-install-dependencies"]) {
             [self showStatus:@"Installing the pinned Debian Steam dependency in this Lab only."];
-            int result=ideck_linux_lab_dependencies(root.fileSystemRepresentation);
+            int result;
+            if (ownedOffline) {
+                NSURL *archive = [NSBundle.mainBundle.resourceURL URLByAppendingPathComponent:
+                                  @"LabCompatibility/libnm0_1.52.1-1_arm64.deb"];
+                NSData *deb = [NSData dataWithContentsOfURL:archive];
+                result = ideck_linux_lab_owned_offline_dependencies(root.fileSystemRepresentation, deb.bytes, deb.length);
+            } else {
+                result = ideck_linux_lab_dependencies(root.fileSystemRepresentation);
+            }
             if (!result && ownedPrepare &&
                 ![expected writeToURL:dependencyPin atomically:YES encoding:NSUTF8StringEncoding error:nil])
                 result = -EIO;
             NSDictionary *report=@{@"status":@(result),@"stage":@(ideck_linux_lab_stage()),@"native_guest_threads":@(ideck_linux_lab_live_guest_threads()),
-                @"linux_worker_entries":@(ideck_linux_lab_native_worker_entries())};
+                @"linux_worker_entries":@(ideck_linux_lab_native_worker_entries()),
+                @"owned_offline_requested":@(ownedOffline)};
             NSData *data=[NSJSONSerialization dataWithJSONObject:LabIdentifiedResult(report) options:NSJSONWritingPrettyPrinted error:nil];
             [data writeToURL:[lab URLByAppendingPathComponent:@"last-dependency-setup.json"] options:NSDataWritingAtomic error:nil];
             [self showStatus:[NSString stringWithFormat:@"Dependency control ended (status %d). Restart the Lab for Steam.",result]];
