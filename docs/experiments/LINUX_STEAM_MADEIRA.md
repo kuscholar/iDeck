@@ -4,6 +4,44 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Seal the root archive with an APFS clone
+
+Build 129 reached ENOSPC while importing the pinned root on the Air.
+The fresh-root preparation now tries the public Apple
+`fclonefileat` API on the already opened input descriptor. The
+independent private inode still receives the full pinned SHA-256 check
+before the extractor starts. Unsupported or cross-volume clones fall
+back to the bounded verified byte copy. Existing roots follow the same
+verified reuse path. The import receipt reports whether cloning was
+used. [Apple cloning APIs](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/APFS_Guide/ToolsandAPIs/ToolsandAPIs.html)
+
+The Mac cloned and fully hashed the exact 2,013,920,423-byte archive
+on the verified volume. The host isolation control observed unchanged
+sealed bytes after writing into the source inode on both the actual
+clone and the forced copy fallback. It also verified established-root
+reuse and rejected a wrong hash, an input symlink and an injected
+ENOSPC without publishing a root. Those tests used an extractor stub
+for the small file controls.
+
+Build 130 passed iOS packaging. The disposable candidate passed strict CLI
+signing. CoreDevice verified the in-place Air upgrade and unchanged Ratatan
+manifest, and launched private dependency preparation. The Linux dependency
+lifetime reached guest exit status 512 (exit code 2). CoreDevice then timed
+out on lock-state and file reads, including a previously readable manifest
+and the alternate pinned hardware identifier. The root import detail and
+guest shell output are still unread.
+
+The pinned archive omits /tmp, but the native runtime creates that
+directory before guest exec. The archive inventory therefore does
+not explain exit code 2. The next private ARM64 adapter attaches
+dependency stdout and stderr through the existing native VFS open,
+before guest exec. A file-open failure now returns its exact errno.
+The signed apt command and dependency checks are unchanged. A native
+ASan/UBSan control exercised ordinary mode, the old loader log,
+the dependency stream and an injected ENOSPC. This adapter has not
+run on Air. Evidence is in
+`run83.dec05_rootfs_clone_seal`.
+
 ## Run83 follow-up — Air Build 129 signed, upgraded in place and entered the isolated diagnostic path
 
 The existing Air app and JIT helper profiles matched the selected Air 4,

@@ -342,7 +342,7 @@ static int run(const char *root_path, int mode, const struct ideck_tool_payload 
         "set +e; " IDECK_COMPAT_TOOL_EXE " waitforexitandrun " IDECK_LAUNCH_ROOT "Control/control.exe; result=$?; set -e; "
         "test \"$result\" -eq 125; echo diagnostic-tool-roundtrip=PASS\0";
     const char dependency_args[] = "/bin/sh\0-c\0"
-        "set -eu; umask 077; exec > /tmp/ideck-dependencies.log 2>&1; "
+        "set -eu; umask 077; "
         "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; "
         "export DEBIAN_FRONTEND=noninteractive; mkdir -p /var/log/apt; "
         "apt-get -y --no-install-recommends -o Acquire::Retries=0 -o Acquire::http::Timeout=30 "
@@ -365,8 +365,11 @@ static int run(const char *root_path, int mode, const struct ideck_tool_payload 
         "LD_LIBRARY_PATH=/Steam/steamrtarm64:/Steam/steamrtarm64/libs:/lib/aarch64-linux-gnu\0";
     const char compat_env[] = "HOME=/root\0PATH=/usr/bin:/bin\0LANG=C\0"
         "STEAM_COMPAT_APP_ID=480\0STEAM_COMPAT_INSTALL_PATH=" IDECK_LAUNCH_ROOT "Control\0";
-    if (steam_probe) {
-        struct fd *output = generic_open("/loader-probe-output.txt", O_WRONLY_ | O_CREAT_ | O_TRUNC_, 0600);
+    if (steam_probe || dependencies) {
+        /* Keep the dependency log from before execve. A failed guest file
+         * open must be returned as its errno instead of a shell status. */
+        const char *output_path = dependencies ? "/tmp/ideck-dependencies.log" : "/loader-probe-output.txt";
+        struct fd *output = generic_open(output_path, O_WRONLY_ | O_CREAT_ | O_TRUNC_, 0600);
         if (IS_ERR(output)) return (int)PTR_ERR(output);
         fd_close(current->files->files[1]);
         fd_close(current->files->files[2]);

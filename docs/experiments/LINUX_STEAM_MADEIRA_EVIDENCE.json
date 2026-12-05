@@ -21952,6 +21952,144 @@
     }
   },
   "run83": {
+    "dec05_rootfs_clone_seal": {
+      "time_utc": "2026-12-05T21:46:34.527255+00:00",
+      "prior_physical_failure": "run83.dec05_air129_signed_in_place_owned_wine",
+      "discriminator": "Reuse compressed blocks on the same volume while retaining the full SHA-256 gate.",
+      "source_sha256": "dfd82d44edc6d2b9f1552c8475ae7f117ec2e2ffc3509d6e964aceaaf3643c7b",
+      "build_source_parent": "b80f7592b2729ca0b9742bdd2caa292264557204",
+      "dependencies": {
+        "FEX": "f59cab95659e8add0c88f0c76ec1cf483c536dbf",
+        "wine": "9129e9684daaeae70da9435e7c6060e59392634e",
+        "prior_linux_runtime_evidence_sha256": "6663514b15efdd3e929b738d1ca6fc761f2e40c747781346b1adc861bb7b3f28",
+        "new_linux_runtime_evidence_sha256": "518d26e1a752a29eadef06d85f55d40973e7b17814be59bef8a164e1e4fb5063",
+        "new_linux_archives_sha256": {
+          "libfakefs.a": "2449f444cfae6f8b27c496ba6c2fc92ae679d9c49958add333e8be25ff65e51d",
+          "libish.a": "88e54030cd6bd2989b3533cb7797b67398afe92cf4fc1021d9b55d19b12f8236",
+          "libideck_linux_frontend.a": "4911bbd897b3c08898bda238b7e2c7a16e3b519aed60957d16e95cffc1e87001",
+          "libish_emu.a": "01ce353fb5fb8a44696326b96e3641e5a4aee59193f30b0cd3cec084bf80361a"
+        }
+      },
+      "package_sha256": "abd088e5639d3317e8fb7ae219a3db01631fc228cb914b8e6524609455cd2a53",
+      "unsigned_macho_sha256": "1fba5c777e11a37d6b360197e70c8f84d85f1382471495f6a52d2ac56de8b7ff",
+      "private_runtime_directory": "run83/dec05-ios-root-clone-runtime-v1",
+      "private_package_directory": "run83/dec05-ios-owned-http-root-clone-unsigned130-v1",
+      "macOS_host_checks": {
+        "archive_clone_bytes": 2013920423,
+        "archive_sha256": "8afdfb2b9dfa76eef305865ec64994451a7cf953fd1bc2eb3a53fd10d066d84a",
+        "different_inode": true,
+        "real_pinned_archive_clone_receipt_sha256": "e61f006adddf4588cbd3b73ce1cb2040bc7359adb043a9a20aef9b6653973e3a",
+        "real_APFS_clone_and_forced_cross_volume_copy_fallback": true,
+        "source_mutation_isolated": true,
+        "old_root_reused": true,
+        "incorrect_hash_symlink_and_simulated_ENOSPC_refused": true,
+        "sample_based_extractor_stub": true
+      },
+      "physical": {
+        "build": 130,
+        "qualifying_cycles": 0,
+        "deployment_receipt_sha256": "b44eb988aa52e5e713b426d731764195c29c89780c2e2cf87e2e35a776814ddf",
+        "ratatan_manifest_unchanged": true,
+        "prep_observations": [
+          {
+            "receipt_sha256": "e5b4079d6c31214ce55eb1e025654ca54e663209a8fb8441ebec739a63d83c86",
+            "observation": {
+              "build": 130,
+              "pid": 54217,
+              "status": 512,
+              "stage": "guest-exited",
+              "same_dependency_owner": true,
+              "dependency_sha256": "35a430514af10dd7e062be33cb4aa90d9546070ac85ec0a0df43790046b2cdc8"
+            }
+          },
+          {
+            "receipt_sha256": "4b38c773a50de7cda230255da9158fce66d8e84c262e51cd97fac1265e19a456",
+            "observation": {
+              "build": 130,
+              "used_pinned_hardware_identifier": true,
+              "exit": 2,
+              "transport_timeout": true,
+              "error_code": 2
+            }
+          },
+          {
+            "receipt_sha256": "e33cc3a0109cbb4d88697134945320d89a014be0c8b1c89fca34cc1ee776b2fc",
+            "observation": {
+              "build": 130,
+              "matches_launch_preparation_owner": true,
+              "preparation_ui_content_gate": "Dependency control ended (status 512). Restart the Lab for Steam.",
+              "root_import_receipt_error": {
+                "domain": "ArgumentParserInternal.ExitCode",
+                "code": 2
+              }
+            }
+          },
+          {
+            "receipt_sha256": "faf887e0c2b55c6d5a3a37fdfd0d7555beb748dca7aa9a4b8f9e995cb463a407",
+            "observation": {
+              "build": 130,
+              "same_dependency_owner": true,
+              "wait_status": 512,
+              "physical_guest_exit_code": 2,
+              "import_copy_error": {
+                "domain": "ArgumentParserInternal.ExitCode",
+                "code": 2
+              },
+              "guest-shell_copy_error": {
+                "domain": "ArgumentParserInternal.ExitCode",
+                "code": 2
+              },
+              "ldd_copy_error": {
+                "domain": "ArgumentParserInternal.ExitCode",
+                "code": 2
+              },
+              "native_copy_error": {
+                "domain": "ArgumentParserInternal.ExitCode",
+                "code": 2
+              }
+            }
+          },
+          {
+            "receipt_sha256": "5dffc4719f89ab12cff76903760366154e56bd52d9cc4f928ed613f0cd9b631b",
+            "observation": {
+              "build": 130,
+              "lock_query": {
+                "returned": 2,
+                "timeout": true,
+                "error": 2
+              },
+              "owned_root_inventory": {
+                "returned": 2,
+                "timeout": true,
+                "error": 2
+              },
+              "known_manifest_read": {
+                "returned": 2,
+                "timeout": true,
+                "error": 2
+              }
+            }
+          }
+        ],
+        "transport_control_sha256": "5dffc4719f89ab12cff76903760366154e56bd52d9cc4f928ed613f0cd9b631b",
+        "alternate_hardware_id_readback_sha256": "4b38c773a50de7cda230255da9158fce66d8e84c262e51cd97fac1265e19a456"
+      },
+      "signed_macho_sha256": "acee99427cc68e3c7e6f6f44273b316eba944cfed542f06d7a0bd2bb022021a8",
+      "sign_validation_sha256": "c965682e92adbc6e4519c4b9d8222d4e512bfbc545353c69f68b5524ef011634",
+      "dependency_stdio_followup": {
+        "source_sha256": "f279016641a70a8e7abec31e5bc490d8796b2971a8b9b076e54f25405cc4dfa2",
+        "object_sha256": "46f6faf63039aa436759ae60bf0b9d540223c472029bebde812b7f8bdfa7eb69",
+        "runtime_evidence_sha256": "f9f21814082356000c87788b6138c3f94eb7acd0bbe18a713c579531c32c78d6",
+        "private_runtime_directory": "run83/dec05-ios-root-clone-dependency-log-runtime-v1",
+        "sanitized_host_control": {
+          "scope": "extracted native adapter using controlled guest VFS errors",
+          "ordinary_and_loader_paths_preserved": true,
+          "dependency_stdout_stderr_matched": true,
+          "ENOSPC_returned_directly": true
+        },
+        "physical": false
+      }
+    },
     "dec05_air129_signed_in_place_owned_wine": {
       "time_utc": "2026-12-05T21:32:21.206910+00:00",
       "source_checkpoint": "b80f7592b2729ca0b9742bdd2caa292264557204",

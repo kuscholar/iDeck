@@ -1,3 +1,17 @@
+## Run83 follow-up — Seal the root archive with an APFS clone
+
+Build 130 passed iOS packaging. The disposable candidate passed strict CLI
+signing. CoreDevice verified the in-place Air upgrade and unchanged Ratatan
+manifest, and launched private dependency preparation. The Linux dependency
+lifetime reached guest exit status 512 (exit code 2). CoreDevice then timed
+out on lock-state and file reads, including a previously readable manifest
+and the alternate pinned hardware identifier. The root import detail and
+guest shell output are still unread.
+The clone remains hash-verified and preserves the original input
+archive. Verify the resulting isolated root before exercising the
+live Linux and embedded Wine control. Licensed game execution and
+return still require physical proof. See `run83.dec05_rootfs_clone_seal`.
+
 ## Run83 follow-up — Air Build 129 signed, upgraded in place and entered the isolated diagnostic path
 
 CoreDevice installed Build 129 over the verified terminal Lab and the
