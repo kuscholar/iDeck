@@ -21952,6 +21952,64 @@
     }
   },
   "run83": {
+    "dec05_play_terminal_reference_and_store_navigation": {
+      "source_parent": "ca21116436db9bfbfb8a0b95a719563121872ba8",
+      "scope": "Pinned Valve lifecycle source comparison, committed main host focus control and the original physical Build 123 App Store transition. No game launch or credential interaction.",
+      "valve_reference": {
+        "commit": "e78e12322b45bb31e95420a98d41e9aa13c2c07f",
+        "launcher": {
+          "path": "proton",
+          "sha256": "35ba91bd4b541cd964c94c54fc6c11a856402a0646475c7bf60ffc222ad3e847",
+          "lines": [
+            2199,
+            2203
+          ],
+          "finding": "Prior wineserver wait precedes run."
+        },
+        "windows_helper": {
+          "path": "steam_helper/steam.c",
+          "sha256": "fad4b25198827b58c4e2d143a5cade4372bef918947789fa8b51ed6230e2d23d",
+          "lifecycle_lines": [
+            [
+              629,
+              649
+            ],
+            [
+              982,
+              1062
+            ]
+          ],
+          "finding": "Keeps a child handle and separate process-lifetime wait; obtains child exit code on completion."
+        }
+      },
+      "main_focus_control": {
+        "source_ref": "c969c9a4a3bbae5bd1b7baf7e1c2559c23d6acc3",
+        "source_sha256": "d42a30bf7e19afb8cfa1da152d38c9321731b7e1bac13c1ebda5aa7ce387c303",
+        "control_sha256": "d9c88dacfea8dc9ed29d1042d99501023483df643ea4889d6630df1d244da58f",
+        "stdout_sha256": "e0c496a4f421bf1e08b5c53b52214a1a426e7fd25f6f2deb8b3f95797ce4267f",
+        "result": "PASS ASan/UBSan using committed source extracted into private temporary storage; the harness substitutes the Win32 focus and open calls. The game-handle gate was inspected in source."
+      },
+      "lab_source_sha256": {
+        "experiments/linux-steam/app/LabBridge.c": "249c2c27c87b664a00e6029b1e2825bd925cf1e59b1968cbc30911ed076fe0da",
+        "experiments/linux-steam/guest/compatibility.c": "1eaaef1783642accf66a33d283c11b1fa6427a7991a97e2c8c1f9cb8d424c1e4",
+        "experiments/linux-steam/guest/windows-process-handle-probe.c": "a85c579abd40c3f9c35513040ad4e972b069799d42c93d8d9b52587553fb706b"
+      },
+      "air": {
+        "model": "iPad13,1",
+        "lab_build": 123,
+        "same_process_still_running": true,
+        "store_frontmost": true,
+        "localdevvpn_product_verified": false,
+        "fresh_localdevvpn_install_matches": 0,
+        "prior_store_tap_summary_sha256": "fd1db7cc8f3ad3ec9d9ad1b609af5c2d35ac88090180f69ea138effd1bf0edf0",
+        "prior_store_pre_ax_sha256": "204648c7261855f69ad0d360abf96cb5b8d9890810731882b452b4a5aeff5a56",
+        "prior_store_post_ax_sha256": "3afab800901f70adf8014520931c8cfbcc6501d433fba5a8d039791c64c4a341",
+        "new_device_input": false,
+        "new_device_launch": false
+      },
+      "qualified_gameplay_cycles": 0,
+      "next": "Match an owned Windows ABI result to the existing Lab once the user has connected LocalDevVPN. Keep the missing supported Linux Steamworks session boundary explicit before real licensed Play."
+    },
     "dec05_air123_axe_enable_jit_connectivity_gate": {
       "source_parent": "14a18ec332e212d4407f5f1a0503215fa83653ee",
       "scope": "User-authorized single ordinary Enable JIT action on the live Build 123 Lab. No settings consent was accepted.",

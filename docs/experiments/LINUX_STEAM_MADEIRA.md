@@ -4,6 +4,38 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Separate Steam Play, game completion and return focus
+
+The fixed Valve compatibility launcher drains the existing wineserver before
+starting `waitforexitandrun`. Its Windows helper separately obtains the game
+process handle and, for the game path, requests a Wine process-lifetime wait
+handle. It keeps a restart event separate from termination and reads
+the child exit code before returning. These are lifecycle observations from
+Valve's Linux compatibility stack. They do not establish a supported Windows
+Steamworks client-session interface for embedded Madeira on iOS.
+
+Local `main` also separates termination from focus. Its helper waits for the
+selected game process before trying to focus the existing Steam window. Its
+bounded timeout keeps the close pending. The ASan/UBSan host control passed
+using the exact committed main source. It retries focus without relaunching
+an existing window and dispatches one
+Big Picture request when the window is absent. That dispatch does not prove
+responsive Steam. The experiment's installed wrapper currently returns 125
+for capture; the separate macOS fixture can deliver a terminal receipt, but
+initial Wine thread join alone does not prove the game has ended. Require real
+process or runtime lifetime evidence matched to the original Play, with
+observed gameplay before exit and responsive Steam input after return.
+
+The prior single AXe action opened the App Store from the Build 123 Lab's
+`Get LocalDevVPN` button. AXe confirmed App Store foreground; the product
+page and install control were unverified. Fresh CoreDevice inventory still
+had zero LocalDevVPN matches and the original Lab process remained live.
+No additional touch or launch occurred during this audit. The next physical
+control is the owned Windows ABI fixture after the user installs and connects
+LocalDevVPN with ordinary system consent. No completed game and return cycle
+qualifies. Source pins and private artifact digests are under
+`run83.dec05_play_terminal_reference_and_store_navigation`.
+
 ## Run83 follow-up — Air Build 123 JIT Helper starts and reports a connection failure
 
 The user authorized the ordinary in-app Enable JIT action. AXe's label

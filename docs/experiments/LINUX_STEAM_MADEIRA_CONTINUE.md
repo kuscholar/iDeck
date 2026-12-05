@@ -1,3 +1,21 @@
+## Run83 follow-up — Separate Steam Play, game completion and return focus
+
+Valve's `waitforexitandrun` wait drains the prior wineserver before launch.
+The Windows helper separately waits on the running game's lifecycle and reads
+the child exit code. Local `main` guards Steam focus with the tracked game
+process and its focus control passed under ASan/UBSan. For the Air path,
+require the original Play to stay bound to real game termination before
+handing rendering and input back to the same Linux Steam session. A wrapper
+receipt, initial Wine thread join, or successful focus request alone does not
+establish that cycle. This reference yields no supported Madeira-to-live-Linux
+Steamworks authorization interface.
+
+The same Build 123 Lab remains live with App Store foreground and no
+LocalDevVPN install in CoreDevice inventory. After the owner connects
+LocalDevVPN and returns to that Lab, retry the ordinary JIT control once and
+read the same-launch Wine and owned ABI receipts. The full qualification is
+still zero. See `run83.dec05_play_terminal_reference_and_store_navigation`.
+
 ## Run83 follow-up — Build 123 waits for LocalDevVPN connectivity
 
 One approved AXe tap reached Enable JIT and started the Helper. The
