@@ -21952,6 +21952,52 @@
     }
   },
   "run83": {
+    "dec05_build123_owned_abi_terminal_readback": {
+      "source_parent": "70c28689f153494a7ca836142d253a9ff6bc3f68",
+      "scope": "Host-only receipt verifier and read-only original physical Air Build 123 diagnostics. No renewed action, install, launch, or game attempt.",
+      "pinned_build123_sources_and_artifacts_sha256": {
+        "ContentView.swift": "908f574410d99521c82717b9accbde98c6cd365a44c36f1c0016103cb87a7ee9",
+        "child.cpp": "9f07157d82bb462d29452023d04ce3fa1b45da7e4c4383ba55dd46343e0db452",
+        "ideck-owned-child.exe": "07de397ca82d1ee687f0029cea692207f01416c17dbf213dfa4e1192b7e2d332",
+        "ideck-owned-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d"
+      },
+      "verifier_index_sha256": "400fc36c1828b061a551505e56921303c7cd2265ffb1622a39cb8372aa481bf4",
+      "verifier_worktree_sha256": "90667eb9196f872ff15c0f4085f400be93043e8edbd4454d0420a48ae13b8f59",
+      "host_test_sha256": "3980a667bd15de8a8af7edef0a844ada159a384323749a9de49f61327c333ec1",
+      "host_passed_cases_per_variant": 18,
+      "host_output_sha256": "c309e7bee602a4af35ad579f95aa035508eaa20f95c97769eb4b63415da23acd",
+      "observed_success_contract": {
+        "parent": 44,
+        "child": 7
+      },
+      "rejected_previous_contract": {
+        "parent": 44,
+        "child": 44
+      },
+      "private_collector_sha256": "84b19916fabd8c78ba84d6185cee6afd962615868082f22872858c4104abe23f",
+      "physical_readback": {
+        "build": 123,
+        "same_owner": true,
+        "device_model": "iPad13,1",
+        "fixture_exchange": [],
+        "wine_initial": {
+          "generation": 0,
+          "phase": 0,
+          "initial_created": 0,
+          "initial_joined": 0,
+          "body_result_source": 0,
+          "body_exit_code": 0
+        },
+        "wine_initial_sha256": "d4024288a5faf1a124d8a35f6c8c3bd749ae5a99f5f163d4e96f28e2037b7aec",
+        "native_identity_sha256": "7bb4c53975423e734d9e8f2739c428a4701081f5e7e46d3b39773a24c8cabf55",
+        "game_or_auth_qualified": false,
+        "owned_abi_parent_44_child_7": false
+      },
+      "physical_readback_sha256": "d415238fe989427c228273b0eaf2ce6b1219fb76e4533d1d0dd5fbff50d92a3d",
+      "physical_localdevvpn_inventory_matches": 0,
+      "qualified_gameplay_cycles": 0,
+      "next": "Same-process ordinary JIT action only after owner connects LocalDevVPN, then matched diagnostic readback."
+    },
     "dec05_play_terminal_reference_and_store_navigation": {
       "source_parent": "ca21116436db9bfbfb8a0b95a719563121872ba8",
       "scope": "Pinned Valve lifecycle source comparison, committed main host focus control and the original physical Build 123 App Store transition. No game launch or credential interaction.",

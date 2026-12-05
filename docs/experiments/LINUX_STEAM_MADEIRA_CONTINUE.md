@@ -1,3 +1,15 @@
+## Run83 follow-up — Verify the exact Build 123 Windows ABI exit pair
+
+The Build 123 offline reader now verifies the real fixture contract using the
+matched native Wine receipt. A successful Windows ABI child exits 7 and the
+parent exits 44. Mismatched or incomplete receipts do not establish completion.
+The 18 host cases passed and the original Air Build 123 still has Wine
+generation zero, no ABI receipt and no LocalDevVPN install. Retry Enable JIT
+once after the user connects LocalDevVPN and returns to the same Lab, then
+collect both receipts. This remains an owned diagnostic. Licensed Steam Play
+and return still require real authorization and runtime evidence. See
+`run83.dec05_build123_owned_abi_terminal_readback`.
+
 ## Run83 follow-up — Separate Steam Play, game completion and return focus
 
 Valve's `waitforexitandrun` wait drains the prior wineserver before launch.

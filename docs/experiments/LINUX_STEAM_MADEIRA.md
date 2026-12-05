@@ -4,6 +4,30 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Verify the exact Build 123 Windows ABI exit pair
+
+The private Build 123 reader expected Windows parent and child exit 44.
+The pinned Windows child maps its successful ABI frame check to exit 7.
+The unchanged parent records that child exit and then returns 44. The old
+predicate would reject a successful pair and could accept two 44s as success
+if the wrapper labeled them successful. The offline verifier now selects
+Build 123's own filename, scope and result labels. It matches the independently
+verified Lab owner, sequence, generation and report token, requires the joined
+native Wine thread and checks distinct Windows PIDs and the 44/7 result.
+Build 122 keeps its existing default. A matched timeout or evidence refusal
+remains inconclusive and an unexpected child failure keeps its full Windows
+exit code.
+
+All 18 synthetic CLI cases passed against both the scoped checkpoint and the
+working source with its earlier Build 122 changes. The corrected private
+collector read actual Build 123 schema 3 on the original Air process. Wine
+generation, initial creation and initial join were zero, and no ABI fixture
+receipt existed. CoreDevice still found zero LocalDevVPN installs. No new device
+input or launch occurred. The verifier and these controls qualify no gameplay.
+Once the user connects LocalDevVPN and returns to the existing Lab, the next
+physical step is the ordinary Enable JIT action and same-attempt ABI readback.
+See `run83.dec05_build123_owned_abi_terminal_readback` for hashes.
+
 ## Run83 follow-up — Separate Steam Play, game completion and return focus
 
 The fixed Valve compatibility launcher drains the existing wineserver before
