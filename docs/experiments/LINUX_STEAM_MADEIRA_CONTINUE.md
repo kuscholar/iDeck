@@ -1,3 +1,14 @@
+## Run83 follow-up — Reuse one Windows ABI probe across live Steam requests
+
+A single Windows ABI host twin checked two genuine Linux Steamworks results
+with distinct live call handles. Its split records bind submission and result
+to the full fixture UUID. The new x64 PE keeps the existing owned parent
+success code 7 and is compiled only. Build 123 still has the prior standalone
+synthetic result. Next wire the split records into the exact Lab's owned
+fixture while the real Linux guest and Wine lifetimes overlap. This diagnostic
+provides no licensed game authorization. Full Air cycles remain zero. See
+`run83.dec05_reusable_windows_http_abi_consumer`.
+
 ## Run83 follow-up — Convert a genuine Linux Steam callback for the Windows ABI consumer
 
 One real Valve ARM64 Linux Steam HTTP result from an owned localhost request

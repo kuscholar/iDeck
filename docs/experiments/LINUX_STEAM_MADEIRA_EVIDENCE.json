@@ -21952,6 +21952,117 @@
     }
   },
   "run83": {
+    "dec05_reusable_windows_http_abi_consumer": {
+      "source_parent": "444a00c4be827da4aeb7f8cabffb3ba17ed59662",
+      "scope": "Two actual separate signed-out Valve ARM64 host callback captures. Same Windows-layout host consumer executed twice. Same-source Win64 binary compiled only.",
+      "new_host_receipt": {
+        "sha256": "398492dc3a9520256ba4e15a9a7b20624f680cca4ea4212a4d461174d7c306ab",
+        "start_and_exit": [
+          "pre_client_no_pipe=1",
+          "fresh_xvfb_ready=1",
+          "steam_launch_service_ready=1",
+          "client_alive_after_probe=1",
+          "probe_exit=0",
+          "shutdown_request_exit=0",
+          "steam_client_exit=0"
+        ],
+        "new_callbacks": {
+          "stdout_sha256": "4020f68a39bb496ceea23697c2349d15fa2566cb7d049294a05ad9b63c0a7320",
+          "observations": [
+            "pipe_present=1 user_interface=1 logged_on=0",
+            "http_interface=1 request_created=1 request_sent=1 call_handle_present=1",
+            "matching_completion=1 expected_result_shape=1 unrelated_callbacks=0 callbacks_released=1",
+            "result_read=1 api_failed=0 matching_request_context=1 http_200=1 body_matches=1",
+            "http_request_released=1 pipe_released=1 dlclose_exit=0"
+          ]
+        },
+        "owned_requests": [
+          {
+            "loopback": true,
+            "matched_owned_request": true
+          }
+        ],
+        "pinned_dependencies_sha256": {
+          "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+          "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+          "exact_air_elf_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+          "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+          "xvfb": "d7e34c84456cb0325bc663121ac9b39d990ecfdab0854d834d4bb56c72118810"
+        },
+        "tools_and_producer_sha256": {
+          "ish": "5190da4b55c269c8b7a73f573364bf533e79293dc3d43444af4379713762976b",
+          "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+          "llvm-objdump": "83b32f39e5475ee168927eb1509c82978e08e0100ec8c6fafeca588d9960773c",
+          "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+          "xlib-glibc-start.S": "83dfd00f6627928523d3a9a15b9be609475c6b9fe55dc91f26e5a8e1ec5b9b59",
+          "callback.elf": "1f6234b8ad6c1367491dcddd2c125ab9be3ba5cf1d4e6b2880998a836e3e306b",
+          "guest.sh": "9c7de18f5bfd7ab37e691cd1808c1bc8fa63aa02ff6f97496eee6ada79f25a52",
+          "run.py": "a4f8dc56bfa160b132961c70c32a5c85334c7464f5794514c7745bbe6a23349f",
+          "probe.cpp": "6ea5f6582e36eb72197331f1a42d0c094e32fc59a9ed758f05737390a92b8010"
+        }
+      },
+      "windows_control": {
+        "scope": "Two genuine signed-out localhost Steamworks callbacks consumed offline by one ASan/UBSan host twin using pinned Windows packing. Identical x64 PE compiled but not run under Wine or on Air.",
+        "cases": [
+          "submission_before_result",
+          "first_genuine_callback",
+          "second_genuine_callback_same_binary",
+          "result_from_other_report",
+          "same_legacy_prefix_different_uuid",
+          "other_call_with_matching_uuid",
+          "missing_submission",
+          "truncated_result",
+          "trailing_result",
+          "truncated_submission",
+          "unexpected_executable",
+          "wrong_result_magic",
+          "linux_nested_size_in_windows_record",
+          "invalid_sdk_boolean",
+          "wrong_windows_request",
+          "wrong_http_status",
+          "reject_full_capture_as_submission",
+          "reject_zero_call_submission",
+          "reject_mismatched_result_capture",
+          "legacy_default_byte_identical"
+        ],
+        "host_capture_sha256": [
+          "aaad8f35102d76c7af728dac28c4c076336da49d9249068d1943698b0e0cb365",
+          "9f330d5e97f2b6591ba2f748defe477ab29388afd41571c3eb8ce3186103a376"
+        ],
+        "host_evidence_sha256": [
+          "62a9549a7f8e07ac148656d36840a11dc64a215e57b710ccc96a9372d9ed9a0b",
+          "398492dc3a9520256ba4e15a9a7b20624f680cca4ea4212a4d461174d7c306ab"
+        ],
+        "distinct_live_call_handles": true,
+        "before_and_after_executable_hash_matches": true,
+        "consumer_exe_sha256": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4",
+        "consumer_host_sha256": "ab004dac181fab02d29c8a3434cd104362d4f1cab44ab5f122b013a78c32403e",
+        "converter_and_consumer_sha256": {
+          "owned-steam-http-frame.py": "7b9a3ca038b672aaec1d0a0a224ccc348358c2c5d033f62aed917f4915404a34",
+          "windows-steam-http-probe.cpp": "363d9e2ffc6f1489d9e1ba00fc7b9c6352c521159d9375bd72834507bd1d1bca",
+          "test-consumer.py": "9ad0d753843f6e1c329adf0fa09b71bab922c7c15a8c0267e7a08529b5e4d8e0"
+        },
+        "tool_sha256": {
+          "clang++": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+          "x86_64-w64-mingw32-clang++": "c9b86311ade81d53235c93fafabdf98328d094de344ea9a9038e0dab6695ee9f",
+          "clang": "2d6ac7a1d7a2cb022662b2243859c82cb68ed3691b387eb98a2b68a3d2f89616",
+          "llvm-objdump": "83b32f39e5475ee168927eb1509c82978e08e0100ec8c6fafeca588d9960773c"
+        },
+        "sdk_evidence_sha256": "ed9ae679797db12674dcb295ac803072d534aec4a2e29795930ddd6757653629",
+        "windows_execution": false,
+        "qualified_gameplay_cycles": 0
+      },
+      "windows_control_sha256": "c9c2e3790d5ab9bb23ce51b5686a89273238b116f3d34176355135935d26b810",
+      "sdk_header_commit": "df2baabf574a738ef1ea90a7e89339107fc0a279",
+      "physical_air": {
+        "model": "iPad13,1",
+        "build": 123,
+        "same_existing_lab_process_readback": true,
+        "new_test_deployed": false
+      },
+      "qualified_gameplay_cycles": 0,
+      "next": "Publish independent submission and result from the same retained Linux guest to the owned Windows probe inside the Lab with matched exit. Find a supported original Windows Steamworks licensing boundary before licensed Play."
+    },
     "dec05_live_http_callback_to_windows_layout_host": {
       "source_parent": "3719df35847f667204c5c278b92424b1ae9f0ed0",
       "scope": "One live Steamworks HTTP result in an isolated signed-out LinuxRunner host fixture. Windows ABI consumer host twin executed. New x64 PE compiled only.",

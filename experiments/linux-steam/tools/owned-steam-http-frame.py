@@ -5,7 +5,9 @@
 
 The little-endian input is the submitted call, request, and context, followed
 by the Linux SteamAPICallCompleted and HTTPRequestCompleted structures. The
-output uses the owned fixture envelope and the Windows SDK layout.
+output uses the owned fixture envelope and the Windows SDK layout. The live
+probe takes a separate submission record that can be published before a result
+exists, and binds both v2 records to its full launch UUID.
 """
 
 import argparse
@@ -24,9 +26,20 @@ HTTP_COMPLETED = 2101
 OWNED_CONTEXT = 0x696465636B6C6162
 OWNED_BODY_BYTES = len(b"iDeck-owned HTTP result\n")
 FRAME_MAGIC = b"IDECK-WIN-ABI1  "
+LIVE_SUBMISSION_MAGIC = b"IDECK-LIVE-SUB2 "
+LIVE_RESULT_MAGIC = b"IDECK-LIVE-RES2 "
 
 
-def windows_frame(capture: bytes, report_id: UUID) -> bytes:
+def submission_frame(submission: bytes, report_id: UUID) -> bytes:
+    if len(submission) != SUBMISSION.size:
+        raise ValueError("unexpected owned submission length")
+    call, request, context = SUBMISSION.unpack(submission)
+    if not call or not request or context != OWNED_CONTEXT:
+        raise ValueError("invalid owned submission")
+    return LIVE_SUBMISSION_MAGIC + report_id.hex.encode("ascii") + submission
+
+
+def windows_frame(capture: bytes, report_id: UUID, *, live=False) -> bytes:
     if len(capture) != CAPTURE_BYTES:
         raise ValueError("unexpected owned callback capture length")
     expected_call, expected_request, expected_context = SUBMISSION.unpack_from(capture)
@@ -41,20 +54,31 @@ def windows_frame(capture: bytes, report_id: UUID) -> bytes:
         raise ValueError("HTTP result does not match the owned request")
     if (context, success, status, body_size) != (OWNED_CONTEXT, 1, 200, OWNED_BODY_BYTES):
         raise ValueError("unexpected owned loopback result")
-    correlation = bytes(ord("a") + int(digit, 16) for digit in report_id.hex[:16])
-    return (FRAME_MAGIC + correlation + COMPLETION.pack(call, kind, WINDOWS_HTTP_RESULT.size)
+    if live:
+        prefix = LIVE_RESULT_MAGIC + report_id.hex.encode("ascii")
+    else:
+        correlation = bytes(ord("a") + int(digit, 16) for digit in report_id.hex[:16])
+        prefix = FRAME_MAGIC + correlation
+    return (prefix + COMPLETION.pack(call, kind, WINDOWS_HTTP_RESULT.size)
             + WINDOWS_HTTP_RESULT.pack(request, context, success, status, body_size))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report-id", type=UUID, required=True)
+    parser.add_argument("--kind", choices=("legacy-result", "submission", "result"),
+                        default="legacy-result", help="output frame for the matching consumer")
     parser.add_argument("capture", type=Path)
     parser.add_argument("frame", type=Path)
     args = parser.parse_args()
     try:
         with args.capture.open("rb") as source:
-            frame = windows_frame(source.read(CAPTURE_BYTES + 1), args.report_id)
+            bound = SUBMISSION.size if args.kind == "submission" else CAPTURE_BYTES
+            capture = source.read(bound + 1)
+        if args.kind == "submission":
+            frame = submission_frame(capture, args.report_id)
+        else:
+            frame = windows_frame(capture, args.report_id, live=args.kind == "result")
         fd = os.open(args.frame, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, "wb") as output:
             output.write(frame)

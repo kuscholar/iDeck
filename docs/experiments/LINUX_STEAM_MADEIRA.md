@@ -4,6 +4,35 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Reuse one Windows ABI probe across live Steam requests
+
+The earlier x64 fixture needed recompilation with each Steam call's scalar
+values. The reusable probe reads two exact-size records in the existing
+owned fixture directory. The submission can be published before the result
+exists. Both records carry the full fixture UUID. The probe compares that
+UUID with its module path and verifies the callback ID, layout, call handle,
+request handle, context and owned HTTP result. Its success status 7 matches
+the existing owned parent contract. The previous converter invocation still
+emits the original frame byte for byte.
+
+Two sequential isolated LinuxRunner host clients produced genuine Valve
+ARM64 Steamworks results from owned localhost HTTP requests. Both clients
+were signed out and exited normally after the captures. The live call
+handles differed. The same ASan/UBSan host executable accepted both, with
+no rebuild or binary change between samples. Its 20 controls also rejected
+a missing result, a different UUID with the same old 64-bit prefix, a second
+call relabeled to the first UUID, malformed input and invalid Windows SDK
+fields. The x64 Windows PE compiled against the pinned SDK with size and
+offset assertions. Its Windows entry point has not run on Air.
+
+The original Air Build 123 owner was read back before this host control.
+Its existing matched native result covers the standalone synthetic fixture.
+No new Air input or launch was needed. The next discriminator is to publish
+the submission and result from the retained live Linux guest into an owned
+fixture directory in iDeck and observe the new child in embedded Wine. A
+supported Steamworks binding for an original licensed Play remains open.
+Zero full game cycles qualify. See `run83.dec05_reusable_windows_http_abi_consumer`.
+
 ## Run83 follow-up — Convert a genuine Linux Steam callback for the Windows ABI consumer
 
 An isolated, signed-out LinuxRunner host client used the pinned Valve ARM64
