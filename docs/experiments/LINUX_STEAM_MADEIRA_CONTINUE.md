@@ -1,3 +1,14 @@
+## Run83 follow-up — Receive a live Steam callback through the Linux Lab device
+
+An isolated live Valve ARM64 client delivered a fresh owned HTTP submission
+and completion through the actual Lab descriptor. Native receipt preceded the
+same client's liveness check and ordinary exit. The captured data passed Swift
+staging and the Windows-layout host twin after the run. The producer is now
+available as an opt-in hybrid app resource. Wire it and the owned Wine child
+into a same-process Air test without changing the current Build 123 until the
+new candidate is verified. This control provides no evidence of licensed
+Windows Play or game return. See `run83.dec05_live_linux_steam_owned_mailbox`.
+
 ## Run83 follow-up — Deliver owned Linux callback records through the Lab device
 
 The optional Lab mailbox transported two replayed genuine Steamworks records

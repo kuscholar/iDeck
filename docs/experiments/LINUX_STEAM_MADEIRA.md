@@ -4,6 +4,36 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Receive a live Steam callback through the Linux Lab device
+
+The new ARM64 Linux probe sends its owned localhost HTTP submission and
+completion directly through `/dev/ideck-madeira`. It accepts one fixed route,
+requires a signed-out Steam context, checks the request and body, and writes
+only the bounded typed records. The native reader observed both records
+before the same live Steam client was checked for liveness. The probe released
+its HTTP request, callback and pipe. The subsequent ordinary Steam shutdown
+returned zero for both the requester and original client. Pinned Valve
+executable and SDK hashes matched before and after.
+
+The host CLI copy initially reached a known Steam controller pipe assertion
+with the base LinuxRunner archive. A new copy linked the existing pinned
+packet-pipe archive with real packet semantics. The client completed an
+ordinary updater exit 42 and was restarted once in the same guest. It then
+passed the live test. Original vendor source, archives and host CLI were
+preserved. The 60 bytes received by the native mailbox passed the Swift
+publisher and existing Windows-layout host checker. That last comparison
+uses the captured bytes on the host after client exit. The Air's existing
+Build 123 owner was observed running without a new device action.
+
+The private hybrid package builder can provision the exact ARM64 PIE when
+the diagnostic is explicitly selected. Ten host package-verifier cases passed
+using the actual ELF and synthetic bundle metadata. The iOS app was not
+assembled or deployed in this run. Next wire the live producer and native
+receiver into the same iDeck process and test an owned Wine child while the
+real Linux guest remains active. Licensed game-side Steamworks dispatch for
+the original Play and interactive return remain unverified. No full Air cycle
+qualifies. See `run83.dec05_live_linux_steam_owned_mailbox` for exact pins.
+
 ## Run83 follow-up — Deliver owned Linux callback records through the Lab device
 
 The optional native mailbox accepts one owned HTTP submission and completion

@@ -20,6 +20,11 @@ if callback:
  assert schemes==[callback],'Final cold Lab callback must not route to the working app'
 expected=e['own_guest_resource_hashes'];names={'ideck-madeira','compatibilitytool.vdf','toolmanifest.vdf'}
 if e.get('x11_window_state_enabled'):names.add('x11-window-state')
+owned_http=a.app/'LabCompatibility/owned-steam-http-mailbox'
+if e.get('owned_http_diagnostic_enabled'):
+ names.add('owned-steam-http-mailbox')
+else:
+ assert not owned_http.exists() and not owned_http.is_symlink(), 'Unexpected disabled owned HTTP probe'
 assert set(expected)==names
 for name,sha in expected.items():
  f=a.app/'LabCompatibility'/name;assert f.is_file() and not f.is_symlink(),name
@@ -28,4 +33,7 @@ elf=(a.app/'LabCompatibility/ideck-madeira').read_bytes();assert len(elf)>=64 an
 if e.get('x11_window_state_enabled'):
  observer=(a.app/'LabCompatibility/x11-window-state').read_bytes()
  assert 64<=len(observer)<=262144 and observer[:6]==b'\x7fELF\x02\x01' and observer[16:20]==b'\x02\0\xb7\0','Final window observer is not the bounded ARM64 Linux executable'
+if e.get('owned_http_diagnostic_enabled'):
+ probe=owned_http.read_bytes()
+ assert 64<=len(probe)<=262144 and probe[:7]==b'\x7fELF\x02\x01\x01' and probe[16:20]==b'\x03\0\xb7\0','Final owned HTTP probe is not the bounded AArch64 PIE'
 print(json.dumps({'scope':'Actual FINAL app scene/pin/own resources/ARM64 ELF/callback metadata only, NOT runtime/device/Steam/game proof','scene_delegate':'LinuxLabSceneDelegate','rootfs_pin':pin,'resources_sha256':expected,'ARM64_ELF':True,'cold_callback_scheme':callback,'build':info.get('CFBundleVersion')}))

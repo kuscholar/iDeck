@@ -24,6 +24,7 @@ for name in ('prepared','linux_runtime','artifacts','output'):p.add_argument(nam
 p.add_argument('--llvm-mingw',type=Path,required=True)
 p.add_argument('--dependency-root',type=Path,help='Pinned read-only Wine/FEX headers/libraries when payload checkout lacks submodules')
 p.add_argument('--build',action='store_true')
+p.add_argument('--owned-http-libc', type=Path, help='Pinned AArch64 glibc for the optional owned HTTP probe')
 p.add_argument('--build-number',type=int,default=35)
 p.add_argument('--madeira-setup',action='store_true',help='Explicit cold native setup mode, mutually exclusive with Linux experiments')
 p.add_argument('--observe-wine-initial-join',action='store_true',help='Private Lab only: observe actual initial Wine pthread join; not full shutdown or return permission')
@@ -40,6 +41,8 @@ assert (deps/'FEX/.git').exists() and (deps/'wine/.git').exists(),'Dependency ch
 assert subprocess.check_output(['git','-C',str(deps/'FEX'),'rev-parse','HEAD'],text=True).strip()=='f59cab95659e8add0c88f0c76ec1cf483c536dbf'
 assert subprocess.check_output(['git','-C',str(deps/'wine'),'rev-parse','HEAD'],text=True).strip()=='9129e9684daaeae70da9435e7c6060e59392634e'
 runtime=linux/'runtime';e=json.loads((linux/'evidence.json').read_text())
+owned_http_enabled = e.get('owned_http_diagnostic_enabled', False)
+assert owned_http_enabled == (a.owned_http_libc is not None), 'Explicit owned HTTP linker input must match the runtime diagnostic flag'
 assert not a.madeira_setup or e.get('physical_Dock_storage_enabled') is True,'Cold setup requires qualified physical Dock storage'
 assert not e.get('native_dock_request_staging_enabled') or a.madeira_setup,'Staged frontend requires explicit native Swift Lab adapters'
 assert not e.get('native_setup_transition_enabled') or a.madeira_setup,'Native setup transition requires explicit Swift setup controller'
@@ -106,6 +109,27 @@ if e.get('x11_window_state_enabled'):
     state_cmd=resource_cmd[:resource_cmd.index(str(lab/'guest/compatibility.c'))]+[
         '-DIDECK_X11_STATE_WATCH=1',str(lab/'guest/x11-window-state.c'),'-Wl,-e,_start','-o',str(compat/'x11-window-state')]
     subprocess.run(state_cmd,check=True)
+owned_http_resources = {}
+if owned_http_enabled:
+    glibc = a.owned_http_libc.resolve()
+    glibc_hash = hashof(glibc)
+    assert str(glibc).startswith('/Volumes/easystore/') and glibc_hash == '70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13'
+    guest = lab/'guest/owned-steam-http-mailbox.cpp'
+    header = lab/'app/LabOwnedHTTP.h'
+    owned_http_cmd = ['xcrun','clang','--target=aarch64-linux-gnu','--ld-path='+str(ld_lld),
+                      '-nostdlib','-fno-exceptions','-fno-rtti','-fno-builtin','-fno-stack-protector',
+                      '-O2','-Wall','-Wextra','-Werror','-fPIE','-I'+str(header.parent),
+                      str(guest),str(lab/'guest/xlib-glibc-start.S'),str(glibc),
+                      '-Wl,-pie,-e,_start,-dynamic-linker,/lib/ld-linux-aarch64.so.1',
+                      '-o',str(compat/'owned-steam-http-mailbox')]
+    subprocess.run(owned_http_cmd, check=True)
+    target = native/header.name
+    assert not target.exists()
+    target.write_bytes(header.read_bytes())
+    bridging = native/'Madeira-Bridging-Header.h'
+    bridging.write_text(bridging.read_text()+'\n#define IDECK_LAB_OWNED_HTTP 1\n#include "LabOwnedHTTP.h"\n')
+    owned_http_resources = {'build_command':owned_http_cmd,'libc_sha256':glibc_hash,
+                            'guest_source_sha256':hashof(guest),'header_sha256':hashof(header)}
 for name in ('compatibilitytool.vdf','toolmanifest.vdf'):shutil.copy2(lab/name,compat/name)
 resource_hashes={x.name:hashof(x) for x in compat.iterdir()}
 project=stage/'app/Madeira.xcodeproj/project.pbxproj';text=project.read_text()
@@ -225,6 +249,9 @@ record={'scope':'Private isolated FULL source app + Linux frontend build inputs;
  'Linux_entry_source_sha256':hashof(lab/'app/main.m'),'private_project_sha256':hashof(project),
  'read_only_dependency_root':str(deps),'Wine_FEX_sources_modified':False,'provisioning_installation_or_auth_action':False,
  'compiled_payload_source_provenance_not_rebuilt_this_run':True,'compiled_rootfs_pin':root_pin,'scene_manifest':scene_manifest,'scene_contract_source_sha256':hashof(lab/'app/Info.plist'),'cold_madeira_setup_enabled':a.madeira_setup,'cold_setup_callback_scheme':cold_callback,'cold_setup_source_hashes':cold_sources,'wine_initial_join_observer_enabled':a.observe_wine_initial_join,'own_guest_resource_command':resource_cmd,'own_guest_resource_hashes':resource_hashes,'x11_window_state_enabled':e.get('x11_window_state_enabled',False),'own_state_resource_command':state_cmd,'binary_distribution_allowed':False,'build_command':cmd}
+if owned_http_enabled:
+    owned_http_resources['bridging_header_sha256']=hashof(native/'Madeira-Bridging-Header.h')
+record.update(owned_http_diagnostic_enabled=owned_http_enabled, owned_http_resources=owned_http_resources)
 (out/'prepare-evidence.json').write_text(json.dumps(record,indent=2)+'\n')
 if a.build:
     env=dict(os.environ,LLVM_MINGW=str(a.llvm_mingw.resolve()))

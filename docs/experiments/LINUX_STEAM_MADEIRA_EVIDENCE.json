@@ -21952,6 +21952,188 @@
     }
   },
   "run83": {
+    "dec05_live_linux_steam_owned_mailbox": {
+      "source_parent": "2d38ff7213af19d6117977b000eb75c4f4f7ee62",
+      "scope": "Live signed-out official ARM64 Valve client through the actual LinuxRunner Lab device. Subsequent Swift and Windows-layout checks ran on host. No new iPad or Wine runtime test.",
+      "first_host_failure": {
+        "before_callback": true,
+        "client_exit": 1,
+        "known_controller_pipe_assertion": true,
+        "evidence_sha256": "49e08e4eb09fa94f40bc30546d4aa13ec13f2d179291a91f1a3ffeee49920184"
+      },
+      "host_cli_build": {
+        "scope": "Host CLI copy with opt-in Lab descriptor and background native observer; original LinuxRunner and dependencies unchanged",
+        "before_after_archive_sha256": {
+          "libish.a": "b08005d5b2a1466e36e86a0a656652abde4652c68b66c541f3e5e09cf8d2680b",
+          "libish_emu.a": "4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4",
+          "libfakefs.a": "298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368"
+        },
+        "source_sha256": {
+          "main.c": "f9aa19a39092c263742d5dd6790ad567b86e99517c00a8c0c5d035a0ec43582a",
+          "native-observer.c": "92de90e9f50409a8c4b49225484cbf62f3d8f740e593253c66606257ed80b151",
+          "LabBridge.c": "f40f739b719ce0d94fdc2661524d10ad97111a37b35d752eadcfce07e023dd0d",
+          "LabOwnedHTTP.h": "3f7f04cf77ce70b5e810a6b5f7e6b3c15167b058caceb283e4ca04f6ab9099ca",
+          "LaunchProtocol.c": "7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b"
+        },
+        "pinned_upstream_main_sha256": "8011d017d337b4480e1de97ad1a426835b761168f347d30678641d7a7c495470",
+        "cli_sha256": "40f40b9dee997115b9477a968d182b95499ced9dc651fddd71974bf26aeb9e65",
+        "builder_sha256": "f71e9cb38c919ccfcfc81ebd690647889ac45e1dc77bacd5206c7decb862c31e"
+      },
+      "host_cli_build_receipt_sha256": "1f68068f9bddf28940e910f32ac102b3cb01f4fddeec5c5c1e2f95a6aca52aa4",
+      "host_live_control": {
+        "markers": [
+          "pre_client_no_pipe=1",
+          "fresh_xvfb_ready=1",
+          "early_steam_exit=42",
+          "official_update_restarts=1",
+          "steam_launch_service_ready=1",
+          "native_live_mailbox_submission=1",
+          "native_live_mailbox_result=1",
+          "client_alive_after_probe=1",
+          "probe_exit=0",
+          "shutdown_request_exit=0",
+          "steam_client_exit=0"
+        ],
+        "cases": {
+          "before": {
+            "stdout_sha256": "f4f8932a97503fa2e6d04ca79cac4d49e2fe661c6d6a54035bda95557351affb",
+            "observations": [
+              "pipe_present=0"
+            ]
+          },
+          "live": {
+            "stdout_sha256": "4b0c26de5d9b4de84990c3cbca6e5d554228192e3313a8bd3a48dc2acfd25ff9",
+            "observations": [
+              "pipe_present=1 user_interface=1 logged_on=0",
+              "http_interface=1 request_created=1 request_sent=1 call_handle_present=1",
+              "owned_mailbox_submission=1",
+              "matching_completion=1 expected_result_shape=1 unrelated_callbacks=0 callbacks_released=1",
+              "result_read=1 api_failed=0 matching_request_context=1 http_200=1 body_matches=1",
+              "owned_mailbox_result=1 mailbox_closed=1",
+              "http_request_released=1 pipe_released=1 dlclose_exit=0"
+            ]
+          }
+        },
+        "owned_loopback_http_requests": [
+          {
+            "loopback": true,
+            "matched_owned_request": true
+          }
+        ],
+        "host_dependencies_sha256": {
+          "ish": "5190da4b55c269c8b7a73f573364bf533e79293dc3d43444af4379713762976b",
+          "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+          "llvm-objdump": "83b32f39e5475ee168927eb1509c82978e08e0100ec8c6fafeca588d9960773c",
+          "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+          "xlib-glibc-start.S": "83dfd00f6627928523d3a9a15b9be609475c6b9fe55dc91f26e5a8e1ec5b9b59",
+          "callback.elf": "6d8cf14969dd15001027489b4e1a2e8239134a0829a25ecdbfcf7839f77d2a4e",
+          "guest.sh": "05a5b51829a8e3fe487b1436169a1e57e58f52b2c6f12b7f2ffc89a176cd1a1d",
+          "run.py": "c2af804ebeb7c3618fbca8a33cf4df4fbf613d4cc8ae7948251d63add38b1ea0",
+          "probe.cpp": "b5e026e007e061ef4ba51de13d3305cbd9c54df74aced1c69c83c170d5705824"
+        },
+        "artifact_sha256_before": {
+          "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+          "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+          "exact_air_elf_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+          "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+          "xvfb": "d7e34c84456cb0325bc663121ac9b39d990ecfdab0854d834d4bb56c72118810"
+        },
+        "artifact_sha256_after": {
+          "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+          "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+          "exact_air_elf_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+          "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+          "xvfb": "d7e34c84456cb0325bc663121ac9b39d990ecfdab0854d834d4bb56c72118810"
+        }
+      },
+      "host_live_evidence_sha256": "2a5b46943400978f6c21a9c60f2d7e47e54092ccdfd7c4993ee7b3762ead249e",
+      "host_live_checker_sha256": "81100a6cf66c25c5be935476ba736f31df9bdecc0e7fd196a315b55ced8b7ac3",
+      "mailbox_observed_before_close": {
+        "qualified_http_mailbox_live_control": true,
+        "steam_alive_after_native_receipt": true,
+        "steam_closed_normally": true,
+        "capture_sha256": "bdcc444257fc15ac13d0f6b5513c2a0d7761eab1227553f4d332335ccd27adc7",
+        "attempt_payload_bytes": 60
+      },
+      "swift_and_windows_host_control": {
+        "scope": "Native Swift staging from the live Lab mailbox result and independent recorded comparison. Files checked against independent converter and accepted by pinned Windows-layout host twin. iOS ARM64 object compiled only.",
+        "native_checks": [
+          "submission_precedes_result",
+          "result_absent_before_completion",
+          "different_live_call_refused",
+          "wrong_call_leaves_no_result",
+          "truncated_result_refused",
+          "invalid_boolean_refused",
+          "fixture_released_after_completion",
+          "windows_result_exact_size",
+          "second_publication_refused",
+          "first_result_retained",
+          "existing_attempt_refused",
+          "second_live_result_bound_to_own_report",
+          "short_submission_refused",
+          "wrong_pe_refused",
+          "invalid_admission_creates_no_attempt",
+          "result_symlink_refused",
+          "symlink_target_preserved",
+          "fixture_symlink_refused"
+        ],
+        "paired_consumer_and_reference_checks": 2,
+        "native_source_sha256": "a505bdd7d2658bba2258139f45f4a655c5eea0d0f45cdc12814ae9fb117c2d56",
+        "mac_test_source_sha256": "19ae6c7575ced33aa5eee821796685f81f86f12c16fedf15db2984b3b352de45",
+        "driver_sha256": "1691810c163f221848e0280d7a9eb1e3c0d0463b6b64f77a8aa002abe303bf01",
+        "native_stage_stdout_sha256": "406f0dff086cc5b93abb050e7ddc401415c8226d116772a8d730b4536ff0754f",
+        "native_mac_test_sha256": "664a6c68e68f142dec1fb0d92d2bbf619ef78e28e520956c3a968f035d585ecf",
+        "native_ios_object_sha256": "d89e57fbbf634b348d0a4e754a0834b1822b5fef176b262863db63fdb2cf12d6",
+        "swift_compiler_sha256": "cf81104bf554eef05e28a8bb5285c763f1323b4511b944d755d8bdd6cb8db717",
+        "sdk_settings_sha256": "2227b37c40c85b24d2b9ade62cdf8f6a889f1ff36e79019a2d5136264768f112",
+        "owned_pe_sha256": {
+          "parent": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+          "child": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4"
+        },
+        "host_twin_sha256": "ab004dac181fab02d29c8a3434cd104362d4f1cab44ab5f122b013a78c32403e",
+        "reference_converter_sha256": "7b9a3ca038b672aaec1d0a0a224ccc348358c2c5d033f62aed917f4915404a34",
+        "known_callbacks_sha256": [
+          "bdcc444257fc15ac13d0f6b5513c2a0d7761eab1227553f4d332335ccd27adc7",
+          "9f330d5e97f2b6591ba2f748defe477ab29388afd41571c3eb8ce3186103a376"
+        ],
+        "no_new_air_runtime_observation": true,
+        "licensed_launch_qualified": false,
+        "qualified_gameplay_cycles": 0
+      },
+      "swift_and_windows_host_receipt_sha256": "bea010cbf393ed1f23e3bcb0d65b101bce209ec88924d06956cfbb9c3b3c6b5e",
+      "package_verifier_control": {
+        "scope": "Synthetic metadata and actual direct mailbox guest ELF checked by private package verifier. No iOS assembly, signing or deployment in this control.",
+        "passed": [
+          "index-exact-elf",
+          "index-disabled",
+          "index-disabled-extra",
+          "index-enabled-missing",
+          "index-wrong-architecture",
+          "worktree-exact-elf",
+          "worktree-disabled",
+          "worktree-disabled-extra",
+          "worktree-enabled-missing",
+          "worktree-wrong-architecture"
+        ],
+        "live_guest_elf_sha256": "6d8cf14969dd15001027489b4e1a2e8239134a0829a25ecdbfcf7839f77d2a4e",
+        "source_sha256": {
+          "check-package-gate.py": "5ebfe49584365109a35a7f145478e323e852128023c9e4bc14b047f675ab2645",
+          "build-hybrid-app-index.py": "b27de2a38ba362c75c61821a785b15c5d4c5e228929732adfae212cfea8bc172",
+          "build-hybrid-app-worktree.py": "02c8867058a08aeb02d0920717f547cbca14d69f2fdd3736f29bb1412e1abb4a",
+          "verify-hybrid-package-index.py": "cb6654698e84f91f668fa6b944996c29b5b49bd67e8082b1cb83e219a32def4c",
+          "verify-hybrid-package-worktree.py": "a1aacbd80be93dc102d1985209d9adf3aae3fccb4d7c08d7dd6a77c1b47d4df3"
+        }
+      },
+      "package_verifier_receipt_sha256": "bb094c4ca3ccd84792f1661a9c31aee93c9d40370d701995ae0a464663587f34",
+      "physical_air": {
+        "model": "iPad13,1",
+        "build": 123,
+        "same_lab_observed": true,
+        "new_air_action": false
+      },
+      "qualified_gameplay_cycles": 0,
+      "next": "Run the live producer, native staging and owned Wine runtime together in the isolated iDeck Lab. Establish the supported game authorization boundary before real Steam Play."
+    },
     "dec05_owned_http_guest_device_to_swift": {
       "source_parent": "bb3d129a7424dfa1835c9f67d44069b054b2134d",
       "scope": "Real ARM64 guest LinuxRunner descriptor transport with earlier owned Steam HTTP captures; Swift publisher and Windows-layout host twin; two compiled iOS objects. No live Valve or Wine in this control.",
