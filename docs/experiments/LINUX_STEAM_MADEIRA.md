@@ -4,6 +4,36 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Stage the Windows fixture while Linux Steam stays live
+
+The native Swift receiver arms the owned Lab mailbox with the same UUID that
+names its Windows staging directory. It takes submission and result in order,
+stages the pinned Windows parent and child, and returns the existing Wine
+launch descriptor once. A failed or completed receiver cannot start a second
+attempt. The optional private app builder adds the receiver and fixture
+sources and requires the exact, separately named owned PE resources. The
+package verifier preserves the legacy standalone resource names.
+
+The host CLI ran the real ARM64 Linux Steam client and the actual Swift
+receiver in the same Mach process. The signed-out owned localhost request
+reached the Lab device. The Swift submission and ready markers preceded the
+check that the same Steam process was still live. The owned files matched the
+request, callback and full UUID, with both PE hashes preserved. The prior
+Windows-layout host consumer accepted these exact generated files with exit 7.
+The owned Steam client and its shutdown requester both returned zero. The
+first CLI link exposed only internal Swift test symbols; exporting those test
+entry points resolved it without changing the native receiver or Valve.
+
+The Swift code compiled as an iOS ARM64 object. Twelve mocked package-metadata
+checks passed using the actual pinned ELF and PE resources. The physical Air
+still had the earlier live Build 123 Lab. The new sources were not deployed.
+This control prepared the launch descriptor while Linux remained live; it did
+not start Wine in that process. Next wire the existing Wine admission and
+termination observer to the ready fixture in a private Air candidate, with
+live guest and renderer ownership checked around native startup. Original
+licensed Steam Play and game return remain unverified. Full qualifying runs
+remain zero. See `run83.dec05_same_process_live_swift_owned_fixture`.
+
 ## Run83 follow-up — Receive a live Steam callback through the Linux Lab device
 
 The new ARM64 Linux probe sends its owned localhost HTTP submission and

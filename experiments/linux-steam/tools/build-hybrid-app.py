@@ -25,6 +25,8 @@ p.add_argument('--llvm-mingw',type=Path,required=True)
 p.add_argument('--dependency-root',type=Path,help='Pinned read-only Wine/FEX headers/libraries when payload checkout lacks submodules')
 p.add_argument('--build',action='store_true')
 p.add_argument('--owned-http-libc', type=Path, help='Pinned AArch64 glibc for the optional owned HTTP probe')
+p.add_argument('--owned-http-parent', type=Path, help='Exact private owned Windows fixture parent')
+p.add_argument('--owned-http-child', type=Path, help='Exact private owned Windows HTTP fixture child')
 p.add_argument('--build-number',type=int,default=35)
 p.add_argument('--madeira-setup',action='store_true',help='Explicit cold native setup mode, mutually exclusive with Linux experiments')
 p.add_argument('--observe-wine-initial-join',action='store_true',help='Private Lab only: observe actual initial Wine pthread join; not full shutdown or return permission')
@@ -43,6 +45,7 @@ assert subprocess.check_output(['git','-C',str(deps/'wine'),'rev-parse','HEAD'],
 runtime=linux/'runtime';e=json.loads((linux/'evidence.json').read_text())
 owned_http_enabled = e.get('owned_http_diagnostic_enabled', False)
 assert owned_http_enabled == (a.owned_http_libc is not None), 'Explicit owned HTTP linker input must match the runtime diagnostic flag'
+assert all((path is not None)==owned_http_enabled for path in (a.owned_http_parent,a.owned_http_child)), 'The exact Windows fixtures are required only with the owned HTTP diagnostic'
 assert not a.madeira_setup or e.get('physical_Dock_storage_enabled') is True,'Cold setup requires qualified physical Dock storage'
 assert not e.get('native_dock_request_staging_enabled') or a.madeira_setup,'Staged frontend requires explicit native Swift Lab adapters'
 assert not e.get('native_setup_transition_enabled') or a.madeira_setup,'Native setup transition requires explicit Swift setup controller'
@@ -123,6 +126,13 @@ if owned_http_enabled:
                       '-Wl,-pie,-e,_start,-dynamic-linker,/lib/ld-linux-aarch64.so.1',
                       '-o',str(compat/'owned-steam-http-mailbox')]
     subprocess.run(owned_http_cmd, check=True)
+    for name, source, expected in (
+        ('ideck-live-http-parent.exe', a.owned_http_parent, '15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d'),
+        ('ideck-live-http-child.exe', a.owned_http_child, 'c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4'),
+    ):
+        fixture = source.resolve()
+        assert str(fixture).startswith('/Volumes/easystore/') and hashof(fixture)==expected, name
+        shutil.copy2(fixture,compat/name)
     target = native/header.name
     assert not target.exists()
     target.write_bytes(header.read_bytes())
@@ -149,6 +159,21 @@ text=text.replace('/* End PBXBuildFile section */','\t\tC0E100000000000000000001
 text=text.replace('/* End PBXFileReference section */','\t\tC0E100000000000000000002 /* HybridLinuxMain.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = '+json.dumps(str(entry))+'; sourceTree = "<absolute>"; };\n/* End PBXFileReference section */')
 anchor='A3000002 /* Sources */ = {\n\t\t\tisa = PBXSourcesBuildPhase;\n\t\t\tbuildActionMask = 2147483647;\n\t\t\tfiles = ('
 assert text.count(anchor)==1;text=text.replace(anchor,anchor+'\n\t\t\t\tC0E100000000000000000001 /* HybridLinuxMain.m in Sources */,')
+if owned_http_enabled:
+    swift_sources = {}
+    for name, build_id, ref_id in (
+        ('LabWindowsExitFixture.swift', 'C0E200000000000000000001', 'C0E200000000000000000002'),
+        ('LabOwnedHTTPReceiver.swift', 'C0E200000000000000000003', 'C0E200000000000000000004'),
+    ):
+        assert build_id not in text and ref_id not in text
+        target = native/name
+        assert not target.exists()
+        target.write_bytes((lab/'app'/name).read_bytes())
+        swift_sources[name] = hashof(target)
+        text = text.replace('/* End PBXBuildFile section */', '\t\t'+build_id+' = {isa = PBXBuildFile; fileRef = '+ref_id+'; };\n/* End PBXBuildFile section */')
+        text = text.replace('/* End PBXFileReference section */', '\t\t'+ref_id+' = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = '+json.dumps(str(target))+'; sourceTree = "<absolute>"; };\n/* End PBXFileReference section */')
+        text = text.replace(anchor, anchor+'\n\t\t\t\t'+build_id+' /* owned HTTP fixture source */,')
+    owned_http_resources['swift_source_hashes'] = swift_sources
 cold_sources={}
 if a.madeira_setup:
     for stem,kind,extension,build_id,ref_id in [

@@ -20,11 +20,14 @@ if callback:
  assert schemes==[callback],'Final cold Lab callback must not route to the working app'
 expected=e['own_guest_resource_hashes'];names={'ideck-madeira','compatibilitytool.vdf','toolmanifest.vdf'}
 if e.get('x11_window_state_enabled'):names.add('x11-window-state')
+owned_http_names={'owned-steam-http-mailbox','ideck-live-http-parent.exe','ideck-live-http-child.exe'}
 owned_http=a.app/'LabCompatibility/owned-steam-http-mailbox'
 if e.get('owned_http_diagnostic_enabled'):
- names.add('owned-steam-http-mailbox')
+ names.update(owned_http_names)
 else:
- assert not owned_http.exists() and not owned_http.is_symlink(), 'Unexpected disabled owned HTTP probe'
+ for name in owned_http_names:
+  resource=a.app/'LabCompatibility'/name
+  assert not resource.exists() and not resource.is_symlink(), 'Unexpected disabled owned HTTP resource: '+name
 assert set(expected)==names
 for name,sha in expected.items():
  f=a.app/'LabCompatibility'/name;assert f.is_file() and not f.is_symlink(),name

@@ -8,6 +8,8 @@
 #define IDECK_LAB_HTTP_TOKEN_BYTES 16
 #define IDECK_LAB_HTTP_SUBMISSION_BYTES 20
 #define IDECK_LAB_HTTP_RESULT_BYTES 40
+/* Linux EAGAIN, independent of the native host errno numbering. */
+#define IDECK_LAB_HTTP_NO_RECORD (-11)
 
 enum ideck_lab_http_phase {
     IDECK_LAB_HTTP_SUBMISSION = 1,

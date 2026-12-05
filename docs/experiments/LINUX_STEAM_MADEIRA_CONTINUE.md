@@ -1,3 +1,14 @@
+## Run83 follow-up — Stage the Windows fixture while Linux Steam stays live
+
+Real Linux Steam and the Swift receiver ran in the same host process. Swift
+staged the exact owned Windows files before the guest client's liveness check.
+The Windows-layout host checker accepted them. iOS ARM64 compilation and
+private package resource checks passed. Air still runs the original Build 123.
+Next pass the ready fixture to the existing embedded Wine admission and match
+its exit while the genuine Linux guest remains live. The owned HTTP test
+provides no game authorization. Full qualifying Air runs remain zero. See
+`run83.dec05_same_process_live_swift_owned_fixture`.
+
 ## Run83 follow-up — Receive a live Steam callback through the Linux Lab device
 
 An isolated live Valve ARM64 client delivered a fresh owned HTTP submission

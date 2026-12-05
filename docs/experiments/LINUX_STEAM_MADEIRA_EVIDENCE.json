@@ -21952,6 +21952,168 @@
     }
   },
   "run83": {
+    "dec05_same_process_live_swift_owned_fixture": {
+      "source_parent": "b68b6fc23b75ad5ca0a2e205aa5a0372201dc4eb",
+      "scope": "Live signed-out Valve ARM64 guest and native Swift receiver in one host process; owned Wine launch descriptor and exact files prepared. Host Windows-layout consumption only. No new device or Wine launch.",
+      "host_cli_build": {
+        "scope": "Host CLI copy with opt-in Lab descriptor and background native observer; original LinuxRunner and dependencies unchanged",
+        "before_after_archive_sha256": {
+          "libish.a": "b08005d5b2a1466e36e86a0a656652abde4652c68b66c541f3e5e09cf8d2680b",
+          "libish_emu.a": "4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4",
+          "libfakefs.a": "298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368"
+        },
+        "source_sha256": {
+          "main.c": "f9aa19a39092c263742d5dd6790ad567b86e99517c00a8c0c5d035a0ec43582a",
+          "native-observer.c": "89c45dec29a5f2c28d7a6c9ee377a6261393093e88cf95824b72b1769545ccc2",
+          "LabBridge.c": "f40f739b719ce0d94fdc2661524d10ad97111a37b35d752eadcfce07e023dd0d",
+          "LabOwnedHTTP.h": "3f7f04cf77ce70b5e810a6b5f7e6b3c15167b058caceb283e4ca04f6ab9099ca",
+          "LaunchProtocol.c": "7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b"
+        },
+        "swift_receiver_library_sha256": "3c10299ea2c84990e2d36a73f7bd98d54b5f3758bdeaf71c19ffbbdbe6b01acc",
+        "swift_sources_sha256": {
+          "LabWindowsExitFixture.swift": "a505bdd7d2658bba2258139f45f4a655c5eea0d0f45cdc12814ae9fb117c2d56",
+          "LabOwnedHTTPReceiver.swift": "e6abd1e4ee421374e3eac3c7853ba706e1018c9e2504d12fc371836cf1079c8d",
+          "HostReceiver.swift": "c3f82577885666b11e696220664b70f53288a11668ad7ba980ebb69d1b4c45e1"
+        },
+        "pinned_upstream_main_sha256": "8011d017d337b4480e1de97ad1a426835b761168f347d30678641d7a7c495470",
+        "cli_sha256": "cecdc50d029e1f78305495ffa810b09a18a54a8177116e11424263381ba2695b",
+        "builder_sha256": "bcbce3e0e7366b22f7176dad04484cdb0cff597b14981f650c9ae2fefe573d3c"
+      },
+      "host_cli_build_evidence_sha256": "f702b76added623c132010456db88f9c39cf397588a83143676d8718d584c627",
+      "initial_host_link_failure": "Test adapter functions were not exported. Public C test entries restored linkage without a receiver edit.",
+      "live_observations": {
+        "markers": [
+          "pre_client_no_pipe=1",
+          "fresh_xvfb_ready=1",
+          "steam_launch_service_ready=1",
+          "live_swift_owned_submission_staged=1",
+          "live_swift_owned_fixture_ready=1",
+          "client_alive_after_probe=1",
+          "probe_exit=0",
+          "shutdown_request_exit=0",
+          "steam_client_exit=0"
+        ],
+        "cases": {
+          "before": {
+            "stdout_sha256": "f4f8932a97503fa2e6d04ca79cac4d49e2fe661c6d6a54035bda95557351affb",
+            "observations": [
+              "pipe_present=0"
+            ]
+          },
+          "live": {
+            "stdout_sha256": "4b0c26de5d9b4de84990c3cbca6e5d554228192e3313a8bd3a48dc2acfd25ff9",
+            "observations": [
+              "pipe_present=1 user_interface=1 logged_on=0",
+              "http_interface=1 request_created=1 request_sent=1 call_handle_present=1",
+              "owned_mailbox_submission=1",
+              "matching_completion=1 expected_result_shape=1 unrelated_callbacks=0 callbacks_released=1",
+              "result_read=1 api_failed=0 matching_request_context=1 http_200=1 body_matches=1",
+              "owned_mailbox_result=1 mailbox_closed=1",
+              "http_request_released=1 pipe_released=1 dlclose_exit=0"
+            ]
+          }
+        },
+        "owned_loopback_http_requests": [
+          {
+            "loopback": true,
+            "matched_owned_request": true
+          }
+        ],
+        "artifact_sha256_before": {
+          "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+          "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+          "exact_air_elf_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+          "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+          "xvfb": "d7e34c84456cb0325bc663121ac9b39d990ecfdab0854d834d4bb56c72118810"
+        },
+        "artifact_sha256_after": {
+          "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+          "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+          "exact_air_elf_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+          "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+          "xvfb": "d7e34c84456cb0325bc663121ac9b39d990ecfdab0854d834d4bb56c72118810"
+        },
+        "host_dependencies_sha256": {
+          "ish": "5190da4b55c269c8b7a73f573364bf533e79293dc3d43444af4379713762976b",
+          "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+          "llvm-objdump": "83b32f39e5475ee168927eb1509c82978e08e0100ec8c6fafeca588d9960773c",
+          "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+          "xlib-glibc-start.S": "83dfd00f6627928523d3a9a15b9be609475c6b9fe55dc91f26e5a8e1ec5b9b59",
+          "callback.elf": "6d8cf14969dd15001027489b4e1a2e8239134a0829a25ecdbfcf7839f77d2a4e",
+          "guest.sh": "8eab2aef0fdb6d6008c9be4b0dcc4830804c7f5fdeada73a901a42b1afb2ace3",
+          "run.py": "b3adb7659516c66482c2f3d1511e125c93b4f863458e22c19ab435f1f8e6063c",
+          "probe.cpp": "b5e026e007e061ef4ba51de13d3305cbd9c54df74aced1c69c83c170d5705824"
+        },
+        "live_staged_files_sha256": {
+          "ideck-owned-abi-submission.bin": "cc68c4862674ac3f038cb5701aebcb269d0468690b022e448195059cee50d151",
+          "ideck-owned-abi.bin": "5c6def1dff307f3a79f18b0ce9b1a9a68553d7990350fd7f2b7ec4883252fdd8"
+        },
+        "parent_child_sha256": [
+          "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+          "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4"
+        ]
+      },
+      "live_receipt_sha256": "81851d1241745c17208d27248badc8552eb63becb9a9db498be4be9b654d17a2",
+      "ready_proof": {
+        "same_live_host_process_ready_before_client_exit": true,
+        "owned_windows_launch_descriptor_prepared": true,
+        "windows_layout_host_consumer_exit": 7,
+        "actual_wine_launch": false,
+        "live_swift_receipt_sha256": "81851d1241745c17208d27248badc8552eb63becb9a9db498be4be9b654d17a2",
+        "staged_wire_files_sha256": {
+          "ideck-owned-abi-submission.bin": "cc68c4862674ac3f038cb5701aebcb269d0468690b022e448195059cee50d151",
+          "ideck-owned-abi.bin": "5c6def1dff307f3a79f18b0ce9b1a9a68553d7990350fd7f2b7ec4883252fdd8"
+        },
+        "pinned_host_consumer_sha256": "ab004dac181fab02d29c8a3434cd104362d4f1cab44ab5f122b013a78c32403e",
+        "proof_driver_sha256": "4178df9100dc8512687e66c84c7389637a5897d5ecf816add12854d3db1d12ea",
+        "qualified_gameplay_cycles": 0
+      },
+      "ready_evidence_sha256": "b49c2afdb147883b2df194c7b3d708cf77447c1088d600447a12743aa61412df",
+      "paired_package_assets": {
+        "scope": "Synthetic bundle metadata with exact optional ELF and PE artifacts, and compiled iOS ARM64 Swift receiver.",
+        "passed": [
+          "index-exact-pair",
+          "index-disabled",
+          "index-legacy-standalone-resources",
+          "index-disabled-extra",
+          "index-missing-child",
+          "index-changed-child",
+          "worktree-exact-pair",
+          "worktree-disabled",
+          "worktree-legacy-standalone-resources",
+          "worktree-disabled-extra",
+          "worktree-missing-child",
+          "worktree-changed-child"
+        ],
+        "paired_artifacts_sha256": {
+          "owned-steam-http-mailbox": "6d8cf14969dd15001027489b4e1a2e8239134a0829a25ecdbfcf7839f77d2a4e",
+          "ideck-live-http-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+          "ideck-live-http-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4"
+        },
+        "ios_object_sha256": "0a966dc03ce579711f731bfe325e8a0f699723771ec29a7d2cc10360df0dd305",
+        "swift_sdk_settings_sha256": "2227b37c40c85b24d2b9ade62cdf8f6a889f1ff36e79019a2d5136264768f112",
+        "swift_compiler_sha256": "cf81104bf554eef05e28a8bb5285c763f1323b4511b944d755d8bdd6cb8db717",
+        "source_sha256": {
+          "check-resource-pairs.py": "f3613e69c3aa15509215087b6e60046ea93374686a62463706c012882bf88b42",
+          "LabWindowsExitFixture.swift": "a505bdd7d2658bba2258139f45f4a655c5eea0d0f45cdc12814ae9fb117c2d56",
+          "LabOwnedHTTPReceiver.swift": "e6abd1e4ee421374e3eac3c7853ba706e1018c9e2504d12fc371836cf1079c8d",
+          "LabOwnedHTTP.h": "a33abeedbeb075e0062b575ecb05bb814999abcdc88a101916b0eff3e844d5ec",
+          "build-hybrid-app-index.py": "c46f35343ec854b4568aa43bb4775960df5e3576b58c1c64d752950c6af8da2b",
+          "build-hybrid-app-worktree.py": "b19c12f8a1fb6d3336d68049471c8cfdc6a893e5ca51923ef159d3a21b0f6124",
+          "verify-hybrid-package-index.py": "e5fea4a0d7b1ccd73a260b5de311f443a0ee452605bc49206764b0406fe28948",
+          "verify-hybrid-package-worktree.py": "f9503884873431d4b530f77eb75cc7ed2f49e9801e0aaeff11eae5534f9d17c7"
+        }
+      },
+      "paired_package_assets_evidence_sha256": "527e75a6587c0e159de6a51766db356cbf08bc09b9335e3ab788aad5700c3cd8",
+      "lab_device": {
+        "model": "iPad13,1",
+        "build": 123,
+        "original_owner_observed": true,
+        "device_mutation": false
+      },
+      "qualified_gameplay_cycles": 0,
+      "next": "Wire the ready fixture to existing Wine admission and terminal observation in an explicit isolated Lab run, keeping the live guest and display under observation. Establish supported original licensed Play authorization."
+    },
     "dec05_live_linux_steam_owned_mailbox": {
       "source_parent": "2d38ff7213af19d6117977b000eb75c4f4f7ee62",
       "scope": "Live signed-out official ARM64 Valve client through the actual LinuxRunner Lab device. Subsequent Swift and Windows-layout checks ran on host. No new iPad or Wine runtime test.",
