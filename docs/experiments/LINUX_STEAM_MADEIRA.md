@@ -4,6 +4,36 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Sign the tested callback resource for the selected Air
+
+Build 135 is a resource-only package derived from verified signed Build 134.
+It contains the exact ARM64 `SteamUtils011` callback ELF exercised through
+the real Lab descriptor. Only that resource, the enclosing and helper build
+numbers, and their own signature files and executable signature regions
+changed. The base bundle was preserved. Both bundles' Mach-O content before
+the signing region matched after normalizing the code-signature fields and
+the signature-dependent link-edit sizes. The existing Air profiles, signing
+leaf, designated requirements, effective entitlements, remaining resources
+and nested signatures were verified. The new package passed deep-strict
+verification. The existing package verifier matched the Lab scene, rootfs
+pin and all seven guest resources. No installation or launch took place.
+
+A static scan of Ratatan's Steamworks DLL previously copied from Air found
+`SteamAPI_InitFlat` and the version-checking initialization export. The
+exact Linux ARM64 client library used by the Lab probe did not export
+`SteamAPI_InitFlat`. Valve's header describes the flat entry as omitting
+the interface-version check. It can serve as a diagnostic boundary. Its
+result alone would not establish the game's versioned initialization, the
+legitimate original Play or ownership in that process.
+
+The selected Air was visible over USB. The existing Lab port 5993 refused
+a bounded connection before it returned an RFB banner. The later CoreDevice
+inventory attempt on the 23:50 wired registration failed RSD allocation. No
+screen, process owner or terminal receipt was recovered. That refusal does not establish
+that a Lab process ended. Build 130 is still the last verified installation.
+Full qualifying runs remain zero. See `run83.dec05_air135_utils011_signed_resource_and_init_contract`.
+[Valve SDK 1.65 initialization declarations](https://github.com/ValveSoftware/Proton/blob/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient/steamworks_sdk_165/steam_api.h)
+
 ## Run83 follow-up — Use the versioned Steamworks result method in the Lab callback probe
 
 The exact Air ARM64 SDK returned a typed result through

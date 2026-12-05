@@ -1,3 +1,14 @@
+## Run83 follow-up — Sign the tested callback resource for the selected Air
+
+The exact host-verified callback ELF is in signed Build 135, a resource-only
+copy of Build 134. Main and helper code and signing rights matched. The
+selected Air remained visible via USB, but its existing RFB port refused
+the banner-only probe after CoreDevice inventory failed. Confirm the current
+Lab owner, terminal receipt and screen before an in-place upgrade. The
+Windows SDK's flat initializer was confirmed as an export. The game-side
+versioned Steamworks path into the original licensed Linux Play is open.
+See `run83.dec05_air135_utils011_signed_resource_and_init_contract`.
+
 ## Run83 follow-up — Use the versioned Steamworks result method in the Lab callback probe
 
 The genuine Linux client returned an owned async result through

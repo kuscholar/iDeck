@@ -21952,6 +21952,130 @@
     }
   },
   "run83": {
+      "dec05_air135_utils011_signed_resource_and_init_contract": {
+        "recorded_utc": "2026-12-05T23:59:13.972201+00:00",
+        "source_parent": "ba09faa191f04a29630699047f045db6648dafe7",
+        "candidate_private_receipt_sha256": "681b4dd168f240ddd682e3b0a0aec601e08fc995e178dcfebeb08d5c3a46333d",
+        "existing_lab_package_validation_sha256": "b2d14d0433080ee0f874df16131a1b2435089ef805920777c1beefa15d4adf48",
+        "existing_lab_package_resources_checked": 7,
+        "verified_resource_only_candidate": {
+          "schema": 1,
+          "build": 135,
+          "source_parent": "ba09faa191f04a29630699047f045db6648dafe7",
+          "prepared_utc": "2026-12-05T23:57:57.865703+00:00",
+          "input_build": 134,
+          "input_signed_app_verification_sha256": "4d81278c1efbf4fa8cc2b2d41540f438a0ae937781fedcf0c7743ff8f34ea6f5",
+          "input_signed_app_sha256": "6f2c7fb8ca9ac9de3abd5bdee63f561dda9213b49a1c1556c8285a69a7e42fa5",
+          "base_tree_preserved": true,
+          "resource_before_sha256": "1602ed649317d7474926ece9314f6ace0958baef2b2c29f3f35b940cb9129d9f",
+          "resource_after_sha256": "f4a2701b1d783067e0684b1d39429069d29dca3d38d1d0df47653084322cc8d9",
+          "lab_bridge_receipt_sha256": "ef85e078eecb489a516ab0fb256151c263d3b50982b2c918088c8b7d46933d3f",
+          "swift_stage_receipt_sha256": "a7ca6b5d49307f86eb98b54393513800071f5b5eae8ea3ebd8068af39965c27a",
+          "input_tree_sha256": "6cc4a3bdb9164731187d1b769e99b82ab0fed5a006209e95920dd9f4a32ee562",
+          "output_tree_sha256": "48470591c9570f9b30ef852131454879622c45d80a8ba7a75bfa71ecd6dcbb3c",
+          "changed_bundle_paths": [
+            "Info.plist",
+            "LabCompatibility/owned-steam-http-mailbox",
+            "Madeira",
+            "PlugIns/MadeiraJITHelper.appex/Info.plist",
+            "PlugIns/MadeiraJITHelper.appex/MadeiraJITHelper",
+            "PlugIns/MadeiraJITHelper.appex/_CodeSignature/CodeResources",
+            "_CodeSignature/CodeResources"
+          ],
+          "nested_signatures_and_other_files_unchanged": true,
+          "signed_mach_o_sha256": "0acab98c1ef62cd5cdae485159383b5c65a2a50da8512bceee8545906179a668",
+          "unsigned_code_content_sha256": {
+            ".": "9cdbd29c33430e4833ec9ea04dcd023584009ba648a07867afe0484a5289ee63",
+            "PlugIns/MadeiraJITHelper.appex": "7ae89ba136b767aa78259dddbbd5cf9bfbc1dbf7001e00cff70e355bcbc7aec4"
+          },
+          "deep_strict": true,
+          "same_verified_entitlements_requirements_and_profile_leaf": true,
+          "matching_air_and_profile_certificates": true,
+          "rootfs_pin": "8afdfb2b9dfa76eef305865ec64994451a7cf953fd1bc2eb3a53fd10d066d84a",
+          "sign_driver_sha256": "31e4c0a56c469fbe2a0bb8d2d277448557ff105f8900b97340b2e701f3cc799b",
+          "verification_driver_sha256": "ddf6f8b7c4e4955aff1ab86ad1139df3dd6b922e147c370443540271cd40d779",
+          "verification_notes": [
+            "Compare the designated requirement line without the executable path."
+          ],
+          "install_observed": false,
+          "launch_observed": false,
+          "qualified_cycles": 0
+        },
+        "assembly_retry_notes": [
+          "Initial signature comparison included the different executable path printed by codesign. Both actual designated requirements matched.",
+          "Receipt path type corrected; all package comparisons were rerun."
+        ],
+        "windows_export_contract_receipt_sha256": "3d242f2bd4343473795251a5d3f34aa55ae4a35e33235e7f6a7ddde3b3d24daf",
+        "windows_sdk_static_contract": {
+          "source_scope": "Read-only static export audit of the exact previously copied Air binaries. No code from either binary was run.",
+          "ratatan_windows_steam_api64_sha256": "e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d",
+          "air_linux_steamclient_sha256": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+          "objdump_sha256": "83b32f39e5475ee168927eb1509c82978e08e0100ec8c6fafeca588d9960773c",
+          "public_header_sha256": "2dce42989604bd3d4ce2bef008039f4562e991d1b63684d7d0b5850bfa6a08e8",
+          "public_header_commit": "e78e12322b45bb31e95420a98d41e9aa13c2c07f",
+          "documented_init_result_values": {
+            "OK": 0,
+            "FailedGeneric": 1,
+            "NoSteamClient": 2,
+            "VersionMismatch": 3
+          },
+          "windows_pe_exports": [
+            "SteamAPI_GetHSteamPipe",
+            "SteamAPI_GetHSteamUser",
+            "SteamAPI_InitFlat",
+            "SteamAPI_IsSteamRunning",
+            "SteamAPI_Shutdown",
+            "SteamInternal_SteamAPI_Init"
+          ],
+          "windows_pe_import_libraries": [
+            "ADVAPI32.dll",
+            "KERNEL32.dll",
+            "SHELL32.dll"
+          ],
+          "linux_elf_allowlisted_exports": [
+            "CreateInterface",
+            "Steam_BGetCallback",
+            "Steam_FreeLastCallback"
+          ],
+          "init_flat_skips_interface_version_verification_per_header": true,
+          "matching_client_or_real_launch_examined": false,
+          "driver_sha256": "3771ed2dc157ceac8ec29325c9051d2983e1f4a39b4a1d022e409cbee926b37a"
+        },
+        "air": {
+          "model": "iPad13,1",
+          "wired_connection_timestamp_utc": "2026-12-05T23:50:00.000Z",
+          "coredevice_app_inventory_fresh": false,
+          "last_verified_installed_build": 130,
+          "coredevice_inventory_attempt": {
+            "recorded_utc": "2026-12-05T23:59:05.061632+00:00",
+            "last_verified_epoch_utc": "2026-12-05T23:50:00.000Z",
+            "model": "iPad13,1",
+            "exit": 1,
+            "core_domain": "com.apple.dt.CoreDeviceError",
+            "core_code": -1,
+            "rsd_allocation_refused": true,
+            "exact_bundle_matches": 0,
+            "app_versions": [],
+            "raw_json_sha256": "df4c4debe42a719abc0264df2e1e9bcbc340a844e8c1f3bb20273a5e2f10e1a6"
+          },
+          "coredevice_inventory_summary_sha256": "1da84230d0d1603500bf3fbfe1b2dfe3f70ac9e9f38edc81d3a95204bf733f49",
+          "existing_rfb_port_connect_receipt_sha256": "f6e7c2f3fae44648d0d4dcec02e7a2c8456a379143ca640a3177eb221994eac6",
+          "rfb_only_observation": {
+            "time_utc": "2026-12-05T23:50:52.724333+00:00",
+            "model": "iPad13,1",
+            "allowlisted_app_port": 5993,
+            "screen_or_input_requested": false,
+            "pair_records_used": false,
+            "tool_sha256": "62521dc09bb8089598a14f54b93dbf150ee8a01b38ae562d65c75cd2405420c1",
+            "transport": "USB",
+            "connect_result": 3
+          },
+          "current_screen_or_owner_proven": false,
+          "selected_device_mutation": false,
+          "accepted_full_cycles": 0
+        },
+        "next": "Once the selected Air current owner, terminal receipt and frontmost state are known, admit an authorized in-place candidate and observe the owned coexistence check. The game requires its versioned Windows Steamworks initialization in the legitimate original Linux Steam Play before a real game and return can qualify."
+      },
       "dec05_steam_utils011_live_lab_owned_callback": {
         "recorded_utc": "2026-12-05T23:48:14.879377+00:00",
         "source_parent": "bee63cfe2539d255dea249ff11fe3fad0d42451a",
