@@ -189,7 +189,8 @@ final class LabOwnedHTTPWine {
         do {
             while DispatchTime.now() < deadline {
                 if let observed = try fixture.readJoinedTerminal(sequence: Self.sequence, generation: 1) {
-                    finish(observed.child.exitCode == 7 ? "owned_child_exited_7" : "owned_child_failed",
+                    let childResult = observed.child.exitCode == 7 ? "owned_child_exited_7" : "owned_child_failed"
+                    finish(observed.serverJoinedNormally ? childResult : "wine_server_exit_unverified",
                            terminal: observed)
                     return
                 }
@@ -208,11 +209,12 @@ final class LabOwnedHTTPWine {
     private func finish(_ result: String, terminal: LabWindowsExitFixture.JoinedTerminal? = nil,
                         stopUnclaimedServer: Bool = false, requireLiveOwner: Bool = false) {
         DispatchQueue.main.async {
-            let resumed = !requireLiveOwner && self.steamController.map {
+            let holdInput = requireLiveOwner || terminal?.serverJoinedNormally == false
+            let resumed = !holdInput && self.steamController.map {
                 IDECKLabResumeSteamInput($0, self.fixture.reportID)
             } == true
             self.writeReceipt(result, terminal: terminal, stopUnclaimedServer: stopUnclaimedServer,
-                              inputResumed: resumed, unresolvedOwner: requireLiveOwner)
+                              inputResumed: resumed, unresolvedOwner: holdInput)
             // Record before cleanup because joining the unclaimed server can block.
             if stopUnclaimedServer {
                 DispatchQueue.global(qos: .utility).async { wineserver_stop() }
@@ -238,6 +240,9 @@ final class LabOwnedHTTPWine {
             receipt["capture_sequence"] = Self.sequence
             receipt["parent_exit_code"] = terminal.parentExitCode
             receipt["child_exit_code"] = terminal.child.exitCode
+            receipt["server_join_state"] = terminal.serverJoinState
+            receipt["server_join_error"] = terminal.serverJoinError
+            receipt["server_main_outcome"] = terminal.serverMainOutcome
             receipt["exceptions_after_initial_join"] = exceptionCoverage()
         }
         do {

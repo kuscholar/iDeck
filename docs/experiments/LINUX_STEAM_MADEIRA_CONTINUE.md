@@ -1,3 +1,12 @@
+## Run83 follow-up — Require wineserver exit before returning Steam input
+
+The retained fixture now waits for the matched native child/initial join
+and successful zero-result wineserver join before releasing Steam input.
+The real host pthread adapters and iOS Swift typecheck passed. Air’s
+connection epoch did not change and its current owner remains unread.
+The signed Build 133 is the earlier baseline. Real renderer teardown,
+licensed Play and interactive return remain open. See `run83.dec05_retained_input_requires_server_join`.
+
 ## Run83 follow-up — Verify the Air signing for Build 133
 
 Build 133 is now CLI-signed and strictly verified using the same

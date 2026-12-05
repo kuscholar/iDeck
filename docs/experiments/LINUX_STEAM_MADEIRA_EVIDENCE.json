@@ -21952,6 +21952,77 @@
     }
   },
   "run83": {
+      "dec05_retained_input_requires_server_join": {
+        "utc": "2026-12-05T22:53:52.039735+00:00",
+        "source_parent": "0824071a5937c27f892e85b6c7a9854da52780db",
+        "scope": "HOST real pthread initial and server joins through generated Wine adapter on owned fixture threads; actual Swift fixture reader. No real Wine, Windows PE execution, iOS gameplay or Steam return.",
+        "private_artifacts": "run83/dec05-retained-wine-server-gate-v2",
+        "hypothesis": "Windows fixture process completion by itself can precede observed successful wineserver shutdown and is insufficient to restore retained Linux input.",
+        "outcome": "Hold original Linux Steam input lease after native creation unless the exact joined Windows attempt also has successful wineserver join and zero main exit.",
+        "host_modes": {
+          "checkpoint": [
+            "mode 0 serverJoinedNormally true join 2 error 0 outcome 1",
+            "mode 1 serverJoinedNormally false join 1 error 0 outcome 0",
+            "mode 2 serverJoinedNormally false join 2 error 0 outcome 2",
+            "mode 3 serverJoinedNormally false join 2 error 0 outcome 0",
+            "mode 4 serverJoinedNormally false join 3 error 22 outcome 0",
+            "mode 5 serverJoinedNormally false join 0 error 0 outcome 0"
+          ],
+          "worktree": [
+            "mode 0 serverJoinedNormally true join 2 error 0 outcome 1",
+            "mode 1 serverJoinedNormally false join 1 error 0 outcome 0",
+            "mode 2 serverJoinedNormally false join 2 error 0 outcome 2",
+            "mode 3 serverJoinedNormally false join 2 error 0 outcome 0",
+            "mode 4 serverJoinedNormally false join 3 error 22 outcome 0",
+            "mode 5 serverJoinedNormally false join 0 error 0 outcome 0"
+          ]
+        },
+        "ios_typecheck": {
+          "swift_source_files": 77,
+          "replaced_only": [
+            "LabOwnedHTTPWine.swift",
+            "LabWindowsExitFixtureObservation.swift"
+          ],
+          "target": "arm64-apple-ios17.0",
+          "swift_version": "5",
+          "exit": 0,
+          "source_hashes": {
+            "LabWindowsExitFixtureObservation.swift": "6e6c3392bb75d21808eda07ad38d17a13032107b5db49949e0d65a9eccb7fe6a",
+            "LabOwnedHTTPWine.swift": "2869ab62399de38dba6c7eea15529dd688f19e498f3ad9ed28d90ee3952eb81c"
+          },
+          "log_sha256": "b10e0862fa556628bf9a4f6a2c8a6eb79bb4f0f501b2eefb50c3103d79e8ff4d"
+        },
+        "source_sha256": {
+          "LabWindowsExitFixture.swift": "c9a4a218295467d1e7717be41843314f76cbfcd684eb8a9d965a76d6d275f93c",
+          "LabWindowsExitFixtureObservation.swift": "6e6c3392bb75d21808eda07ad38d17a13032107b5db49949e0d65a9eccb7fe6a",
+          "LabOwnedHTTPWine.swift": "2869ab62399de38dba6c7eea15529dd688f19e498f3ad9ed28d90ee3952eb81c",
+          "test-retained-wine-server-gate.py": "cec184c81031a2f9f31325e5f062f54c3330f165189dd3d79ee11137bc8d9933",
+          "main.swift": "e4affb119c8900ea97d74ca861d38a6a601c2a16db32158ffccfd203ba39bc01"
+        },
+        "fixture_payload_sha256": {
+          "ideck-live-http-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+          "ideck-live-http-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4"
+        },
+        "evidence_sha256": "f808b01825e54ab00e2a20c6df3babcc37246bc0c4d10cf566407ac24bec6b51",
+        "typecheck_receipt_sha256": "01ed0a086e6e1d98a6abe65afb69936d46ff16d786149f9ef8b8c08c7b658d4a",
+        "previously_observed_air123": {
+          "server_join_state": 2,
+          "server_main_outcome": 1,
+          "compositor_state": 1
+        },
+        "physical": {
+          "model": "iPad13,1",
+          "wired_and_paired": true,
+          "connection_epoch_utc": "2026-12-05T22:40:00.000Z",
+          "details_service_recovery_verified": false,
+          "new_input_or_launch": false,
+          "last_verified_installed_build": 130,
+          "signed_build_133_contains_this_change": false,
+          "qualified_complete_runs": 0
+        },
+        "limit": "Host fixture confirms process report policy, not full DXMT GPU work, real Windows rendering/input, Steam licensing or focus return.",
+        "next": "Recover device details and current Lab owner/terminal receipts. Verify the render detachment and exact return of original interactive Linux Steam after a real game. Validate the supported licensed launch interface independently."
+      },
       "dec05_retained_input_owner_signed133": {
         "source_checkpoint": "026db2b98c94fbce536cacbc1382da98b49680b8",
         "utc": "2026-12-05T22:46:25.804312+00:00",

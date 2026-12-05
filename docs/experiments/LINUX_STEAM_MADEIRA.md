@@ -4,6 +4,35 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Require wineserver exit before returning Steam input
+
+The retained Wine diagnostic previously used the matched Windows child
+and initial Wine pthread exit to release the original Steam input.
+Those observations do not establish the server thread's join or main
+return. The retained input owner now also requires the same Wine
+generation to report a successful wineserver join and zero main return.
+The diagnostic preserves the matched Windows exits and publishes
+the join state, error and server outcome when the input remains held.
+Its pre-launch refusal and standalone Windows evidence paths remain
+compatible.
+
+The Mac ran the actual private Wine server-stop adapter and Swift
+terminal reader with fixture pthreads and the pinned Windows fixture
+bytes. In each of two source snapshots, only the successful join with
+zero main return was eligible to reopen input. Missing handle, nonzero
+server result, unrecognized exit value, join error and missing join
+observation were refused. An active thread gave no terminal result,
+and mismatched attempt identities were refused. The full Swift source
+set from the Build 133 project typechecked for arm64 iOS with the two
+updated sources. The earlier physical Build 123 fixture receipt
+independently recorded the accepted server observation.
+
+Air still enumerated at its prior wired and paired connection epoch.
+Build 133 remains an independently signed baseline. This source
+change is newer than that signed package. The actual DXMT GPU drain,
+licensed Steam Play and responsive Steam return still need physical
+validation. See `run83.dec05_retained_input_requires_server_join`.
+
 ## Run83 follow-up — Verify the Air signing for Build 133
 
 Build 133 was signed on a disposable copy with the same existing

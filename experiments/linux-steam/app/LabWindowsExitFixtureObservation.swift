@@ -7,6 +7,14 @@ extension LabWindowsExitFixture {
         let generation: UInt64
         let parentExitCode: UInt32
         let child: ChildTerminal
+        let serverJoinState: UInt32
+        let serverJoinError: Int32
+        let serverMainOutcome: UInt32
+
+        var serverJoinedNormally: Bool {
+            serverJoinState == IDECK_WINE_SERVER_JOINED.rawValue && serverJoinError == 0 &&
+                serverMainOutcome == IDECK_WINE_SERVER_MAIN_RETURNED_ZERO.rawValue
+        }
     }
 
     // The launch owner passes the sequence and generation bound when starting
@@ -36,6 +44,8 @@ extension LabWindowsExitFixture {
             throw POSIXError(.EINVAL)
         }
         return JoinedTerminal(generation: snapshot.generation, parentExitCode: snapshot.body_exit_code,
-                              child: child)
+                              child: child, serverJoinState: snapshot.server_join_state,
+                              serverJoinError: snapshot.server_join_error,
+                              serverMainOutcome: snapshot.server_main_outcome)
     }
 }
