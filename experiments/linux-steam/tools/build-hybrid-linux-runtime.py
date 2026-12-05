@@ -88,7 +88,18 @@ if subreaper_patch_sha:
     assert set(units) == {'kernel/exit.c', 'kernel/fork.c', 'kernel/misc.c', 'kernel/task.h'}
     assert all(hashof(runtime_src/name) == sha for name, sha in units.items())
     fork_input = ['--fork-source', runtime_src/'kernel/fork.c']
+wake_signal = original.get('host_wake_signal', 'SIGUSR1')
+assert wake_signal in ('SIGUSR1', 'SIGURG')
+if wake_signal == 'SIGURG':
+    assert original['host_wake_patch_sha256'] == hashof(lab/'patches/linuxrunner-host-wake-signal.patch')
+    runtime_src = ns/'source'
+    wake_units = original['host_wake_source_sha256']
+    assert set(wake_units) == {'fs/sockrestart.c', 'kernel/exit.c', 'kernel/init.c',
+                              'kernel/signal.c', 'util/sync.c', 'util/sync.h'}
+    assert all(hashof(runtime_src/name) == sha for name, sha in wake_units.items())
 entries=json.loads((build/'compile_commands.json').read_text())
+assert all(('-DISH_HOST_WAKE_SIGNAL=SIGURG' in e['command']) == (wake_signal == 'SIGURG')
+           for e in entries)
 assert all('-DIDECK_LAB_LINUX_SYMBOL_NAMESPACE=1' in e['command'] for e in entries)
 out.mkdir(mode=0o700);commands=[]
 def run(tool,*args):
@@ -147,6 +158,8 @@ flags=['-target','arm64-apple-ios26.0','-isysroot',sdk,'-DGUEST_ARM64=1','-DENGI
  '-DIDECK_LAB_ROOTFS_SHA256="8afdfb2b9dfa76eef305865ec64994451a7cf953fd1bc2eb3a53fd10d066d84a"',
  '-I',str(runtime_src),'-I',str(build),'-I',str(lab/'app'),'-I',str(runtime_src/'app/LinuxRunner'),'-I',str(out/'rfb'),
  '-O0','-g','-fvisibility=hidden']
+if wake_signal == 'SIGURG':
+    flags += ['-DISH_HOST_WAKE_SIGNAL=SIGURG', '-DISH_REPORT_HOST_WAKE_SIGNAL=1']
 sources=[lab/'app'/name for name in ('LinuxLabRuntime.c','LabDeviceFS.c','LabBridge.c','LaunchProtocol.c','ToolInstall.c','NativeKernelLog.c','NativeSignalLease.c','RetainedFrontend.c','LabRootFS.m','LabSocketPrefix.m','LinuxSteamViewController.m','LabRFBClient.m')]
 if a.pthread_stack_soft_limit:flags+=['-DIDECK_LAB_PTHREAD_STACK_SOFT_LIMIT=1']
 if a.pthread_stack_cache_off:flags+=['-DIDECK_LAB_PTHREAD_STACK_CACHE_OFF=1']
@@ -221,6 +234,7 @@ for name,data in original['archives'].items():assert hashof(build/name)==data['s
 (out/'evidence.json').write_text(json.dumps({'scope':'Qualified copied NAMESPACED Linux kernel/engine/frontend link inputs ONLY; NOT combined app/Wine execution/device/game proof',
  'linuxrunner':original['linuxrunner'],'namespace_base_evidence_sha256':hashof(ns/'evidence.json'),
  'namespace_header_sha256':hashof(ns/'LinuxSymbolNamespace.h'),'base_archives_unchanged':True,
+ 'host_wake_signal':wake_signal,'host_wake_patch_sha256':original.get('host_wake_patch_sha256'),
  'child_subreaper_patch_sha256':subreaper_patch_sha,
  'steam_big_picture_startup_enabled':a.steam_big_picture,
  'owned_http_diagnostic_enabled':a.owned_http_diagnostic,

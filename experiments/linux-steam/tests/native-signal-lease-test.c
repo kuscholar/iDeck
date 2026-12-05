@@ -25,8 +25,57 @@ static void *wrong_owner(void *opaque){
     struct other_thread *p=opaque;p->release=ideck_signal_lease_release(p->lease,&complete);
     p->claim=ideck_signal_lease_claim(p->lease);p->destroy=ideck_signal_lease_destroy(p->lease);return NULL;
 }
+#if ISH_HOST_WAKE_SIGNAL != SIGUSR1
+static volatile sig_atomic_t linux_wakes, wine_wakes;
+static void alternate_wake(int signum){if(signum==ISH_HOST_WAKE_SIGNAL)linux_wakes++;}
+static void wine_like_wake(int signum,siginfo_t *info,void *context){
+    (void)info;(void)context;
+    if(signum==SIGUSR1)wine_wakes++;
+}
+static int alternate(void){
+    struct sigaction candidate={0};
+    sigemptyset(&candidate.sa_mask);
+    candidate.sa_handler=foreign_owner;
+    assert(!sigaction(ISH_HOST_WAKE_SIGNAL,&candidate,NULL));
+    errno=0;
+    assert(!ideck_signal_lease_capture(alternate_wake)&&errno==EBUSY);
+    struct sigaction observed={0};
+    assert(!sigaction(ISH_HOST_WAKE_SIGNAL,NULL,&observed)&&observed.sa_handler==foreign_owner);
+    candidate.sa_handler=SIG_DFL;
+    assert(!sigaction(ISH_HOST_WAKE_SIGNAL,&candidate,NULL));
+
+    struct ideck_signal_lease *lease=ideck_signal_lease_capture(alternate_wake);assert(lease);
+    candidate.sa_handler=alternate_wake;
+    sigaddset(&candidate.sa_mask,ISH_HOST_WAKE_SIGNAL);
+    assert(!sigaction(ISH_HOST_WAKE_SIGNAL,&candidate,NULL));
+    candidate.sa_handler=SIG_IGN;
+    assert(!sigaction(SIGPIPE,&candidate,NULL));
+    assert(!ideck_signal_lease_claim(lease));
+
+    candidate.sa_sigaction=wine_like_wake;
+    candidate.sa_flags=SA_SIGINFO|SA_RESTART|SA_ONSTACK;
+    sigemptyset(&candidate.sa_mask);
+    sigaddset(&candidate.sa_mask,SIGUSR2);
+    assert(!sigaction(SIGUSR1,&candidate,NULL));
+    assert(!raise(SIGUSR1)&&!raise(ISH_HOST_WAKE_SIGNAL)&&linux_wakes==1&&wine_wakes==1);
+
+    assert(!ideck_signal_lease_release(lease,&complete));
+    assert(!ideck_signal_lease_destroy(lease));
+    assert(!sigaction(ISH_HOST_WAKE_SIGNAL,NULL,&observed)&&observed.sa_handler==SIG_DFL);
+    assert(!sigaction(SIGUSR1,NULL,&observed)&&observed.sa_sigaction==wine_like_wake);
+    assert((observed.sa_flags&(SA_SIGINFO|SA_RESTART|SA_ONSTACK))==candidate.sa_flags);
+    assert(sigismember(&observed.sa_mask,SIGUSR2)==1);
+    assert(!raise(SIGUSR1)&&linux_wakes==1&&wine_wakes==2);
+    puts("alternate-native-wake-and-wine-shaped-handler-disjoint=PASS");
+    return 0;
+}
+#endif
+
 int main(int argc,char **argv){
     if(argc!=2)return 2;
+#if ISH_HOST_WAKE_SIGNAL != SIGUSR1
+    if(!strcmp(argv[1],"alternate"))return alternate();
+#endif
     struct sigaction before[2],installed[2],action={0};
     action.sa_handler=previous_owner;action.sa_flags=SA_RESTART;
     sigemptyset(&action.sa_mask);sigaddset(&action.sa_mask,SIGUSR2);

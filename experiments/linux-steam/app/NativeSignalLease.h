@@ -2,6 +2,12 @@
 #ifndef IDECK_NATIVE_SIGNAL_LEASE_H
 #define IDECK_NATIVE_SIGNAL_LEASE_H
 
+#include <signal.h>
+
+#ifndef ISH_HOST_WAKE_SIGNAL
+#define ISH_HOST_WAKE_SIGNAL SIGUSR1
+#endif
+
 struct ideck_signal_lease;
 /* Native-owner assertions, NOT guest-controlled IPC. Unknown counts must be
  * negative. The caller must actually measure all categories before release.
@@ -21,7 +27,7 @@ struct ideck_signal_quiescence {
  * owners must also be serialized: POSIX sigaction has no compare-and-swap API.
  * This is a signal-resource component, NEVER permission to start Wine/restart.
  * Not integrated into the Lab until authoritative full worker cleanup exists. */
-struct ideck_signal_lease *ideck_signal_lease_capture(void (*expected_usr1)(int));
+struct ideck_signal_lease *ideck_signal_lease_capture(void (*expected_wake)(int));
 int ideck_signal_lease_claim(struct ideck_signal_lease *lease);
 int ideck_signal_lease_release(struct ideck_signal_lease *lease,
                               const struct ideck_signal_quiescence *proof);

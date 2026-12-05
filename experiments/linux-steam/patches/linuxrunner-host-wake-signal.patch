@@ -1,0 +1,89 @@
+--- a/fs/sockrestart.c
++++ b/fs/sockrestart.c
+@@ -116,7 +116,7 @@
+     struct task *task;
+     list_for_each_entry(&listen_tasks, task, sockrestart.listen) {
+         task->sockrestart.punt = true;
+-        pthread_kill(task->thread, SIGUSR1);
++        pthread_kill(task->thread, ISH_HOST_WAKE_SIGNAL);
+     }
+     unlock(&sockrestart_lock);
+ }
+--- a/kernel/exit.c
++++ b/kernel/exit.c
+@@ -346,7 +346,7 @@
+                         still_alive++;
+                         cpu_poke(&task->cpu);
+                         if (task->thread)
+-                            pthread_kill(task->thread, SIGUSR1);
++                            pthread_kill(task->thread, ISH_HOST_WAKE_SIGNAL);
+                     }
+                 }
+                 unlock(&group->lock);
+--- a/kernel/init.c
++++ b/kernel/init.c
+@@ -11,6 +11,7 @@
+ #include "kernel/calls.h"
+ #include "kernel/init.h"
+ #include "kernel/personality.h"
++#include "util/sync.h"
+
+ int prepare_guest_runtime_dirs(void) {
+     int err = generic_mkdirat(AT_PWD, "/dev", 0755);
+@@ -57,8 +58,8 @@
+     sigact.sa_handler = sigusr1_handler;
+     sigact.sa_flags = 0;
+     sigemptyset(&sigact.sa_mask);
+-    sigaddset(&sigact.sa_mask, SIGUSR1);
+-    sigaction(SIGUSR1, &sigact, NULL);
++    sigaddset(&sigact.sa_mask, ISH_HOST_WAKE_SIGNAL);
++    sigaction(ISH_HOST_WAKE_SIGNAL, &sigact, NULL);
+     signal(SIGPIPE, SIG_IGN);
+ }
+
+--- a/kernel/signal.c
++++ b/kernel/signal.c
+@@ -115,7 +115,7 @@
+     }
+
+     if (task != current) {
+-        pthread_kill(task->thread, SIGUSR1);
++        pthread_kill(task->thread, ISH_HOST_WAKE_SIGNAL);
+
+         // wake up any pthread condition waiters
+         // actual madness, I hope to god it's correct
+--- a/util/sync.c
++++ b/util/sync.c
+@@ -95,6 +95,10 @@
+ __thread sigjmp_buf unwind_buf;
+ __thread bool should_unwind = false;
+
++#ifdef ISH_REPORT_HOST_WAKE_SIGNAL
++int ish_host_wake_signal(void) { return ISH_HOST_WAKE_SIGNAL; }
++#endif
++
+ void sigusr1_handler() {
+     if (should_unwind) {
+         should_unwind = false;
+@@ -108,7 +112,7 @@
+ #if 0
+     sigset_t sigusr1;
+     sigemptyset(&sigusr1);
+-    sigaddset(&sigusr1, SIGUSR1);
++    sigaddset(&sigusr1, ISH_HOST_WAKE_SIGNAL);
+
+     if (current) {
+         if (sigsetjmp(unwind_buf, 1)) {
+--- a/util/sync.h
++++ b/util/sync.h
+@@ -12,5 +12,10 @@
+ #include <stdio.h>
+ #include "misc.h"
+ #include "debug.h"
++
++/* Darwin pthread wake only. Emulated Linux signal numbers are independent. */
++#ifndef ISH_HOST_WAKE_SIGNAL
++#define ISH_HOST_WAKE_SIGNAL SIGUSR1
++#endif
+
+ // locks, implemented using pthread

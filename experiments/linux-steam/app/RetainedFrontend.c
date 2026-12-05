@@ -74,8 +74,8 @@ static int reap(unsigned *count){
 }
 static int handlers(void){
     struct sigaction action={0};action.sa_handler=sigusr1_handler;
-    sigemptyset(&action.sa_mask);sigaddset(&action.sa_mask,SIGUSR1);
-    if(sigaction(SIGUSR1,&action,NULL)||signal(SIGPIPE,SIG_IGN)==SIG_ERR)return -errno;
+    sigemptyset(&action.sa_mask);sigaddset(&action.sa_mask,ISH_HOST_WAKE_SIGNAL);
+    if(sigaction(ISH_HOST_WAKE_SIGNAL,&action,NULL)||signal(SIGPIPE,SIG_IGN)==SIG_ERR)return -errno;
     return 0;
 }
 int ideck_retained_frontend_snapshot(struct ideck_frontend_result *out){
@@ -88,6 +88,10 @@ int ideck_retained_frontend_run(const char *root,const struct ideck_tool_payload
     if(!root||root[0]!='/'||strnlen(root,4096)==4096||!tool||!transport)return -EINVAL;
     if((transport->embedded!=0&&transport->embedded!=1)||
        (transport->embedded&&!transport->drain)||(!transport->embedded&&(transport->drain||transport->context)))return -EINVAL;
+#if defined(ISH_REPORT_HOST_WAKE_SIGNAL)
+    extern int ish_host_wake_signal(void);
+    if(ish_host_wake_signal()!=ISH_HOST_WAKE_SIGNAL){out->error=-EXDEV;return -EXDEV;}
+#endif
     if(getenv("ISH_GUEST_PROFILE")&&*getenv("ISH_GUEST_PROFILE")){out->error=-ENOTSUP;return -ENOTSUP;} /* No profiler revival. */
     pthread_mutex_lock(&state_lock);int error=0;unsigned wave=state.wave+1;
     if(owner_pid&&owner_pid!=getpid())error=-EXDEV;

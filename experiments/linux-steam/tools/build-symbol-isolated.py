@@ -24,6 +24,8 @@ parser.add_argument('--native-jit', action='store_true',
                     help='Build the optional pinned ARM64 emitter; default remains interpreter. Does not activate iOS JIT.')
 parser.add_argument('--child-subreaper', action='store_true',
                     help='Apply the guest-only child-subreaper patch to a private source copy.')
+parser.add_argument('--host-wake-sigurg', action='store_true',
+                    help='Reserve Darwin SIGURG for LinuxRunner wakeups in a private source copy.')
 args = parser.parse_args()
 repo = Path(__file__).resolve().parents[3]
 source = repo / 'vendor/LinuxRunner'
@@ -39,15 +41,28 @@ c_args = ['-DIDECK_LAB_LINUX_SYMBOL_NAMESPACE=1', '-include', str(header)]
 build_source = source
 child_subreaper_patch = None
 child_subreaper_sources = {}
-if args.child_subreaper:
-    child_subreaper_patch = repo / 'experiments/linux-steam/patches/linuxrunner-child-subreaper.patch'
+wake_patch = None
+wake_sources = {}
+if args.child_subreaper or args.host_wake_sigurg:
     build_source = out / 'source'
     subprocess.run(['/bin/cp', '-cRp', str(source), str(build_source)], check=True)
+if args.child_subreaper:
+    child_subreaper_patch = repo / 'experiments/linux-steam/patches/linuxrunner-child-subreaper.patch'
     subprocess.run(['/usr/bin/patch', '--batch', '--fuzz=0', '-p1', '-i', str(child_subreaper_patch)],
                    cwd=build_source, check=True)
     for name in ('exit.c', 'fork.c', 'misc.c', 'task.h'):
         path = build_source / 'kernel' / name
         child_subreaper_sources['kernel/' + name] = hashlib.sha256(path.read_bytes()).hexdigest()
+if args.host_wake_sigurg:
+    wake_patch = repo / 'experiments/linux-steam/patches/linuxrunner-host-wake-signal.patch'
+    subprocess.run(['/usr/bin/patch', '--batch', '--fuzz=0', '-p1', '-i', str(wake_patch)],
+                   cwd=build_source, check=True)
+    c_args += ['-DISH_HOST_WAKE_SIGNAL=SIGURG', '-DISH_REPORT_HOST_WAKE_SIGNAL=1']
+    wake_sources = {name: hashlib.sha256((build_source / name).read_bytes()).hexdigest()
+                    for name in ('fs/sockrestart.c', 'kernel/exit.c', 'kernel/init.c',
+                                 'kernel/signal.c', 'util/sync.c', 'util/sync.h')}
+    if child_subreaper_sources:
+        child_subreaper_sources['kernel/exit.c'] = wake_sources['kernel/exit.c']
 command = [args.meson, 'setup', str(out / 'build'), str(build_source)]
 sdk = None
 if args.platform == 'ios':
@@ -87,6 +102,9 @@ assert len(definitions) == 1, definitions
     linuxrunner=pin, platform=args.platform, sdk=sdk, native_jit_compiled=args.native_jit,
     child_subreaper_patch_sha256=hashof(child_subreaper_patch) if child_subreaper_patch else None,
     child_subreaper_source_sha256=child_subreaper_sources,
+    host_wake_signal='SIGURG' if args.host_wake_sigurg else 'SIGUSR1',
+    host_wake_patch_sha256=hashof(wake_patch) if wake_patch else None,
+    host_wake_source_sha256=wake_sources,
     native_jit_execution_validated=False, namespace_header_sha256=hashof(header),
     builder_sha256=hashof(Path(__file__)), archives=archives,
     existing_dirfd_overlay_sha256=hashof(repo/'experiments/linux-steam/patches/linuxrunner-dirfd.patch'),

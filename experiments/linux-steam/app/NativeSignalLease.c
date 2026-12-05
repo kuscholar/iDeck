@@ -9,10 +9,10 @@ enum lease_state { CAPTURED, OWNED, RELEASED, POISONED };
 struct ideck_signal_lease {
     pthread_t owner;
     enum lease_state state;
-    void (*expected_usr1)(int);
+    void (*expected_wake)(int);
     struct sigaction previous[2], owned[2];
 };
-static const int signals[2]={SIGUSR1,SIGPIPE};
+static const int signals[2]={ISH_HOST_WAKE_SIGNAL,SIGPIPE};
 static int same_action(const struct sigaction *a,const struct sigaction *b) {
     if(a->sa_flags!=b->sa_flags)return 0;
     if(a->sa_flags&SA_SIGINFO) {
@@ -26,15 +26,22 @@ static int owner(struct ideck_signal_lease *lease) {
     if(!lease)return -EINVAL;
     return pthread_equal(lease->owner,pthread_self())?0:-EPERM;
 }
-struct ideck_signal_lease *ideck_signal_lease_capture(void (*expected_usr1)(int)) {
-    if(!expected_usr1||expected_usr1==SIG_IGN||expected_usr1==SIG_ERR){errno=EINVAL;return NULL;}
+struct ideck_signal_lease *ideck_signal_lease_capture(void (*expected_wake)(int)) {
+    if(!expected_wake||expected_wake==SIG_IGN||expected_wake==SIG_ERR){errno=EINVAL;return NULL;}
     struct ideck_signal_lease *lease=calloc(1,sizeof *lease);
     if(!lease)return NULL;
-    lease->owner=pthread_self();lease->expected_usr1=expected_usr1;
+    lease->owner=pthread_self();lease->expected_wake=expected_wake;
     for(unsigned i=0;i<2;i++)if(sigaction(signals[i],NULL,&lease->previous[i])){
         int saved=errno;free(lease);errno=saved;return NULL;
     }
-    if(!(lease->previous[0].sa_flags&SA_SIGINFO)&&lease->previous[0].sa_handler==expected_usr1){
+    // The private alternate channel must be free before the guest installs
+    // its handler. Existing apps retain their previous SIGUSR1 policy.
+    if(ISH_HOST_WAKE_SIGNAL!=SIGUSR1 &&
+       ((lease->previous[0].sa_flags&SA_SIGINFO) ||
+        (lease->previous[0].sa_handler!=SIG_DFL&&lease->previous[0].sa_handler!=SIG_IGN))){
+        free(lease);errno=EBUSY;return NULL;
+    }
+    if(!(lease->previous[0].sa_flags&SA_SIGINFO)&&lease->previous[0].sa_handler==expected_wake){
         free(lease);errno=EBUSY;return NULL;
     }
     return lease;
@@ -45,7 +52,7 @@ int ideck_signal_lease_claim(struct ideck_signal_lease *lease) {
     for(unsigned i=0;i<2;i++)if(sigaction(signals[i],NULL,&lease->owned[i])){
         lease->state=POISONED;return -errno;
     }
-    if((lease->owned[0].sa_flags&SA_SIGINFO)||lease->owned[0].sa_handler!=lease->expected_usr1||
+    if((lease->owned[0].sa_flags&SA_SIGINFO)||lease->owned[0].sa_handler!=lease->expected_wake||
        (lease->owned[1].sa_flags&SA_SIGINFO)||lease->owned[1].sa_handler!=SIG_IGN){
         lease->state=POISONED;return -ESTALE;
     }

@@ -1,3 +1,15 @@
+## Run83 follow-up — Isolate native Linux wakeups from Wine suspension
+
+An explicit private build assigns only LinuxRunner's host wakeups to
+Darwin SIGURG. Real ARM64 guest delivery, interrupted native poll and
+a real signed-out Valve Steam callback all passed with the Wine-shaped
+SIGUSR1 handler still installed. Unsigned Build 127 passed iOS packaging.
+The Air remains on Build 123. First coordinate the shared SIGPIPE
+metadata and verify the real Wine task-level exception boundary, then
+admit the owned Windows fixture with the Linux guest live. Licensed
+Play and return remain unverified. See
+`run83.dec05_isolate_linux_host_signal_from_wine`.
+
 ## Run83 follow-up — Start the owned Steamworks control from the Lab
 
 The explicit diagnostic now stages and starts one signed guest probe with

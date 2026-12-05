@@ -4,6 +4,45 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Isolate native Linux wakeups from Wine suspension
+
+LinuxRunner sent Darwin `SIGUSR1` to wake guest pthreads. The existing
+Wine runtime installs a process-wide `SIGUSR1` suspension handler and
+ignores its suspend operation on threads without a Wine TEB. The
+private opt-in overlay assigns the LinuxRunner host wake to Darwin
+`SIGURG` and leaves the guest POSIX signal numbers and default build
+unchanged. The retained frontend refuses an already-owned alternate
+signal and checks the linked LinuxRunner channel before starting.
+
+Six real Darwin lease tests passed. A real ARM64 guest received Linux
+SIGUSR1 twice and interrupted native `poll` both times. The native
+Wine-shaped handler received only the explicit host signal and remained
+installed while the actual guest was alive. Three earlier harness attempts
+had the same guest success but lacked a readable final native count.
+The successful harness checked that count before allowing guest exit.
+
+A separate signed-out real Valve ARM64 Steam host run still completed
+the owned HTTP request and staged the paired Windows files while the
+same Wine-shaped host handler remained installed and its count stayed
+at one. The guest probe, Steam shutdown request and client returned
+zero. The matching Windows-layout host consumer exited 7. This run
+ended before Wine setup, rendering or licensed authorization.
+
+LinuxRunner currently uses `signal(SIGPIPE, SIG_IGN)` while Wine's
+server path installs the ignored disposition with explicit zero flags.
+The host control read back `SA_RESTART` on the first form and zero on
+the second. A broken-pipe write returned EPIPE after installing Wine's
+action, and the strict lease refused to restore after the metadata changed. Coordinate
+that shared disposition and prove both runtimes' shutdown boundaries
+before allowing restoration. Actual Wine also claims Mach task exception
+ports. The signal control does not qualify that path.
+
+Unsigned Build 127 passed package verification and the linked Linux wake
+function returns Darwin 16. The Air remains on the previous Build 123
+session. Neither an Air upgrade nor a Wine launch occurred. Exact
+source, dependencies, hashes and negative observations are recorded in
+`run83.dec05_isolate_linux_host_signal_from_wine`.
+
 ## Run83 follow-up — Start the owned Steamworks control from the Lab
 
 The explicit retained Lab startup prepares the native loopback origin and
