@@ -1,3 +1,11 @@
+## Run83 follow-up — Check Air service recovery
+
+Air re-enumerated on USB. AXe still stopped at CoreDevice device details
+and the read-only Lab container copy failed allocating RSD. Build 134
+passed deep-strict re-verification. Build 130 is the last verified install.
+Confirm the current owner, terminal receipt and screen before upgrading.
+See `run83.dec05_air_reconnect_coredevice_rsd`.
+
 ## Run83 follow-up — Upgrade the exact app-owned Steam tool before guest startup
 
 The new Lab package now upgrades only the exact existing tool

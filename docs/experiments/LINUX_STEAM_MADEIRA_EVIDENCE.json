@@ -21952,6 +21952,40 @@
     }
   },
   "run83": {
+      "dec05_air_reconnect_coredevice_rsd": {
+        "recorded_utc": "2026-12-05T23:35:57.542227+00:00",
+        "source_parent": "bab88f9b07ea91d49d4129e09e9fb8b88415cb51",
+        "physical": {
+          "model": "iPad13,1",
+          "previous_epoch_utc": "2026-12-05T22:40:00.000Z",
+          "observed_new_epoch_utc": "2026-12-05T23:25:00.000Z",
+          "previous_wired_usb_details_receipt_sha256": "751517708abd98da9245632eaef1803d354662830ff3f9532a5f3dce0d3bae91",
+          "previous_app_probe_summary_sha256": "6b41dab094797e6efb65681d5dfc9244f3223cdfcb0f62f17557b104d843c10b",
+          "wired": true,
+          "paired": true,
+          "axe_version": "2.2.0",
+          "axe_sha256": "da91a7821fd21868579e02f9ac32d5b275870e9a73c56ac17c7ba7591959a86f",
+          "axe_error_stage": "CoreDevice device info details",
+          "axe_summary_sha256": "21c417ab9b0cf76d0d659427342c59dbd3d35e4b7b04fe1bd2f8d3d2c009079d",
+          "app_container_copy_error": {
+            "code": -1,
+            "domain": "com.apple.dt.CoreDeviceError"
+          },
+          "rsd_allocation_refused": true,
+          "dependency_copy_summary_sha256": "c28fe16e7826700da65f82aa5b91a2c0ae2ee06f735592748cd5223b9aa1859a",
+          "device_owner_fresh": false,
+          "fresh_terminal_receipt": false,
+          "last_verified_installed_build": 130,
+          "strictly_reverified_candidate_build": 134,
+          "signed_executable_sha256": "6f2c7fb8ca9ac9de3abd5bdee63f561dda9213b49a1c1556c8285a69a7e42fa5",
+          "private_sign_verification_sha256": "4d81278c1efbf4fa8cc2b2d41540f438a0ae937781fedcf0c7743ff8f34ea6f5",
+          "clicks_sent": 0,
+          "installations": 0,
+          "launches": 0,
+          "qualified_runs": 0
+        },
+        "next": "Recover a fresh screen and same-owner terminal receipt before admitting Build 134."
+      },
       "dec05_managed_compat_tool_upgrade_build134": {
         "recorded_utc": "2026-12-05T23:19:15.533554+00:00",
         "source_parent": "791a0f5d6aebcb776684cb3cbd86a4b89407d33e",

@@ -4,6 +4,22 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Check Air service recovery
+
+The selected Air gained a fresh paired wired connection epoch at 23:25 UTC.
+A prior direct CoreDevice details transaction had succeeded on the same USB
+device, while app inventory failed RSD allocation. After the epoch changed,
+AXe screenshot still stopped at its CoreDevice details step. A separate
+read-only copy of the Lab dependency receipt also failed RSD allocation.
+No screen or current terminal receipt was obtained. Build 130 remains the last
+verified installation. The existing signed Build 134 passed deep-strict
+verification again using the normal Mac trust service. No click, termination,
+installation or launch occurred.
+
+Build 134 is ready for one owned runtime control once a fresh screen,
+current Lab owner and its terminal receipt can be read. Full licensed game
+and return cycles remain at zero. See `run83.dec05_air_reconnect_coredevice_rsd`.
+
 ## Run83 follow-up — Upgrade the exact app-owned Steam tool before guest startup
 
 The existing tool installer rejected every changed executable. Bundling
