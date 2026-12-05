@@ -4,6 +4,28 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Build 123 starts on Air after the trust refusal
+
+Air showed SpringBoard with one installed Build 123 and no running Lab.
+One ordinary CoreDevice launch used the owned Windows ABI control flags
+and returned success. The install path matched the previous in-place
+receipt. The native startup and Wine initial receipts matched the new
+process before and after observation. Wine generation, initial create
+and initial join were zero. No owned Windows ABI receipt was present.
+This resolves the earlier launch refusal for the observed attempt.
+
+The original runtime screen showed the existing virtual-address
+preflight and setup wizard. AXe navigation stayed in the same Lab.
+The same app was left at its native Settings page, with its ordinary
+Enable JIT button verified and ready for the device owner.
+The owner handles any normal system acknowledgement. Then collect the
+same-process Wine initialization and fixture receipts. The Linux client,
+licensed launch, game rendering/input and return still require physical
+evidence. This run adds no qualifying gameplay cycle.
+
+Exact app, source, installation and observation hashes are under
+`run83.dec05_air123_launch_after_trust_refusal`. Raw device artifacts are private.
+
 ## Run83 follow-up — Recover matching Build 123 provisioning from Xcode
 
 Opening the isolated ExistingProfiles project in Xcode was followed

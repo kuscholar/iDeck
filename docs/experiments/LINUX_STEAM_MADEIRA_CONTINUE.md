@@ -1,3 +1,11 @@
+## Run83 follow-up — Build 123 is running on the Air
+
+A normal CoreDevice launch now succeeded on the selected Air. A native
+startup receipt matched the Lab PID, with Wine generation zero and no
+owned ABI result. The same app was left at its native Settings page, with its ordinary
+Use the ordinary in-app Enable JIT action and correlate the existing
+launch with later Wine and ABI receipts. See `run83.dec05_air123_launch_after_trust_refusal`.
+
 ## Run83 follow-up — Fresh Build 123 development profiles
 
 Both exact development profiles were recovered after Xcode opened the

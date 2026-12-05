@@ -21952,6 +21952,205 @@
     }
   },
   "run83": {
+    "dec05_air123_launch_after_trust_refusal": {
+      "scope": "One physical CoreDevice launch of installed Build 123 in its standalone owned Windows ABI diagnostics mode. No Steam or Windows execution observed.",
+      "source_parent": "9dca7eccf5ae800ea913b84b54c90a8cabb02a1c",
+      "same_air_installation_path": true,
+      "previous_install_receipt_sha256": "fde3181e598af2114228a29088ff4806b0af1c399848224035d4889ad13103e7",
+      "signed_candidate_evidence_sha256": "a1f7487b337d242a1e22f406bfd239f92646041689c76af9986224fc999ae1d6",
+      "content_view_source_sha256": "908f574410d99521c82717b9accbde98c6cd365a44c36f1c0016103cb87a7ee9",
+      "launch": {
+        "observed_at": "2026-12-05T18:15:12.749271+00:00",
+        "build": 123,
+        "launch_exit": 0,
+        "error_domain": null,
+        "error_code": null,
+        "process_count": 1,
+        "launch_receipt_sha256": "de03c228751f8ed63f2f96ada547eed8650baf4355e6ba6ef63b06052ac3328d"
+      },
+      "native": {
+        "build": 123,
+        "owned_fixture_results": [],
+        "receipt_matches_launch": true,
+        "native_startup_sha256": "7bb4c53975423e734d9e8f2739c428a4701081f5e7e46d3b39773a24c8cabf55",
+        "wine_initial": {
+          "generation": 0,
+          "phase": 0,
+          "initial_created": 0,
+          "initial_joined": 0,
+          "body_result_source": 0,
+          "body_exit_code": 0
+        },
+        "wine_sha256": "d4024288a5faf1a124d8a35f6c8c3bd749ae5a99f5f163d4e96f28e2037b7aec",
+        "screen_sha256": "8b7267220f0c2c36d9f2554dd61a628960e2e62947d0286353d1b95fff577d2e",
+        "same_owner_after": true
+      },
+      "native_summary_sha256": "6094c1c7c0790c3f07263c7f68b8f7727769efb36435b13c26e2aa08c3426351",
+      "navigation": [
+        {
+          "build": 123,
+          "same_owner": true,
+          "action": "read",
+          "visible_controls": [
+            {
+              "label": "iDeck Linux Lab",
+              "role": "AXApplication",
+              "enabled": true
+            },
+            {
+              "label": "Set up and play",
+              "role": "AXStaticText",
+              "enabled": true
+            },
+            {
+              "label": "Enable JIT",
+              "role": "AXStaticText",
+              "enabled": true
+            }
+          ],
+          "ax_tree_sha256": "6aa8c38ce0d7c6d87c40de110ec8838b4d17f0fcde70fdc6793fab3829e477ce",
+          "summary_sha256": "4f9fc8de39cdbb78a5afe122c2debb8f2b5e773e8b2a3832026ba477c452d42d"
+        },
+        {
+          "build": 123,
+          "same_owner": true,
+          "action": "scroll-setup",
+          "visible_controls": [
+            {
+              "label": "iDeck Linux Lab",
+              "role": "AXApplication",
+              "enabled": true
+            },
+            {
+              "label": "Enable JIT",
+              "role": "AXStaticText",
+              "enabled": true
+            },
+            {
+              "label": "Advanced options",
+              "role": "AXButton",
+              "enabled": true
+            }
+          ],
+          "ax_tree_sha256": "7c4145f7267a10b16547115e9e4485ebccdc78eae4ffcece44a541966bffac67",
+          "summary_sha256": "6bc4ffdf79982da24d541541af8573c47626989ac397effe5e3b1709c5ddad18"
+        },
+        {
+          "build": 123,
+          "same_owner": true,
+          "action": "advanced",
+          "visible_controls": [
+            {
+              "label": "iDeck Linux Lab",
+              "role": "AXApplication",
+              "enabled": true
+            },
+            {
+              "label": "Enable JIT",
+              "role": "AXStaticText",
+              "enabled": true
+            },
+            {
+              "label": "Advanced options",
+              "role": "AXButton",
+              "enabled": true
+            },
+            {
+              "label": "JIT settings / Import pairing file",
+              "role": "AXButton",
+              "enabled": true
+            }
+          ],
+          "ax_tree_sha256": "e02a2cb5f253dca7ab9c29523cfbf9f32d877c6b9eb96a02334507133baa06e4",
+          "summary_sha256": "ad6fc735322c05751b74bb8374c8dc9a0ab208bab231102802f44cffa6bfd187"
+        },
+        {
+          "build": 123,
+          "same_owner": true,
+          "action": "scroll-advanced",
+          "visible_controls": [
+            {
+              "label": "iDeck Linux Lab",
+              "role": "AXApplication",
+              "enabled": true
+            },
+            {
+              "label": "Enable JIT",
+              "role": "AXStaticText",
+              "enabled": true
+            },
+            {
+              "label": "Advanced options",
+              "role": "AXButton",
+              "enabled": true
+            },
+            {
+              "label": "JIT settings / Import pairing file",
+              "role": "AXButton",
+              "enabled": true
+            },
+            {
+              "label": "Runtime diagnostics",
+              "role": "AXButton",
+              "enabled": true
+            }
+          ],
+          "ax_tree_sha256": "e10e72c201cc224144ff7777bc8ea76b6d76194f78fc5b1774f981c3abbf7a24",
+          "summary_sha256": "f015115a6eb374fa44c67e021670b3d6e09b49623580225812b8e995612d54f0"
+        },
+        {
+          "build": 123,
+          "same_owner": true,
+          "action": "diagnostics",
+          "visible_controls": [
+            {
+              "label": "iDeck Linux Lab",
+              "role": "AXApplication",
+              "enabled": true
+            },
+            {
+              "label": "Settings",
+              "role": "AXRadioButton",
+              "enabled": true
+            }
+          ],
+          "ax_tree_sha256": "59f35add2ebc0787b737fec739536b2da29101507bbffcdea0b3a82ace802c0a",
+          "summary_sha256": "ad4893c8c06cbbc0a528bea7c2edb498ee71a2df39efb8ae3b3b7186dd57d91b"
+        },
+        {
+          "build": 123,
+          "same_owner": true,
+          "action": "settings",
+          "visible_controls": [
+            {
+              "label": "iDeck Linux Lab",
+              "role": "AXApplication",
+              "enabled": true
+            },
+            {
+              "label": "Enable JIT",
+              "role": "AXButton",
+              "enabled": true
+            },
+            {
+              "label": "JIT setup",
+              "role": "AXButton",
+              "enabled": true
+            },
+            {
+              "label": "Settings",
+              "role": "AXRadioButton",
+              "enabled": true
+            }
+          ],
+          "ax_tree_sha256": "e6acba96db2c0a3df5cf164f7040b5b9bd9cc3edf3563de71dd113f08a57ce06",
+          "summary_sha256": "45d5525fc2dd9da8283704d01f6a81d0d405c28e2332b16fdafef02dbb0b8b40"
+        }
+      ],
+      "foreground_normal_jit_button_verified": true,
+      "jit_action_sent": false,
+      "qualified_game_run_count": 0
+    },
     "dec03_build123_native_xcode_profile_recovery": {
       "observed_at_utc": "2026-12-04T04:43:32.576650+00:00",
       "source_parent": "0e64f865b87cb6f1fe25488b2a0321ca560c204f",
