@@ -1,3 +1,16 @@
+## Run83 follow-up — Convert a genuine Linux Steam callback for the Windows ABI consumer
+
+One real Valve ARM64 Linux Steam HTTP result from an owned localhost request
+passed the bounded converter and same-source Windows ABI checker on the host.
+The linked x64 PE is an offline, per-attempt build. Air still has the original
+Build 123 owned synthetic fixture result. The next device candidate must
+join a live result and its own submitted call in the same retained Linux and
+Wine process lifetimes before it can demonstrate runtime dispatch. Keep that
+owned control separate from the unresolved Windows Steamworks authorization
+path for original licensed Play. Full qualifying Air runs remain zero. The
+old X11 display and updater-only failures have distinct receipts. See
+`run83.dec05_live_http_callback_to_windows_layout_host`.
+
 ## Run83 follow-up — Air Build 123 executes and joins the owned Windows ABI fixture
 
 After AXe confirmed LocalDevVPN Connected, CoreDevice activated the same

@@ -21952,6 +21952,146 @@
     }
   },
   "run83": {
+    "dec05_live_http_callback_to_windows_layout_host": {
+      "source_parent": "3719df35847f667204c5c278b92424b1ae9f0ed0",
+      "scope": "One live Steamworks HTTP result in an isolated signed-out LinuxRunner host fixture. Windows ABI consumer host twin executed. New x64 PE compiled only.",
+      "blocked_before_client": {
+        "full_fixture_clone_timeout_seconds": 50,
+        "different_startup_outcomes": {
+          "2": {
+            "sha256": "9c18d32b129718cc7e513a084b82a338720434e25f5a2e5cf5573b84bf436ae2",
+            "markers": [
+              "pre_client_no_pipe=1",
+              "early_steam_exit=42"
+            ],
+            "http_count": 0
+          },
+          "3": {
+            "sha256": "38ff80b1a2333a3cfff078c4f8c6621c94ff01ad08132d2bede176e090ffc6ff",
+            "markers": [
+              "pre_client_no_pipe=1",
+              "early_steam_exit=1"
+            ],
+            "http_count": 0
+          },
+          "4": {
+            "sha256": "3ef3be32c89c54054f53455fc1689d579315d2002dc3a601b70b88e4f15f304b",
+            "markers": [
+              "pre_client_no_pipe=1",
+              "early_steam_exit=42"
+            ],
+            "http_count": 0
+          }
+        }
+      },
+      "physical_lab": {
+        "model": "iPad13,1",
+        "build": 123,
+        "same_earlier_owner_observed": true,
+        "prior_owned_synthetic_abi_validated": true,
+        "new_device_input": false
+      },
+      "isolated_host": {
+        "before": {
+          "stdout_sha256": "f4f8932a97503fa2e6d04ca79cac4d49e2fe661c6d6a54035bda95557351affb",
+          "observations": [
+            "pipe_present=0"
+          ]
+        },
+        "live": {
+          "stdout_sha256": "4020f68a39bb496ceea23697c2349d15fa2566cb7d049294a05ad9b63c0a7320",
+          "observations": [
+            "pipe_present=1 user_interface=1 logged_on=0",
+            "http_interface=1 request_created=1 request_sent=1 call_handle_present=1",
+            "matching_completion=1 expected_result_shape=1 unrelated_callbacks=0 callbacks_released=1",
+            "result_read=1 api_failed=0 matching_request_context=1 http_200=1 body_matches=1",
+            "http_request_released=1 pipe_released=1 dlclose_exit=0"
+          ]
+        },
+        "markers": [
+          "pre_client_no_pipe=1",
+          "fresh_xvfb_ready=1",
+          "steam_launch_service_ready=1",
+          "client_alive_after_probe=1",
+          "probe_exit=0",
+          "shutdown_request_exit=0",
+          "steam_client_exit=0"
+        ],
+        "loopback_requests": [
+          {
+            "loopback": true,
+            "matched_owned_request": true
+          }
+        ],
+        "verified_pins_before_after": {
+          "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+          "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+          "exact_air_elf_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+          "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+          "xvfb": "d7e34c84456cb0325bc663121ac9b39d990ecfdab0854d834d4bb56c72118810"
+        },
+        "tools_sha256": {
+          "ish": "5190da4b55c269c8b7a73f573364bf533e79293dc3d43444af4379713762976b",
+          "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+          "llvm-objdump": "83b32f39e5475ee168927eb1509c82978e08e0100ec8c6fafeca588d9960773c",
+          "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+          "xlib-glibc-start.S": "83dfd00f6627928523d3a9a15b9be609475c6b9fe55dc91f26e5a8e1ec5b9b59",
+          "callback.elf": "1f6234b8ad6c1367491dcddd2c125ab9be3ba5cf1d4e6b2880998a836e3e306b",
+          "guest.sh": "b26c8093a33850e2c8076a5b13c02780b1f3a48cd617f7b553ac81b8f2f8ad41",
+          "run.py": "18448dc6b2ff166b3a694908581d5b53fa997f9255e2b6260c2fcf9a0af5dc87",
+          "probe.cpp": "6ea5f6582e36eb72197331f1a42d0c094e32fc59a9ed758f05737390a92b8010"
+        },
+        "receipt_sha256": "62a9549a7f8e07ac148656d36840a11dc64a215e57b710ccc96a9372d9ed9a0b"
+      },
+      "sdk_header_commit": "df2baabf574a738ef1ea90a7e89339107fc0a279",
+      "windows_consumer_control": {
+        "mode": "live",
+        "scope": "Fresh owned signed-out Steam HTTP API result from one localhost HTTP transaction converted and consumed by host twin of the same pinned Windows ABI checker. The new Windows PE is compiled only.",
+        "callback_bytes": 60,
+        "windows_frame_bytes": 80,
+        "compiled_windows_x64_pe": true,
+        "payload_exercised_by_host_twin": true,
+        "steam_host_client_exit": 0,
+        "native_windows_or_ipad_execution": false,
+        "qualified_gameplay_cycles": 0,
+        "tests": [
+          "owned_genuine_callback",
+          "other_attempt",
+          "stale_call",
+          "not_windows_completion_length",
+          "wrong_windows_boolean",
+          "short_capture",
+          "long_capture",
+          "stale_linux_call",
+          "wrong_nested_id",
+          "wrong_linux_layout",
+          "mismatched_linux_request",
+          "wrong_linux_context",
+          "wrong_linux_boolean"
+        ],
+        "artifacts_sha256": {
+          "callback.live.bin": "aaad8f35102d76c7af728dac28c4c076336da49d9249068d1943698b0e0cb365",
+          "owned-win-frame.bin": "ee9cea32e8494ff628c477bae7a03fa3ba21c935e8885089726c85aac9c26683",
+          "child.cpp": "9f07157d82bb462d29452023d04ce3fa1b45da7e4c4383ba55dd46343e0db452",
+          "probe.cpp": "6ea5f6582e36eb72197331f1a42d0c094e32fc59a9ed758f05737390a92b8010",
+          "owned-steam-http-frame.py": "1dc06e4d50fa13b941317f856fd60a932c52857f691156f0c06a84fc195199b0",
+          "ideck-owned-child.exe": "ab5bc2b0a21323d8be67431f32c292b3a8a3f0c356ebe6689a8c16e846876dba",
+          "consumer-host": "9ed329b660d713744571108b3590c7d97e931d19a65b9910a373cb04855191ae",
+          "clang++": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+          "x86_64-w64-mingw32-clang++": "c9b86311ade81d53235c93fafabdf98328d094de344ea9a9038e0dab6695ee9f",
+          "clang": "2d6ac7a1d7a2cb022662b2243859c82cb68ed3691b387eb98a2b68a3d2f89616",
+          "llvm-objdump": "83b32f39e5475ee168927eb1509c82978e08e0100ec8c6fafeca588d9960773c",
+          "specialized_child.cpp": "044e65616c92bdfc7eea5a3c978ef69f8fb8b5b0e735c01d0c7916ab2a58d618"
+        },
+        "prior_windows_consumer_source_sha256": "9f07157d82bb462d29452023d04ce3fa1b45da7e4c4383ba55dd46343e0db452",
+        "host_observation_sha256": "62a9549a7f8e07ac148656d36840a11dc64a215e57b710ccc96a9372d9ed9a0b",
+        "sdk_layout_evidence_sha256": "ed9ae679797db12674dcb295ac803072d534aec4a2e29795930ddd6757653629"
+      },
+      "windows_consumer_receipt_sha256": "f942e008d34261264f262fb690bc14d6f4d21af9ac2de8c6e0f5d0f61a9355a2",
+      "windows_consumer_driver_sha256": "d31d847b261f8215aee86e0f10892808487fceef113cf6c12bb1895f2e1d42fe",
+      "qualified_gameplay_cycles": 0,
+      "next": "Run live owned callback dispatch in the same retained Linux Steam and embedded Wine lifetimes on the selected Air, with per-attempt request correlation. Supported licensed game-side authorization is a separate missing interface."
+    },
     "dec05_air123_connected_jit_owned_abi": {
       "source_parent": "8e2c49dbb2ccba8c1231cf249138141e01262300",
       "scope": "Paired Air 4 JIT and embedded Windows owned callback-layout fixture only. No licensed Steam Play attempt.",

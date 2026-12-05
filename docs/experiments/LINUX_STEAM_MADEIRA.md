@@ -4,6 +4,44 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Convert a genuine Linux Steam callback for the Windows ABI consumer
+
+An isolated, signed-out LinuxRunner host client used the pinned Valve ARM64
+ELF and the exact Air SDK. Its owned probe had no pipe before Steam. With the
+real client service live, it issued one fixed localhost HTTP request. The
+listener saw the one matching request without account headers. The probe
+paired the actual completion and HTTP result with the submitted call and
+request, confirmed the response body, released the callback, request and pipe,
+and left the same Steam client running. The ordinary shutdown then returned
+zero in both the requester and original client. Pinned Valve artifacts matched
+before and after.
+
+The converter checks the captured call, request, context and owned result,
+changes the nested payload from the Linux 24-byte layout to the Windows
+32-byte layout, and zeroes Windows padding. The host twin of the Build 123
+Windows parser was compiled with the scalar expectations from the
+single capture. It accepted the 80-byte fixture under ASan/UBSan. Twelve
+negative controls refused truncated or trailing input, stale identifiers,
+wrong layouts or fields, and cross-attempt data. The corresponding x64 PE
+compiled. It has this run's expectations and has not executed on Windows or
+Air. The prior Air result still covers the synthetic owned fixture only.
+
+The first clone timed out before client execution. In the verified idle host
+fixture, early controls reached the official updater's terminal status 42
+or the old X11 display conflict. The successful run used a fresh display and
+admitted an official restart only on a completed update. It reached the
+running client without needing that restart. The existing Build 123 Air
+process remained installed and running with its matched ABI receipt. No new
+on-device launch or touch was performed for this host control.
+
+The next runtime test needs the live result and its independently matched
+submission inside the same iDeck experiment, with Linux Steam retained while
+embedded Wine consumes the frame. This owned HTTP interface establishes
+callback format and lifecycle only. A supported game-side Windows Steamworks
+binding to the existing authorized Linux client remains unverified. No full
+physical game cycle qualifies. Pins and evidence are under
+`run83.dec05_live_http_callback_to_windows_layout_host`.
+
 ## Run83 follow-up — Air Build 123 executes and joins the owned Windows ABI fixture
 
 AXe identified LocalDevVPN in the foreground and reported Connected on the
