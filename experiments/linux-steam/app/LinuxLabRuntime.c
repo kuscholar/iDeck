@@ -292,6 +292,10 @@ static int run(const char *root_path, int mode, const struct ideck_tool_payload 
         if(err)return err;
     }
 #endif
+#if IDECK_LAB_OWNED_HTTP
+    int owned_http = frontend ? ideck_owned_http_probe_install() : 0;
+    if (owned_http < 0) return owned_http;
+#endif
     if(trace){
 #if IDECK_LAB_X11_TRACE
         int created=0;if((err=ideck_x11_trace_install(trace,&created))<0)return err;
@@ -316,6 +320,17 @@ static int run(const char *root_path, int mode, const struct ideck_tool_payload 
     const char *program = distro_probe || frontend || dependencies || tool_probe ? "/bin/sh" : steam_probe ? "/Steam/steamrtarm64/steam" : compat_probe ? "/ideck-madeira" : "/probe";
     const char frontend_args[] = IDECK_LINUX_STEAM_ARGS;
     const char *frontend_arguments=frontend_args;
+    int frontend_argc=3;
+#if IDECK_LAB_OWNED_HTTP
+    const char owned_script[]=IDECK_LINUX_STEAM_OWNED_HTTP_ARGS;
+    char owned_args[sizeof owned_script + 128];
+    if (owned_http) {
+        err=ideck_owned_http_probe_arguments(owned_args, sizeof owned_args, owned_script, sizeof owned_script - 1);
+        if (err) return err;
+        frontend_arguments=owned_args;
+        frontend_argc=6;
+    }
+#endif
 #if IDECK_LAB_X11_TRACE
     const char traced_frontend_args[]=IDECK_LINUX_STEAM_TRACE_ARGS;
     if(trace)frontend_arguments=traced_frontend_args;
@@ -362,7 +377,7 @@ static int run(const char *root_path, int mode, const struct ideck_tool_payload 
     if(frontend)ideck_native_log_line("IDECK_GUEST_GLIBC_POLICY_V1 stack_cache_off=1 retained_restart=0 requested_only=1");
 #endif
     atomic_store(&phase, 6);
-    if ((err = do_execve(program, distro_probe || frontend || dependencies || tool_probe ? 3 : steam_probe ? 4 : compat_probe ? 3 : 1,
+    if ((err = do_execve(program, frontend ? frontend_argc : distro_probe || dependencies || tool_probe ? 3 : steam_probe ? 4 : compat_probe ? 3 : 1,
                          frontend ? frontend_arguments : tool_probe ? tool_args : dependencies ? dependency_args : distro_probe ? distro_args : args, compat_probe ? compat_env : frontend ? ideck_guest_steam_environment() : env)) < 0) return err;
     exit_hook = observe_exit;
     current = NULL;

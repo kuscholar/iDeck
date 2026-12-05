@@ -21952,6 +21952,214 @@
     }
   },
   "run83": {
+    "dec05_owned_http_native_app_start": {
+      "scope": "Explicit Lab-only startup and signed-out diagnostic. Host C entry calls the actual private Swift entry, then fixed guest argv and native fakefs installation. macOS display is isolated Xvfb without the iOS RFB transport, and the host only uses the previously prepared Debian dependency directory. No Wine or game execution.",
+      "source_parent": "60d56e4f3744d2d1ef5afc916cc3eeaa947774a1",
+      "staged_source_sha256": {
+        "experiments/linux-steam/app/LabOwnedHTTP.h": "4bcb70880bca3c7d41226956fdb5c8cb192596ad410b3023bafc8165ac2010b6",
+        "experiments/linux-steam/app/LabOwnedHTTPControl.swift": "4902161d6807ae40df51bd0014327656c15aa21d4dfc1814b62080b3cf90661d",
+        "experiments/linux-steam/app/LabOwnedHTTPOrigin.swift": "050e4a7cab2750e6d65035290c8a887672ca7840220cfe0f507b5716e2efbc68",
+        "experiments/linux-steam/app/LinuxLabRuntime.c": "61ce8522978f3ac530f4cc0c9ead97699932f9532c471b2f4f628f8e1f80e5b1",
+        "experiments/linux-steam/app/LinuxSteamSession.h": "4fd9efeb0974fd62eb3163cdbf91986307a8507150b956961ee5de1b5e3fda8a",
+        "experiments/linux-steam/app/LinuxSteamViewController.m": "fc3ab7d2bfbc1fb73e108d11db9040a1ae48269026b3c1947f8ff0499a3149a6",
+        "experiments/linux-steam/app/ToolInstall.c": "18276d3049f4299f04cbc313cd3ff933b3ccbd99f1318a602aa736a32444a0b8",
+        "experiments/linux-steam/app/ToolInstall.h": "b951694a41aa4671a02a1359c6738631a96b18aad9ae911640807dd05370f266",
+        "experiments/linux-steam/tools/build-hybrid-app.py": "2d99fab0d15f41c61942de70bc41a7dbf4b4370cce946c7c3ad5050677af023f",
+        "experiments/linux-steam/tools/build-hybrid-linux-runtime.py": "287131dc29395e9d3ee605669ff0175a61266964bc68e026ff3946f669fb112e",
+        "experiments/linux-steam/tools/test-tool-install.sh": "29cbdf68828e071798eaf2ea3cfe8a4c7a96421e1d4adc9b772cd524c0a9d300",
+        "experiments/linux-steam/tools/tool-install-control.c": "e20a38e43e62d6d7552e116e8e0196ee59541e87ff60d9dcf998f7c77b0da201"
+      },
+      "normal_guest_argv_byte_identity_sha256": "9e44898ebd919ae5f0ff7332c77148e717210ca556cdbe4f2f1b14aca1fa26a1",
+      "owned_startup_script_sha256": "c1609fe7c2b792d42710975d8cf72c260193e81e1693f8c1745707447e3b3135",
+      "vfs_report_sha256": "5467bdaafd54bc1653b8f43d6db7b279e4e8302e3f833226dff05d448768f62f",
+      "vfs_cases": [
+        {
+          "mode": "positive",
+          "status": 0,
+          "log_sha256": "b7df133b90c85c1590c1ac559cc2dd74268f266cf79496647391b87af130fa5f"
+        },
+        {
+          "mode": "conflict",
+          "status": 0,
+          "log_sha256": "5931365d62e5ad997002d97a7cc2915095fade938db0f428a9c63f9f09834f97"
+        },
+        {
+          "mode": "symlink",
+          "status": 0,
+          "log_sha256": "d33419182647b3f67b1631b02dde0d45a71b26df5eebb54392d769934f840957"
+        },
+        {
+          "mode": "stale",
+          "status": 0,
+          "log_sha256": "7adc065af1c80f865c8b0dd55946f2cf1e91f9794da0ca1b97e61802e22d91ad"
+        },
+        {
+          "mode": "invalid",
+          "status": 0,
+          "log_sha256": "73c2978528e4faef61ff3332b87cadf0008e232b0ec94d0f82c858d5d2722616"
+        },
+        {
+          "mode": "noninit",
+          "status": 0,
+          "log_sha256": "eaca7cc38dbadf2d6e15349fa21cd1c5122037452318c385bd110ae342d7f3dc"
+        },
+        {
+          "mode": "owned-argv",
+          "status": 0,
+          "log_sha256": "8c92c1e211d74e736d4fee4f15781edcb912a699b4e6daad9ee1dc137af8ef58"
+        },
+        {
+          "mode": "owned-reuse",
+          "status": 0,
+          "log_sha256": "b9227666e19c388a1966f74bd6dffced7bc8abc1c4f66c4bc862e3314ac2f829"
+        },
+        {
+          "mode": "owned-conflict",
+          "status": 0,
+          "log_sha256": "b9227666e19c388a1966f74bd6dffced7bc8abc1c4f66c4bc862e3314ac2f829"
+        },
+        {
+          "mode": "sdk-missing",
+          "status": 0,
+          "log_sha256": "4be8ce06d9e5a0d7137be493bc894e9ededf58efb41f635b33f8698474238bd8"
+        },
+        {
+          "mode": "sdk-conflict",
+          "status": 0,
+          "log_sha256": "47a8481652a5236df011b905d7e416b978cc50be1b746a28e1e2bb670bb03e2f"
+        },
+        {
+          "mode": "sdk-recovery",
+          "status": 0,
+          "log_sha256": "690a26c5547a7af71277f48c51162b947fe93c6ade1849c5471035d2778b18e2"
+        }
+      ],
+      "host_build_evidence_sha256": "1ac0aa5cdb87949857b180c52aa11df3c96466d3afcf65a0bb006f2375bde2d8",
+      "host_deps_sha256": {
+        "libish.a": "b08005d5b2a1466e36e86a0a656652abde4652c68b66c541f3e5e09cf8d2680b",
+        "libish_emu.a": "4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4",
+        "libfakefs.a": "298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368"
+      },
+      "host_native_code_inputs_sha256": {
+        "main.c": "78df8f09fdb7f20f50d37eb61080281ed70fa05cf6a9eb47abbc4fc81cd33cde",
+        "driver.c": "8344087eafc2f965bc536e2e2e1f4f9edf4af6a1e5982361d8b3ee909b1c7153",
+        "ToolInstall.c": "f611ab4bd4bc0213a8d3c4532174341e02c70f41471c5e8ff7e4b38b0a61e9f1",
+        "LabBridge.c": "f40f739b719ce0d94fdc2661524d10ad97111a37b35d752eadcfce07e023dd0d",
+        "LaunchProtocol.c": "7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b",
+        "LabOwnedHTTPOrigin.swift": "050e4a7cab2750e6d65035290c8a887672ca7840220cfe0f507b5716e2efbc68",
+        "LabOwnedHTTPControl.swift": "4902161d6807ae40df51bd0014327656c15aa21d4dfc1814b62080b3cf90661d",
+        "LabOwnedHTTPReceiver.swift": "e6abd1e4ee421374e3eac3c7853ba706e1018c9e2504d12fc371836cf1079c8d",
+        "LabWindowsExitFixture.swift": "a505bdd7d2658bba2258139f45f4a655c5eea0d0f45cdc12814ae9fb117c2d56",
+        "ToolInstall.h": "b951694a41aa4671a02a1359c6738631a96b18aad9ae911640807dd05370f266",
+        "LabOwnedHTTP.h": "4bcb70880bca3c7d41226956fdb5c8cb192596ad410b3023bafc8165ac2010b6",
+        "LinuxSteamSession.h": "4fd9efeb0974fd62eb3163cdbf91986307a8507150b956961ee5de1b5e3fda8a",
+        "HostLinuxSteamSession.h": "7be6404bcc566bbc29bd6cf51e50f1e945ac4357854a0018570405c0e03b2d6e",
+        "build-host-with-libnm.py": "29ec6def2f48c82e38e97f935d17005d86d4296f51ca1d37dc4fd407a4504804"
+      },
+      "host_launcher_sha256": "c4140b649ca0d4bb2592f2895294d05799a3abc78094534164ba43066d893b3c",
+      "host_swift_dylib_sha256": "0ff51b6b50fd76f598ef2036637f131f286daeaec53252020932cf70c6622b32",
+      "host_guest_before_after_sha256": {
+        "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+        "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+        "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+        "xvfb": "d7e34c84456cb0325bc663121ac9b39d990ecfdab0854d834d4bb56c72118810",
+        "x11vnc": "c02e72d9360580206ba69e562ed015f3633284e01188a754317e414d19c78bb2",
+        "guest_lsof": "4a9401b0dd46cef56f310a386364d747dc34f36faa2be1dcb665f19dbe3b8b05",
+        "debian_libnm0": "8fac2126fdeb34a2d99418f17fdd4451271a05c47dfde2bd84e0b1dfb1f02971"
+      },
+      "host_probe_sha256": "6d8cf14969dd15001027489b4e1a2e8239134a0829a25ecdbfcf7839f77d2a4e",
+      "host_process_markers": [
+        "native_probe_published=1",
+        "steam_alive_after_guest_probe=1",
+        "shutdown_request_exit=0",
+        "steam_client_exit=0"
+      ],
+      "host_probe_markers": [
+        "pipe_present=1 user_interface=1 logged_on=0",
+        "http_interface=1 request_created=1 request_sent=1 call_handle_present=1",
+        "owned_mailbox_submission=1",
+        "matching_completion=1 expected_result_shape=1 unrelated_callbacks=1 callbacks_released=2",
+        "result_read=1 api_failed=0 matching_request_context=1 http_200=1 body_matches=1",
+        "owned_mailbox_result=1 mailbox_closed=1",
+        "http_request_released=1 pipe_released=1 dlclose_exit=0"
+      ],
+      "host_live_receipt_sha256": "7c8efb043f0b8b668a4ce6eadd64dbf31f64c02bf6709c6ce25537c88a6f19ea",
+      "windows_layout_verification_sha256": "9591fe60dc720ef2803d961b24856d6e6d4f7bb824e500dde3d0aa81d5420521",
+      "windows_layout_checker_exit": 7,
+      "windows_files_sha256": {
+        "ideck-owned-abi-submission.bin": "22a59a8b704a6699fc88214d28863ca30eaf27c2c0eaf785b78bdf38fad6eeac",
+        "ideck-owned-abi.bin": "0906e95a757a4f65a75ca9264b580864f05122b9c2332bf3dc4eb5f7cc7e543a",
+        "ideck-owned-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4",
+        "ideck-owned-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d"
+      },
+      "rejected_attempts": {
+        "argv_missing_terminal_nul_host_receipt_sha256": "58abb5c4da4b24deecfb711d8ee25c7a507a971492865a5190d9ee12f6372c27",
+        "host_vnc_lsof_preflight_receipt_sha256": "08c29132992c9e9a5b82ca5a2e996dbd89adbf79fbd91ad605a85f0ef791287a",
+        "host_vnc_own_listener_stalled_receipt_sha256": "5191e2b012641c4dca89cbebb5a0c2f89abe85c0b53a60edabacae58a4a92295",
+        "host_start_without_known_libnm_dependency_receipt_sha256": "9c1d0004a80d5587c6e8e23f49dd68f4b7ba45210ec500388e946f2b1dcc1819",
+        "old_namespace_patch_pin_mismatch_log_sha256": "4faf2e5ce8480425ae1361965977649f082dfdd57f3876035883ed67e5b6d704",
+        "rejected_full_length_route_test_receipt_sha256": "10c8d9f0380a0e5579a91eda70cb63e37c7eedb2c29d87a684e3698e7337b9e9"
+      },
+      "ios": {
+        "build": 126,
+        "unsigned": true,
+        "installed": false,
+        "root_image_pin": "8afdfb2b9dfa76eef305865ec64994451a7cf953fd1bc2eb3a53fd10d066d84a",
+        "native_link_symbols": [
+          "_ideck_lab_owned_http_start",
+          "_ideck_lab_owned_http_probe_configure",
+          "_ideck_owned_http_probe_arguments",
+          "_ideck_owned_http_probe_install"
+        ],
+        "executable_sha256": "6d6fbc921c0b2eaa882620ad5604e44e3778f3bd3cb6f8ce6746106bab8bc409",
+        "runtime_archive_sha256": {
+          "libfakefs.a": "3374acae88ef1f2cc1d8b5f592e45f181ab1795a909269bf221567d204ceebb3",
+          "libish.a": "fe0365b41cc64c040e24ef1cc955accd9e512126e93ff49eab690c70dab4f3bc",
+          "libideck_linux_frontend.a": "53f243506a8e5bf28ff990cd6f216432db06249267d241b8dc8481d58f3b8be1",
+          "libish_emu.a": "1e6366eb9fe7a858e17118dcad6bc69024efbb4176eaab2f85ebe43ab4ed7c9e"
+        },
+        "compiled_private_adapters": {
+          "LinuxLabRuntime.c": {
+            "source_sha256": "342ad3f173d3472c07f8ecba673f80934f533ccf6fe7eba3ab1c24136bb5f523",
+            "object_sha256": "25d28ae6915f70dd45ed85dd8a75fab1947748cdf51fda6048fba446f0f72107"
+          },
+          "LabBridge.c": {
+            "source_sha256": "f40f739b719ce0d94fdc2661524d10ad97111a37b35d752eadcfce07e023dd0d",
+            "object_sha256": "5dbbe370ea6f93e52b8f70852e08ee30e814fd4fe1a574bc0e18ce110a91e753"
+          },
+          "ToolInstall.c": {
+            "source_sha256": "dd61c376eeb64044d818bc58f5944c09d511dc424a1b62376be6657fd19470aa",
+            "object_sha256": "23628502eb82efd6987d7156d08cdee624fd07877a590a18b3972e7a576dcb98"
+          },
+          "LinuxSteamViewController.m": {
+            "source_sha256": "1b4260a67773af03c27871ebfd6ec2ff5c226522343393c6c7093984654bb181",
+            "object_sha256": "b03f9df1046f4b15d9901875d626fe3f240d3b38f575c0f916fc4a02c34fd7e0"
+          }
+        },
+        "namespace_sha256": "f216ab46c5a2d1317057897611b702364b0ac0b71c22e22942a1bbb5f8f3c5c9",
+        "runtime_evidence_sha256": "1de2e346f7ad050612855cffada18d4a95ebb6b70e36e268a7181d3dc7a3bae4",
+        "build_evidence_sha256": "67b24d238dc657b690dd9c7ae8415b6f9556ea12416c86b451e6f5b2d22f205d",
+        "package_validation_sha256": "468eaad10004fd1fa284efd5c584e48eebeb9cecf3a94452b126abdcf19d5ac4",
+        "resources_sha256": {
+          "ideck-madeira": "d523cb292ef6153baf58ab39175bf6792debcc0b3692b8da8449560640b5cd77",
+          "ideck-live-http-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+          "owned-steam-http-mailbox": "1602ed649317d7474926ece9314f6ace0958baef2b2c29f3f35b940cb9129d9f",
+          "ideck-live-http-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4",
+          "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+          "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8"
+        },
+        "scope": "Build/package control. No signing, provisioning, installation, JIT enable, or launch in this run."
+      },
+      "air": {
+        "model": "iPad13,1",
+        "installed_build": 123,
+        "foreground_same_prior_lab_owner": true,
+        "prior_standalone_abi_receipt_sha256": "ae8459db46afeb784ad6f373b2090acb12b17362834e6dd7642d221bdb0bc9b8",
+        "device_input_change": false
+      },
+      "qualifying_runs": 0,
+      "next": "Pass the typed owned fixture to existing embedded Wine admission from the isolated native entry without taking down the retained Linux guest. Check JIT/pool, native signal and Wine server/UI boundaries before execution, then bind the native initial join and actual Windows child exit to the original report. A supported Windows Steamworks session dispatch remains necessary for licensed Play."
+    },
     "dec05_same_process_owned_http_origin": {
       "scope": "One signed-out macOS host fixture with genuine Valve ARM64 Linux Steam, native IPv4 loopback origin, Linux Lab descriptor, and Swift stage in the same Mach process. The Windows-layout consumer is a separate host check.",
       "source_parent": "5b1ba3396a29e4696fe1c9d9deef49dcb7d7097b",

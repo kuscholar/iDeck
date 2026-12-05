@@ -37,12 +37,24 @@
 #else
 #define IDECK_STEAM_UI_ARG " -nobigpicture"
 #endif
-#define IDECK_LINUX_STEAM_ARGS_IMPL(TRACE_ENV) \
+#if IDECK_LAB_OWNED_HTTP
+#include "ToolInstall.h"
+#define IDECK_OWNED_HTTP_CLEANUP "test -z \"$hpid\" || kill \"$hpid\" 2>/dev/null || :; "
+#define IDECK_OWNED_HTTP_START \
+    "if [ \"$0\" = ideck-owned-http ]; then " \
+    "( set +e; n=0; until grep -Fq 'Steam Runtime Launch Service:' /tmp/ideck-steam.log 2>/dev/null; do " \
+    "kill -0 \"$spid\" 2>/dev/null && [ \"$n\" -lt 150 ] || exit 1; " \
+    "n=$((n+1)); sleep 2; done; kill -0 \"$spid\" 2>/dev/null || exit 1; " \
+    "exec timeout -k 2 22 " IDECK_OWNED_HTTP_PROBE_FILE " /Steam/steamrtarm64/steamclient.so \"$1\" \"$2\" " \
+    "3>/tmp/ideck-owned-http-v1.log >/dev/null 2>&1 ) & hpid=$!; fi; "
+#endif
+#define IDECK_LINUX_STEAM_ARGS_IMPL(TRACE_ENV, OWNED_INIT, OWNED_CLEANUP, OWNED_PROBE) \
     "/bin/sh\0-c\0" \
     "set -eu; umask 077; " \
     "head -c 12 /dev/urandom | base64 | head -c 8 > /tmp/ideck-vnc-password; " \
     "Xvfb :99 -screen 0 1280x800x24 -nolisten tcp -extension MIT-SHM > /tmp/ideck-xvfb.log 2>&1 & xpid=$!; " \
-    "vpid=; spid=; qpid=; cleanup() { test -z \"$spid\" || kill \"$spid\" 2>/dev/null || :; " \
+    "vpid=; spid=; qpid=; " OWNED_INIT "cleanup() { test -z \"$spid\" || kill \"$spid\" 2>/dev/null || :; " \
+    OWNED_CLEANUP \
     "test -z \"$qpid\" || kill \"$qpid\" 2>/dev/null || :; " \
     "test -z \"$vpid\" || kill \"$vpid\" 2>/dev/null || :; kill \"$xpid\" 2>/dev/null || :; wait || :; }; trap cleanup EXIT; " \
     "n=0; while ! test -S /tmp/.X11-unix/X99; do kill -0 \"$xpid\"; n=$((n+1)); test \"$n\" -lt 100; sleep .1; done; " \
@@ -56,8 +68,12 @@
     "export LD_LIBRARY_PATH=/Steam/steamrtarm64:/Steam/steamrtarm64/libs:/Steam/steamrtarm64/panorama; " \
     TRACE_ENV \
     "./steamrtarm64/steam -clientbeta steamdeck_stable" IDECK_STEAM_UI_ARG IDECK_LAB_CEF_GPU_ARGS " > /tmp/ideck-steam.log 2>&1 & spid=$!; " \
+    OWNED_PROBE \
     "wait \"$spid\"\0"
-#define IDECK_LINUX_STEAM_ARGS IDECK_LINUX_STEAM_ARGS_IMPL("")
+#define IDECK_LINUX_STEAM_ARGS IDECK_LINUX_STEAM_ARGS_IMPL("", "", "", "")
+#if IDECK_LAB_OWNED_HTTP
+#define IDECK_LINUX_STEAM_OWNED_HTTP_ARGS IDECK_LINUX_STEAM_ARGS_IMPL("", "hpid=; ", IDECK_OWNED_HTTP_CLEANUP, IDECK_OWNED_HTTP_START)
+#endif
 #if IDECK_LAB_X11_TRACE
-#define IDECK_LINUX_STEAM_TRACE_ARGS IDECK_LINUX_STEAM_ARGS_IMPL("export LD_PRELOAD=" IDECK_X11_TRACE_FILE "; ")
+#define IDECK_LINUX_STEAM_TRACE_ARGS IDECK_LINUX_STEAM_ARGS_IMPL("export LD_PRELOAD=" IDECK_X11_TRACE_FILE "; ", "", "", "")
 #endif

@@ -53,6 +53,7 @@ p.add_argument('--x11-window-state',action='store_true',help='Explicit Lab-only 
 p.add_argument('--steam-big-picture',action='store_true',help='Start Valve Steam with its Big Picture command-line option')
 a=p.parse_args();ns,base,out=(getattr(a,n).resolve() for n in ('namespace_root','artifacts','output'))
 assert all(str(x).startswith('/Volumes/easystore/') for x in (ns,base,out)) and not out.exists()
+assert not (a.owned_http_diagnostic and a.shared_library), 'Owned HTTP uses a private signed-out root without shared libraries'
 assert not (a.checked_frame_snapshot and a.frame_snapshot_pool),'Select one explicit snapshot policy'
 assert not a.debugger_prepared_jit or a.native_jit,'Prepared-region handoff requires optional emitter'
 assert not a.capture_launch or (a.shared_library and a.metal_drain),'Capture integration needs explicit shared library and tracked Metal boundary'

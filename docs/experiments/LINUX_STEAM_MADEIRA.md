@@ -4,6 +4,48 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Start the owned Steamworks control from the Lab
+
+The explicit retained Lab startup prepares the native loopback origin and
+one signed guest ELF. LinuxRunner installs the ELF through its own VFS and
+passes the endpoint and diagnostic UUID as bounded arguments. A repeat run
+reuses the installed probe only when its executable bytes match. The
+ordinary Steam argument block is byte-identical to the previous build.
+The diagnostic opts into a separate root and a per-attempt native receipt.
+The original image lacks the pinned Steam dependency. The diagnostic's
+explicit prepare step reuses the existing authenticated Debian apt install
+and `ldd` check for libnm0 in a separate native lifetime. This uses
+`linux-steam-retained-frontend`, `linux-steam-owned-http-diagnostics`
+and, for the dependency lifetime only, `linux-steam-owned-http-prepare`.
+The signed-out test starts after the separate dependency receipt reports
+success against the same image pin.
+
+The first actual host start exposed the extra NUL required after LinuxRunner
+argv. A regression also found that the original buffer truncated the
+five-digit-port URL. Both fixes passed 12 host VFS checks, including exact
+matching reuse and conflict preservation. The ordinary iOS display startup
+is unchanged. The host's VNC readiness attempts did not reach Steam, so
+the discriminating host test used isolated Xvfb without VNC and supplied the
+previously verified Debian libnm0 payload through the host fixture path.
+
+The real Swift app entry and executable installation then ran in one process
+with the signed-out Valve ARM64 client. The matching HTTP 200 crossed the real
+Lab descriptor and staged the Windows fixture. The guest was alive after
+the probe. The probe, shutdown request and Steam exited normally. The pinned
+Windows-layout host checker matched the report and exited 7. This fresh
+host install preceded the reuse guard. The reuse and conflict tests used
+real fakefs independently. Wine and licensed Play remain unverified.
+
+Unsigned Build 126 built and passed package verification. The Air remained
+in the foreground Build 123 session with its prior standalone Wine receipt.
+The task's LaunchAgent is still disabled. Next pass the ready fixture through
+the normal Wine admission checks while the Linux guest stays live. Match
+the initial thread join and actual Windows child exit. Licensed Play still
+requires a supported game-to-retained-Steamworks session interface.
+
+Exact source, dependencies, receipts and private artifact hashes are in
+`run83.dec05_owned_http_native_app_start`.
+
 ## Run83 follow-up — Serve the owned Steamworks callback from inside the Lab process
 
 The Swift origin replaces the host-only Python server in the owned HTTP

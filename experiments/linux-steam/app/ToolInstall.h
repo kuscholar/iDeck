@@ -2,6 +2,12 @@
 #ifndef IDECK_TOOL_INSTALL_H
 #define IDECK_TOOL_INSTALL_H
 #include <stddef.h>
+#if IDECK_LAB_OWNED_HTTP
+#define IDECK_OWNED_HTTP_PROBE_FILE "/ideck-diagnostics/owned-steam-http-v1"
+/* Zero means the diagnostic was never activated, one means installed. */
+int ideck_owned_http_probe_install(void);
+int ideck_owned_http_probe_arguments(char *out, size_t capacity, const char *base, size_t size);
+#endif
 #define IDECK_COMPAT_TOOL_DIR "/Steam/compatibilitytools.d/ideck-madeira-lab-v1"
 #define IDECK_COMPAT_TOOL_EXE IDECK_COMPAT_TOOL_DIR "/ideck-madeira"
 #define IDECK_COMPAT_TOOL_STAGE "/Steam/compatibilitytools.d/.ideck-madeira-lab-v1-installing"

@@ -14,7 +14,7 @@ src="$repo/vendor/LinuxRunner";host="$LINUX_LAB_ARTIFACTS/host";lab="$repo/exper
 xcrun clang --target=aarch64-linux-gnu --ld-path="$(command -v "$LD_LLD")" -nostdlib -static -ffreestanding -fno-builtin -fno-stack-protector -O2 -Wall -Wextra -Werror \
  "$lab/guest/compatibility.c" "$lab/guest/compat-start.S" -Wl,-e,_start -o "$LINUX_LAB_TOOL_OUT/resources/ideck-madeira"
 cp "$lab/compatibilitytool.vdf" "$lab/toolmanifest.vdf" "$LINUX_LAB_TOOL_OUT/resources/"
-xcrun clang -fsanitize=address,undefined -DGUEST_ARM64=1 -DENGINE_ASBESTOS=1 -DISH_INTERNAL=1 \
+xcrun clang -fsanitize=address,undefined -DGUEST_ARM64=1 -DENGINE_ASBESTOS=1 -DISH_INTERNAL=1 -DIDECK_LAB_OWNED_HTTP=1 \
  -I "$src" -I "$host" -I "$lab/app" -Wall -Wextra -Werror -Wno-unused-parameter \
  "$lab/app/ToolInstall.c" "$lab/app/LabDeviceFS.c" "$lab/tools/tool-install-control.c" \
  -L "$host" -lish -lish_emu -lfakefs -lsqlite3 -o "$LINUX_LAB_TOOL_OUT/control"
@@ -22,7 +22,7 @@ python3 - "$LINUX_LAB_TOOL_OUT" <<'PY'
 from pathlib import Path
 import subprocess,sys,json,hashlib
 out=Path(sys.argv[1]);results=[]
-for mode in ['positive','conflict','symlink','stale','invalid','noninit']:
+for mode in ['positive','conflict','symlink','stale','invalid','noninit','owned-argv','owned-reuse','owned-conflict']:
  with (out/(mode+'.log')).open('xb') as log:
   r=subprocess.run([str(out/'control'),str(out/mode),str(out/'resources'),mode],stdout=log,stderr=log,timeout=20)
  results.append(dict(mode=mode,status=r.returncode,log_sha256=hashlib.sha256((out/(mode+'.log')).read_bytes()).hexdigest()))

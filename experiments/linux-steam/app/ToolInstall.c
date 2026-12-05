@@ -7,6 +7,11 @@
 #include <stdint.h>
 #include <string.h>
 #include <stdio.h>
+#if IDECK_LAB_OWNED_HTTP
+#include <stdatomic.h>
+#include <stdlib.h>
+#include "LabOwnedHTTP.h"
+#endif
 static const char *names[]={"ideck-madeira","compatibilitytool.vdf","toolmanifest.vdf"};
 static int text(const void *data,size_t size) {
     if(!data||!size||size>4096)return 0;
@@ -14,12 +19,14 @@ static int text(const void *data,size_t size) {
     for(size_t i=0;i<size;i++)if((p[i]<32&&p[i]!='\n'&&p[i]!='\r'&&p[i]!='\t')||p[i]>126)return 0;
     return 1;
 }
+static int arm64_elf(const unsigned char *e) {
+    return !memcmp(e,"\177ELF",4)&&e[4]==2&&e[5]==1&&e[6]==1&&
+        (e[16]==2||e[16]==3)&&e[17]==0&&e[18]==183&&e[19]==0;
+}
 static int valid(const struct ideck_tool_payload *p) {
     if(!p||!p->executable||p->executable_size<64||p->executable_size>262144)return 0;
-    const unsigned char *e=p->executable;
-    return !memcmp(e,"\177ELF",4)&&e[4]==2&&e[5]==1&&e[6]==1&&
-        (e[16]==2||e[16]==3)&&e[17]==0&&e[18]==183&&e[19]==0&&
-        text(p->compatibility,p->compatibility_size)&&text(p->manifest,p->manifest_size);
+    return arm64_elf(p->executable)&&text(p->compatibility,p->compatibility_size)&&
+        text(p->manifest,p->manifest_size);
 }
 static int directory(const char *path,int create) {
     struct statbuf st;int r=generic_statat(AT_PWD,path,&st,false);
@@ -47,6 +54,80 @@ static int write_new(const char *path,const void *data,size_t size,int executabl
     if(!error)error=generic_setattrat(AT_PWD,path,make_attr(mode,S_IFREG|(executable?0755:0644)),false);
     return error;
 }
+#if IDECK_LAB_OWNED_HTTP
+static struct {
+    void *bytes;
+    size_t size;
+    char url[sizeof("http://127.0.0.1:65535/ideck-lab-callback-000000000000000000000000")];
+    char token[33];
+    _Atomic unsigned state;
+} owned_probe;
+
+static int owned_hex(char c) {
+    return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f');
+}
+
+int ideck_lab_owned_http_probe_configure(const void *bytes, size_t size, uint16_t port,
+                                        const char *nonce, const uint8_t *token) {
+    if (!bytes || size < 64 || size > 262144 || !arm64_elf(bytes) || !port ||
+        !nonce || strnlen(nonce, 25) != 24 || !token) return _EINVAL;
+    for (size_t i = 0; i < 24; i++) if (!owned_hex(nonce[i])) return _EINVAL;
+    void *copy = malloc(size);
+    if (!copy) return _ENOMEM;
+    memcpy(copy, bytes, size);
+    unsigned expected = 0;
+    if (!atomic_compare_exchange_strong(&owned_probe.state, &expected, 1)) {
+        free(copy);
+        return _EBUSY;
+    }
+    owned_probe.bytes = copy;
+    owned_probe.size = size;
+    snprintf(owned_probe.url, sizeof owned_probe.url, "http://127.0.0.1:%u/ideck-lab-callback-%s",
+             (unsigned)port, nonce);
+    static const char hex[] = "0123456789abcdef";
+    for (size_t i = 0; i < IDECK_LAB_HTTP_TOKEN_BYTES; i++) {
+        owned_probe.token[2*i] = hex[token[i] >> 4];
+        owned_probe.token[2*i+1] = hex[token[i] & 15];
+    }
+    atomic_store_explicit(&owned_probe.state, 2, memory_order_release);
+    return 0;
+}
+
+int ideck_owned_http_probe_install(void) {
+    unsigned expected = 2;
+    if (!atomic_compare_exchange_strong_explicit(&owned_probe.state, &expected, 3,
+                                                  memory_order_acq_rel, memory_order_acquire))
+        return expected == 0 ? 0 : _EBUSY;
+    int result = _EBUSY;
+    if (current && current->pid == 1) {
+        result = directory("/ideck-diagnostics", 1);
+        if (!result) {
+            int created;
+            result = write_new(IDECK_OWNED_HTTP_PROBE_FILE, owned_probe.bytes, owned_probe.size, 1, &created);
+            if (!result || result == _EEXIST)
+                result = matches(IDECK_OWNED_HTTP_PROBE_FILE, owned_probe.bytes, owned_probe.size, 1);
+        }
+    }
+    free(owned_probe.bytes);
+    owned_probe.bytes = NULL;
+    atomic_store_explicit(&owned_probe.state, result ? 4 : 5, memory_order_release);
+    return result ? result : 1;
+}
+
+int ideck_owned_http_probe_arguments(char *out, size_t capacity, const char *base, size_t size) {
+    static const char arg0[] = "ideck-owned-http";
+    if (atomic_load_explicit(&owned_probe.state, memory_order_acquire) != 5) return _EINVAL;
+    size_t url = strlen(owned_probe.url) + 1;
+    if (capacity < size || capacity - size < sizeof arg0 + url + sizeof owned_probe.token + 1) return _E2BIG;
+    memcpy(out, base, size);
+    memcpy(out + size, arg0, sizeof arg0);
+    memcpy(out + size + sizeof arg0, owned_probe.url, url);
+    memcpy(out + size + sizeof arg0 + url, owned_probe.token, sizeof owned_probe.token);
+    out[size + sizeof arg0 + url + sizeof owned_probe.token] = '\0';
+    return 0;
+}
+#endif
+
 int ideck_tool_install(const struct ideck_tool_payload *p,int *created) {
     if(created)*created=0;if(!created||!current||!valid(p))return -22;
     if(current->pid!=1)return -16;

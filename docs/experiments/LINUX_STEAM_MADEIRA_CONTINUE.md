@@ -1,3 +1,15 @@
+## Run83 follow-up — Start the owned Steamworks control from the Lab
+
+The explicit diagnostic now stages and starts one signed guest probe with
+a native loopback origin. The pinned image's libnm0 preparation has its own
+isolated root and process lifetime. The actual Swift entry, fakefs
+installation, callback while the Valve client was live, and matched Windows
+staging passed on host. Unsigned Build 126 passed iOS packaging. The Air remains on
+Build 123. Next feed the fixture to normal embedded Wine admission without
+draining the Linux guest, then match the actual Windows child and native
+terminal receipts. Licensed game dispatch remains unresolved. See
+`run83.dec05_owned_http_native_app_start`.
+
 ## Run83 follow-up — Serve the owned Steamworks callback from inside the Lab process
 
 The isolated native loopback origin, genuine signed-out ARM64 Steam,

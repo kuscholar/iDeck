@@ -25,5 +25,10 @@ enum ideck_lab_http_phase {
 int ideck_lab_owned_http_arm(const uint8_t token[IDECK_LAB_HTTP_TOKEN_BYTES]);
 int ideck_lab_owned_http_take(const uint8_t token[IDECK_LAB_HTTP_TOKEN_BYTES],
                              enum ideck_lab_http_phase phase, void *out, size_t size);
+/* Owned app startup and immutable guest probe input. Only the activated
+ * diagnostic may configure these before boot. No Steam account input. */
+int ideck_lab_owned_http_start(const char *run_path);
+int ideck_lab_owned_http_probe_configure(const void *bytes, size_t size, uint16_t port,
+                                        const char *nonce, const uint8_t *token);
 #endif
 #endif

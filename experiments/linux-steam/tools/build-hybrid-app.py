@@ -164,6 +164,7 @@ if owned_http_enabled:
     for name, build_id, ref_id in (
         ('LabWindowsExitFixture.swift', 'C0E200000000000000000001', 'C0E200000000000000000002'),
         ('LabOwnedHTTPReceiver.swift', 'C0E200000000000000000003', 'C0E200000000000000000004'),
+        ('LabOwnedHTTPControl.swift', 'C0E200000000000000000007', 'C0E200000000000000000008'),
         ('LabOwnedHTTPOrigin.swift', 'C0E200000000000000000005', 'C0E200000000000000000006'),
     ):
         assert build_id not in text and ref_id not in text

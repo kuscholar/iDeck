@@ -12,6 +12,7 @@ final class LabOwnedHTTPOrigin {
     private let lifetime: DispatchTimeInterval
     private var connection: NWConnection?
     private var received = Data()
+    private var endpointPublished = false
     private var stopped = false
     private let limit = 4096
 
@@ -32,11 +33,13 @@ final class LabOwnedHTTPOrigin {
             guard let self, !self.stopped else { return }
             switch state {
             case .ready:
+                guard !self.endpointPublished else { return }
                 guard let port = self.listener.port, port != .any,
                       let url = URL(string: "http://127.0.0.1:\(port.rawValue)\(self.route)") else {
                     self.finish(false, finished)
                     return
                 }
+                self.endpointPublished = true
                 ready(url)
             case .failed, .cancelled:
                 self.finish(false, finished)
@@ -62,6 +65,9 @@ final class LabOwnedHTTPOrigin {
         }
         listener.start(queue: queue)
     }
+
+    // NWListener delivers cancellation on the same queue as its connections.
+    func cancel() { listener.cancel() }
 
     private func receive(_ incoming: NWConnection, _ finished: @escaping (Bool) -> Void) {
         incoming.receive(minimumIncompleteLength: 1, maximumLength: limit - received.count) {

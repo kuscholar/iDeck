@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception
  * Actual pinned fakefs/VFS control, no mock Steam UI or account resources. */
 #include "ToolInstall.h"
+#include "LabOwnedHTTP.h"
 #include "LabDeviceFS.h"
 #include "kernel/init.h"
 #include "kernel/calls.h"
@@ -32,6 +33,35 @@ int main(int argc,char **argv){
         check("manifest-bytes-exact",equals(IDECK_COMPAT_TOOL_DIR "/toolmanifest.vdf",p.manifest,p.manifest_size));
         check("stage-published-and-gone",generic_statat(AT_PWD,IDECK_COMPAT_TOOL_STAGE,&st,false)==-2);
         check("matching-install-reused",ideck_tool_install(&p,&created)==0&&created==0);
+    }else if(!strcmp(argv[3],"owned-reuse") || !strcmp(argv[3],"owned-conflict")){
+        const uint8_t token[16]={1};
+        if(generic_mkdirat(AT_PWD,"/ideck-diagnostics",0700))return 14;
+        int reuse=!strcmp(argv[3],"owned-reuse");
+        if(reuse){
+            if(ideck_tool_install(&p,&created)||generic_renameat(AT_PWD,IDECK_COMPAT_TOOL_EXE,AT_PWD,IDECK_OWNED_HTTP_PROBE_FILE))return 15;
+        }else if(!put(IDECK_OWNED_HTTP_PROBE_FILE,"foreign"))return 16;
+        check("owned-probe-configured",ideck_lab_owned_http_probe_configure(p.executable,p.executable_size,5999,"00112233445566778899aabb",token)==0);
+        check("existing-probe-checked",ideck_owned_http_probe_install()==(reuse?1:_EEXIST));
+        check("existing-probe-untouched",reuse?equals(IDECK_OWNED_HTTP_PROBE_FILE,p.executable,p.executable_size):
+              equals(IDECK_OWNED_HTTP_PROBE_FILE,"foreign",7));
+    }else if(!strcmp(argv[3],"owned-argv")){
+        const uint8_t token[16]={0x01,0x23,0x45,0x67,0x89,0xab,0xcd,0xef};
+        const char nonce[]="00112233445566778899aabb";
+        const char shell[]="/bin/sh\0-c\0exit 0\0";
+        const char expected[]= "/bin/sh\0-c\0exit 0\0ideck-owned-http\0"
+            "http://127.0.0.1:65535/ideck-lab-callback-00112233445566778899aabb\0"
+            "0123456789abcdef0000000000000000\0";
+        char args[sizeof expected+1];
+        memset(args,0xa5,sizeof args);
+        check("unselected-owned-probe-does-not-install",ideck_owned_http_probe_install()==0);
+        check("unselected-owned-arguments-refused",ideck_owned_http_probe_arguments(args,sizeof args,shell,sizeof shell-1)==_EINVAL);
+        check("invalid-owned-nonce-refused",ideck_lab_owned_http_probe_configure(p.executable,p.executable_size,65535,"00112233445566778899aabG",token)==_EINVAL);
+        check("owned-probe-configured",ideck_lab_owned_http_probe_configure(p.executable,p.executable_size,65535,nonce,token)==0);
+        check("owned-probe-installed-once",ideck_owned_http_probe_install()==1&&ideck_owned_http_probe_install()==_EBUSY);
+        check("owned-probe-bytes-match",equals(IDECK_OWNED_HTTP_PROBE_FILE,p.executable,p.executable_size));
+        check("owned-arguments-require-final-terminator-space",ideck_owned_http_probe_arguments(args,sizeof expected-1,shell,sizeof shell-1)==_E2BIG);
+        check("owned-arguments-double-nul-terminated",ideck_owned_http_probe_arguments(args,sizeof expected,shell,sizeof shell-1)==0&&
+              !memcmp(args,expected,sizeof expected)&&(unsigned char)args[sizeof expected]==0xa5);
     }else if(!strcmp(argv[3],"conflict")){
         check("fixture-installed",ideck_tool_install(&p,&created)==0);
         check("foreign-change-written",put(IDECK_COMPAT_TOOL_DIR "/toolmanifest.vdf","foreign")&&put(IDECK_COMPAT_TOOL_DIR "/user-note","keep"));

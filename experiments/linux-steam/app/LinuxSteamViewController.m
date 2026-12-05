@@ -15,6 +15,9 @@
 #import "LabSocketPrefix.h"
 #import "LinuxLabRuntime.h"
 #import "ToolInstall.h"
+#if IDECK_LAB_OWNED_HTTP
+#include "LabOwnedHTTP.h"
+#endif
 #if IDECK_LAB_X11_STATE
 #include "X11StateInstall.h"
 #endif
@@ -692,6 +695,23 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
 #endif
         BOOL windowTrace=[NSProcessInfo.processInfo.arguments containsObject:@"linux-steam-window-trace"];
         BOOL retained=[NSProcessInfo.processInfo.arguments containsObject:@"linux-steam-retained-frontend"];
+        BOOL ownedHTTP = [NSProcessInfo.processInfo.arguments containsObject:@"linux-steam-owned-http-diagnostics"];
+        BOOL ownedPrepare = [NSProcessInfo.processInfo.arguments containsObject:@"linux-steam-owned-http-prepare"];
+        if (ownedPrepare && !ownedHTTP) {
+            [self showStatus:@"Owned HTTP preparation requires its isolated diagnostic mode. No guest started."];
+            return;
+        }
+        if (ownedHTTP) {
+#if IDECK_LAB_OWNED_HTTP && !IDECK_LAB_SHARED_LIBRARY
+            if (!retained || windowTrace || ![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.kuschqin.ideck.freshtest"]) {
+                [self showStatus:@"Owned HTTP diagnostics require the isolated retained Lab. No guest started."];
+                return;
+            }
+#else
+            [self showStatus:@"Owned HTTP diagnostics are unavailable in this build. No guest started."];
+            return;
+#endif
+        }
 #if !IDECK_LAB_RETAINED_FRONTEND
         if(retained){[self showStatus:@"Retained frontend is not enabled; no session started."];return;}
 #endif
@@ -701,9 +721,29 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
         NSFileManager *fm=NSFileManager.defaultManager;
         NSURL *support=[fm URLsForDirectory:NSApplicationSupportDirectory inDomains:NSUserDomainMask].firstObject;
         NSURL *lab=[support URLByAppendingPathComponent:@"iDeckLinuxLab" isDirectory:YES];
+        if (ownedHTTP) {
+            // The ordinary Steam root is never opened in this diagnostic.
+            lab = [support.URLByResolvingSymlinksInPath URLByAppendingPathComponent:@"iDeckOwnedHTTPRoot-v1" isDirectory:YES];
+            if (![lab.URLByResolvingSymlinksInPath.path isEqualToString:lab.path]) {
+                [self showStatus:@"Owned HTTP root resolved outside the diagnostic directory. No guest started."];
+                return;
+            }
+        }
         NSURL *documents=[fm URLsForDirectory:NSDocumentDirectory inDomains:NSUserDomainMask].firstObject;
         NSURL *input=[documents URLByAppendingPathComponent:@"LinuxLabInput/steam-rootfs.tar.gz"];
         NSString *expected=[NSBundle.mainBundle objectForInfoDictionaryKey:@"LinuxLabRootFSSHA256"];
+        // The pinned original image predates the libnm0 install. Keep the
+        // existing authenticated apt/ldd pass in its own native lifetime.
+        NSURL *dependencyPin = ownedHTTP ? [lab URLByAppendingPathComponent:@"owned-dependencies-image-v1"] : nil;
+        if (ownedHTTP) {
+            NSString *installed = [NSString stringWithContentsOfURL:dependencyPin encoding:NSUTF8StringEncoding error:nil];
+            BOOL ready = [installed isEqualToString:expected];
+            if (ready == ownedPrepare) {
+                [self showStatus:ready ? @"Owned HTTP dependencies are ready. Launch the diagnostic without its prepare argument."
+                                       : @"Prepare the isolated Owned HTTP dependencies before running the diagnostic."];
+                return;
+            }
+        }
         NSError *error=nil;NSURL *root=LabPrepareSteamRoot(lab,input,expected,&error);
         if(!root){[self showStatus:error.localizedDescription?:@"Root preparation failed; no guest started."];return;}
         // realfs_mknod(FIFO) can change native cwd. A relative socket prefix
@@ -714,9 +754,12 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
         // the one malloc copy for this single native runtime lifetime; no
         // safe all-descendant teardown/free is claimed yet.
         extern const char *sock_tmp_prefix;sock_tmp_prefix=ownedPrefix;
-        if([NSProcessInfo.processInfo.arguments containsObject:@"linux-steam-install-dependencies"]) {
+        if(ownedPrepare||[NSProcessInfo.processInfo.arguments containsObject:@"linux-steam-install-dependencies"]) {
             [self showStatus:@"Installing the pinned Debian Steam dependency in this Lab only."];
             int result=ideck_linux_lab_dependencies(root.fileSystemRepresentation);
+            if (!result && ownedPrepare &&
+                ![expected writeToURL:dependencyPin atomically:YES encoding:NSUTF8StringEncoding error:nil])
+                result = -EIO;
             NSDictionary *report=@{@"status":@(result),@"stage":@(ideck_linux_lab_stage()),@"native_guest_threads":@(ideck_linux_lab_live_guest_threads()),
                 @"linux_worker_entries":@(ideck_linux_lab_native_worker_entries())};
             NSData *data=[NSJSONSerialization dataWithJSONObject:LabIdentifiedResult(report) options:NSJSONWritingPrettyPrinted error:nil];
@@ -781,6 +824,18 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
         int statePrepared=ideck_x11_state_configure(stateBinary.bytes,stateBinary.length);
         if(statePrepared){[self showStatus:@"Window state diagnostic could not prepare; no guest started."];return;}
         ideck_native_log_line("IDECK_X11_STATE_V1 prepared=1 read_only=1 guest_execution_unverified=1");
+#endif
+#if IDECK_LAB_OWNED_HTTP
+        if (ownedHTTP) {
+            NSString *name = [@"run-" stringByAppendingString:NSUUID.UUID.UUIDString.lowercaseString];
+            NSURL *attempt = [lab URLByAppendingPathComponent:name isDirectory:YES];
+            if (![fm createDirectoryAtURL:attempt withIntermediateDirectories:NO
+                               attributes:@{NSFilePosixPermissions:@0700} error:nil] ||
+                ideck_lab_owned_http_start(attempt.fileSystemRepresentation)) {
+                [self showStatus:@"Owned HTTP startup was refused. No guest started."];
+                return;
+            }
+        }
 #endif
         [self showStatus:@"Starting genuine ARM64 Linux Steam; waiting for its display."];
 #if IDECK_LAB_RETAINED_FRONTEND
