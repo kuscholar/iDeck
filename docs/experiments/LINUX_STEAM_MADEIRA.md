@@ -4,6 +4,21 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Package the native dependency-log diagnostic
+
+Unsigned Build 131 passed iOS packaging with the same pinned root
+and owned ELF and PE fixtures. It links the verified native VFS
+dependency-log adapter. Build 130 is still installed on Air with
+the terminal dependency exit. The next device attempt depends on
+readable CoreDevice receipts and a fresh match on that terminal
+owner. Packaging evidence is in `run83.dec05_ios_dependency_log_build131`.
+
+The paired wired connection reported a fresh epoch. The import and
+dependency-log reads then returned a CoreDevice RSD allocation
+refusal with mobiledevice code 0xE8000003. A physical USB reconnection
+is the next bounded transport recovery action. Keep the terminal
+Build 130 session until the exact device and its receipts are readable.
+
 ## Run83 follow-up — Seal the root archive with an APFS clone
 
 Build 129 reached ENOSPC while importing the pinned root on the Air.

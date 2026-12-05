@@ -21952,6 +21952,35 @@
     }
   },
   "run83": {
+    "dec05_ios_dependency_log_build131": {
+      "latest_air_readback": {
+        "receipt_sha256": "cf30b8542ebaef69869bb0a3402efe5a2768346d2ea45f304ce63c5252115b01",
+        "coredevice_domain": "com.apple.dt.CoreDeviceError",
+        "coredevice_code": -1,
+        "underlying_domain": "com.apple.mobiledevice",
+        "underlying_code": -402653181,
+        "failure": "Failed to allocate RSD device",
+        "read_only": true
+      },
+      "source_parent": "e73bf37d9399afac47a7c9e1c22f05570d55c10f",
+      "runtime_evidence_sha256": "f9f21814082356000c87788b6138c3f94eb7acd0bbe18a713c579531c32c78d6",
+      "package_validation_sha256": "b5fb244e3d37fd4ac1fb0f101cd29ad487f6d1b7797f11e8badd1f334d0436a6",
+      "prepare_evidence_sha256": "1f90f43306157b1b4c7736396f12c4d323126da4e212ed9df9f9af3bda457332",
+      "unsigned_macho_sha256": "32ca9e7724d434e03391a5131b75422ef1d441ba3283b560df8ee23d95374ff3",
+      "relative_package_directory": "run83/dec05-ios-owned-http-dependency-log-unsigned131-v1",
+      "isolation": "owned HTTP Wine control, Air-specific Lab bundle",
+      "packaged_elf_and_pe_sha256": {
+        "ideck-madeira": "d523cb292ef6153baf58ab39175bf6792debcc0b3692b8da8449560640b5cd77",
+        "ideck-live-http-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+        "owned-steam-http-mailbox": "1602ed649317d7474926ece9314f6ace0958baef2b2c29f3f35b940cb9129d9f",
+        "ideck-live-http-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4",
+        "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+        "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8"
+      },
+      "signed": false,
+      "installed": false,
+      "physical_Air_current_build": 130
+    },
     "dec05_rootfs_clone_seal": {
       "time_utc": "2026-12-05T21:46:34.527255+00:00",
       "prior_physical_failure": "run83.dec05_air129_signed_in_place_owned_wine",
