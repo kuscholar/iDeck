@@ -21952,6 +21952,104 @@
     }
   },
   "run83": {
+      "dec05_managed_compat_tool_upgrade_build134": {
+        "recorded_utc": "2026-12-05T23:19:15.533554+00:00",
+        "source_parent": "791a0f5d6aebcb776684cb3cbd86a4b89407d33e",
+        "scope": "HOST actual pinned LinuxRunner fakefs VFS. Exact old/new ARM64 resources, ownership refusal and atomic pathname publication. No app install, authenticated Steam or gameplay.",
+        "private_artifacts": "run83/dec05-managed-compat-upgrade-v2",
+        "host_test_evidence_sha256": "8e459327b63b9c86cf28d79260053d8ff1b2a11b503a436a3457eb15f3bb841c",
+        "tracked_snapshot_test_evidence_sha256": "59b96e823e6795747cccd4ecfba1acda205742917db3bd502bda7390ddf757fe",
+        "tracked_snapshot_test_cases": {
+          "upgrade-exact": 0,
+          "upgrade-unknown-old": 0,
+          "upgrade-unknown-new": 0,
+          "upgrade-manifest": 0,
+          "upgrade-occupied": 0,
+          "upgrade-hardlink": 0,
+          "upgrade-symlink": 0,
+          "upgrade-noninit": 0,
+          "upgrade-failed-publication": 0,
+          "positive": 0,
+          "conflict": 0,
+          "symlink": 0,
+          "stale": 0,
+          "invalid": 0,
+          "noninit": 0,
+          "owned-argv": 0,
+          "owned-reuse": 0,
+          "owned-conflict": 0
+        },
+        "host_test_cases": {
+          "upgrade-exact": 0,
+          "upgrade-unknown-old": 0,
+          "upgrade-unknown-new": 0,
+          "upgrade-manifest": 0,
+          "upgrade-occupied": 0,
+          "upgrade-hardlink": 0,
+          "upgrade-symlink": 0,
+          "upgrade-noninit": 0,
+          "upgrade-failed-publication": 0,
+          "positive": 0,
+          "conflict": 0,
+          "symlink": 0,
+          "stale": 0,
+          "invalid": 0,
+          "noninit": 0,
+          "owned-argv": 0,
+          "owned-reuse": 0,
+          "owned-conflict": 0,
+          "sdk-missing": 0,
+          "sdk-conflict": 0,
+          "sdk-recovery": 0
+        },
+        "source_sha256": {
+          "tool": "67e788898811dcd35cd58647bcd474e43817e3717d1a5d65d7b4f23c28bae6b2",
+          "driver": "0e6cccbdbafee9ca206a9cfb870a60c169738b2cebefbbde20d6ffe565188908",
+          "runner": "f18483d3d8efd27cab5a483116fcc8eccb4f0824ad76fd3dc15b098d57f34f93"
+        },
+        "host_dependency_sha256": {
+          "libish.a": "dbe9c22a57e4ab266269a0a8d7d51ae19aa68b06568431122084c5a3b7c7c79b",
+          "libish_emu.a": "4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4",
+          "libfakefs.a": "298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368"
+        },
+        "host_tool_sha256": {
+          "ideck-madeira": "5ef981f81aa7e448bddc239c5e960677778c1b83562d72f36f4e2c06a4a5a3a6",
+          "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+          "previous-ideck-madeira": "d523cb292ef6153baf58ab39175bf6792debcc0b3692b8da8449560640b5cd77",
+          "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8"
+        },
+        "host_control_sha256": "b86d1a26426713348bd17c4f881ff342f4f6d3609746db03e6977794ff83c1bc",
+        "private_ios_prepare_sha256": "1d6821d377bb37994ff5cac693303e7e4f0de166fd553badf9658b6d76fcbfbd",
+        "private_ios_validation_sha256": "1036f793caf19992ae269f04107e771a9fb86110e2bb2a44b816b21cb8282715",
+        "ios_arm64_native_adapter_sha256": "8bba7e0ca4e5cd7bd90228d29c1dd420650c0b74eccf42040e304daf8acfa8d3",
+        "ios_arm64_frontend_archive_sha256": "daa431c511c0670ecab2830e97ff6ee675e800a8e90cff5450af37bb8f0492b5",
+        "unchanged_ios_archive_sha256": {
+          "libfakefs.a": "2449f444cfae6f8b27c496ba6c2fc92ae679d9c49958add333e8be25ff65e51d",
+          "libish.a": "88e54030cd6bd2989b3533cb7797b67398afe92cf4fc1021d9b55d19b12f8236",
+          "libish_emu.a": "01ce353fb5fb8a44696326b96e3641e5a4aee59193f30b0cd3cec084bf80361a"
+        },
+        "ios_unsigned_mach_o_sha256": "69b47f93e870c50b103718ac680180cbc9ac8c7342e3dc5fe325226ba62ad224",
+        "ios_unsigned_helper_sha256": "768e617a7653c4240040407220053da36e0f93b1f5432dfed99569aa4280b5e5",
+        "ios_packaged_resource_hashes": {
+          "ideck-madeira": "5ef981f81aa7e448bddc239c5e960677778c1b83562d72f36f4e2c06a4a5a3a6",
+          "libnm0_1.52.1-1_arm64.deb": "084202c4c7b53f30352bc2ad5048479a246198e1a1ef205763a18cb5e907b861",
+          "ideck-live-http-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+          "owned-steam-http-mailbox": "1602ed649317d7474926ece9314f6ace0958baef2b2c29f3f35b940cb9129d9f",
+          "ideck-live-http-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4",
+          "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+          "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8"
+        },
+        "private_sign_verification_sha256": "4d81278c1efbf4fa8cc2b2d41540f438a0ae937781fedcf0c7743ff8f34ea6f5",
+        "signed_executable_sha256": "6f2c7fb8ca9ac9de3abd5bdee63f561dda9213b49a1c1556c8285a69a7e42fa5",
+        "physical": {
+          "model": "iPad13,1",
+          "final_connection_epoch_utc": "2026-12-05T22:40:00.000Z",
+          "last_verified_installed_build": 130,
+          "new_installation_or_launch": false,
+          "qualified_runs": 0
+        },
+        "next": "Recover current Air Lab owner and terminal dependency receipt. Admit one exact signed candidate only after a fresh screen and matching eligible terminal owner; verify guest dependency prep and the owned coexisting runtime before any licensed Play attempt."
+      },
       "dec05_compat_appid_pair_consistency": {
         "utc": "2026-12-05T23:06:52.138804+00:00",
         "source_parent": "e1b3d45180466731581ccffe26109e3c26dbb8c3",

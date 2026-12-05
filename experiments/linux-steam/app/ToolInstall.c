@@ -7,11 +7,11 @@
 #include <stdint.h>
 #include <string.h>
 #include <stdio.h>
+#include <CommonCrypto/CommonDigest.h>
 #if IDECK_LAB_OWNED_HTTP
 #include <stdatomic.h>
 #include <stdlib.h>
 #include "LabOwnedHTTP.h"
-#include <CommonCrypto/CommonDigest.h>
 #endif
 static const char *names[]={"ideck-madeira","compatibilitytool.vdf","toolmanifest.vdf"};
 static int text(const void *data,size_t size) {
@@ -152,6 +152,57 @@ int ideck_owned_http_probe_arguments(char *out, size_t capacity, const char *bas
 }
 #endif
 
+/* The shipped Lab 129–133 v1 executable. A hash match admits this
+ * one in-place transition while init owns the guest, before Steam runs. */
+static int known_previous_tool(void) {
+    static const unsigned char expected[CC_SHA256_DIGEST_LENGTH] = {
+        0xd5, 0x23, 0xcb, 0x29, 0x2e, 0xf6, 0x15, 0x3b,
+        0xaf, 0x58, 0xab, 0x39, 0x17, 0x5b, 0xf6, 0x79,
+        0x2d, 0xeb, 0xcc, 0x0b, 0x36, 0x92, 0xb8, 0xda,
+        0x84, 0x49, 0x56, 0x06, 0x40, 0xb5, 0xcd, 0x77
+    };
+    const char *path = IDECK_COMPAT_TOOL_EXE;
+    unsigned char payload[3200], digest[CC_SHA256_DIGEST_LENGTH];
+    struct statbuf info;
+    if (generic_statat(AT_PWD, path, &info, false) || !S_ISREG(info.mode) ||
+        !(info.mode & 0111) || info.nlink != 1 || info.size != (int64_t)sizeof payload) return -17;
+    struct fd *fd = generic_open(path, O_RDONLY_ | O_NOFOLLOW_, 0);
+    if (IS_ERR(fd)) return -17;
+    size_t offset = 0;
+    while (offset < sizeof payload) {
+        ssize_t count = fd->ops->read(fd, payload + offset, sizeof payload - offset);
+        if (count <= 0 || (size_t)count > sizeof payload - offset) break;
+        offset += (size_t)count;
+    }
+    int closed = fd_close(fd);
+    if (closed || offset != sizeof payload) return -17;
+    CC_SHA256(payload, (CC_LONG)sizeof payload, digest);
+    return memcmp(digest, expected, sizeof digest) ? -17 : 0;
+}
+
+static int upgrade_appid_tool(const struct ideck_tool_payload *payload, int *created) {
+    static const unsigned char guarded[CC_SHA256_DIGEST_LENGTH] = {
+        0x5e, 0xf9, 0x81, 0xf8, 0x1a, 0xa7, 0xe4, 0x48,
+        0xbd, 0xdc, 0x23, 0x9c, 0x5e, 0x96, 0x06, 0x77,
+        0x77, 0x8c, 0x1b, 0x83, 0x56, 0x2d, 0x72, 0xf3,
+        0x6f, 0x4e, 0x2c, 0x06, 0xa4, 0xa5, 0xa3, 0xa6
+    };
+    unsigned char digest[CC_SHA256_DIGEST_LENGTH];
+    if (payload->executable_size != 3432) return -17;
+    CC_SHA256(payload->executable, (CC_LONG)payload->executable_size, digest);
+    if (memcmp(digest, guarded, sizeof digest) || known_previous_tool()) return -17;
+
+    const char *stage = IDECK_COMPAT_TOOL_DIR "/.ideck-madeira-appid-installing";
+    int staged;
+    int error = write_new(stage, payload->executable, payload->executable_size, 1, &staged);
+    if (!error) error = matches(stage, payload->executable, payload->executable_size, 1);
+    if (!error) error = known_previous_tool();
+    if (!error) error = generic_renameat(AT_PWD, stage, AT_PWD, IDECK_COMPAT_TOOL_EXE);
+    if (!error) *created = 1;
+    else if (staged) (void)generic_unlinkat(AT_PWD, stage);
+    return error;
+}
+
 int ideck_tool_install(const struct ideck_tool_payload *p,int *created) {
     if(created)*created=0;if(!created||!current||!valid(p))return -22;
     if(current->pid!=1)return -16;
@@ -160,8 +211,15 @@ int ideck_tool_install(const struct ideck_tool_payload *p,int *created) {
     const void *data[]={p->executable,p->compatibility,p->manifest};
     size_t sizes[]={p->executable_size,p->compatibility_size,p->manifest_size};char path[256];
     struct statbuf st;r=generic_statat(AT_PWD,IDECK_COMPAT_TOOL_DIR,&st,false);
-    if(!r){if(!S_ISDIR(st.mode))return -17;
-        for(unsigned i=0;i<3;i++){if(location(path,sizeof path,IDECK_COMPAT_TOOL_DIR,i)||matches(path,data[i],sizes[i],i==0))return -17;}return 0;}
+    if (!r) {
+        if (!S_ISDIR(st.mode)) return -17;
+        for (unsigned i = 1; i < 3; i++) {
+            if (location(path, sizeof path, IDECK_COMPAT_TOOL_DIR, i) ||
+                matches(path, data[i], sizes[i], 0)) return -17;
+        }
+        if (!matches(IDECK_COMPAT_TOOL_EXE, p->executable, p->executable_size, 1)) return 0;
+        return upgrade_appid_tool(p, created);
+    }
     if(r!=-2)return r;
     r=generic_mkdirat(AT_PWD,IDECK_COMPAT_TOOL_STAGE,0700);if(r<0)return r; // Never remove a pre-existing stage.
     unsigned owned=0;

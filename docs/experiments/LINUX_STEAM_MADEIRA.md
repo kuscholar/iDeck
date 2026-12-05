@@ -4,6 +4,33 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Upgrade the exact app-owned Steam tool before guest startup
+
+The existing tool installer rejected every changed executable. Bundling
+the AppID guard alone would therefore stop a prepared guest at startup
+if it had the existing Lab wrapper. The installer now admits one
+explicit upgrade from the exact Lab 129–133 executable to the exact
+guarded build. Both VDF files must already match. Only init can publish
+the new helper, from an exclusive temporary file in the same directory,
+then revalidate the old helper and rename. Existing unknown tools, links
+and stale staging data are preserved.
+
+Nine focused real fakefs controls and twelve existing regressions
+passed under host sanitizers. The scoped commit also passed all 18
+checks available in its clean snapshot. The known old tool upgraded and a repeat
+reused it. Wrong old and new bytes, a changed manifest, a busy stage,
+hardlink, symlink and non-init use were refused. Injected rename failure
+preserved the old bytes and cleared this run's staging file. The shipped
+wrapper's allocated ELF sections and entry point matched the
+independently exercised ARM64 AppID control.
+
+Build 134 includes the guarded wrapper, exact installer transition and
+matched zero-result wineserver join condition from the tested Swift
+sources. It passed CLI deep-strict signing with the existing Air profile pair and preserved the main and helper text and package resources.
+Air still showed its previous wired epoch. Build 130 remains the last
+verified installation. No device upgrade, launch or qualified gameplay
+cycle occurred. See `run83.dec05_managed_compat_tool_upgrade_build134`.
+
 ## Run83 follow-up — Keep the Steam launch AppID consistent
 
 The old ARM64 compatibility wrapper preferred `STEAM_COMPAT_APP_ID`

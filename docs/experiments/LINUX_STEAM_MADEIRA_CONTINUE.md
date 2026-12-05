@@ -1,3 +1,12 @@
+## Run83 follow-up — Upgrade the exact app-owned Steam tool before guest startup
+
+The new Lab package now upgrades only the exact existing tool
+binary, preserving the managed Steam tool identity and VDF files.
+All 21 host fakefs checks passed. Build 134 packages the tested
+AppID check and wineserver exit gate. It passed CLI deep-strict signing with the existing Air profile pair and preserved the main and helper text and package resources.
+Recover the selected Air's current owner, terminal receipt and
+screen before any in-place upgrade. See `run83.dec05_managed_compat_tool_upgrade_build134`.
+
 ## Run83 follow-up — Keep the Steam launch AppID consistent
 
 The host ran both wrappers through the real ARM64 interpreter and
