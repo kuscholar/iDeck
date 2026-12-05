@@ -1,3 +1,12 @@
+## Run83 follow-up — Air Build 129 signed, upgraded in place and entered the isolated diagnostic path
+
+CoreDevice installed Build 129 over the verified terminal Lab and the
+Ratatan manifest hash matched. The isolated Debian dependency preparation was admitted by CoreDevice. The same foreground process then reported archive import error 28 (ENOSPC), before starting the guest. The pinned input archive was still present. An independent attempt to copy the import receipt found no file.
+Keep one observer on the current test lifetime and bind the Linux wave,
+Windows child exit and native join before drawing a coexistence
+conclusion. Licensed Play and return still require physical proof.
+See `run83.dec05_air129_signed_in_place_owned_wine`.
+
 ## Run83 follow-up — Wire the retained Linux probe to the embedded owned Wine fixture
 
 Build 129 passed iOS packaging. CLI signing was running at this checkpoint. Readback before signing still showed the terminal Build 123 on Air.

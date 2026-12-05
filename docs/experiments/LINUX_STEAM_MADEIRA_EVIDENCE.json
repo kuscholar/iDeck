@@ -21952,6 +21952,46 @@
     }
   },
   "run83": {
+    "dec05_air129_signed_in_place_owned_wine": {
+      "time_utc": "2026-12-05T21:32:21.206910+00:00",
+      "source_checkpoint": "b80f7592b2729ca0b9742bdd2caa292264557204",
+      "tested_package_implementation": "run83.dec05_owned_http_to_embedded_wine",
+      "private_evidence_directory": "run83/dec05-air129-owned-http-dependencies-v3",
+      "signed_macho_sha256": "821139e81d71509c9c9f4ca9e908931a0d3bfae635bc423287845cbdb7c9760f",
+      "unsigned_macho_sha256": "3ba790612c92b3baae1ff4a9638eb0c822308660581b084705ba80b46051a677",
+      "signed_text_sha256": "ddef951d86ce30b880a98401f075823bcb093e60c65d4e96a40e9dc84a6d62e0",
+      "signing_verification_sha256": "b4e0571e8a46ac774e3ced050e7f76d4354368860802dc3ee84cb2603d657ce1",
+      "deep_strict": true,
+      "app_and_helper_submitted_to_existing_exact_development_profiles": true,
+      "device_model": "iPad13,1",
+      "install_build": 129,
+      "retired_old_terminal_build": 123,
+      "ordinary_terminal_SIGTERM_exited": false,
+      "retired_only_old_lab_main_after_existing_terminal_receipts": true,
+      "ratatan_manifest_sha256_before_and_after": "d12a14270f9c05448a8a3a2bf349f1ebeacb870bd49226bbdd772ffb59ae10e1",
+      "preparation_launch_scope": "isolated_owned_http_dependencies_only",
+      "dependency_and_live_observations": [
+        {
+          "relative_receipt": "preparation-ui-1kmvpb33/summary.json",
+          "sha256": "7d1163e8df93451053d3bf478ba91b2d07ac67eba0e078eb9369121ea6d3dc05",
+          "import_error_code": 28,
+          "guest_started": false
+        }
+      ],
+      "receipt_sha256": {
+        "admission.json": "7d55513016915bd3b58ec57e7cb43b37d40562c672d352c8fa29490291e9d126",
+        "terminate-confirmed-terminal-123.json": "fcad4891781732fb4475e8f7bd646e3fc999c883ca6bef85ecdb05fc8ebb0ced",
+        "processes-after-0.json": "1644cc3769ecce84c591d70087ba8955fb7c888328fd78c7a1e0be1b2631d9be",
+        "install-129.json": "1ab4ff60f330f6b55ea0f21894e2c8f1079bf3989a2475822292ca8e1c414f47",
+        "installed-after.json": "38b2bfb33b27a89db5ad8ad94742fc4c839a250e89e09367bf9b6460e81dd637",
+        "launch-preparation.json": "241a092882a230b4b858e58976c18f50ebc650fce9dd804be6a09e03ce7b39a1",
+        "deployment.json": "686a72b547d11255630657464c90dd29c84c155f23a8cd3e82ed73b2bbec4161",
+        "deploy129.py": "8600a4cae9ea32c22f8e0de34da5b3ee5704fe89d95a1f235f2f54c80469ae67",
+        "prepare-to-live129.py": "b7c24c4eeb60e0ef13290e4a10eb7affb8fac3d4b5744f3bf9cfc8388f47e8b2",
+        "observe-live129.py": "03ef64005890bf5f1aa2dad401d4b70a82b718c851690060f635613b50a565d2"
+      },
+      "stable_qualified_runs": 0
+    },
     "dec05_owned_http_to_embedded_wine": {
       "recorded_utc": "2026-12-05T21:18:41.812277+00:00",
       "scope": "owned diagnostic in the same iDeck app; no license or game result",

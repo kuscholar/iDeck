@@ -4,6 +4,29 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Air Build 129 signed, upgraded in place and entered the isolated diagnostic path
+
+The existing Air app and JIT helper profiles matched the selected Air 4,
+both component identifiers and the present development certificate.
+Build 129 passed deep-strict CLI verification. Its linked text and
+bundled fixtures match the unsigned candidate.
+
+A fresh Build 123 receipt differed from the original terminal receipt in
+the dynamic post-join native thread census. The exit record, original
+parent and child result, server join and compositor fields matched.
+The standard CoreDevice termination delivered SIGTERM, and the old Lab
+remained in the process list and foreground. After rechecking AXe and
+the saved terminal records, the documented targeted termination stopped
+that old Lab main process. CoreDevice installed and confirmed Build 129.
+The Ratatan app manifest had the same hash before and after.
+
+The isolated Debian dependency preparation was admitted by CoreDevice. The same foreground process then reported archive import error 28 (ENOSPC), before starting the guest. The pinned input archive was still present. An independent attempt to copy the import receipt found no file.
+
+The startup and upgrade receipts do not establish game execution or
+licensed Play. The one-login lifecycle remains under experiment. Exact
+artifact and receipt hashes are in
+`run83.dec05_air129_signed_in_place_owned_wine`.
+
 ## Run83 follow-up — Wire the retained Linux probe to the embedded owned Wine fixture
 
 The private owned HTTP control now admits exactly one staged Windows
