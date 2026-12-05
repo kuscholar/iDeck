@@ -1,3 +1,16 @@
+## Run83 follow-up — Air Build 123 executes and joins the owned Windows ABI fixture
+
+After AXe confirmed LocalDevVPN Connected, CoreDevice activated the same
+Build 123 Lab process and one AXe Enable JIT tap succeeded. The default
+CoreDevice apps listing excludes App Store apps, so use all-apps inventory for
+LocalDevVPN. Wine generation 1, initial thread join and the owned Windows ABI
+child 7 and parent 44 were matched by the Build 123 verifier. This clears the
+standalone physical Windows ABI prerequisite. Preserve this receipt and
+require a supported Windows Steamworks dispatch into the retained genuine
+Linux session before licensed Play. The next independent runtime control is
+live Valve callback data through the owned ABI consumer. Full qualifying runs
+remain zero. See `run83.dec05_air123_connected_jit_owned_abi`.
+
 ## Run83 follow-up — Verify the exact Build 123 Windows ABI exit pair
 
 The Build 123 offline reader now verifies the real fixture contract using the

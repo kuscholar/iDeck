@@ -21952,6 +21952,119 @@
     }
   },
   "run83": {
+    "dec05_air123_connected_jit_owned_abi": {
+      "source_parent": "8e2c49dbb2ccba8c1231cf249138141e01262300",
+      "scope": "Paired Air 4 JIT and embedded Windows owned callback-layout fixture only. No licensed Steam Play attempt.",
+      "original_lab_launch_sha256": "de03c228751f8ed63f2f96ada547eed8650baf4355e6ba6ef63b06052ac3328d",
+      "lab_build": 123,
+      "device_model": "iPad13,1",
+      "confirmed_vpn_and_activation": {
+        "build": 123,
+        "vpn_default_app_inventory_count": 1,
+        "vpn_ui_connected": true,
+        "same_lab_process": true,
+        "lab_foreground": false,
+        "visible_controls": [],
+        "activation_sha256": "40016a4849093305a95783a5477626653bb1aad1d1c9c02b3391bf70ca2b7126",
+        "vpn_ax_sha256": "8f82b00994e7de3998a0058213476be406cb095828a2208da983de08205eb68f",
+        "activation_ax_sha256": "0244364031849de856f3f79edff7160671c927552ab7534e17d00ea1e4b7091c"
+      },
+      "initial_activation_ax_observed_before_focus_settled": true,
+      "same_owner_confirmed_on_settings_before_jit": true,
+      "default_inventory_interpretation": "Developer apps only. The earlier default-inventory zero did not establish absence of an App Store app.",
+      "activation_summary_sha256": "1cda8939868e38189b3d71785bcd60c1f5c4380c61f81ca8582e52d549e7e6a0",
+      "single_enable_jit": {
+        "pre_ax_sha256": "6ab1c977f4445efa9dbe291e90947a39314188377bfc6cf77b11b5fe3def00a2",
+        "dispatch_sha256": "881676bc7d04e3ea96a8bf86416c7658f509a9d0abb25a68379a4be2d3a64bb9",
+        "post_ax_sha256": "bf5658c6f6aa6a2668302f3c1bcfad987a028b6037eeea4c65f0806df4026301",
+        "summary_sha256": "9b76e45913f5bd9d96a8db2c7ca601e1252efa05041389cc994257d0832be797"
+      },
+      "jit_log": {
+        "build": 123,
+        "device_model": "iPad13,1",
+        "same_lab_owner": true,
+        "app_log_sha256": "be09801c9dadaace9817929dbb9a62ed402c68ea0270fbac4df11db1dcebcc24",
+        "app_log_bytes": 247785,
+        "coredevice_tool_sha256": "05a638489cc6dad93bb1ed73e90ee1e55af6d103f2b70387c5c6a800e5f09cec",
+        "coredevice_receipts_sha256": {
+          "app-owner": "b3db1b0a4fa0f7e9368eac7523896a843828f8904d883b37c376b9abb8871d6d",
+          "process-before": "a172122a1a1ab21ba6759eeefac9dc66d16ef2ea420cf7b5e0881b89e855f0d0",
+          "scoped-log-index": "35ccf5bb5aadd7e1f1c66727c3b4adcb7890e8fb1657520721196e9ec11c20ed",
+          "scoped-log-copy": "48b3c382cdc4795f1b7607e7076088c8039e1005098f0e934003ef418e3ce292",
+          "process-after": "0ec4062588a5c593f31bce90d9e60ab02550ee4e1d015fccad2f1177a75b3264",
+          "final-owner": "290cd1c22809b0a176feee1329515ea4beb291f846621f494782b709aed52353"
+        },
+        "source_sha256": "029443a5fb8a9668b7ed11defb04b33eed016104a088c8d3d70aeaeee21dba50",
+        "classified_count": {
+          "main_ui_enable_requested": 2,
+          "enable_started": 2,
+          "enable_finished_failure": 1,
+          "main_ui_debugger_attached": 1,
+          "enable_finished_success": 1
+        },
+        "recent_classified_events": [
+          "main_ui_enable_requested",
+          "enable_started",
+          "enable_finished_failure",
+          "main_ui_enable_requested",
+          "enable_started",
+          "main_ui_debugger_attached",
+          "enable_finished_success"
+        ],
+        "scope": "Read-only, only existing app log and a fixed event classifier"
+      },
+      "jit_log_summary_sha256": "ea4d2ee671a2bebbb0ca6e3f04b05871cadbb87f25708bd630e801403bff7aa5",
+      "old_generation_zero_receipt_sha256": "d4024288a5faf1a124d8a35f6c8c3bd749ae5a99f5f163d4e96f28e2037b7aec",
+      "wine_and_fixture_readback": {
+        "build": 123,
+        "same_owner": true,
+        "device_model": "iPad13,1",
+        "fixture_exchange": [
+          {
+            "build": 123,
+            "child_exit_code": 7,
+            "control_result": "owned_abi_child_exit_observed",
+            "fixture_receipt_sha256": "f25777b328c17360f59993300cb40a8a12b41ab9c00bf6a091fc017f87369ba5",
+            "gameplay_qualified": false,
+            "native_receipt_sha256": "3759a9fbd95e93075c88f15d6f17b55f83f41c1fdd14f4e19e8fa40e65abf2f8",
+            "parent_exit_code": 44
+          }
+        ],
+        "wine_initial": {
+          "generation": 1,
+          "phase": 2,
+          "initial_created": 1,
+          "initial_joined": 1,
+          "body_result_source": 2,
+          "body_exit_code": 44
+        },
+        "wine_initial_sha256": "3759a9fbd95e93075c88f15d6f17b55f83f41c1fdd14f4e19e8fa40e65abf2f8",
+        "native_identity_sha256": "7bb4c53975423e734d9e8f2739c428a4701081f5e7e46d3b39773a24c8cabf55",
+        "game_or_auth_qualified": false,
+        "owned_abi_parent_44_child_7": true
+      },
+      "wine_and_fixture_summary_sha256": "ae8459db46afeb784ad6f373b2090acb12b17362834e6dd7642d221bdb0bc9b8",
+      "native_runtime_fields": {
+        "server_join_state": 2,
+        "server_main_outcome": 1,
+        "compositor_state": 1,
+        "game_exit_qualified": false,
+        "all_Wine_workers_qualified": false
+      },
+      "package_source_and_dependencies": {
+        "pinned_build123": "run83.dec02_signed_out_windows_abi_package",
+        "installed_signing": "run83.dec03_build123_native_xcode_profile_recovery",
+        "abi_child_pe_sha256": "07de397ca82d1ee687f0029cea692207f01416c17dbf213dfa4e1192b7e2d332",
+        "abi_parent_pe_sha256": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+        "content_view_swift_sha256": "908f574410d99521c82717b9accbde98c6cd365a44c36f1c0016103cb87a7ee9",
+        "device_tap_driver_sha256": "299015809bde23d8b21529d46dff2216bb796e3d9c094cf84ad1aff75ca5fa61",
+        "receipt_verifier_index_sha256": "400fc36c1828b061a551505e56921303c7cd2265ffb1622a39cb8372aa481bf4",
+        "receipt_verifier_worktree_sha256": "90667eb9196f872ff15c0f4085f400be93043e8edbd4454d0420a48ae13b8f59",
+        "device_collector_sha256": "84b19916fabd8c78ba84d6185cee6afd962615868082f22872858c4104abe23f"
+      },
+      "qualified_gameplay_cycles": 0,
+      "next": "Verify a bounded live Valve callback through retained Linux guest and embedded Wine, and find a supported live client authorization boundary before licensed game admission."
+    },
     "dec05_build123_owned_abi_terminal_readback": {
       "source_parent": "70c28689f153494a7ca836142d253a9ff6bc3f68",
       "scope": "Host-only receipt verifier and read-only original physical Air Build 123 diagnostics. No renewed action, install, launch, or game attempt.",

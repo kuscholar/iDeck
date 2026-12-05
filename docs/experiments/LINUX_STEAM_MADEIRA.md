@@ -4,6 +4,35 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Air Build 123 executes and joins the owned Windows ABI fixture
+
+AXe identified LocalDevVPN in the foreground and reported Connected on the
+selected Air. CoreDevice confirmed the same running app with its all-apps
+inventory. The default inventory is restricted to developer apps, so its
+earlier zero match did not establish that the App Store app was absent.
+The ordinary foreground activation returned the original Build 123 Lab PID.
+AXe verified the same Settings view before one Enable JIT tap. There was no
+new Lab launch, termination, install, or automated VPN or system consent.
+
+The matched app log recorded the second Enable JIT request, helper start,
+debugger attachment and helper success. The same Lab owner advanced Wine
+from generation 0 to generation 1. The native initial thread was created and
+joined once, with explicit result 44. The verifier matched the separate ABI
+receipt to that Wine generation and original report identity. It observed
+Windows child exit 7 and parent exit 44. This executes the pinned Windows
+consumer against its synthetic callback frame in embedded Madeira on the Air.
+The receipt reported a joined Wine server that returned zero and no attached
+compositor. No game renderer, Linux Steam Play, game authorization or return
+was exercised in this standalone fixture.
+
+This clears the JIT, native startup and Windows ABI consumer prerequisites
+for the observed diagnostic. The next discriminator is a bounded real Linux
+Steam callback under retained guest and embedded Wine lifetimes, keeping
+licensed Play admission separate until the supported live Windows Steamworks
+session interface is verified. Do not use the synthetic fixture or the older
+online-session observation as that authorization. No full physical game cycle
+qualifies. Pins and digests are under `run83.dec05_air123_connected_jit_owned_abi`.
+
 ## Run83 follow-up — Verify the exact Build 123 Windows ABI exit pair
 
 The private Build 123 reader expected Windows parent and child exit 44.
