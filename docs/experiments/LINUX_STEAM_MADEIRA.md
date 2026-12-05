@@ -4,6 +4,28 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Check the game’s newer Steam Apps factory against the live ARM64 client
+
+Both bounded copies of the original signed-out fixture reached their
+deadlines before the guest started. The test reused the earlier stopped
+private Apps008 diagnostic copy after checking the executable and manifest
+hashes and confirming no active owner. It used a separate X display and
+receipt paths. The prior guest receipts and original fixture hashes matched
+afterward.
+
+An isolated signed-out Valve ARM64 host fixture tested the game packaging's
+newer Apps009 name through the exact previously copied Air SDK. The ARM64
+probe requested Apps008 and Apps009 on the same pipe and release path.
+The live client returned the Apps008 object and returned an Apps009 object. It
+rejected the unknown control version. Only the documented Apps008
+subscription function was called, which returned false for Ratatan while
+signed out. The two surrounding samples saw no pipe and the client exited
+normally. No methods were called through Apps009. This checks Linux factory
+availability and supplies no Windows ABI, authorized launch or game evidence.
+The original Play still needs a supported Windows Steamworks initialization
+and lifetime bound to the real signed-in Linux client.
+See `run83.dec05_steam_apps009_factory_with_legacy_control`. [Valve Steam Apps reference](https://partner.steamgames.com/doc/api/ISteamApps#BIsSubscribedApp)
+
 ## Run83 follow-up — Check Air service recovery
 
 The selected Air gained a fresh paired wired connection epoch at 23:25 UTC.

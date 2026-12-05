@@ -80,6 +80,8 @@ int main(int argc, char **argv) {
     // Deliberately stop the control at signed-out users.
     auto *apps = user && !logged_on ?
         client->GetISteamApps(handle, pipe, "STEAMAPPS_INTERFACE_VERSION008") : nullptr;
+    const bool apps009 = apps &&
+        client->GetISteamApps(handle, pipe, "STEAMAPPS_INTERFACE_VERSION009");
     const bool unknown_refused = apps &&
         !client->GetISteamApps(handle, pipe, "STEAMAPPS_INTERFACE_VERSION999");
     const bool subscribed = apps && apps->BIsSubscribedApp(ratatan);
@@ -87,9 +89,9 @@ int main(int argc, char **argv) {
     if (handle) client->ReleaseUser(pipe, handle);
     const bool released = pipe && client->BReleaseSteamPipe(pipe);
     if (dlclose(library) != 0 || (pipe && !released)) return 5;
-    if (dprintf(3, "pipe=%d user_interface=%d logged_on=%d apps_interface=%d "
+    if (dprintf(3, "pipe=%d user_interface=%d logged_on=%d apps_interface=%d apps009_interface=%d "
                   "unknown_version_refused=%d subscription_queried=%d subscribed=%d pipe_released=%d\n",
-                pipe != 0, user != nullptr, logged_on, apps != nullptr,
+                pipe != 0, user != nullptr, logged_on, apps != nullptr, apps009,
                 unknown_refused, apps != nullptr, subscribed, released) < 0) return 6;
     return logged_on ? 7 : 0;
 }

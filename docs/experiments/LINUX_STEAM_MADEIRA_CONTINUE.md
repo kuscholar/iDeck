@@ -1,3 +1,9 @@
+## Run83 follow-up — Check the game’s newer Steam Apps factory against the live ARM64 client
+
+In the matched signed-out ARM64 host probe, the Linux client returned an Apps009 object alongside Apps008. The original Play,
+embedded Wine game-side authorization and game/return evidence remain open.
+See `run83.dec05_steam_apps009_factory_with_legacy_control`.
+
 ## Run83 follow-up — Check Air service recovery
 
 Air re-enumerated on USB. AXe still stopped at CoreDevice device details
