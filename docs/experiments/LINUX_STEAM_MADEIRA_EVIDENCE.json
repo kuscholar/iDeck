@@ -21952,6 +21952,59 @@
     }
   },
   "run83": {
+      "dec05_air136_scoped_file_rsd_and_alternate_xcode_boundary": {
+        "source_parent": "577a339c89eaf58e2a853053bd78e3db60074743",
+        "physical_read_receipt_sha256": "4a450b5c2531481df6f0fe1ca99f81892cd3f07d949e388b76c312248f1f08ee",
+        "physical_read": {
+          "observed_utc": "2026-12-06T01:28:55.217326+00:00",
+          "model": "iPad13,1",
+          "device_mutated": false,
+          "roster": {
+            "lastConnectionDate": "2026-12-06T01:19:00.000Z",
+            "transportType": "wired",
+            "pairingState": "paired",
+            "tunnelState": "connected"
+          },
+          "exit": 1,
+          "acquired_tunnel": true,
+          "timed_out": false,
+          "rsd_allocation_refused": true,
+          "mobiledevice_0xe8000003": true,
+          "error": {
+            "domain": "com.apple.dt.CoreDeviceError",
+            "code": -1
+          },
+          "private_receipts": {
+            "single-terminal.trace": "001ccc300bf8cf7b3bb48691767aec86af83ecdbe5c45a2b4007563ca102ca51",
+            "single-terminal.json": "ba67756cae19f851b3f83b59bcfb38995f3172100f17bf763c463bd8983fe65d",
+            "roster.trace": "7bc2a1a57f3f56e572cc6657f1144c95e3817966b1a0e644148d07140f82c855",
+            "roster.json": "c242b81d9257667a526ce86be070b5b328e084f97ac439f7948a922993c3f39a",
+            "roster.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "single-terminal.stderr": "eb0653ba23738836728342f984685f7cdf835b88bf721e7dd1e6afdb27fb26b4",
+            "single-terminal.stdout": "a9c79e485242f4e5c9556f5ca546bbad2ef10b292b20558c74d1e41763cc1cd9",
+            "roster.stdout": "cbeb724a0807f9012b791b204bd708195dea1307f80706b51b671c6e8d23dd9f"
+          }
+        },
+        "currently_installed_xcode_build": "27A266a",
+        "alternate_official_release_build": "27B52",
+        "official_download_page": "https://developer.apple.com/news/releases/release-20261029a/",
+        "official_listing_anonymous_head": {
+          "redirect_final_host": "idmsa.apple.com",
+          "status": 403,
+          "content_type": "text/html"
+        },
+        "archive_path_guess_anonymous_head": {
+          "redirect_final_host": "developer.apple.com",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8"
+        },
+        "alternate_xcode_bundle_present_in_scoped_local_search": false,
+        "side_by_side_cli_preflight_sha256": "a2a7635e42a353bcc59e83cd13f065400e047072d3c05fc8ecfb5a3bec449a6b",
+        "side_by_side_read_driver_sha256": "b26736057e0ba8f0791924427a4b7f35e861655b7215125d2764d0ee474fee1f",
+        "observed_rejection_of_old_xcode_as_alternate": true,
+        "alternate_device_probe_executed": false,
+        "qualification_cycles": 0
+      },
       "dec05_terminal_failure_distinct_from_pending": {
         "source_parent": "876cca5afb67f6d9cc35e8cadb309fb1e49a17a6",
         "host_proof_sha256": "356398ba373f94eb6fc6b12daf0f08ec7b6752de32349743146c50e90fcaf12a",

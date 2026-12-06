@@ -4,6 +4,31 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Separate the scoped Air file failure from an alternate Xcode test
+
+A single read-only file transfer targeted the existing Lab's dependency
+terminal receipt. The selected Air roster was paired and wired on the
+current connection epoch. CoreDevice acquired its tunnel and then refused
+RSD allocation with `0xE8000003`. The transfer never returned the receipt.
+This is a device service result and provides no evidence that the installed
+Lab has quit, crashed or is safe to replace.
+
+The scoped local search found only Xcode 27.0. Apple's release lists Xcode
+27.2 build 27B52. The anonymous request to Apple's download listing was
+redirected to Apple's account sign-in flow. An archive-path probe returned
+HTML. No installer, account session or alternate device service was used.
+The private read-only comparator rejects the installed build as the
+alternate. With an official 27.2 copy it checks the signature and first-run
+state, then uses a per-command `DEVELOPER_DIR` for the same single Lab
+container read. The alternate toolchain hypothesis remains untested.
+
+Signed Build 136 stays pending deployment. Preserve the current Lab
+and the default Xcode. If the official archive is provided, verify it
+privately before the comparison. Continue to require process, receipt
+and foreground agreement before an upgrade. See `run83.dec05_air136_scoped_file_rsd_and_alternate_xcode_boundary`.
+[Apple Xcode 27.2 release](https://developer.apple.com/news/releases/release-20261029a/)
+[Apple command-line Xcode selection](https://developer.apple.com/documentation/xcode/configuring-command-line-tools-settings)
+
 ## Run83 follow-up — Release a known failed terminal without waiting for a timeout
 
 The deferred host bridge treated a completed native observation with no

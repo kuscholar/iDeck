@@ -1,3 +1,12 @@
+## Run83 follow-up — Separate the scoped Air file failure from an alternate Xcode test
+
+The direct Lab terminal-file copy also failed allocating RSD with
+`0xE8000003`. The anonymous Apple download listing requires account sign-in
+and no alternate copy was found locally. A private comparator is prepared
+for verified Xcode 27.2 with per-command selection. It has only rejected
+the existing 27.0 build as the alternate. Keep Build 136 uninstalled until
+the owner, terminal receipt and screen agree. See `run83.dec05_air136_scoped_file_rsd_and_alternate_xcode_boundary`.
+
 ## Run83 follow-up — Release a known failed terminal without waiting for a timeout
 
 The host-only terminal bridge returns EIO once the matching native join
