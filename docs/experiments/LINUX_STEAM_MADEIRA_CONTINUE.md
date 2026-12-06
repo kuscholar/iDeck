@@ -1,3 +1,13 @@
+## Run83 follow-up — Exercise the signed Play probe on the real shared-library route
+
+The exact signed Build 137 probe reported on the same capture sequence
+through the host's real physical-library route. The Windows path and
+argument boundaries matched. A symlink was refused and produced no
+matching SDK observation. Neither fixture executed a game. The exact
+Air gained a new wired epoch but its process service failed RSD
+allocation again. Build 137 is still uninstalled. See
+`run83.dec05_air137_signed_probe_on_host_shared_library`.
+
 ## Run83 follow-up — Build and sign the capture-aware Play observer
 
 Build 137 is privately built, linked with native capture, and signed

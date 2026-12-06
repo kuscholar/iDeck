@@ -21952,6 +21952,137 @@
     }
   },
   "run83": {
+      "dec05_air137_signed_probe_on_host_shared_library": {
+        "host_proof_sha256": "aca3d2a9dbd61fbb54100ce4c9a7fd7dc6cf6d760af68c7b4217bbdc4726a1b0",
+        "host_proof": {
+          "source_parent": "ed8c2ffff8d3d0661c2e9a6f3da033cb94b817fa",
+          "source_sha256": {
+            "LinuxLabRuntime.c": "f86e89efb1be37b79c09766a86f5fea801983ca6396348d1d4d8be2b80344b48",
+            "LabDeviceFS.c": "a11988cd786f8cadde9c991d8fb9482ade6a3ecf99a8cc2713d362362fdc17cd",
+            "LabBridge.c": "be2eaff5c83f39c52e4607edfb04a1512f04c4bfc73883b55a87e1c194eb74ab",
+            "LaunchProtocol.c": "7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b",
+            "NativeKernelLog.c": "1511c13c8c82ecf9e22569d92f4a88e72bcae62bde00fcb725e0e83e6fa068d4",
+            "SharedSteamLibrary.c": "ae546b573e0cdda1a7780038a9c5b7ef8126e19febb3f9d1d87d930990a5ae14",
+            "GameFiles.c": "968bafde6f9bb7f54a28cee3900aa2d58025e0cf735a9c0527e5526e92d4350a",
+            "GameFilePolicy.c": "dedd00fbe593a74520442d02098e488455f26a062b58d5cf0607bb9eb3aba0a7",
+            "WindowsLaunchMap.c": "39bdbb8203d1f86d2b0692d5fe4bd0761d8401eb211ddb03a919c3e9c43910cf",
+            "host.c": "1ea61e82492d3c84b20ab3d77dc2297b79054f2b019a887e10d52fda49ccb630",
+            "shared-launcher.c": "99ff889c706628ee479895a40e77bec1627f6d83c0c52be7ccd5708ebcc4b967",
+            "control.py": "1316771485feece735a9787eb15ffa143852679d6d4dd008f46da42e51935f56"
+          },
+          "signed_candidate_verification_sha256": "2f5ac48d1903681445a1f95beac6132313b7fe574da0715bfc674cb81d65aecf",
+          "native_runtime_evidence_sha256": "c9650cb29ed4827936db0f4433bfb0e02fc97eceb6ae7f49af53e32f488e1802",
+          "signed_guest_probe_sha256": "683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba",
+          "signed_sdk_sha256": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508",
+          "own_windows_fixture_sha256": "6f8d932893b1009269308255fc8310e7172a5e30ae03a4bd71ce2216c9fe6ea6",
+          "host_log_archive_sha256": "d58170f0d0124d0f740ffb7c60ed802ac462d428d710c3a41e7fccd7b8d7d70c",
+          "host_driver_sha256": "40b387e52477384a9af6f21a56de1091a11b0e0bcbdd9212c36c001c00486cb7",
+          "launcher_elf_sha256": "8df7d76e38691526216359ba3613505cb2199f3ef62c30a2ceb5fb449bf0eab9",
+          "baseline_dependencies": {
+            "libish.a": "dbe9c22a57e4ab266269a0a8d7d51ae19aa68b06568431122084c5a3b7c7c79b",
+            "libish_emu.a": "4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4",
+            "libfakefs.a": "298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368",
+            "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+            "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+            "ld-linux-aarch64.so.1": "1b882eddacd494b060413a8aa4f0a4754ee3f84775e68cecbf8a86092b59cca6",
+            "libc.so.6": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+            "libm.so.6": "a8afb2d1f4a0c5e14c0fc82f794ec839eafe29738907aa92895410f57630bbe2",
+            "libdl.so.2": "8023ba7cb6ecabb57d1910ecd24ce347cba5653d1b547d9c7950301ed59716ca",
+            "librt.so.1": "a4b07c4b8bf45da4ec97170e6cd15097c42af1f94124a9ab251551a9a0a79556",
+            "libpthread.so.0": "b4f0bcbb029e42861545757592356a490d87ef42cfa8a7f2d4295846e42698b5",
+            "libsteam_api.so": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508"
+          },
+          "cases": {
+            "shared-file": {
+              "native_log_sha256": "94f03ecb690f8be0a961d0914a480de76ddddb9f6016a89e19a0f280fb93fe3a",
+              "wrapper_exit": 125,
+              "launch": [
+                1,
+                1,
+                0,
+                1,
+                34404
+              ],
+              "sdk": [
+                1,
+                1879048193,
+                4,
+                -1
+              ],
+              "windows_path_and_arguments_checked": true,
+              "game_started": false,
+              "stdout_sha256": "881d8aaa42a88accc580f79dc7185f02f88412f471d903a3802045fd40521022",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "symlink": {
+              "native_log_sha256": "b661bd05acb59855bca6e7a8acbacbe0dc49c125051a93319125139646c5974b",
+              "wrapper_exit": 125,
+              "launch": [
+                1,
+                1,
+                -62,
+                -1,
+                0
+              ],
+              "sdk": null,
+              "windows_path_and_arguments_checked": false,
+              "game_started": false,
+              "stdout_sha256": "c3ce49cd5ef7b16abe859481f094b9866022a25e286f6f9940948dcdf33fb586",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "qualifying_cycles": 0,
+          "device_action": false,
+          "sdk_owner_or_license_proven": false
+        },
+        "new_epoch_roster_sha256": "66b79cb9d59f9ffa759c2ae0b1a1e6fa0763b068892ba76f81e0e405dd0e4af8",
+        "new_epoch_roster": {
+          "utc": "2026-12-06T02:06:34.236269+00:00",
+          "exit": 0,
+          "device_model": "iPad13,1",
+          "matched_count": 1,
+          "candidate_sha256": "6af4a68ff0850ad17ebd507fa1abf6f59757a3d5c90c7f4e96aa137b3fe74f2e",
+          "device_mutation": false,
+          "transportType": "wired",
+          "lastConnectionDate": "2026-12-06T02:04:00.000Z",
+          "pairingState": "paired",
+          "tunnelState": "connected",
+          "raw_roster_sha256": {
+            "roster-private.log": "d79763cba1d67428bd9e2baae94d37ade48729d8f24bed089fbade9ea8dee7ba",
+            "roster-private.json": "e97386de56cc34e85b7b917c6c3b65d083d8105b7a04ad282881a1c86801953a"
+          }
+        },
+        "new_epoch_process_read_sha256": "e10ed97ef192d09aa60150d34b6f059ae0747ef5f3c65369a8f9a1e536274853",
+        "new_epoch_process_read": {
+          "model": "iPad13,1",
+          "candidate_receipt_sha256": "2f5ac48d1903681445a1f95beac6132313b7fe574da0715bfc674cb81d65aecf",
+          "device_mutated": false,
+          "prior_roster_summary_sha256": "66b79cb9d59f9ffa759c2ae0b1a1e6fa0763b068892ba76f81e0e405dd0e4af8",
+          "roster": {
+            "lastConnectionDate": "2026-12-06T02:04:00.000Z",
+            "transportType": "wired",
+            "pairingState": "paired",
+            "tunnelState": "connected"
+          },
+          "started_utc": "2026-12-06T02:06:54.885980+00:00",
+          "driver_sha256": "1ed3d5399b8670d9ff4002c8f5aa068ba84c3e510f8130e0544c09cf993bd054",
+          "processes": {
+            "exit": 1,
+            "tunnel_acquired": true,
+            "timed_out": false,
+            "mobiledevice_0xe8000003": true,
+            "allocating_rsd_failed": true,
+            "private_json_sha256": "4fcf0e37d57d7b36caa5dfead858853b4e4de416866eee8ab5a680f5f55019e9",
+            "private_trace_sha256": "7eba4fc6e6401d75233b25bf2ee9dcac953ed603f8db9dbe82168a7bd4c440b9",
+            "error": {
+              "code": -1,
+              "domain": "com.apple.dt.CoreDeviceError"
+            }
+          }
+        },
+        "qualified_cycles": 0,
+        "device_mutation": false
+      },
       "dec05_air137_signed_capture_aware_play_observer": {
         "source_parent": "b7050fd88c2bcd99c4b464a5a31a5cd5782c1bc8",
         "dependency_source": {

@@ -4,6 +4,36 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Exercise the signed Play probe on the real shared-library route
+
+The Build 137 probe and matching public SDK were copied byte-for-byte
+from the verified signed Lab. Two bounded sanitizer-backed macOS
+LinuxRunner controls used the source hashes recorded for that signed
+build's native capture, realfs mount and log writer. An owned inert
+x86-64 PE lived in the same physical-library layout as the Air build.
+The AArch64 wrapper saw the actual guest mount and submitted one
+synthetic AppID. The native capture and SDK observation both recorded
+sequence 1. The SDK reported no client visible. The owned file identity
+revalidated, and the Windows mapper retained the executable and two
+argument boundaries. Discard retired the captured sequence.
+
+The matched symlink case returned the host no-follow error. It produced
+no pending shared request or SDK observation. Both wrappers returned
+diagnostic 125. The signed resources and executable hashes remained
+the same. These controls exercised shared file inspection and attempt
+correlation with an owned fixture. They did not launch the PE, start a
+Steam client, establish Steamworks ownership or run a device game.
+
+CoreDevice reported a new wired connection epoch for the exact Air
+after the last AXe attempt. The filtered process service acquired the
+tunnel on that epoch and failed to allocate RSD with MobileDevice
+`0xE8000003`. No Lab owner was returned. Build 137 remains uninstalled.
+Require a readable screen, owner and terminal receipt before replacing
+the resident Lab. A verified alternate CoreDevice toolchain remains
+unavailable. The real Linux Play, supported game-side Windows
+Steamworks interface and full game/return still need validation.
+See `run83.dec05_air137_signed_probe_on_host_shared_library`.
+
 ## Run83 follow-up — Build and sign the capture-aware Play observer
 
 Private Build 137 was rebuilt with a capture-enabled Linux frontend
