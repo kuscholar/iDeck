@@ -4,6 +4,33 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Require a capture-enabled runtime for Play observations
+
+The exact adapter commands used as the Build 136 reference compile
+both game-file policy and native launch capture off. That package
+cannot produce the newly correlated native observation after a
+resource-only update. The opt-in package now requires capture-enabled
+runtime provenance and the matching LabBridge source hash before it
+will admit the revised ARM64 probe. No feature is enabled by uploading
+or modifying an existing signed app.
+
+The installer admits the exact tested ELF and unchanged public SDK
+as a pair. It recognizes the earlier SDK probe as already-installed
+managed data for an in-place upgrade or ordinary-tool restoration.
+Twenty-nine sanitizer-backed fakefs cases passed, including the earlier
+probe upgrade, pre-existing unknown files, and injected publish
+failure. The first attempt reused alias tests for an uncommitted API.
+The next hit a fixture filename collision. Running the in-scope cases
+with separate names for both legacy resources resolved these failures.
+
+The copied app metadata and resource verifier admitted the exact
+revised pair with capture declared and the ordinary package. It refused
+the old probe and the no-capture opt-in declaration. This covers
+resource validation only. Build 136 and its installed predecessor were
+untouched. The next candidate needs an actual private capture-enabled
+retained frontend build before matching signing and physical readback.
+See `run83.dec05_play_observation_resource_pin_and_capture_requirement`.
+
 ## Run83 follow-up — Keep the Play SDK observation with the original request
 
 The opt-in Build 136-era Play probe reported through guest stderr. The

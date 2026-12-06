@@ -1,3 +1,12 @@
+## Run83 follow-up — Require a capture-enabled runtime for Play observations
+
+The revised probe is pinned in the installer and package builder. The
+Build 136 runtime reference has native capture disabled. The next
+private iOS candidate needs the capture-enabled retained frontend and
+matching LabBridge. Twenty-nine installer and four resource controls
+passed. No new app was built, signed, installed or run.
+See `run83.dec05_play_observation_resource_pin_and_capture_requirement`.
+
 ## Run83 follow-up — Keep the Play SDK observation with the original request
 
 The opt-in ARM64 probe now records its observation through the same

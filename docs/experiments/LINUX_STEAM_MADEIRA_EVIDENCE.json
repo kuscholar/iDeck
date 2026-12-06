@@ -21952,6 +21952,233 @@
     }
   },
   "run83": {
+      "dec05_play_observation_resource_pin_and_capture_requirement": {
+        "installer_proof_sha256": "afb92bcfa99751356795f69fad4a2ca6f150e7d803d5240f8d9f7d9dc36231bc",
+        "installer_proof": {
+          "scope": "Pinned real LinuxRunner fakefs with exact ARM64 tool and public SDK bytes. No Steam or Wine process, device install or user files.",
+          "source_parent": "5f0df7dfa420b9835f10078fa057cbfd2c6458c0",
+          "linuxrunner_revision": "d1419782da2e299fe22f1ddb85c70ae3d1e276b1",
+          "dependencies": {
+            "libish.a": "dbe9c22a57e4ab266269a0a8d7d51ae19aa68b06568431122084c5a3b7c7c79b",
+            "libish_emu.a": "4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4",
+            "libfakefs.a": "298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368",
+            "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9"
+          },
+          "sources": {
+            "ToolInstall.c": "53dfc1ef8d39073fe2b5f049d611db08f9dc13098f2867e1fa9884cbb6408d72",
+            "ToolInstall.h": "1de43debd31a5ec4d98c52759b94b393ddc4cfb37d02a5b313f8971ca8596665",
+            "control.c": "7bb55dea03bea27e2e1a38b8c6ac40bfb4100aee2f93a8e0ebbeda61c5d69d0e",
+            "harness": "ee8c1b82e9c469e5c65b6fcdc5c1636740d14f9e7ba940a05d4fd77a30677248"
+          },
+          "resources": {
+            "ideck-madeira": "5ef981f81aa7e448bddc239c5e960677778c1b83562d72f36f4e2c06a4a5a3a6",
+            "probe-ideck-madeira": "683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba",
+            "previous-sdk-observer": "f911c2142557644af2ea35e47853fbe69a4954fae8f42fe41e457480d5fe3efe",
+            "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+            "previous-ideck-madeira": "d523cb292ef6153baf58ab39175bf6792debcc0b3692b8da8449560640b5cd77",
+            "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8",
+            "libsteam_api.so": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508"
+          },
+          "observer_receipt_sha256": "5e0107d37d7a5d8ff15cd215a67428209ba32cd30ca0a5896be959cdae86f16b",
+          "controller_sha256": "aab80fc480e409dd1ca942456a18b469bd2b7a7a3e45f0b3eccfaf6f19ea1a32",
+          "cases": {
+            "upgrade-exact": {
+              "exit": 0,
+              "private_log_sha256": "9de6ed5073e0b75cba8754b0d3b01b7b2741ddef062e7b000518df528ab7eeb3"
+            },
+            "upgrade-unknown-old": {
+              "exit": 0,
+              "private_log_sha256": "076923ab38c4b9b822ee5d721a03b51bcf2b0f3d68e812f8128dfdb027faa759"
+            },
+            "upgrade-unknown-new": {
+              "exit": 0,
+              "private_log_sha256": "076923ab38c4b9b822ee5d721a03b51bcf2b0f3d68e812f8128dfdb027faa759"
+            },
+            "upgrade-manifest": {
+              "exit": 0,
+              "private_log_sha256": "f14b094ef2d87a14c19711acf04b7ecb1fa9aed435c400c598769d17f92942c0"
+            },
+            "upgrade-occupied": {
+              "exit": 0,
+              "private_log_sha256": "c59cc7953c98531f4a55de5b6d3b724ec87d68f10ad305e8dbd46dcc4fac9c62"
+            },
+            "upgrade-hardlink": {
+              "exit": 0,
+              "private_log_sha256": "076923ab38c4b9b822ee5d721a03b51bcf2b0f3d68e812f8128dfdb027faa759"
+            },
+            "upgrade-symlink": {
+              "exit": 0,
+              "private_log_sha256": "076923ab38c4b9b822ee5d721a03b51bcf2b0f3d68e812f8128dfdb027faa759"
+            },
+            "upgrade-noninit": {
+              "exit": 0,
+              "private_log_sha256": "076923ab38c4b9b822ee5d721a03b51bcf2b0f3d68e812f8128dfdb027faa759"
+            },
+            "upgrade-failed-publication": {
+              "exit": 0,
+              "private_log_sha256": "076923ab38c4b9b822ee5d721a03b51bcf2b0f3d68e812f8128dfdb027faa759"
+            },
+            "positive": {
+              "exit": 0,
+              "private_log_sha256": "b7df133b90c85c1590c1ac559cc2dd74268f266cf79496647391b87af130fa5f"
+            },
+            "conflict": {
+              "exit": 0,
+              "private_log_sha256": "5931365d62e5ad997002d97a7cc2915095fade938db0f428a9c63f9f09834f97"
+            },
+            "symlink": {
+              "exit": 0,
+              "private_log_sha256": "d33419182647b3f67b1631b02dde0d45a71b26df5eebb54392d769934f840957"
+            },
+            "stale": {
+              "exit": 0,
+              "private_log_sha256": "7adc065af1c80f865c8b0dd55946f2cf1e91f9794da0ca1b97e61802e22d91ad"
+            },
+            "invalid": {
+              "exit": 0,
+              "private_log_sha256": "73c2978528e4faef61ff3332b87cadf0008e232b0ec94d0f82c858d5d2722616"
+            },
+            "noninit": {
+              "exit": 0,
+              "private_log_sha256": "eaca7cc38dbadf2d6e15349fa21cd1c5122037452318c385bd110ae342d7f3dc"
+            },
+            "owned-argv": {
+              "exit": 0,
+              "private_log_sha256": "8c92c1e211d74e736d4fee4f15781edcb912a699b4e6daad9ee1dc137af8ef58"
+            },
+            "owned-reuse": {
+              "exit": 0,
+              "private_log_sha256": "b9227666e19c388a1966f74bd6dffced7bc8abc1c4f66c4bc862e3314ac2f829"
+            },
+            "owned-conflict": {
+              "exit": 0,
+              "private_log_sha256": "b9227666e19c388a1966f74bd6dffced7bc8abc1c4f66c4bc862e3314ac2f829"
+            },
+            "play-sdk-fresh": {
+              "exit": 0,
+              "private_log_sha256": "76ff3ea737eedb7d84a38ea6d2a9a830d2c487e8a830936fe0a13098326ef535"
+            },
+            "play-sdk-upgrade": {
+              "exit": 0,
+              "private_log_sha256": "0e45c7637b684a79074d8959322b6ce28db13b8ecf3bdbac6f77dfc3f283839f"
+            },
+            "play-sdk-default-refuses": {
+              "exit": 0,
+              "private_log_sha256": "c52caeb94972fc0186fad1b538cb1f985a5f8f1cccf09fcfb6c7f6a481d466cf"
+            },
+            "play-sdk-foreign-tool": {
+              "exit": 0,
+              "private_log_sha256": "51a409c8f0a6b73333b144e1e7b1e1944d33d3c45b1f0e07ba60d108eb4669ed"
+            },
+            "play-sdk-foreign-sdk": {
+              "exit": 0,
+              "private_log_sha256": "3140ab56be88addd9403b54c00a962cc741a2110ef2d0141a0d3232e9d6ce182"
+            },
+            "play-sdk-old-stage": {
+              "exit": 0,
+              "private_log_sha256": "f0d03f992428d193ce794501d34a054deac9679f081ff43ac4a40716306942a5"
+            },
+            "play-sdk-tampered-sdk": {
+              "exit": 0,
+              "private_log_sha256": "51a409c8f0a6b73333b144e1e7b1e1944d33d3c45b1f0e07ba60d108eb4669ed"
+            },
+            "play-sdk-tampered-probe": {
+              "exit": 0,
+              "private_log_sha256": "51a409c8f0a6b73333b144e1e7b1e1944d33d3c45b1f0e07ba60d108eb4669ed"
+            },
+            "play-sdk-noninit": {
+              "exit": 0,
+              "private_log_sha256": "51a409c8f0a6b73333b144e1e7b1e1944d33d3c45b1f0e07ba60d108eb4669ed"
+            },
+            "play-sdk-failed-publication": {
+              "exit": 0,
+              "private_log_sha256": "51a409c8f0a6b73333b144e1e7b1e1944d33d3c45b1f0e07ba60d108eb4669ed"
+            },
+            "play-sdk-legacy-upgrade": {
+              "exit": 0,
+              "private_log_sha256": "0e45c7637b684a79074d8959322b6ce28db13b8ecf3bdbac6f77dfc3f283839f"
+            }
+          },
+          "qualifying_device_cycles": 0
+        },
+        "resource_verifier_proof_sha256": "e8153c68dae50982c57470e0981661a75ec4d42bc4dd636bd8eeb40b60d4c2c1",
+        "resource_verifier_proof": {
+          "scope": "Resource verifier fixtures using copied Build 136 metadata and exact resources. No new app build or signing.",
+          "verifier_sha256": "a114a3a7329eb1460a386af161f46693fee43c16c7265a4f1556442bd4416f87",
+          "builder_source_sha256": "2438089a4ad53e018130b802b8bf4902918fc2e3595e1b5a7eed979a195e4195",
+          "harness_sha256": "fbf1a42191754f0a28eacee066e5c6cd12688a3f94d230f66163296bbdb7758e",
+          "build136_verification_sha256": "c5a48639195415019520e90578ee9e2b232c55dfd115b485206b8318a66a80f6",
+          "build136_prepare_sha256": "b283d32e6e952f6cd78e214b70d17b60c9c87c1daca3854536281ee4c205fd32",
+          "build136_runtime_provenance_sha256": "339d4f98aa192d7635972b16fdadb96c68ffa8347b80f466984a45ed12721612",
+          "build136_native_launch_capture_enabled": false,
+          "cases": {
+            "capture-enabled-exact": {
+              "exit": 0,
+              "resources_sha256": {
+                "ideck-madeira": "683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba",
+                "libnm0_1.52.1-1_arm64.deb": "084202c4c7b53f30352bc2ad5048479a246198e1a1ef205763a18cb5e907b861",
+                "ideck-live-http-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+                "owned-steam-http-mailbox": "f4a2701b1d783067e0684b1d39429069d29dca3d38d1d0df47653084322cc8d9",
+                "ideck-live-http-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4",
+                "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+                "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8",
+                "libsteam_api.so": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508"
+              },
+              "log_sha256": "0ca3e5cccc280e42d0508ea19a42bca75867eb64820d559f5a03fd52812093b8"
+            },
+            "no-capture-flag": {
+              "exit": 1,
+              "resources_sha256": {
+                "ideck-madeira": "683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba",
+                "libnm0_1.52.1-1_arm64.deb": "084202c4c7b53f30352bc2ad5048479a246198e1a1ef205763a18cb5e907b861",
+                "ideck-live-http-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+                "owned-steam-http-mailbox": "f4a2701b1d783067e0684b1d39429069d29dca3d38d1d0df47653084322cc8d9",
+                "ideck-live-http-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4",
+                "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+                "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8",
+                "libsteam_api.so": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508"
+              },
+              "log_sha256": "1dbd3422b669e8c57f054f2a3c57d2de718504db30c91784eecc891bf37cdf8b"
+            },
+            "obsolete-probe": {
+              "exit": 1,
+              "resources_sha256": {
+                "ideck-madeira": "f911c2142557644af2ea35e47853fbe69a4954fae8f42fe41e457480d5fe3efe",
+                "libnm0_1.52.1-1_arm64.deb": "084202c4c7b53f30352bc2ad5048479a246198e1a1ef205763a18cb5e907b861",
+                "ideck-live-http-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+                "owned-steam-http-mailbox": "f4a2701b1d783067e0684b1d39429069d29dca3d38d1d0df47653084322cc8d9",
+                "ideck-live-http-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4",
+                "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+                "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8",
+                "libsteam_api.so": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508"
+              },
+              "log_sha256": "b4950425fd4a9d3895e51842a9a08765a59874ab190df1c0d7569f5113fcfe3b"
+            },
+            "ordinary": {
+              "exit": 0,
+              "resources_sha256": {
+                "ideck-madeira": "5ef981f81aa7e448bddc239c5e960677778c1b83562d72f36f4e2c06a4a5a3a6",
+                "libnm0_1.52.1-1_arm64.deb": "084202c4c7b53f30352bc2ad5048479a246198e1a1ef205763a18cb5e907b861",
+                "ideck-live-http-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+                "owned-steam-http-mailbox": "f4a2701b1d783067e0684b1d39429069d29dca3d38d1d0df47653084322cc8d9",
+                "ideck-live-http-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4",
+                "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+                "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8"
+              },
+              "log_sha256": "76c240337be7232530aaf94eea532cdfcc254c8ba602bb4e3808c61d9d08293c"
+            }
+          },
+          "qualified_device_cycles": 0
+        },
+        "earlier_harness_failures": {
+          "clean_installer_with_old_alias_fixture": "Compile failed because the old test had an uncommitted alias API.",
+          "resource_filename_collision": "Previous AppID guard and previous SDK observer needed separate fixture filenames."
+        },
+        "new_app_built": false,
+        "signed_candidate_changed": false,
+        "device_changed": false,
+        "qualified_cycles": 0
+      },
       "dec05_play_sdk_observation_bound_to_original_descriptor": {
         "host_proof_sha256": "5e0107d37d7a5d8ff15cd215a67428209ba32cd30ca0a5896be959cdae86f16b",
         "host_proof": {

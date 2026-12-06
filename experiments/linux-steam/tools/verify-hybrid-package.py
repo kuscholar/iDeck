@@ -22,9 +22,10 @@ expected=e['own_guest_resource_hashes'];names={'ideck-madeira','compatibilitytoo
 play_sdk=a.app/'LabCompatibility/libsteam_api.so'
 if e.get('play_probe_enabled'):
  assert e['lab_bundle_identifier']=='com.kuschqin.ideck.freshtest'
+ assert e.get('native_launch_capture_enabled') is True, 'Play observation requires native launch capture'
  names.add('libsteam_api.so')
  assert expected['libsteam_api.so']=='6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508'
- assert expected['ideck-madeira']=='f911c2142557644af2ea35e47853fbe69a4954fae8f42fe41e457480d5fe3efe'
+ assert expected['ideck-madeira']=='683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba'
 else:
  assert not play_sdk.exists() and not play_sdk.is_symlink(), 'Unexpected disabled Play SDK resource'
 if e.get('x11_window_state_enabled'):names.add('x11-window-state')

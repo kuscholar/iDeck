@@ -55,8 +55,9 @@ assert subprocess.check_output(['git','-C',str(deps/'FEX'),'rev-parse','HEAD'],t
 assert subprocess.check_output(['git','-C',str(deps/'wine'),'rev-parse','HEAD'],text=True).strip()=='9129e9684daaeae70da9435e7c6060e59392634e'
 runtime=linux/'runtime';e=json.loads((linux/'evidence.json').read_text())
 if play_probe_enabled:
+    assert e.get('native_launch_capture_enabled') is True, 'Play observation requires native launch capture'
     adapter_hashes={row['source']:row['source_sha256'] for row in e['native_adapter_objects']}
-    for name in ('ToolInstall.c','LinuxSteamViewController.m'):
+    for name in ('ToolInstall.c','LinuxSteamViewController.m','LabBridge.c'):
         source=lab/'app'/name
         assert adapter_hashes[str(source.relative_to(repo))]==hashof(source), name
 owned_http_enabled = e.get('owned_http_diagnostic_enabled', False)
@@ -128,7 +129,7 @@ compat=native/'LabCompatibility';compat.mkdir()
 resource_cmd=['xcrun','clang','--target=aarch64-linux-gnu','--ld-path='+str(ld_lld),'-nostdlib','-static','-ffreestanding','-fno-builtin','-fno-stack-protector','-O2','-Wall','-Wextra','-Werror',str(lab/'guest/compatibility.c'),str(lab/'guest/compat-start.S'),'-Wl,-e,_start','-o',str(compat/'ideck-madeira')]
 if play_probe_enabled:
     for resource, name, digest in (
-        (a.play_probe_elf,'ideck-madeira','f911c2142557644af2ea35e47853fbe69a4954fae8f42fe41e457480d5fe3efe'),
+        (a.play_probe_elf,'ideck-madeira','683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba'),
         (a.play_probe_sdk,'libsteam_api.so','6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508'),
     ):
         assert resource.is_file() and not resource.is_symlink()
@@ -334,6 +335,7 @@ record={'scope':'Private isolated FULL source app + Linux frontend build inputs;
 if owned_http_enabled:
     owned_http_resources['bridging_header_sha256']=hashof(native/'Madeira-Bridging-Header.h')
 record.update(play_probe_enabled=play_probe_enabled,
+              native_launch_capture_enabled=e.get('native_launch_capture_enabled',False),
               own_guest_resource_command=None if play_probe_enabled else resource_cmd,
               owned_http_diagnostic_enabled=owned_http_enabled, owned_http_resources=owned_http_resources,
               owned_http_wine_control_enabled=a.owned_http_wine_control,
