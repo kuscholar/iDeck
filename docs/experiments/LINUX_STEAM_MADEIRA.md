@@ -4,6 +4,31 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Wake the waiting wrapper when the native terminal changes
+
+The macOS-only lifecycle control can now use normal Linux `ppoll` on the
+original compatibility descriptor. Native completion or a known terminal
+error wakes the matching descriptor. Terminal close clears a borrowed
+waiter under the existing lock before LinuxRunner frees the fd. The poll
+callback reads an atomic readiness value without taking either Lab lock.
+The guest keeps the same finite monotonic timeout and result handling.
+
+Five actual ARM64 LinuxRunner and native pthread controls passed. The
+paired sleep and ppoll variants returned the same expected sequence.
+The ppoll variant entered the real device poll callback, and a distinct
+ARM64 guest process exited while the original wrapper was still pending.
+The original claimed-owner, known terminal failure, and diagnostic 125
+regressions also passed. Same-basename builds produced byte-identical
+ordinary ELF files. The first comparison used different source basenames
+and detected a difference in ELF metadata. The default iOS source
+typechecked and still rejects the host-only terminal switch.
+
+No game or genuine Steam client ran in this host control. The verified
+Build 136 candidate and Air Lab were untouched. This control exercises
+the waiting side of a future retained-client launch. The authenticated
+game-facing Steamworks path and physical game/return remain unresolved.
+See `run83.dec05_host_terminal_ppoll_preserves_guest_progress`.
+
 ## Run83 follow-up — Separate the scoped Air file failure from an alternate Xcode test
 
 A single read-only file transfer targeted the existing Lab's dependency

@@ -11,6 +11,10 @@ static long call(long n, long a, long b, long c, long d) {
 // Only the host lifecycle control uses a short deadline. The installed tool
 // still fails closed when the bridge has no terminal response ready.
 struct guest_timespec { int64_t seconds, nanoseconds; };
+#ifdef IDECK_COMPAT_TEST_POLL
+struct guest_pollfd { int32_t fd; int16_t events, revents; };
+_Static_assert(sizeof(struct guest_pollfd) == 8, "Linux poll ABI");
+#endif
 static int64_t monotonic_ns(void) {
     struct guest_timespec now;
     if (call(113, 1, (long)&now, 0, 0) != 0) return -1;
@@ -24,7 +28,9 @@ static int read_response(long fd, struct ideck_launch_response *response) {
     const int64_t start = monotonic_ns();
     if (start < 0) return -1;
     const int64_t deadline = start + 400000000;
+#ifndef IDECK_COMPAT_TEST_POLL
     const struct guest_timespec delay = {0, 10000000};
+#endif
 #endif
     while (received < sizeof *response) {
         size_t remaining = sizeof *response - received;
@@ -35,8 +41,17 @@ static int read_response(long fd, struct ideck_launch_response *response) {
         long count = call(63, fd, (long)(output + received), remaining, 0);
 #ifdef IDECK_COMPAT_TEST_WAIT
         if (count == -11 || count == -4) { // Linux EAGAIN or EINTR
+#ifdef IDECK_COMPAT_TEST_POLL
+            now = monotonic_ns();
+            if (now < 0 || now >= deadline) return -1;
+            const struct guest_timespec timeout = {0, deadline - now};
+            struct guest_pollfd watched = {(int32_t)fd, 1, 0};
+            long ready = call(73, (long)&watched, 1, (long)&timeout, 0);
+            if (ready != -4 && (ready != 1 || !(watched.revents & (1 | 8 | 16)))) return -1;
+#else
             long sleep_result = call(101, (long)&delay, 0, 0, 0);
             if (sleep_result != 0 && sleep_result != -4) return -1;
+#endif
             continue;
         }
 #endif

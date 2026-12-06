@@ -16,6 +16,7 @@
 #endif
 #include "LabBridgeTerminalControl.h"
 #include "WineInitialJoin.h"
+#include "fs/poll.h"
 #endif
 #if IDECK_LAB_GAME_FILE_POLICY
 #include "GameFilePolicy.h"
@@ -36,19 +37,34 @@ struct transaction {
 #endif
 #if IDECK_LAB_TERMINAL_CONTROL
     uint64_t terminal_sequence;
+    atomic_uint ready;
 #endif
 };
 #if IDECK_LAB_TERMINAL_CONTROL
-/* The fixture retains a capture sequence, never a guest fd or pointer.
- * Finish takes only terminal_lock. The fd paths may take it with t->lock held.
+/* The optional poll notification uses a borrowed descriptor under
+ * terminal_lock. LinuxRunner runs close_bridge before freeing the fd.
+ * The poll callback reads an atomic and never takes either Lab lock.
  */
 static pthread_mutex_t terminal_lock = PTHREAD_MUTEX_INITIALIZER;
 static struct {
     uint64_t sequence, generation;
+    struct fd *waiter;
     char report_token[37];
     unsigned result;
     bool complete, guest_closed, native_finished;
 } terminal;
+
+static void notify_bridge(struct fd *fd, unsigned events) {
+    if (!fd) return;
+    struct transaction *t = fd->data;
+    atomic_store_explicit(&t->ready, events, memory_order_release);
+    poll_wakeup(fd, (int)events);
+}
+
+static int poll_bridge(struct fd *fd) {
+    struct transaction *t = fd->data;
+    return (int)atomic_load_explicit(&t->ready, memory_order_acquire);
+}
 
 static void clear_terminal_locked(void) {
     ideck_game_file_policy_discard(terminal.sequence);
@@ -109,6 +125,7 @@ int ideck_lab_terminal_control_abort_unstarted(uint64_t sequence, const char *to
             terminal.native_finished = true;
             terminal.result = 125;
             terminal.complete = true;
+            notify_bridge(terminal.waiter, POLL_READ);
         }
     }
     pthread_mutex_unlock(&terminal_lock);
@@ -123,6 +140,7 @@ int ideck_lab_terminal_control_complete(uint64_t sequence, unsigned result) {
     if (!error) {
         terminal.complete = true;
         terminal.result = result;
+        notify_bridge(terminal.waiter, POLL_READ);
     }
     pthread_mutex_unlock(&terminal_lock);
     return error;
@@ -172,17 +190,21 @@ int ideck_lab_terminal_control_complete_initial(uint64_t sequence, const char *t
         } else if (!result) {
             terminal.complete = true;
             terminal.result = observed.body_exit_code;
+            notify_bridge(terminal.waiter, POLL_READ);
+        } else {
+            notify_bridge(terminal.waiter, POLL_ERR);
         }
     }
     pthread_mutex_unlock(&terminal_lock);
     return result;
 }
 
-static void bind_terminal(struct transaction *t, uint64_t sequence) {
+static void bind_terminal(struct fd *fd, struct transaction *t, uint64_t sequence) {
     if (!sequence) return;
     pthread_mutex_lock(&terminal_lock);
     if (!terminal.sequence) {
         terminal.sequence = sequence;
+        terminal.waiter = fd;
         t->terminal_sequence = sequence;
     } else {
         ideck_game_file_policy_discard(sequence);
@@ -207,7 +229,10 @@ static void retire_terminal(uint64_t sequence) {
     if (!sequence) return;
     pthread_mutex_lock(&terminal_lock);
     if (terminal.sequence == sequence) {
-        if (terminal.generation && !terminal.native_finished) terminal.guest_closed = true;
+        if (terminal.generation && !terminal.native_finished) {
+            terminal.guest_closed = true;
+            terminal.waiter = NULL;
+        }
         else clear_terminal_locked();
     }
     pthread_mutex_unlock(&terminal_lock);
@@ -326,6 +351,9 @@ static int open_bridge(int major, int minor, struct fd *fd) {
     if (!fd->data) return _ENOMEM;
     struct transaction *t = fd->data;
     if (pthread_mutex_init(&t->lock, NULL)) { free(t); fd->data = NULL; return _ENOMEM; }
+#if IDECK_LAB_TERMINAL_CONTROL
+    atomic_init(&t->ready, 0);
+#endif
     return 0;
 }
 static ssize_t write_bridge(struct fd *fd, const void *bytes, size_t size) {
@@ -353,7 +381,7 @@ static ssize_t write_bridge(struct fd *fd, const void *bytes, size_t size) {
     struct ideck_game_file_observation observation;
 #if IDECK_LAB_TERMINAL_CONTROL
     ideck_game_file_policy_inspect_with_receipt(&r,true,&observation);
-    bind_terminal(t, observation.pending_shared_sequence);
+    bind_terminal(fd, t, observation.pending_shared_sequence);
 #else
     ideck_game_file_policy_inspect_with_receipt(&r,false,&observation);
 #endif
@@ -370,6 +398,9 @@ static ssize_t write_bridge(struct fd *fd, const void *bytes, size_t size) {
     /* Diagnostic handler only: 125 means NOT launched. Never pretend a game ran. */
     t->response = (struct ideck_launch_response){IDECK_LAUNCH_MAGIC, IDECK_LAUNCH_VERSION, r.appid, 125};
     t->consumed = 1;
+#if IDECK_LAB_TERMINAL_CONTROL
+    if (!t->terminal_sequence) notify_bridge(fd, POLL_READ);
+#endif
     atomic_fetch_add(&requests, 1);
     pthread_mutex_unlock(&t->lock);
     return (ssize_t)size;
@@ -389,6 +420,9 @@ static ssize_t read_bridge(struct fd *fd, void *bytes, size_t size) {
     if (size > left) size = left;
     memcpy(bytes, (const char *)&t->response + t->offset, size);
     t->offset += size;
+#if IDECK_LAB_TERMINAL_CONTROL
+    if (t->offset == sizeof t->response) notify_bridge(fd, POLL_HUP);
+#endif
     pthread_mutex_unlock(&t->lock);
     return (ssize_t)size;
 }
@@ -403,7 +437,11 @@ static int close_bridge(struct fd *fd) {
     pthread_mutex_destroy(&t->lock);
     free(t); fd->data = NULL; return 0;
 }
-static struct dev_ops bridge = {.open=open_bridge, .fd={.read=read_bridge, .write=write_bridge, .close=close_bridge}};
+static struct dev_ops bridge = {.open=open_bridge, .fd={.read=read_bridge, .write=write_bridge, .close=close_bridge,
+#if IDECK_LAB_TERMINAL_CONTROL
+    .poll=poll_bridge,
+#endif
+}};
 int ideck_lab_bridge_install(void) {
     if (char_devs[LAB_BRIDGE_MAJOR]) return _EBUSY;
     char_devs[LAB_BRIDGE_MAJOR] = &bridge;

@@ -1,3 +1,11 @@
+## Run83 follow-up — Wake the waiting wrapper when the native terminal changes
+
+The host bridge now wakes the original awaiting descriptor with `ppoll`.
+Five real host controls passed and a separate ARM64 guest task finished
+while the wrapper waited. The ordinary executable stayed byte-identical
+and the iOS host-only guard remains intact. Signed Build 136 is unchanged.
+Air readback and the actual licensed game remain pending. See `run83.dec05_host_terminal_ppoll_preserves_guest_progress`.
+
 ## Run83 follow-up — Separate the scoped Air file failure from an alternate Xcode test
 
 The direct Lab terminal-file copy also failed allocating RSD with
