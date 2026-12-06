@@ -1,3 +1,12 @@
+## Run83 follow-up — Stage the Play probe through the existing managed tool installer
+
+The ordinary Lab startup now accepts the opt-in tool and SDK as an exact
+private pair. The real VFS suite passed 31 cases, including restoration of
+the ordinary executable. The iOS sources typechecked and the resource
+verifier admitted only the expected ordinary and opt-in layouts. Rebuild
+the runtime adapters and envelope before signing an Air candidate. The
+original authenticated Play and Windows game/return remain open. See `run83.dec05_guarded_play_probe_install_and_ios_wiring`.
+
 ## Run83 follow-up — Load Ratatan’s exact public SDK from the Play tool
 
 The exact public SDK loads from the opt-in wrapper in a cold host root

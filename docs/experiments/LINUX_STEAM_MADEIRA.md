@@ -4,6 +4,32 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Stage the Play probe through the existing managed tool installer
+
+The isolated Air build can accept an explicit private pair consisting of
+the tested opt-in tool ELF and matching public ARM64 SDK. The existing
+compatibility-tool identity and manifests are reused. The installer
+requires both hashes and the native guest-init context. It publishes the
+SDK before the new executable, accepts only the pinned earlier managed
+versions for a transition, and removes a newly published SDK if the tool
+publication fails. Returning to the pinned ordinary tool leaves the SDK
+as private inert data. Its digest and the tool digest are also checked by
+the resource verifier. The optional build requires matching recompiled
+installer and UIKit adapter sources in the runtime evidence.
+
+The real host fakefs harness passed all 31 checks, including fresh and
+existing roots, idempotent reuse, rollback, foreign data, modified assets,
+an occupied staging path, and an injected publication error. Four source
+files passed iOS typechecking with the retained-frontend flags. Of five
+package-resource controls, only the ordinary layout and the exact opted-in
+pair were admitted. No new combined app was built in this test. The
+latest read-only Air inventory still supplies no current Lab owner.
+
+The next physical test requires a matching newly built and signed private
+candidate, a reverified Air owner and screen, and an original authenticated
+Play. The Play SDK flag alone cannot establish Windows game-side binding,
+modern address-layout admission, gameplay or normal return. See `run83.dec05_guarded_play_probe_install_and_ios_wiring`.
+
 ## Run83 follow-up — Load Ratatan’s exact public SDK from the Play tool
 
 Two isolated host LinuxRunner roots used the same opt-in ARM64 Play

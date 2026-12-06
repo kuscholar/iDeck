@@ -31,6 +31,8 @@ p.add_argument('--owned-http-child', type=Path, help='Exact private owned Window
 p.add_argument('--owned-http-libnm0', type=Path, help='Exact authenticated arm64 Debian archive for isolated offline preparation')
 p.add_argument('--owned-http-wine-control', action='store_true',
                help='Run the fixed owned Windows fixture while the private retained Linux guest is live')
+p.add_argument('--play-probe-elf',type=Path,help='Exact private ARM64 Play probe ELF for the Air Lab')
+p.add_argument('--play-probe-sdk',type=Path,help='Verified private ARM64 public SDK paired with that Play probe')
 p.add_argument('--build-number',type=int,default=35)
 p.add_argument('--madeira-setup',action='store_true',help='Explicit cold native setup mode, mutually exclusive with Linux experiments')
 p.add_argument('--observe-wine-initial-join',action='store_true',help='Private Lab only: observe actual initial Wine pthread join; not full shutdown or return permission')
@@ -43,12 +45,20 @@ assert not a.owned_http_wine_control or (a.observe_wine_initial_join and not a.m
                                         a.lab_bundle_identifier == 'com.kuschqin.ideck.freshtest')
 assert re.fullmatch(r'[A-Za-z][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)+',a.lab_bundle_identifier)
 assert a.lab_bundle_identifier.lower().endswith('.linuxlab') or a.lab_bundle_identifier=='com.kuschqin.ideck.freshtest','Never target the working app identity'
+play_probe_enabled=a.play_probe_elf is not None
+assert play_probe_enabled == (a.play_probe_sdk is not None)
+assert not play_probe_enabled or (a.lab_bundle_identifier=='com.kuschqin.ideck.freshtest' and not a.madeira_setup)
 repo=Path(__file__).resolve().parents[3];lab=repo/'experiments/linux-steam';hashof=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
 deps=(a.dependency_root or prepared).resolve();assert str(deps).startswith('/Volumes/easystore/')
 assert (deps/'FEX/.git').exists() and (deps/'wine/.git').exists(),'Dependency checkout must be initialized; do not mistake parent Git HEAD for submodule'
 assert subprocess.check_output(['git','-C',str(deps/'FEX'),'rev-parse','HEAD'],text=True).strip()=='f59cab95659e8add0c88f0c76ec1cf483c536dbf'
 assert subprocess.check_output(['git','-C',str(deps/'wine'),'rev-parse','HEAD'],text=True).strip()=='9129e9684daaeae70da9435e7c6060e59392634e'
 runtime=linux/'runtime';e=json.loads((linux/'evidence.json').read_text())
+if play_probe_enabled:
+    adapter_hashes={row['source']:row['source_sha256'] for row in e['native_adapter_objects']}
+    for name in ('ToolInstall.c','LinuxSteamViewController.m'):
+        source=lab/'app'/name
+        assert adapter_hashes[str(source.relative_to(repo))]==hashof(source), name
 owned_http_enabled = e.get('owned_http_diagnostic_enabled', False)
 assert not a.owned_http_libnm0 or (owned_http_enabled and a.lab_bundle_identifier=='com.kuschqin.ideck.freshtest')
 assert not a.owned_http_wine_control or (owned_http_enabled and e.get('host_wake_signal') == 'SIGURG' and
@@ -112,10 +122,21 @@ if cold_callback:
     # still return to this Lab, never the installed working iDeck/Madeira app.
     metadata['CFBundleURLTypes']=[{'CFBundleURLName':'iDeck Linux Lab callback','CFBundleURLSchemes':[cold_callback]}]
 info.write_bytes(plistlib.dumps(metadata))
-# These are OWN guest compatibility-tool resources, never Valve/rootfs/auth data.
+# Ordinary guest resources are project-owned. Only the explicit private
+# Play probe includes the pinned public SDK redistributable.
 compat=native/'LabCompatibility';compat.mkdir()
 resource_cmd=['xcrun','clang','--target=aarch64-linux-gnu','--ld-path='+str(ld_lld),'-nostdlib','-static','-ffreestanding','-fno-builtin','-fno-stack-protector','-O2','-Wall','-Wextra','-Werror',str(lab/'guest/compatibility.c'),str(lab/'guest/compat-start.S'),'-Wl,-e,_start','-o',str(compat/'ideck-madeira')]
-subprocess.run(resource_cmd,check=True)
+if play_probe_enabled:
+    for resource, name, digest in (
+        (a.play_probe_elf,'ideck-madeira','f911c2142557644af2ea35e47853fbe69a4954fae8f42fe41e457480d5fe3efe'),
+        (a.play_probe_sdk,'libsteam_api.so','6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508'),
+    ):
+        assert resource.is_file() and not resource.is_symlink()
+        assert str(resource.resolve()).startswith('/Volumes/easystore/') and hashof(resource)==digest
+        shutil.copy2(resource,compat/name)
+    assert (compat/'ideck-madeira').stat().st_mode & 0o111
+else:
+    subprocess.run(resource_cmd,check=True)
 state_cmd=None
 if e.get('x11_window_state_enabled'):
     state_cmd=resource_cmd[:resource_cmd.index(str(lab/'guest/compatibility.c'))]+[
@@ -312,7 +333,9 @@ record={'scope':'Private isolated FULL source app + Linux frontend build inputs;
  'compiled_payload_source_provenance_not_rebuilt_this_run':True,'compiled_rootfs_pin':root_pin,'scene_manifest':scene_manifest,'scene_contract_source_sha256':hashof(lab/'app/Info.plist'),'cold_madeira_setup_enabled':a.madeira_setup,'cold_setup_callback_scheme':cold_callback,'cold_setup_source_hashes':cold_sources,'wine_initial_join_observer_enabled':a.observe_wine_initial_join,'own_guest_resource_command':resource_cmd,'own_guest_resource_hashes':resource_hashes,'x11_window_state_enabled':e.get('x11_window_state_enabled',False),'own_state_resource_command':state_cmd,'binary_distribution_allowed':False,'build_command':cmd}
 if owned_http_enabled:
     owned_http_resources['bridging_header_sha256']=hashof(native/'Madeira-Bridging-Header.h')
-record.update(owned_http_diagnostic_enabled=owned_http_enabled, owned_http_resources=owned_http_resources,
+record.update(play_probe_enabled=play_probe_enabled,
+              own_guest_resource_command=None if play_probe_enabled else resource_cmd,
+              owned_http_diagnostic_enabled=owned_http_enabled, owned_http_resources=owned_http_resources,
               owned_http_wine_control_enabled=a.owned_http_wine_control,
               owned_http_offline_dependency_enabled=a.owned_http_libnm0 is not None)
 (out/'prepare-evidence.json').write_text(json.dumps(record,indent=2)+'\n')

@@ -17,6 +17,7 @@ struct ideck_tool_payload {
     const void *executable; size_t executable_size;
     const void *compatibility; size_t compatibility_size;
     const void *manifest; size_t manifest_size;
+    const void *play_sdk; size_t play_sdk_size;
 };
 /* Before guest execution, in this Lab's mounted VFS and current native init
  * context. Assets originate in the signed app bundle, never guest requests.

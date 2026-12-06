@@ -105,7 +105,7 @@ static pthread_t ownerThread;
     return 0;
 }
 - (void)runOwner {
-    struct ideck_tool_payload tool={self.binary.bytes,self.binary.length,self.discovery.bytes,self.discovery.length,self.manifest.bytes,self.manifest.length};
+    struct ideck_tool_payload tool={self.binary.bytes,self.binary.length,self.discovery.bytes,self.discovery.length,self.manifest.bytes,self.manifest.length,NULL,0};
     struct ideck_frontend_transport_boundary transport={1,drain,(__bridge void *)self};
     for(unsigned wave=1;wave<=2;wave++){
         self.wave=wave;self.admitting=YES;struct ideck_frontend_result result;

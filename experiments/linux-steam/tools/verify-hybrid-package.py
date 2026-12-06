@@ -19,6 +19,14 @@ if callback:
  schemes=[s for t in info.get('CFBundleURLTypes',[]) for s in t.get('CFBundleURLSchemes',[])]
  assert schemes==[callback],'Final cold Lab callback must not route to the working app'
 expected=e['own_guest_resource_hashes'];names={'ideck-madeira','compatibilitytool.vdf','toolmanifest.vdf'}
+play_sdk=a.app/'LabCompatibility/libsteam_api.so'
+if e.get('play_probe_enabled'):
+ assert e['lab_bundle_identifier']=='com.kuschqin.ideck.freshtest'
+ names.add('libsteam_api.so')
+ assert expected['libsteam_api.so']=='6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508'
+ assert expected['ideck-madeira']=='f911c2142557644af2ea35e47853fbe69a4954fae8f42fe41e457480d5fe3efe'
+else:
+ assert not play_sdk.exists() and not play_sdk.is_symlink(), 'Unexpected disabled Play SDK resource'
 if e.get('x11_window_state_enabled'):names.add('x11-window-state')
 owned_http_names={'owned-steam-http-mailbox','ideck-live-http-parent.exe','ideck-live-http-child.exe'}
 owned_http=a.app/'LabCompatibility/owned-steam-http-mailbox'

@@ -608,7 +608,7 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
     // Linux merely because this UI disappears or the initial Wine game exits.
 }
 #endif
-- (void)startRetainedOwnerRoot:(NSURL *)root lab:(NSURL *)lab binary:(NSData *)binary discovery:(NSData *)discovery manifest:(NSData *)manifest {
+- (void)startRetainedOwnerRoot:(NSURL *)root lab:(NSURL *)lab binary:(NSData *)binary discovery:(NSData *)discovery manifest:(NSData *)manifest playSDK:(NSData *)playSDK {
     /* One process-lifetime owner thread. Do not cancel it or recreate the Linux
      * kernel on scene changes. Its loop waits only while backend is dormant. */
     dispatch_sync(dispatch_get_main_queue(),^{
@@ -617,7 +617,7 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
             for(;;){@autoreleasepool{
                 [self.frontendCommands lock];while(!self.frontendRequested)[self.frontendCommands wait];
                 self.frontendRequested=NO;[self.frontendCommands unlock];
-                struct ideck_tool_payload tool={binary.bytes,binary.length,discovery.bytes,discovery.length,manifest.bytes,manifest.length};
+                struct ideck_tool_payload tool={binary.bytes,binary.length,discovery.bytes,discovery.length,manifest.bytes,manifest.length,playSDK.bytes,playSDK.length};
                 struct ideck_frontend_result result;
                 struct ideck_frontend_transport_boundary transport={1,LabDrainRetainedTransport,(__bridge void *)self};
                 int error=ideck_retained_frontend_run(root.fileSystemRepresentation,&tool,&transport,&result);
@@ -841,11 +841,18 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
         NSData *toolBinary=[NSData dataWithContentsOfURL:[resource URLByAppendingPathComponent:@"ideck-madeira"]];
         NSData *toolDiscovery=[NSData dataWithContentsOfURL:[resource URLByAppendingPathComponent:@"compatibilitytool.vdf"]];
         NSData *toolManifest=[NSData dataWithContentsOfURL:[resource URLByAppendingPathComponent:@"toolmanifest.vdf"]];
+        NSURL *sdkResource=[resource URLByAppendingPathComponent:@"libsteam_api.so"];
+        NSData *playSDK=nil;
+        if ([fm fileExistsAtPath:sdkResource.path]) {
+            playSDK=[NSData dataWithContentsOfURL:sdkResource options:NSDataReadingMappedIfSafe error:nil];
+            if (!playSDK.length) {[self showStatus:@"Bundled Play SDK could not be read; no guest started."];return;}
+        }
         if(!toolBinary.length||toolBinary.length>262144||!toolDiscovery.length||toolDiscovery.length>4096||!toolManifest.length||toolManifest.length>4096){
             [self showStatus:@"Bundled compatibility tool is missing or exceeds its bounds; no guest started."];return;
         }
         if(compatibilityProbe){
-            struct ideck_tool_payload payload={toolBinary.bytes,toolBinary.length,toolDiscovery.bytes,toolDiscovery.length,toolManifest.bytes,toolManifest.length};
+            if (playSDK) {[self showStatus:@"The Play SDK needs the Steam frontend."];return;}
+            struct ideck_tool_payload payload={toolBinary.bytes,toolBinary.length,toolDiscovery.bytes,toolDiscovery.length,toolManifest.bytes,toolManifest.length,NULL,0};
             int result=ideck_linux_lab_compatibility_tool_probe(root.fileSystemRepresentation,&payload);
             extern unsigned ideck_lab_bridge_requests(void);
             NSDictionary *report=@{@"status":@(result),@"native_bridge_requests":@(ideck_lab_bridge_requests()),@"diagnostic_only":@YES,
@@ -889,7 +896,7 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
 #endif
         [self showStatus:@"Starting genuine ARM64 Linux Steam; waiting for its display."];
 #if IDECK_LAB_RETAINED_FRONTEND
-        if(retained){[self startRetainedOwnerRoot:root lab:lab binary:toolBinary discovery:toolDiscovery manifest:toolManifest];return;}
+        if(retained){[self startRetainedOwnerRoot:root lab:lab binary:toolBinary discovery:toolDiscovery manifest:toolManifest playSDK:playSDK];return;}
 #endif
 #if IDECK_LAB_NATIVE_LOG
 #if IDECK_LAB_CEF_DISABLE_GPU
@@ -903,7 +910,7 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
 #if IDECK_LAB_COMPAT_TOOL
             // Capturing the NSData objects here keeps their bytes alive until
             // the synchronous preboot installer and initial session return.
-            struct ideck_tool_payload payload={toolBinary.bytes,toolBinary.length,toolDiscovery.bytes,toolDiscovery.length,toolManifest.bytes,toolManifest.length};
+            struct ideck_tool_payload payload={toolBinary.bytes,toolBinary.length,toolDiscovery.bytes,toolDiscovery.length,toolManifest.bytes,toolManifest.length,playSDK.bytes,playSDK.length};
 #if IDECK_LAB_X11_TRACE
             int result;
             if(windowTrace){struct ideck_x11_trace_payload trace={x11Trace.bytes,x11Trace.length};result=ideck_linux_lab_steam_frontend_with_trace(root.fileSystemRepresentation,&payload,&trace);}

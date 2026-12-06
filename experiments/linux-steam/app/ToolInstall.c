@@ -2,6 +2,7 @@
 #include "ToolInstall.h"
 #include "kernel/calls.h"
 #include "kernel/task.h"
+#include "kernel/errno.h"
 #include "fs/fd.h"
 #include "fs/path.h"
 #include <stdint.h>
@@ -152,60 +153,93 @@ int ideck_owned_http_probe_arguments(char *out, size_t capacity, const char *bas
 }
 #endif
 
-/* The shipped Lab 129–133 v1 executable. A hash match admits this
- * one in-place transition while init owns the guest, before Steam runs. */
-static int known_previous_tool(void) {
-    static const unsigned char expected[CC_SHA256_DIGEST_LENGTH] = {
-        0xd5, 0x23, 0xcb, 0x29, 0x2e, 0xf6, 0x15, 0x3b,
-        0xaf, 0x58, 0xab, 0x39, 0x17, 0x5b, 0xf6, 0x79,
-        0x2d, 0xeb, 0xcc, 0x0b, 0x36, 0x92, 0xb8, 0xda,
-        0x84, 0x49, 0x56, 0x06, 0x40, 0xb5, 0xcd, 0x77
-    };
+/* The signed Lab v1 and v2 tools, plus the separately enabled Play probe.
+ * A known digest and a single executable pathname are required for upgrades. */
+struct tool_pin {
+    size_t size;
+    unsigned char digest[CC_SHA256_DIGEST_LENGTH];
+};
+
+static const struct tool_pin tool_v1 = {3200, {
+    0xd5, 0x23, 0xcb, 0x29, 0x2e, 0xf6, 0x15, 0x3b,
+    0xaf, 0x58, 0xab, 0x39, 0x17, 0x5b, 0xf6, 0x79,
+    0x2d, 0xeb, 0xcc, 0x0b, 0x36, 0x92, 0xb8, 0xda,
+    0x84, 0x49, 0x56, 0x06, 0x40, 0xb5, 0xcd, 0x77
+}};
+static const struct tool_pin tool_v2 = {3432, {
+    0x5e, 0xf9, 0x81, 0xf8, 0x1a, 0xa7, 0xe4, 0x48,
+    0xbd, 0xdc, 0x23, 0x9c, 0x5e, 0x96, 0x06, 0x77,
+    0x77, 0x8c, 0x1b, 0x83, 0x56, 0x2d, 0x72, 0xf3,
+    0x6f, 0x4e, 0x2c, 0x06, 0xa4, 0xa5, 0xa3, 0xa6
+}};
+static const struct tool_pin play_probe = {7192, {
+    0xf9, 0x11, 0xc2, 0x14, 0x25, 0x57, 0x64, 0x4a,
+    0xf2, 0xea, 0x35, 0xe4, 0x78, 0x53, 0xfb, 0xe6,
+    0x9a, 0x49, 0x54, 0xfa, 0xe8, 0xf4, 0x2f, 0xe4,
+    0x1e, 0x45, 0x74, 0x80, 0xd5, 0xfe, 0x3e, 0xfe
+}};
+static const struct tool_pin play_sdk = {390376, {
+    0x60, 0x10, 0xff, 0x50, 0x49, 0xf0, 0x15, 0x4a,
+    0x27, 0x00, 0x92, 0xcb, 0x93, 0x72, 0x9f, 0x1f,
+    0xc6, 0x91, 0xd2, 0x8e, 0x3b, 0x8a, 0x6f, 0x5f,
+    0xc6, 0xf8, 0xfc, 0xcc, 0xfb, 0xd1, 0xe5, 0x08
+}};
+
+static int pinned(const struct tool_pin *pin, const void *bytes, size_t size) {
+    if (!bytes || size != pin->size) return 0;
+    unsigned char digest[CC_SHA256_DIGEST_LENGTH];
+    CC_SHA256(bytes, (CC_LONG)size, digest);
+    return !memcmp(digest, pin->digest, sizeof digest);
+}
+
+static const struct tool_pin *installed_tool(void) {
     const char *path = IDECK_COMPAT_TOOL_EXE;
-    unsigned char payload[3200], digest[CC_SHA256_DIGEST_LENGTH];
+    unsigned char payload[7192];
     struct statbuf info;
     if (generic_statat(AT_PWD, path, &info, false) || !S_ISREG(info.mode) ||
-        !(info.mode & 0111) || info.nlink != 1 || info.size != (int64_t)sizeof payload) return -17;
+        !(info.mode & 0111) || info.nlink != 1 || info.size <= 0 ||
+        (uint64_t)info.size > sizeof payload) return NULL;
+    size_t size = (size_t)info.size;
     struct fd *fd = generic_open(path, O_RDONLY_ | O_NOFOLLOW_, 0);
-    if (IS_ERR(fd)) return -17;
+    if (IS_ERR(fd)) return NULL;
     size_t offset = 0;
-    while (offset < sizeof payload) {
-        ssize_t count = fd->ops->read(fd, payload + offset, sizeof payload - offset);
-        if (count <= 0 || (size_t)count > sizeof payload - offset) break;
+    while (offset < size) {
+        ssize_t count = fd->ops->read(fd, payload + offset, size - offset);
+        if (count <= 0 || (size_t)count > size - offset) break;
         offset += (size_t)count;
     }
     int closed = fd_close(fd);
-    if (closed || offset != sizeof payload) return -17;
-    CC_SHA256(payload, (CC_LONG)sizeof payload, digest);
-    return memcmp(digest, expected, sizeof digest) ? -17 : 0;
+    if (closed || offset != size) return NULL;
+    const struct tool_pin *const known[] = {&tool_v1, &tool_v2, &play_probe};
+    for (unsigned index = 0; index < sizeof known / sizeof known[0]; index++)
+        if (pinned(known[index], payload, size)) return known[index];
+    return NULL;
 }
 
-static int upgrade_appid_tool(const struct ideck_tool_payload *payload, int *created) {
-    static const unsigned char guarded[CC_SHA256_DIGEST_LENGTH] = {
-        0x5e, 0xf9, 0x81, 0xf8, 0x1a, 0xa7, 0xe4, 0x48,
-        0xbd, 0xdc, 0x23, 0x9c, 0x5e, 0x96, 0x06, 0x77,
-        0x77, 0x8c, 0x1b, 0x83, 0x56, 0x2d, 0x72, 0xf3,
-        0x6f, 0x4e, 0x2c, 0x06, 0xa4, 0xa5, 0xa3, 0xa6
-    };
-    unsigned char digest[CC_SHA256_DIGEST_LENGTH];
-    if (payload->executable_size != 3432) return -17;
-    CC_SHA256(payload->executable, (CC_LONG)payload->executable_size, digest);
-    if (memcmp(digest, guarded, sizeof digest) || known_previous_tool()) return -17;
+static int upgrade_tool(const struct ideck_tool_payload *payload, int use_play_sdk, int *created) {
+    const struct tool_pin *old = installed_tool();
+    if (use_play_sdk) {
+        if (old != &tool_v1 && old != &tool_v2) return _EEXIST;
+    } else {
+        if ((old != &tool_v1 && old != &play_probe) ||
+            !pinned(&tool_v2, payload->executable, payload->executable_size)) return _EEXIST;
+    }
 
     const char *stage = IDECK_COMPAT_TOOL_DIR "/.ideck-madeira-appid-installing";
     int staged;
     int error = write_new(stage, payload->executable, payload->executable_size, 1, &staged);
     if (!error) error = matches(stage, payload->executable, payload->executable_size, 1);
-    if (!error) error = known_previous_tool();
+    if (!error && installed_tool() != old) error = _EEXIST;
     if (!error) error = generic_renameat(AT_PWD, stage, AT_PWD, IDECK_COMPAT_TOOL_EXE);
     if (!error) *created = 1;
     else if (staged) (void)generic_unlinkat(AT_PWD, stage);
     return error;
 }
 
-int ideck_tool_install(const struct ideck_tool_payload *p,int *created) {
+static int install_tool(const struct ideck_tool_payload *p, int use_play_sdk, int *created) {
     if(created)*created=0;if(!created||!current||!valid(p))return -22;
     if(current->pid!=1)return -16;
+    if (!use_play_sdk && pinned(&play_probe, p->executable, p->executable_size)) return _EINVAL;
     int r=directory("/Steam",0);if(r<0)return r;
     r=directory("/Steam/compatibilitytools.d",1);if(r<0)return r;
     const void *data[]={p->executable,p->compatibility,p->manifest};
@@ -218,7 +252,7 @@ int ideck_tool_install(const struct ideck_tool_payload *p,int *created) {
                 matches(path, data[i], sizes[i], 0)) return -17;
         }
         if (!matches(IDECK_COMPAT_TOOL_EXE, p->executable, p->executable_size, 1)) return 0;
-        return upgrade_appid_tool(p, created);
+        return upgrade_tool(p, use_play_sdk, created);
     }
     if(r!=-2)return r;
     r=generic_mkdirat(AT_PWD,IDECK_COMPAT_TOOL_STAGE,0700);if(r<0)return r; // Never remove a pre-existing stage.
@@ -232,4 +266,48 @@ int ideck_tool_install(const struct ideck_tool_payload *p,int *created) {
     if(!r){*created=1;return 0;}
     for(unsigned i=0;i<3;i++)if((owned&(1u<<i))&&!location(path,sizeof path,IDECK_COMPAT_TOOL_STAGE,i))generic_unlinkat(AT_PWD,path);
     generic_rmdirat(AT_PWD,IDECK_COMPAT_TOOL_STAGE);return r;
+}
+
+
+static int install_play_probe(const struct ideck_tool_payload *payload,
+                                   const void *sdk, size_t sdk_size, int *created) {
+    static const char sdk_path[] = "/ideck-diagnostics/play-sdk/libsteam_api.so";
+    static const char stage[] = "/ideck-diagnostics/play-sdk/.libsteam_api.installing";
+    if (created) *created = 0;
+    if (!created || !current || !valid(payload) ||
+        !pinned(&play_probe, payload->executable, payload->executable_size) ||
+        !pinned(&play_sdk, sdk, sdk_size)) return _EINVAL;
+    if (current->pid != 1) return _EBUSY;
+    int error = directory("/ideck-diagnostics", 1);
+    if (!error) error = directory("/ideck-diagnostics/play-sdk", 1);
+    if (error) return error;
+
+    struct statbuf existing;
+    error = generic_statat(AT_PWD, sdk_path, &existing, false);
+    int published = 0;
+    if (error == _ENOENT) {
+        int staged;
+        error = write_new(stage, sdk, sdk_size, 0, &staged);
+        if (!error) error = matches(stage, sdk, sdk_size, 0);
+        if (!error) {
+            error = generic_linkat(AT_PWD, stage, AT_PWD, sdk_path);
+            published = !error;
+        }
+        if (staged) {
+            int cleanup = generic_unlinkat(AT_PWD, stage);
+            if (!error) error = cleanup;
+        }
+    } else if (!error) {
+        error = matches(sdk_path, sdk, sdk_size, 0);
+    }
+    if (!error) error = install_tool(payload, 1, created);
+    if (error && published && !matches(sdk_path, sdk, sdk_size, 0))
+        (void)generic_unlinkat(AT_PWD, sdk_path);
+    return error;
+}
+
+int ideck_tool_install(const struct ideck_tool_payload *payload, int *created) {
+    if (payload && (payload->play_sdk || payload->play_sdk_size))
+        return install_play_probe(payload, payload->play_sdk, payload->play_sdk_size, created);
+    return install_tool(payload, 0, created);
 }
