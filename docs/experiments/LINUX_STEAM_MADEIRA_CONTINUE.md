@@ -1,3 +1,13 @@
+## Run83 follow-up — Keep the Play SDK observation with the original request
+
+The opt-in ARM64 probe now records its observation through the same
+Play descriptor and private native log. Seven host cases passed,
+including rejected misbound and late frames. Ordinary ELF and exit
+125 are unchanged. Exact revised package/installer pins and physical
+original Play are pending. Build 136 is unchanged. AXe still returned
+no screen from the selected Air. See
+`run83.dec05_play_sdk_observation_bound_to_original_descriptor`.
+
 ## Run83 follow-up — Wake the waiting wrapper when the native terminal changes
 
 The host bridge now wakes the original awaiting descriptor with `ppoll`.

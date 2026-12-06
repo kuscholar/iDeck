@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
 #include <stdbool.h>
-#include <stdint.h>
+#include "../app/LaunchProtocol.h"
 
 #ifndef IDECK_COMPAT_STEAM_SDK_PROBE
 #error This source belongs to the explicit ARM64 Steam Play SDK diagnostic.
@@ -9,7 +9,6 @@
 extern void *dlopen(const char *, int);
 extern void *dlsym(void *, const char *);
 extern int dlclose(void *);
-extern int dprintf(int, const char *, ...);
 
 typedef char SteamErrorMessage[1024];
 typedef int (*SteamInitialize)(SteamErrorMessage *);
@@ -18,9 +17,9 @@ typedef void (*SteamShutdown)(void);
 typedef void *(*SteamUtilsAccessor)(void);
 typedef uint32_t (*SteamUtilsAppID)(void *);
 
-void ideck_probe_launch_sdk(uint32_t launch_id, uint32_t inherited_steam_id) {
-    if (!inherited_steam_id || inherited_steam_id != launch_id) {
-        dprintf(2, "IDECK_STEAM_PLAY_SDK_V1 missing_matching_steam_appid=1\n");
+void ideck_probe_launch_sdk(struct ideck_play_sdk_receipt *receipt, uint32_t inherited_steam_id) {
+    if (!inherited_steam_id || inherited_steam_id != receipt->appid) {
+        receipt->stage = IDECK_PLAY_SDK_NO_MATCHING_APPID;
         return;
     }
 
@@ -28,7 +27,7 @@ void ideck_probe_launch_sdk(uint32_t launch_id, uint32_t inherited_steam_id) {
     // diagnostic. The ordinary compatibility executable stays freestanding.
     void *sdk = dlopen("/ideck-diagnostics/play-sdk/libsteam_api.so", 2);
     if (!sdk) {
-        dprintf(2, "IDECK_STEAM_PLAY_SDK_V1 matching_steam_appid=1 sdk_load_failed=1\n");
+        receipt->stage = IDECK_PLAY_SDK_LOAD_FAILED;
         return;
     }
 
@@ -38,28 +37,23 @@ void ideck_probe_launch_sdk(uint32_t launch_id, uint32_t inherited_steam_id) {
     SteamUtilsAccessor utils = (SteamUtilsAccessor)dlsym(sdk, "SteamAPI_SteamUtils_v011");
     SteamUtilsAppID app_id = (SteamUtilsAppID)dlsym(sdk, "SteamAPI_ISteamUtils_GetAppID");
     if (!initialize || !running || !shutdown || !utils || !app_id) {
-        dlclose(sdk);
-        dprintf(2, "IDECK_STEAM_PLAY_SDK_V1 matching_steam_appid=1 sdk_exports_unavailable=1\n");
-        return;
+        receipt->stage = IDECK_PLAY_SDK_EXPORTS_MISSING;
+    } else if (!running()) {
+        receipt->stage = IDECK_PLAY_SDK_CLIENT_NOT_SEEN;
+    } else {
+        // Only Valve's original process context is available to the SDK.
+        const int status = initialize(0);
+        if (status) {
+            receipt->init_result = status >= 1 && status <= 3 ? status : 4;
+            receipt->stage = IDECK_PLAY_SDK_INIT_FAILED;
+        } else {
+            void *view = utils();
+            receipt->init_result = 0;
+            receipt->stage = !view ? IDECK_PLAY_SDK_APPID_UNAVAILABLE :
+                app_id(view) == receipt->appid ? IDECK_PLAY_SDK_APPID_MATCHES :
+                IDECK_PLAY_SDK_APPID_DIFFERS;
+            shutdown();
+        }
     }
-    const bool client_seen = running();
-    if (!client_seen) {
-        dlclose(sdk);
-        dprintf(2, "IDECK_STEAM_PLAY_SDK_V1 matching_steam_appid=1 sdk_client_seen=0\n");
-        return;
-    }
-
-    // The SDK consumes the original process context. This probe never
-    // sets an AppID, opens a second client or reports license ownership.
-    const int status = initialize(0);
-    bool app_matches = false;
-    if (status == 0) {
-        void *view = utils();
-        app_matches = view && app_id(view) == launch_id;
-        shutdown();
-    }
-    const bool closed = dlclose(sdk) == 0;
-    dprintf(2, "IDECK_STEAM_PLAY_SDK_V1 matching_steam_appid=1 sdk_client_seen=1 "
-               "sdk_init=%d sdk_appid_matches=%d sdk_closed=%d\n",
-            status, app_matches, closed);
+    dlclose(sdk);
 }

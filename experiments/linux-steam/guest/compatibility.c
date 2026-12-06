@@ -93,7 +93,7 @@ static int parse_appid(const char *text, uint32_t *result) {
     return 0;
 }
 #ifdef IDECK_COMPAT_STEAM_SDK_PROBE
-void ideck_probe_launch_sdk(uint32_t launch_id, uint32_t inherited_steam_id);
+void ideck_probe_launch_sdk(struct ideck_play_sdk_receipt *receipt, uint32_t inherited_steam_id);
 int main(int libc_argc, char **argv, char **vars) {
     unsigned long argc = (unsigned long)libc_argc;
 #else
@@ -135,7 +135,9 @@ int compatibility_main(unsigned long *stack) {
     if (call(64, fd, (long)&r, sizeof r, 0) != sizeof r) { call(57, fd, 0, 0, 0); return 126; }
 #ifdef IDECK_COMPAT_STEAM_SDK_PROBE
     // This observation does not change the native reply or authorize Wine.
-    ideck_probe_launch_sdk(r.appid, steam_appid);
+    struct ideck_play_sdk_receipt receipt = {IDECK_PLAY_SDK_MAGIC, r.appid, 0, -1};
+    ideck_probe_launch_sdk(&receipt, steam_appid);
+    (void)call(64, fd, (long)&receipt, sizeof receipt, 0);
 #endif
     struct ideck_launch_response response;
     int read_result = read_response(fd, &response);

@@ -21952,6 +21952,159 @@
     }
   },
   "run83": {
+      "dec05_play_sdk_observation_bound_to_original_descriptor": {
+        "host_proof_sha256": "5e0107d37d7a5d8ff15cd215a67428209ba32cd30ca0a5896be959cdae86f16b",
+        "host_proof": {
+          "source_parent": "3ec5a0fef03e6306d121f8224339f4065a01334e",
+          "linuxrunner_commit": "d1419782da2e299fe22f1ddb85c70ae3d1e276b1",
+          "sources_sha256": {
+            "control.py": "68cc3d8cada23ed9957432f84bc9bd583e9df0868fe5a0a6c053fd185ab33cdb",
+            "receipt-control.c": "d1e7bf25c0853af127bb042852bb71a50735aa138738025529a004baba6856a8",
+            "driver.c": "5669cf1e9425b2f606720175caa0904b25b368f71b8f8d8017e9193e8c1f326f",
+            "app/LabBridge.c": "be2eaff5c83f39c52e4607edfb04a1512f04c4bfc73883b55a87e1c194eb74ab",
+            "app/LaunchProtocol.h": "dd216fbc59261f9bb130ae0cf5ed49f3b96b57afebcdeb402e08291d08825909",
+            "baseline/app/LaunchProtocol.h": "d8faa83407f7be2eadeabaa2c2267d10d4246e4d5fa52ce288d1a817ebedc02e",
+            "baseline/guest/compatibility.c": "9b7e49415fe7974142d3623ea1e40a29d165e7901f494654e05ed9c551264f83",
+            "guest/compatibility.c": "ee061a15af710ecad8a2196e150ab29017267e39399d90c8b481a9fc45a3a490",
+            "guest/steam-launch-sdk-observer.c": "8106d0746ffe2307ef04e7f24c64d64cf58274a5340d2776cf969a220d3a64c4"
+          },
+          "supporting_sources_sha256": {
+            "LinuxLabRuntime.c": "f86e89efb1be37b79c09766a86f5fea801983ca6396348d1d4d8be2b80344b48",
+            "LabDeviceFS.c": "a11988cd786f8cadde9c991d8fb9482ade6a3ecf99a8cc2713d362362fdc17cd",
+            "LaunchProtocol.c": "7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b",
+            "GameFiles.c": "968bafde6f9bb7f54a28cee3900aa2d58025e0cf735a9c0527e5526e92d4350a",
+            "GameFilePolicy.c": "dedd00fbe593a74520442d02098e488455f26a062b58d5cf0607bb9eb3aba0a7",
+            "NativeKernelLog.c": "1511c13c8c82ecf9e22569d92f4a88e72bcae62bde00fcb725e0e83e6fa068d4",
+            "probe.c": "439b3a333a3ff1ef8946c0d0378d57e0d2cd4e4696e167599f3a4791503db82d",
+            "compat-start.S": "a9ae83caf55a7cf7da485912430622f784fcfa4dfdf9ec1b59e41e63abc295bf",
+            "xlib-glibc-start.S": "83dfd00f6627928523d3a9a15b9be609475c6b9fe55dc91f26e5a8e1ec5b9b59",
+            "build-native-logging.py": "e2b3ad47188ab31ca20262bd9c4449db387e410bae4d78800eef83203e922aa2"
+          },
+          "host_log_archive": {
+            "linuxrunner": "d1419782da2e299fe22f1ddb85c70ae3d1e276b1",
+            "base_archive_sha256": "dbe9c22a57e4ab266269a0a8d7d51ae19aa68b06568431122084c5a3b7c7c79b",
+            "base_unchanged": true,
+            "original_sha256": "d16c05c317b30b317da2ecc4446895e811c46cf56711908e09e82243fc55afe4",
+            "generated_sha256": "ce845e071fa78156b276c667c3c4b75c76a58cd0a7dab247dcd3d88e90c17e8c",
+            "archive_sha256": "d58170f0d0124d0f740ffb7c60ed802ac462d428d710c3a41e7fccd7b8d7d70c",
+            "sanitized_unit": true,
+            "marker": "IDECK_NATIVE_LOG_BRIDGE_V1"
+          },
+          "dependencies_sha256": {
+            "libish.a": "dbe9c22a57e4ab266269a0a8d7d51ae19aa68b06568431122084c5a3b7c7c79b",
+            "libish_emu.a": "4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4",
+            "libfakefs.a": "298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368",
+            "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+            "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+            "ld-linux-aarch64.so.1": "1b882eddacd494b060413a8aa4f0a4754ee3f84775e68cecbf8a86092b59cca6",
+            "libc.so.6": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+            "libm.so.6": "a8afb2d1f4a0c5e14c0fc82f794ec839eafe29738907aa92895410f57630bbe2",
+            "libdl.so.2": "8023ba7cb6ecabb57d1910ecd24ce347cba5653d1b547d9c7950301ed59716ca",
+            "librt.so.1": "a4b07c4b8bf45da4ec97170e6cd15097c42af1f94124a9ab251551a9a0a79556",
+            "libpthread.so.0": "b4f0bcbb029e42861545757592356a490d87ef42cfa8a7f2d4295846e42698b5",
+            "libsteam_api.so": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508"
+          },
+          "tools_sha256": {
+            "sdk.elf": "683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba",
+            "default.elf": "5ef981f81aa7e448bddc239c5e960677778c1b83562d72f36f4e2c06a4a5a3a6",
+            "driver": "fdea49672932c8e631f7a183073a759dbf8472bb91064b7d6af250128745c980",
+            "receipt-control": "d970bee38549ca083cb5f6da51b3688ed71984e48870f53494fa83658803adfb",
+            "late-control": "9f106053348d33286b506a324eeec135ad7c896b595acfcff9f32d9a7e4d41da"
+          },
+          "observations": {
+            "ordinary": {
+              "exit": 125,
+              "requests": 1,
+              "observations": [],
+              "native_log_sha256": "a1452bcd08dbf2e0ce6ea23cf711dd40aa6b4f37c786c423e1138a8043823075"
+            },
+            "missing-context": {
+              "exit": 125,
+              "requests": 1,
+              "observations": [
+                [
+                  1,
+                  2949320,
+                  1,
+                  -1
+                ]
+              ],
+              "native_log_sha256": "4a270e0883d23173690bfd5288f607954d4831a8012df2ff06c37860fdae582a"
+            },
+            "missing-library": {
+              "exit": 125,
+              "requests": 1,
+              "observations": [
+                [
+                  1,
+                  2949320,
+                  2,
+                  -1
+                ]
+              ],
+              "native_log_sha256": "79da9a78e4af5aa3931d189436fcde4bb9b25f761d4de0e3e8b6093f5e0a3ff1"
+            },
+            "cold-official-library": {
+              "exit": 125,
+              "requests": 1,
+              "observations": [
+                [
+                  1,
+                  2949320,
+                  4,
+                  -1
+                ]
+              ],
+              "native_log_sha256": "9a934702e80e98aeebc887d61cc427f086046df380104e041d37e0d7842f450d"
+            },
+            "app-id-conflict": {
+              "exit": 126,
+              "requests": 0,
+              "observations": [],
+              "native_log_sha256": "cf3fc58e2d1d08a4972c783c50dd8e42b19b8ff90cb3ca7ab4ad53a483fb7671"
+            },
+            "interleaved-and-invalid-frames": {
+              "exit": 0,
+              "requests": 2,
+              "observations": [
+                [
+                  1,
+                  42,
+                  2,
+                  -1
+                ]
+              ],
+              "native_log_sha256": "f2aff74531c130b3560254470bfcddde12710254aa50fc420c768714fce1a6fa"
+            },
+            "first-receipt-after-response": {
+              "exit": 0,
+              "requests": 1,
+              "observations": [],
+              "native_log_sha256": "2df87989e0efb5944327856fc2e479f7cd68303c641c293147e9409a9c33993f"
+            }
+          },
+          "ordinary_byte_identical": true,
+          "ios_bridge_syntax_passed": true,
+          "qualifying_cycles": 0
+        },
+        "sdk_observer_elf_size": 6704,
+        "first_host_link_result": "Uninstrumented archive lacked the existing native-log bridge marker. Private copied archive built using the repository log overlay.",
+        "first_compile_sha256": "e27fcbf8280320937decc6a7926ec9b34ff508367972b46675109d1264a2c6dc",
+        "previous_six_case_control_sha256": "374e1113f8a34cddb4ef28e4391f5d12a4a4a7ec3ec08ae51e1c8e1b0e12ae19",
+        "latest_air_axe_observation": {
+          "utc": "2026-12-06T01:42:09.319696+00:00",
+          "model": "iPad13,1",
+          "tap_dispatched": false,
+          "exit": 1,
+          "screen_returned": false,
+          "failing_stage": "CoreDevice device info details",
+          "raw_log_sha256": "410fee8c45f22920a6b66293dad033067f7b0395b2d313a7d551968bafa52c9f"
+        },
+        "latest_air_axe_summary_sha256": "b6abcd552c104615e230e9f8b7a854c79be171890702db6b747edf4bf1a66a7f",
+        "old_signed_candidate_changed": false,
+        "new_resource_admitted_by_package_pins": false,
+        "device_mutation": false
+      },
       "dec05_host_terminal_ppoll_preserves_guest_progress": {
         "source_parent": "17903b9fbe6d57df29fb2dea353d6baf348b3b92",
         "host_proof_sha256": "6cdffdb27e7ce1333000d39af1637d81c30906a8fe4d98333ba7013cf295833c",

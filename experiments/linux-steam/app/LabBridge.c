@@ -27,11 +27,16 @@
 #endif
 
 #define LAB_BRIDGE_MAJOR 242
+#define IDECK_LAB_LOG_PLAY_SDK (IDECK_LAB_GAME_FILE_POLICY && IDECK_LAB_CAPTURE_LAUNCH && IDECK_LAB_NATIVE_LOG)
 struct transaction {
     struct ideck_launch_response response;
     size_t offset;
     int consumed;
     pthread_mutex_t lock;
+#if IDECK_LAB_LOG_PLAY_SDK
+    uint64_t inspected_sequence;
+    bool sdk_reported;
+#endif
 #if IDECK_LAB_OWNED_HTTP
     bool owned_http;
 #endif
@@ -356,8 +361,39 @@ static int open_bridge(int major, int minor, struct fd *fd) {
 #endif
     return 0;
 }
+#if IDECK_LAB_LOG_PLAY_SDK
+static ssize_t write_play_sdk(struct transaction *t, const void *bytes) {
+    struct ideck_play_sdk_receipt receipt;
+    memcpy(&receipt, bytes, sizeof receipt);
+    if (receipt.magic != IDECK_PLAY_SDK_MAGIC ||
+        receipt.stage < IDECK_PLAY_SDK_NO_MATCHING_APPID ||
+        receipt.stage > IDECK_PLAY_SDK_APPID_DIFFERS) return _EINVAL;
+    if (receipt.stage < IDECK_PLAY_SDK_INIT_FAILED && receipt.init_result != -1) return _EINVAL;
+    if (receipt.stage == IDECK_PLAY_SDK_INIT_FAILED &&
+        (receipt.init_result < 1 || receipt.init_result > 4)) return _EINVAL;
+    if (receipt.stage > IDECK_PLAY_SDK_INIT_FAILED && receipt.init_result != 0) return _EINVAL;
+
+    pthread_mutex_lock(&t->lock);
+    ssize_t result = _EINVAL;
+    if (t->inspected_sequence && t->response.appid == receipt.appid &&
+        !t->sdk_reported && !t->offset) {
+        t->sdk_reported = true;
+        char line[144];
+        snprintf(line, sizeof line,
+                 "IDECK_PLAY_SDK_OBSERVATION_V1 submitted=%llu appid=%u stage=%u init_result=%d",
+                 (unsigned long long)t->inspected_sequence, receipt.appid, receipt.stage, receipt.init_result);
+        ideck_native_log_line(line);
+        result = sizeof receipt;
+    }
+    pthread_mutex_unlock(&t->lock);
+    return result;
+}
+#endif
 static ssize_t write_bridge(struct fd *fd, const void *bytes, size_t size) {
     struct transaction *t = fd->data;
+#if IDECK_LAB_LOG_PLAY_SDK
+    if (bytes && size == sizeof(struct ideck_play_sdk_receipt)) return write_play_sdk(t, bytes);
+#endif
 #if IDECK_LAB_OWNED_HTTP
     pthread_mutex_lock(&t->lock);
     if (t->owned_http || size == IDECK_LAB_HTTP_TOKEN_BYTES + IDECK_LAB_HTTP_SUBMISSION_BYTES) {
@@ -386,6 +422,8 @@ static ssize_t write_bridge(struct fd *fd, const void *bytes, size_t size) {
     ideck_game_file_policy_inspect_with_receipt(&r,false,&observation);
 #endif
 #if IDECK_LAB_NATIVE_LOG
+    if (observation.status == 0 && observation.submitted == observation.completed_sequence)
+        t->inspected_sequence = observation.completed_sequence;
     char category[180];
     snprintf(category,sizeof category,"IDECK_NATIVE_LAUNCH_CAPTURE_V1 submitted=%llu completed=%llu status=%d library=%d machine=%u wrapper_result=125 game_started=0",
         (unsigned long long)observation.submitted,(unsigned long long)observation.completed_sequence,observation.status,observation.library,observation.machine);

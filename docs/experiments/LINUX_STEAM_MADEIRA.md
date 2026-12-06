@@ -4,6 +4,37 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Keep the Play SDK observation with the original request
+
+The opt-in Build 136-era Play probe reported through guest stderr. The
+embedded runner connects guest stderr to `/dev/null`, so a successful
+probe could leave no app-owned result. The revised diagnostic sends a
+fixed stage and initializer code using the original launch descriptor.
+The native side records the AppID and its own inspected launch sequence
+in the existing capped private log. It accepts one observation before
+the response on a successfully inspected request. This is guest-provided
+diagnostic data and has no effect on launch permission, response or Wine.
+
+Seven sanitizer-backed host runs executed real ARM64 LinuxRunner
+controls and the native log bridge. The exact public SDK loaded in a
+cold guest and reported that no client was visible. The missing-library
+and missing-context cases were distinguishable. Wrong descriptor,
+conflicting AppID, malformed stage and result, duplicate submission,
+and the first observation after the response were refused. The first
+host link exposed the uninstrumented archive's missing native-log
+marker. The private rerun used the project's existing log overlay.
+The two final observer builds matched. The normal freestanding ELF
+stayed byte-identical and the iOS bridge syntax check passed.
+
+After the last AXe request, the selected Air still had no current
+screen receipt. AXe stopped at CoreDevice details before input. This
+host run had no live Steam client, game, login or device action.
+Build 136 is unchanged. The next candidate needs the exact revised
+ELF pin, existing managed-upgrade tests and signed package readback
+before a physical original-Play diagnostic. The game-facing Windows
+Steamworks path and normal game return remain unresolved.
+See `run83.dec05_play_sdk_observation_bound_to_original_descriptor`.
+
 ## Run83 follow-up — Wake the waiting wrapper when the native terminal changes
 
 The macOS-only lifecycle control can now use normal Linux `ppoll` on the

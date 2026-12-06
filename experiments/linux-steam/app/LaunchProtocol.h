@@ -16,8 +16,22 @@ struct ideck_launch_request {
     char arguments[4096];
 };
 struct ideck_launch_response { uint32_t magic, version, appid, result; };
+#define IDECK_PLAY_SDK_MAGIC 0x31534449u
+enum ideck_play_sdk_stage {
+    IDECK_PLAY_SDK_NO_MATCHING_APPID = 1,
+    IDECK_PLAY_SDK_LOAD_FAILED,
+    IDECK_PLAY_SDK_EXPORTS_MISSING,
+    IDECK_PLAY_SDK_CLIENT_NOT_SEEN,
+    IDECK_PLAY_SDK_INIT_FAILED,
+    IDECK_PLAY_SDK_APPID_UNAVAILABLE,
+    IDECK_PLAY_SDK_APPID_MATCHES,
+    IDECK_PLAY_SDK_APPID_DIFFERS,
+};
+/* Observation from the opt-in guest probe. Never launch authorization. */
+struct ideck_play_sdk_receipt { uint32_t magic, appid, stage; int32_t init_result; };
 _Static_assert(sizeof(struct ideck_launch_request) == 8216, "launch ABI");
 _Static_assert(sizeof(struct ideck_launch_response) == 16, "response ABI");
+_Static_assert(sizeof(struct ideck_play_sdk_receipt) == 16, "SDK receipt ABI");
 /* Syntax-only validation. Never authorizes native file access or execution. */
 int ideck_launch_validate(const void *frame, size_t size);
 #endif
