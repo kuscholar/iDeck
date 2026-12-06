@@ -193,8 +193,11 @@ static void bind_terminal(struct transaction *t, uint64_t sequence) {
 static int collect_terminal(struct transaction *t) {
     if (!t->terminal_sequence) return 0;
     pthread_mutex_lock(&terminal_lock);
-    int error = terminal.sequence != t->terminal_sequence ? _EIO :
-        terminal.complete ? 0 : _EAGAIN;
+    int error;
+    if (terminal.sequence != t->terminal_sequence || (terminal.native_finished && !terminal.complete))
+        error = _EIO;
+    else
+        error = terminal.complete ? 0 : _EAGAIN;
     if (!error) t->response.result = terminal.result;
     pthread_mutex_unlock(&terminal_lock);
     return error;

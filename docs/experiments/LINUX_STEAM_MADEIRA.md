@@ -4,6 +4,31 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Release a known failed terminal without waiting for a timeout
+
+The deferred host bridge treated a completed native observation with no
+representable exit status as pending. It therefore kept asking the guest
+wrapper to wait even after the matching native join proved that no usable
+Linux exit status would arrive. The terminal reader now returns EIO in
+that state. The ordinary guest wrapper still maps this failed read to 126.
+An unfinished native owner still returns EAGAIN, and a linked successful
+terminal still delivers its original status.
+
+Five host comparisons used the real ARM64 LinuxRunner wrapper, the real
+bridge descriptor and the same native pthread observer. The unknown and
+32-bit overflow cases reached the guest as EIO only after the change. An
+instrumented guest labeled those two readings with test-only exit 124.
+The ordinary guest continued to return 126, and a known fixture exit
+continued to return 44. The claimed late-owner and legacy-125 controls
+retained their previous results. The iOS default typechecked and the
+host-only terminal switch remains blocked on iOS.
+
+These fixture bodies supply synthetic exit values. No licensed game ran
+and no iPad app was upgraded. The signed Build 136 remains the unchanged
+credential-free SDK observation candidate. The real path still needs an
+authorized Windows runtime, child-process and backend retirement receipts
+for the same original Play, and responsive Steam after return. See `run83.dec05_terminal_failure_distinct_from_pending`.
+
 ## Run83 follow-up — Check the Air process service independently of app inventory
 
 The exact selected Air's wired roster returned another registration epoch.

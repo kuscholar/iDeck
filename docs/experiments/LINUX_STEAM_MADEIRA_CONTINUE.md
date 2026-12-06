@@ -1,3 +1,11 @@
+## Run83 follow-up — Release a known failed terminal without waiting for a timeout
+
+The host-only terminal bridge returns EIO once the matching native join
+is known to have no Linux-representable result. Pending waits, claim
+ownership and the ordinary exit code are preserved. The five real
+LinuxRunner/pthread host controls passed. The iOS SDK candidate is
+unchanged, and physical licensed Play remains unverified. See `run83.dec05_terminal_failure_distinct_from_pending`.
+
 ## Run83 follow-up — Check the Air process service independently of app inventory
 
 The wired Air acquired a tunnel, then its independent process request
