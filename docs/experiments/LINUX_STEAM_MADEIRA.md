@@ -4,6 +4,29 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Load Ratatan’s exact public SDK from the Play tool
+
+Two isolated host LinuxRunner roots used the same opt-in ARM64 Play
+wrapper, synthetic request and native Lab bridge. Only the second root
+contained the verified public ARM64 Steamworks redistributable matched
+to Ratatan's Windows DLL. The missing-file control reported an SDK load
+failure. With the exact file staged, the wrapper resolved its required
+SDK symbols and received `SteamAPI_IsSteamRunning == false`. Both cases
+submitted one request and returned diagnostic status 125. Neither root
+contained a Steam client. Neither case attempted SDK initialization.
+
+The existing managed tool installer accepts only its pinned previous
+executable and pinned AppID-validation update. Re-signing Build 135 with
+a swapped tool resource alone would leave that installer unable to update
+the existing guest copy. The probe was kept out of the signed candidate.
+
+The selected Air roster reported a new wired connection epoch. The
+follow-up app inventory still failed before returning a Lab owner. A
+physical probe still needs a verified current owner and foreground, an
+explicit private tool-and-SDK staging path, and the original authenticated
+Play while the Linux session stays live. The separate Windows game SDK
+binding and real game/return remain unverified. See `run83.dec05_exact_public_sdk_cold_load_in_play_wrapper`.
+
 ## Run83 follow-up — Observe the Steam SDK context at the original Play boundary
 
 An opt-in ARM64 compatibility wrapper calls the public Steamworks SDK

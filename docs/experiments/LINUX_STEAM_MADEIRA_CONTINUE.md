@@ -1,3 +1,11 @@
+## Run83 follow-up — Load Ratatan’s exact public SDK from the Play tool
+
+The exact public SDK loads from the opt-in wrapper in a cold host root
+and reports no client. The no-file control fails at load. Both retain
+one submission and exit 125. Build 135's existing managed-tool digest
+guard needs a specific supported staging path for this diagnostic. A
+fresh wired epoch still did not restore Air app inventory. See `run83.dec05_exact_public_sdk_cold_load_in_play_wrapper`.
+
 ## Run83 follow-up — Observe the Steam SDK context at the original Play boundary
 
 The opt-in observer is attached to the compatibility tool's original

@@ -21952,6 +21952,72 @@
     }
   },
   "run83": {
+      "dec05_exact_public_sdk_cold_load_in_play_wrapper": {
+        "source_parent": "80c6666495893c532ee0cea2650e9ec18db20fa2",
+        "host_control_sha256": "105f2fc0ba17d96927735bb750847707d184f64742c8e2425f7414062b6f0f3c",
+        "host_control": {
+          "scope": "Cold private host LinuxRunner and real Lab bridge with a synthetic Play environment. Only the second root contains the real redistributable. Neither contains or runs a Steam client.",
+          "prior_control_sha256": "f330cbb34f452a382368a4768123f1638b451bee098f70c8bd8f170f64e555af",
+          "public_sdk_provenance_sha256": "cb747ddb2187d3faa98ce65470f87c4c13aae7a70da0fb92f87a70587fef9be2",
+          "public_sdk_sha256": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508",
+          "driver_sha256": "b7e255f076e13d8b537cadf339cd290687cede69bb7c387161c5647a89c234b5",
+          "dependency_sha256": {
+            "libish.a": "dbe9c22a57e4ab266269a0a8d7d51ae19aa68b06568431122084c5a3b7c7c79b",
+            "libish_emu.a": "4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4",
+            "libfakefs.a": "298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368",
+            "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+            "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+            "ld-linux-aarch64.so.1": "1b882eddacd494b060413a8aa4f0a4754ee3f84775e68cecbf8a86092b59cca6",
+            "libc.so.6": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+            "libm.so.6": "a8afb2d1f4a0c5e14c0fc82f794ec839eafe29738907aa92895410f57630bbe2",
+            "libdl.so.2": "8023ba7cb6ecabb57d1910ecd24ce347cba5653d1b547d9c7950301ed59716ca",
+            "librt.so.1": "a4b07c4b8bf45da4ec97170e6cd15097c42af1f94124a9ab251551a9a0a79556",
+            "libpthread.so.0": "b4f0bcbb029e42861545757592356a490d87ef42cfa8a7f2d4295846e42698b5"
+          },
+          "identical_inputs_sha256": {
+            "probe": "087ddbba8f430eff5edd876c4d4eeb1b6c63fb8422e79a29a50e59902a36ab75",
+            "ideck-madeira": "f911c2142557644af2ea35e47853fbe69a4954fae8f42fe41e457480d5fe3efe",
+            "Steam/steamapps/common/Control Game/owned-fixture.exe": "9b3582819fd26445daf3c9d00511783ad26838c1ad4fc12ca156bfd3e0abb879",
+            "lib/aarch64-linux-gnu/ld-linux-aarch64.so.1": "1b882eddacd494b060413a8aa4f0a4754ee3f84775e68cecbf8a86092b59cca6",
+            "lib/aarch64-linux-gnu/libc.so.6": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+            "lib/aarch64-linux-gnu/libm.so.6": "a8afb2d1f4a0c5e14c0fc82f794ec839eafe29738907aa92895410f57630bbe2",
+            "lib/aarch64-linux-gnu/libdl.so.2": "8023ba7cb6ecabb57d1910ecd24ce347cba5653d1b547d9c7950301ed59716ca",
+            "lib/aarch64-linux-gnu/librt.so.1": "a4b07c4b8bf45da4ec97170e6cd15097c42af1f94124a9ab251551a9a0a79556",
+            "lib/aarch64-linux-gnu/libpthread.so.0": "b4f0bcbb029e42861545757592356a490d87ef42cfa8a7f2d4295846e42698b5",
+            "lib/ld-linux-aarch64.so.1": "1b882eddacd494b060413a8aa4f0a4754ee3f84775e68cecbf8a86092b59cca6"
+          },
+          "harness_sha256": "472ae0d3425f06c96bfa294e168e92f5014e9345e35a77a232dff1159021120b",
+          "cases": {
+            "absent": {
+              "private_receipt_sha256": "a021de702feb7200a7319776496610ddecc110c60798a47604ccff06aa33b623",
+              "host_log_sha256": "6ac36442ae8d76d3f675cee2512dd63930370d3bfc86f401cc2107de012a33ec",
+              "guest_exit": 125,
+              "captured_requests": 1,
+              "result": "matching_steam_appid=1 sdk_load_failed=1"
+            },
+            "official": {
+              "private_receipt_sha256": "bcb562602a9749507d01ca37f33d551b04ee97ef04fbd37442186eea135a0b48",
+              "host_log_sha256": "6ac36442ae8d76d3f675cee2512dd63930370d3bfc86f401cc2107de012a33ec",
+              "guest_exit": 125,
+              "captured_requests": 1,
+              "result": "matching_steam_appid=1 sdk_client_seen=0"
+            }
+          },
+          "sdk_initialize_called": false,
+          "source_of_appid": "synthetic inert fixture only",
+          "qualified_physical_cycles": 0
+        },
+        "selected_air": {
+          "model": "iPad13,1",
+          "transport": "wired",
+          "roster_connected": true,
+          "roster_last_connection_utc": "2026-12-06T00:31:00.000Z",
+          "fresh_app_inventory_result": "ArgumentParserInternal.ExitCode 2",
+          "current_lab_owner_observed": false,
+          "install_launch_or_input_attempted": false
+        },
+        "verified_on_device_cycles": 0
+      },
       "dec05_observe_inherited_steam_sdk_in_play_wrapper": {
         "source_parent": "49448d463a75a5d0eec831e36c4ec389c36760aa",
         "control_evidence_sha256": "f330cbb34f452a382368a4768123f1638b451bee098f70c8bd8f170f64e555af",
