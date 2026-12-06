@@ -1,3 +1,15 @@
+## Run83 follow-up — Isolate the native Steam library format and Air owner gates
+
+The Mac loader refused both exact Steam ARM64 ELF inputs as invalid
+Mach-O slices, and the system library control passed. The native
+Windows Steamworks link to the already-authorized Linux client
+remains unverified. CoreDevice timed out reading the exact Lab after
+acquiring the tunnel on the new wired epoch. Build 137 is still
+uninstalled. Obtain the official alternate Xcode locally for the
+existing per-command comparison. Continue to require current owner,
+terminal receipt and screen before mutation. See
+`run83.dec05_air137_darwin_elf_format_and_physical_owner_gate`.
+
 ## Run83 follow-up — Verify pre-Wine server cleanup before reopening input
 
 The owned fixture can now recover its Linux Steam input after the

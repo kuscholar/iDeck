@@ -21952,6 +21952,87 @@
     }
   },
   "run83": {
+      "dec05_air137_darwin_elf_format_and_physical_owner_gate": {
+        "source_parent": "ba41a37a6c88ea87dd2d111096e6f4f31d5bfc10",
+        "host_proof_sha256": "ec47cc85047cb3bbf53338fdd20292db3b9fcf38a3ffeb444d9e9c228f644418",
+        "host_proof": {
+          "source_parent": "ba41a37a6c88ea87dd2d111096e6f4f31d5bfc10",
+          "utc": "2026-12-06T02:29:56.088454+00:00",
+          "host_scope": "Native macOS arm64 loader control; actual Valve LinuxRunner observations from pinned prior artifacts.",
+          "compiler_sha256": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+          "source_sha256": "dc67047fc43b75527d9414a13bccc405186c2547babb8c8537426494d1b9cfdd",
+          "harness_sha256": "ff795cad1d3539b8efbb9906dff76762115fafb6c3097a54a42db0ec20f33150",
+          "binary_sha256": "5977198fa2e81476969f9efd4947e952aed64c1b5e03c57149468d312b38ff17",
+          "elf_input_sha256": {
+            "steamclient.so": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+            "libsteam_api.so": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508"
+          },
+          "cases": {
+            "steamclient.so": {
+              "exit": 0,
+              "system_control_loaded": true,
+              "input_refused_by_native_macos_dyld_for_format": true,
+              "log_sha256": "415fb2722d915b12e3fe0e365a577962d089f97f4858dfcd34fc7b49b2a8c586"
+            },
+            "libsteam_api.so": {
+              "exit": 0,
+              "system_control_loaded": true,
+              "input_refused_by_native_macos_dyld_for_format": true,
+              "log_sha256": "9e42ec36a759ad6c77504dade65090e6d1a858718d86248b01262d9b5dd4446d"
+            }
+          },
+          "host_xcode_build": "27A266a",
+          "signed_build_137_receipt_sha256": "2f5ac48d1903681445a1f95beac6132313b7fe574da0715bfc674cb81d65aecf",
+          "linux_runner_prior_sha256": "f076fdd482a872e56d703402da4e6e7a0584f0844fa03fd2efadbf86cefd6699",
+          "linux_runner_signed_probe_prior_sha256": "aca3d2a9dbd61fbb54100ce4c9a7fd7dc6cf6d760af68c7b4217bbdc4726a1b0",
+          "device_attempt_sha256": "fb8fa0668023cd757cb5d7ffb8a50c3e1beab5c804d32c811c2ef3fbf3c97a82",
+          "selected_air_inventory_timeout_seconds": 20,
+          "selected_air_inventory_returned_owner": false,
+          "device_mutation": false,
+          "physical_cycles": 0
+        },
+        "host_private_artifact_root": "run83/dec05-air137-darwin-elf-loader-boundary-v3",
+        "earlier_classifier_failures_sha256": [
+          "8f905d754616f0c513cbad9a068c57aebd0265178d9b9c1cb2983edb79500a76",
+          "8f905d754616f0c513cbad9a068c57aebd0265178d9b9c1cb2983edb79500a76"
+        ],
+        "selected_device_roster": {
+          "recorded_utc": "2026-12-06T02:26:34.300309+00:00",
+          "exit": 0,
+          "model": "iPad13,1",
+          "before_sha256": "66b79cb9d59f9ffa759c2ae0b1a1e6fa0763b068892ba76f81e0e405dd0e4af8",
+          "device_mutation": false,
+          "signed_mach_o_sha256": "6af4a68ff0850ad17ebd507fa1abf6f59757a3d5c90c7f4e96aa137b3fe74f2e",
+          "match_count": 1,
+          "transportType": "wired",
+          "lastConnectionDate": "2026-12-06T02:07:00.000Z",
+          "pairingState": "paired",
+          "tunnelState": "connected",
+          "same_recorded_epoch_as_prior_failed_process_read": false,
+          "private_sha256": {
+            "roster-private.log": "d79763cba1d67428bd9e2baae94d37ade48729d8f24bed089fbade9ea8dee7ba",
+            "roster-private.json": "2db8fe9622551497ae6e649338a1acd8b00a9ce24627bbf8d87b0b6c0ddf2a10"
+          }
+        },
+        "selected_device_readback": {
+          "utc": "2026-12-06T02:27:19.657843+00:00",
+          "model": "iPad13,1",
+          "epoch": "2026-12-06T02:07:00.000Z",
+          "exit": 2,
+          "tunnel_acquired": true,
+          "allocating_rsd_failed": false,
+          "mobiledevice_0xe8000003": false,
+          "device_mutated": false,
+          "roster_summary_sha256": "8bd2df0486dc80cd3bfe6dac6590c73cfe83e97f4a107fffba947d62412348eb",
+          "private_sha256": {
+            "command-private.log": "e283152ee4cc3f9b8a7088dacba69928790af8bfc2fdc3d15489fa87ef0d0971",
+            "app-private.json": "642d2c95ec2a77c111437e97029af4080c14c0b6279310dad50db0605bca8f4d",
+            "coredevice-private.trace": "3111f4af4e3b80adff42424c6bf1ef6580dc526db03144ad4e2751c81326e2a3"
+          }
+        },
+        "live_lab_owner_verified": false,
+        "genuine_game_and_return_qualified_count": 0
+      },
       "dec05_retained_unclaimed_wineserver_join_bound_to_attempt": {
         "source_parent": "85d24b7f5a667c14909f6bd98663ea03fbdd0adb",
         "host_proof_sha256": "de25d8be4d9a4b17da424f31b3091fa9a440a9ae666ab9a46db5442a6efee18e",

@@ -4,6 +4,45 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Isolate the native Steam library format and Air owner gates
+
+On native arm64 macOS, dyld loaded the system control and rejected
+both exact ARM64 Steam ELF inputs as invalid Mach-O slices. The
+package's public SDK has a prior LinuxRunner loading observation.
+The exact client ELF matches the earlier signed-out Valve Linux
+client control. Both input hashes and signed Build 137 were
+preserved. The first two classifier runs correctly refused the
+client ELF but missed dyld's exact wording. The recorded comparison
+recognizes that wording and includes both inputs. This was a macOS
+loader control. It did not exercise iPad dyld or game licensing.
+
+Valve's public Windows adapter invokes Wine's Unix-call interface.
+Its macOS branch resolves a native Steam client dylib, while the
+ARM64 Linux branch resolves the Linux client ELF. Valve separately
+documents that Steamworks game initialization uses the running
+client, matching OS user context, and the active license. The
+documented ticket endpoints serve game or backend authentication.
+No supported interface for this split iDeck runtime was identified
+that binds the game's Windows Steamworks client to the original
+Linux Steam Play.
+
+The selected Air reported a newer paired, wired connection.
+The exact Lab inventory query acquired the CoreDevice tunnel and
+timed out after 20 seconds. It supplied no installed Lab version or
+live owner. That timeout leaves the same practical deployment gate
+as the preceding RSD refusal. Only the existing Xcode 27.0 host
+toolchain was found. Build 137 remains signed and uninstalled, and
+the task LaunchAgent remains canceled by the user. The verified
+alternate-toolchain check requires an official Xcode 27.2 (27B52)
+archive or application provided locally. Its device comparison is
+still pending. The acceptance count remains zero of two.
+See `run83.dec05_air137_darwin_elf_format_and_physical_owner_gate`.
+[Valve Windows adapter](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/steamclient_main.c),
+[Valve native adapter](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp),
+[Steamworks initialization](https://partner.steamgames.com/doc/sdk/api#initialization_and_shutdown),
+[Steamworks authentication](https://partner.steamgames.com/doc/features/auth),
+[Apple Xcode 27.2 release](https://developer.apple.com/news/releases/release-20261029a/).
+
 ## Run83 follow-up — Verify pre-Wine server cleanup before reopening input
 
 The isolated retained-Wine fixture now records its pre-Wine server
