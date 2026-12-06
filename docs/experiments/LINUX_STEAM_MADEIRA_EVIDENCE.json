@@ -21952,6 +21952,249 @@
     }
   },
   "run83": {
+      "dec05_ratatan_typed_and_generic_interfaces_live_arm64": {
+        "recorded_utc": "2026-12-06T00:09:12.850360+00:00",
+        "source_parent": "0a3c3ad857c0b3c47fa4b674eb554582ec229c88",
+        "matrix_receipt_sha256": "35d58bf2faa2075bf95a2c1fcd28a6831c02410db7642deeab6d3dae708771c2",
+        "literal_selection": "Full IL2CPP metadata v39 literal boundaries, matched against the same names in the copied Windows SDK. These are interface candidates; executed game references are unobserved.",
+        "host": {
+          "scope": "Same-pipe typed and generic factory results from a signed-out real ARM64 client. Versions selected by exact literals shared by the cached Ratatan metadata and its SDK DLL. No interface methods apart from signed-in guard and no game.",
+          "interface_results": {
+            "SteamUser023": {
+              "typed": true,
+              "generic": true,
+              "same_object": true
+            },
+            "SteamUtils011": {
+              "typed": true,
+              "generic": true,
+              "same_object": false
+            },
+            "SteamFriends018": {
+              "typed": true,
+              "generic": true,
+              "same_object": true
+            },
+            "SteamInput007": {
+              "typed": true,
+              "generic": true,
+              "same_object": true
+            },
+            "SteamMatchMaking009": {
+              "typed": true,
+              "generic": true,
+              "same_object": true
+            },
+            "SteamMatchMakingServers003": {
+              "typed": true,
+              "generic": true,
+              "same_object": true
+            },
+            "SteamNetworkingMessages002": {
+              "typed": null,
+              "generic": false,
+              "same_object": false
+            },
+            "SteamNetworkingSockets013": {
+              "typed": null,
+              "generic": true,
+              "same_object": false
+            },
+            "SteamNetworkingUtils004": {
+              "typed": null,
+              "generic": true,
+              "same_object": false
+            },
+            "SteamNetworking006": {
+              "typed": true,
+              "generic": true,
+              "same_object": true
+            },
+            "SteamParties002": {
+              "typed": true,
+              "generic": true,
+              "same_object": true
+            },
+            "STEAMAPPS_INTERFACE_VERSION009": {
+              "typed": true,
+              "generic": true,
+              "same_object": true
+            },
+            "STEAMHTTP_INTERFACE_VERSION003": {
+              "typed": true,
+              "generic": true,
+              "same_object": true
+            },
+            "STEAMMUSIC_INTERFACE_VERSION001": {
+              "typed": true,
+              "generic": true,
+              "same_object": true
+            },
+            "STEAMPARENTALSETTINGS_INTERFACE_VERSION001": {
+              "typed": true,
+              "generic": true,
+              "same_object": true
+            },
+            "STEAMREMOTEPLAY_INTERFACE_VERSION004": {
+              "typed": true,
+              "generic": true,
+              "same_object": true
+            },
+            "STEAMREMOTESTORAGE_INTERFACE_VERSION016": {
+              "typed": true,
+              "generic": true,
+              "same_object": true
+            },
+            "STEAMSCREENSHOTS_INTERFACE_VERSION003": {
+              "typed": true,
+              "generic": true,
+              "same_object": true
+            },
+            "STEAMUGC_INTERFACE_VERSION021": {
+              "typed": true,
+              "generic": true,
+              "same_object": true
+            },
+            "STEAMUSERSTATS_INTERFACE_VERSION013": {
+              "typed": true,
+              "generic": true,
+              "same_object": true
+            }
+          },
+          "header_sha256": "cf409526affe5956b561b40b71feb8600acae5971de91115b42a79974ab08387",
+          "header_commit": "e78e12322b45bb31e95420a98d41e9aa13c2c07f",
+          "verified_client_slots": 37,
+          "game_metadata_sha256": "b19468886b343dcab0d9eb4a44c03631fc0148e6aae496b6e3dadda71433ee4b",
+          "game_sdk_sha256": "e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d",
+          "il2cpp_literal_version": 39,
+          "exact_literals": [
+            "STEAMAPPS_INTERFACE_VERSION009",
+            "STEAMHTTP_INTERFACE_VERSION003",
+            "STEAMMUSIC_INTERFACE_VERSION001",
+            "STEAMPARENTALSETTINGS_INTERFACE_VERSION001",
+            "STEAMREMOTEPLAY_INTERFACE_VERSION004",
+            "STEAMREMOTESTORAGE_INTERFACE_VERSION016",
+            "STEAMSCREENSHOTS_INTERFACE_VERSION003",
+            "STEAMUGC_INTERFACE_VERSION021",
+            "STEAMUSERSTATS_INTERFACE_VERSION013",
+            "SteamClient023",
+            "SteamFriends018",
+            "SteamInput007",
+            "SteamMatchMaking009",
+            "SteamMatchMakingServers003",
+            "SteamNetworking006",
+            "SteamNetworkingMessages002",
+            "SteamNetworkingSockets013",
+            "SteamNetworkingUtils004",
+            "SteamParties002",
+            "SteamUser023",
+            "SteamUtils011"
+          ],
+          "started_utc": "2026-12-06T00:06:04.790425+00:00",
+          "host_status": 0,
+          "markers": [
+            "pre_client_no_pipe=1",
+            "fresh_xvfb_ready=1",
+            "steam_launch_service_ready=1",
+            "client_alive_after_probe=1",
+            "probe_exit=0",
+            "shutdown_request_exit=0",
+            "steam_client_exit=0",
+            "post_client_no_pipe=1"
+          ],
+          "observed": {
+            "before": "pipe_present=0",
+            "live": {
+              "start": "pipe_present=1 user_interface=1 logged_on=0",
+              "end": "unknown_refused=1 pipe_released=1 library_closed=1"
+            },
+            "after": "pipe_present=0"
+          },
+          "fixture_artifact_sha256_before": {
+            "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+            "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+            "exact_air_elf_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+            "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+            "xvfb": "d7e34c84456cb0325bc663121ac9b39d990ecfdab0854d834d4bb56c72118810"
+          },
+          "fixture_binaries_unchanged": true,
+          "source_unchanged": true,
+          "installed_manifest_before_sha256": "72e7c569209f4214a5c0082ff44e9e33e38e5f98ee7590a3f2d0559bad3014d3",
+          "installed_manifest_after_sha256": "72e7c569209f4214a5c0082ff44e9e33e38e5f98ee7590a3f2d0559bad3014d3",
+          "guest_probe_elf_sha256": "a9f647b9034e9e6e15faa270c856a51d8b3485a249858650411cf103324c470f",
+          "tools_sha256": {
+            "ish": "5190da4b55c269c8b7a73f573364bf533e79293dc3d43444af4379713762976b",
+            "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+            "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa"
+          },
+          "source_sha256": {
+            "driver": "31e3eacab9a8b146624329aeee7842b4a493790ea5bd98a01120b83e40141218",
+            "probe": "a4d12a74ea3f236818aaf113c619fc3795e9fa46b14c6ec29cac96450facbb42",
+            "guest": "a75e09ce8c50910cbb1d19611861a43d663a4f12e12be66925092a5e8ca23f06",
+            "entry": "83dfd00f6627928523d3a9a15b9be609475c6b9fe55dc91f26e5a8e1ec5b9b59"
+          },
+          "reused_completed_disposable_fixture": true,
+          "earlier_guest_receipts_sha256": {
+            "ideck-dec05-steam-apps-boundary-display206.before": "d07ae21963801b4bc88e78650956ebeaf18a6388ac4a3b1353f4e7ab49c9260b",
+            "ideck-dec05-steam-apps-boundary-display206.live": "5e4276d5990d3eb72b8e9472bf40bfe6c6fe2d163aa5b0e0279972e3cb86bda9",
+            "ideck-dec05-steam-apps-boundary-display206.after": "d07ae21963801b4bc88e78650956ebeaf18a6388ac4a3b1353f4e7ab49c9260b"
+          },
+          "raw_log_sha256": "8b653210e1eedede75f06263f9e9409a3379224826199d335e1477a0f667ed50",
+          "auth_data_transferred": false,
+          "launch_authorized": false,
+          "qualified_cycles": 0
+        },
+        "typed_factory_objects": 17,
+        "generic_factory_objects": 19,
+        "unreturned_generic_names": [
+          "SteamNetworkingMessages002"
+        ],
+        "one_typed_generic_pair_with_distinct_objects": "SteamUtils011",
+        "physical": {
+          "model": "iPad13,1",
+          "new_input_install_or_launch": false,
+          "qualified_cycles": 0,
+          "requested_bundle": "com.kuschqin.ideck.freshtest",
+          "ddi_no_mount_control": {
+            "recorded_utc": "2026-12-06T00:07:36.259899+00:00",
+            "selected_model": "iPad13,1",
+            "preferred_ddi_exit": 0,
+            "preferred_ddi_usable": true,
+            "preferred_ddi_content_compatible": true,
+            "device_ddi_query_exit": 0,
+            "ddi_auto_mount": false,
+            "device_ddi_result_keys": [
+              "ddiMetadata",
+              "deviceIdentifier"
+            ],
+            "domain": null,
+            "code": null,
+            "rsd_allocation_refused": false,
+            "looks_locked": false,
+            "raw_receipts_sha256": {
+              "ios-preferred-ddi.json": "bfa98a0eb39fde075c1550ac49a757eea826929c32cba9dd4f3ed7ee86b14bcf",
+              "air-ddi-services.json": "225512cef8e17c26f7eec2d5f4a11baaeec7538b73a6e74252d7353f0b90419d"
+            }
+          },
+          "reported_device_ddi_usable": true,
+          "ddi_summary_sha256": "f393e7d8e1147b6d1a14f8bb64ab2c7ba5e44eda4a70301d509880c87ffc9a2f",
+          "app_inventory_control": {
+            "recorded_utc": "2026-12-06T00:08:22.009273+00:00",
+            "exit": 1,
+            "domain": "com.apple.dt.CoreDeviceError",
+            "code": -1,
+            "rsd_allocation_refused": true,
+            "app_count": 0,
+            "versions": [],
+            "raw_receipt_sha256": "18255d53e656bd30d767d23a611a8ca3baf1eff3cb51cb389c1e375952b98f90"
+          },
+          "app_inventory_summary_sha256": "53a74f8247cc38628a129df175f2f9f9774fbcd8f339fa23fe8feaa0dc26b4b9",
+          "last_verified_installed_build": 130,
+          "signed_candidate_build": 135,
+          "signed_candidate_receipt_sha256": "681b4dd168f240ddd682e3b0a0aec601e08fc995e178dcfebeb08d5c3a46333d"
+        },
+        "next": "If CoreDevice app inventory, the terminal receipt and the frontmost screen recover, admit the verified in-place Air candidate. Independently distinguish the networking messages version from the lookup route. Observe actual game-side versioned initialization and one legitimate Steam Play in the retained Linux session before qualifying game and return."
+      },
       "dec05_air135_utils011_signed_resource_and_init_contract": {
         "recorded_utc": "2026-12-05T23:59:13.972201+00:00",
         "source_parent": "ba09faa191f04a29630699047f045db6648dafe7",

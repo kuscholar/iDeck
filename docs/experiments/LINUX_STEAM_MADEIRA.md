@@ -4,6 +4,34 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Resolve Ratatan’s Steamworks interface candidates on one live pipe
+
+The cached Ratatan metadata v39 exposes 20 complete Steamworks interface
+literals besides the SteamClient factory name. All 20 also appear in the
+matching copied Windows SDK. A new standalone ARM64 probe queried those
+names in one signed-out Valve client using the exact Air Linux library.
+The signed-out guard was the only interface method invoked. The test
+released its pipe and the client exited normally. Fresh samples outside
+that lifetime yielded no pipe.
+
+All 17 implemented typed lookups returned objects. The generic factory
+returned objects for 19 of the 20 names; `SteamNetworkingMessages002`
+returned no object on this signed-out pipe. `SteamUtils011` had distinct
+typed and generic objects. The 16 other pairs returned the same object.
+The unknown Apps version was refused by both lookups. This isolates a
+specific missing generic result without assigning it to SDK version,
+pipe user state or a required call in the game. The 20 literals do not
+establish which interfaces Ratatan requests during an authorized launch.
+
+On the exact Air 4, CoreDevice returned developer image metadata with
+automatic mounting disabled. Both host and device metadata indicated a
+usable image. A subsequent exact-bundle app inventory still failed RSD
+allocation. No current Lab owner or frontmost screen was established.
+Build 135 passed deep-strict verification again. No input, upgrade or
+launch occurred and full qualifying cycles remain zero. See `run83.dec05_ratatan_typed_and_generic_interfaces_live_arm64`.
+[Valve SteamClient SDK declaration](https://github.com/ValveSoftware/Proton/blob/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient/steamworks_sdk_165/isteamclient.h)
+[LibCpp2IL literal format reader](https://github.com/SamboyCoding/Cpp2IL/blob/development/LibCpp2IL/Metadata/Il2CppMetadata.cs#L3327)
+
 ## Run83 follow-up — Sign the tested callback resource for the selected Air
 
 Build 135 is a resource-only package derived from verified signed Build 134.

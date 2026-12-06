@@ -1,3 +1,14 @@
+## Run83 follow-up — Resolve Ratatan’s Steamworks interface candidates on one live pipe
+
+The matched signed-out ARM64 Steam factory returned 19 of 20 generic
+interface objects selected from actual Ratatan literals. All 17 typed
+lookups returned objects. `SteamNetworkingMessages002` still needs a
+lookup-path and session discriminator. The Windows initialization and
+original licensed Play remain unverified. Air returned read-only DDI
+metadata, then rejected app inventory while allocating RSD. Confirm
+current Lab ownership, terminal receipt and foreground before changing
+device state. See `run83.dec05_ratatan_typed_and_generic_interfaces_live_arm64`.
+
 ## Run83 follow-up — Sign the tested callback resource for the selected Air
 
 The exact host-verified callback ELF is in signed Build 135, a resource-only
