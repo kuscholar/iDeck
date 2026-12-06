@@ -4,6 +4,38 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Test Ratatan’s matching public ARM64 Steamworks SDK
+
+The publicly released Steamworks.NET 1.65a package contains a Windows
+DLL byte-for-byte identical to the one previously read from Ratatan on
+Air. Its matching ARM64 Linux `libsteam_api.so` has the public
+`SteamAPI_InitFlat` and versioned Networking Messages accessor. It was
+downloaded to private artifacts and verified against the publisher blob
+hash. It is separate from the Valve `steamclient.so` used by the earlier
+factory probe.
+
+The same real signed-out Steam client was detected by
+`SteamAPI_IsSteamRunning` during its lifetime and ceased to be detected
+after its normal exit. With this real client running, `SteamAPI_InitFlat`
+failed and its diagnostic mentioned the client library. A second test
+used identical executables in one client lifetime and added only the
+temporary `/root/.steam/sdkarm64` link to `/Steam/linuxarm64`. This is
+the alias already implemented in the Lab. With the alias, the initializer still returned failure and its diagnostic
+identified the missing AppID. After Steam shut down the SDK returned
+the documented no-client code. The scratch alias was removed, and all
+measured Valve inputs and the app manifest retained their hashes.
+
+No AppID was injected and no networking accessor was invoked. This test
+qualifies loader discovery and refusal for an unlaunched diagnostic.
+The original Steam Play and Windows game-side initialization still need
+physical validation under the existing authenticated Linux Steam account.
+The selected Air lock-state service failed RSD allocation and no current
+owner or foreground was established. Build 135 retains the exact
+SDK alias symbol. No device state changed and full cycles remain zero.
+See `run83.dec05_matching_steamworks_arm64_sdk_init_and_alias`.
+[Public Steamworks.NET SDK package update](https://github.com/rlabrecque/Steamworks.NET/commit/ba71581f1ed7349e8d0f17ddc6f135dd3bc8a6a3)
+[Valve Steamworks initialization contract](https://partner.steamgames.com/doc/sdk/api#initialization_and_shutdown)
+
 ## Run83 follow-up — Distinguish a known Networking Messages version from a live lookup
 
 The same Air ARM64 Valve library recognized `SteamNetworkingMessages002`

@@ -1,3 +1,13 @@
+## Run83 follow-up — Test Ratatan’s matching public ARM64 Steamworks SDK
+
+Steamworks.NET provides the ARM64 Linux game SDK paired with the exact
+Ratatan Windows SDK. The existing Lab alias moved the public API from
+client-library discovery to the expected missing-AppID refusal in the same
+signed-out Linux Steam lifetime. No AppID or accessor was used. The
+Air service still refuses RSD allocation; Build 135 remains signed and
+uninstalled. Use the genuine Play to validate the game context and a
+supported embedded Wine SDK route. See `run83.dec05_matching_steamworks_arm64_sdk_init_and_alias`.
+
 ## Run83 follow-up — Distinguish a known Networking Messages version from a live lookup
 
 The exact ARM64 Steam library recognizes `SteamNetworkingMessages002`

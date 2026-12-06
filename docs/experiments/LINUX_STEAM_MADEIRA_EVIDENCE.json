@@ -21952,6 +21952,247 @@
     }
   },
   "run83": {
+      "dec05_matching_steamworks_arm64_sdk_init_and_alias": {
+        "recorded_utc": "2026-12-06T00:22:50.911217+00:00",
+        "source_parent": "b3311a91dacf8de3ae434a00e40bb0ffba2359a8",
+        "public_distribution_provenance_sha256": "cb747ddb2187d3faa98ce65470f87c4c13aae7a70da0fb92f87a70587fef9be2",
+        "public_distribution_provenance": {
+          "distribution": "Public Steamworks.NET package at exact publisher commit",
+          "revision": "ba71581f1ed7349e8d0f17ddc6f135dd3bc8a6a3",
+          "release_commit_subject": "Update to Steamworks 1.65[a]",
+          "files": {
+            "libsteam_api.so": {
+              "bytes": 390376,
+              "sha256": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508",
+              "git_blob": "ef7e9f323cf96b9642de072471f5050ac939e815"
+            },
+            "steam_api64.dll": {
+              "bytes": 319128,
+              "sha256": "e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d",
+              "git_blob": "0ca8f77b8a315d2d43ea3087623f61c8fbe9ca3e"
+            }
+          },
+          "ratatan_original_dll_sha256": "e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d",
+          "windows_companion_is_exact_ratatan_dll": true
+        },
+        "base_observation_sha256": "12070e1cec23cccb2daa374aac16a96048aa9dcb78de4261bc8cc3265cecfe24",
+        "base_observation": {
+          "scope": "Public Steamworks 1.65a game API in the real ARM64 LinuxRunner signed-out fixture, without a game-supplied AppID or a developer override. Before, during and after the same client lifetime.",
+          "public_redistributable_provenance_sha256": "cb747ddb2187d3faa98ce65470f87c4c13aae7a70da0fb92f87a70587fef9be2",
+          "sdk_sha256": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508",
+          "companion_windows_sdk_exact_ratatan_dll": true,
+          "live_factory_control_sha256": "35d58bf2faa2075bf95a2c1fcd28a6831c02410db7642deeab6d3dae708771c2",
+          "steam_appid_created": false,
+          "networking_accessor_invoked": false,
+          "started_utc": "2026-12-06T00:17:46.198954+00:00",
+          "host_status": 0,
+          "markers": [
+            "pre_client_sdk_refused_init=1",
+            "fresh_xvfb_ready=1",
+            "steam_launch_service_ready=1",
+            "client_alive_after_probe=1",
+            "probe_exit=0",
+            "shutdown_request_exit=0",
+            "steam_client_exit=0",
+            "post_client_sdk_refused_init=1"
+          ],
+          "observed": {
+            "before": {
+              "running": 0,
+              "init": 1,
+              "mentions_app_id": 0,
+              "reports_no_client": 0,
+              "mentions_client_library": 1,
+              "networking_accessor_export": 1,
+              "networking_accessor_called": 0,
+              "sdk_closed": 1
+            },
+            "live": {
+              "running": 1,
+              "init": 1,
+              "mentions_app_id": 0,
+              "reports_no_client": 0,
+              "mentions_client_library": 1,
+              "networking_accessor_export": 1,
+              "networking_accessor_called": 0,
+              "sdk_closed": 1
+            },
+            "after": {
+              "running": 0,
+              "init": 1,
+              "mentions_app_id": 0,
+              "reports_no_client": 0,
+              "mentions_client_library": 1,
+              "networking_accessor_export": 1,
+              "networking_accessor_called": 0,
+              "sdk_closed": 1
+            }
+          },
+          "fixture_artifact_sha256_before": {
+            "valve_steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+            "valve_runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+            "exact_air_elf_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+            "guest_libc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+            "xvfb": "d7e34c84456cb0325bc663121ac9b39d990ecfdab0854d834d4bb56c72118810"
+          },
+          "fixture_binaries_unchanged": true,
+          "source_unchanged": true,
+          "installed_manifest_before_sha256": "72e7c569209f4214a5c0082ff44e9e33e38e5f98ee7590a3f2d0559bad3014d3",
+          "installed_manifest_after_sha256": "72e7c569209f4214a5c0082ff44e9e33e38e5f98ee7590a3f2d0559bad3014d3",
+          "guest_probe_elf_sha256": "d320f4c4f19e7141766632a14ab66e1f759aa316e9c9612f3ccb3a677bd427a7",
+          "tools_sha256": {
+            "ish": "5190da4b55c269c8b7a73f573364bf533e79293dc3d43444af4379713762976b",
+            "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+            "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa"
+          },
+          "source_sha256": {
+            "driver": "81c522c4a88c422fb7041d0d5b700c982cae58756984f94181ca87f31c07b1f7",
+            "probe": "655ad7ef6420adb535127dae814be98b7bbf2c76ccbce48486983f6500a5ade9",
+            "guest": "1875fecbc283d631660b8634ffe14ac6231eecddabef919a541598527e3c19b4",
+            "entry": "83dfd00f6627928523d3a9a15b9be609475c6b9fe55dc91f26e5a8e1ec5b9b59"
+          },
+          "reused_completed_disposable_fixture": true,
+          "earlier_guest_receipts_sha256": {
+            "ideck-dec05-steam-apps-boundary-display206.before": "d07ae21963801b4bc88e78650956ebeaf18a6388ac4a3b1353f4e7ab49c9260b",
+            "ideck-dec05-steam-apps-boundary-display206.live": "5e4276d5990d3eb72b8e9472bf40bfe6c6fe2d163aa5b0e0279972e3cb86bda9",
+            "ideck-dec05-steam-apps-boundary-display206.after": "d07ae21963801b4bc88e78650956ebeaf18a6388ac4a3b1353f4e7ab49c9260b"
+          },
+          "raw_log_sha256": "ec4b32816162ec713d993a2ac918bb4f2848ee061108481708be0db5141417ae",
+          "auth_data_transferred": false,
+          "launch_authorized": false,
+          "qualified_cycles": 0
+        },
+        "alias_same_wave_sha256": "4c5b9a9760a112c1a9f5702443c565ebb9af5f622d2b0116664ca4fe586db036",
+        "alias_same_wave_control": {
+          "scope": "Signed-out real ARM64 Steam, same client lifetime. Only added the private fixture alias matching the existing iDeck Lab mapping, then removed that test-owned alias.",
+          "time_utc": "2026-12-06T00:20:56.360813+00:00",
+          "host_exit": 0,
+          "baseline_sha256": "12070e1cec23cccb2daa374aac16a96048aa9dcb78de4261bc8cc3265cecfe24",
+          "alias_policy_source_sha256": "67e788898811dcd35cd58647bcd474e43817e3717d1a5d65d7b4f23c28bae6b2",
+          "tested_symlink_target": "/Steam/linuxarm64",
+          "tested_symlink_path": "/root/.steam/sdkarm64",
+          "same_input_sha256_before": {
+            "wrapper": "e6bc99d6732cd42af52006ae5803edb93b771051a0d7f78ece63c760ca8ac48e",
+            "distribution_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+            "runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+            "sdk": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508",
+            "probe": "d320f4c4f19e7141766632a14ab66e1f759aa316e9c9612f3ccb3a677bd427a7",
+            "steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+            "manifest": "72e7c569209f4214a5c0082ff44e9e33e38e5f98ee7590a3f2d0559bad3014d3"
+          },
+          "same_input_sha256_after": {
+            "wrapper": "e6bc99d6732cd42af52006ae5803edb93b771051a0d7f78ece63c760ca8ac48e",
+            "distribution_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+            "runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+            "sdk": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508",
+            "probe": "d320f4c4f19e7141766632a14ab66e1f759aa316e9c9612f3ccb3a677bd427a7",
+            "steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+            "manifest": "72e7c569209f4214a5c0082ff44e9e33e38e5f98ee7590a3f2d0559bad3014d3"
+          },
+          "owned_alias_cleanup_verified": true,
+          "markers": [
+            "pre_client_sdk_refused_init=1",
+            "fresh_xvfb_ready=1",
+            "steam_launch_service_ready=1",
+            "client_alive_after_probe=1",
+            "exact_sdk_alias_published=1",
+            "same_client_after_alias=1",
+            "probe_exit=0",
+            "shutdown_request_exit=0",
+            "steam_client_exit=0",
+            "post_client_sdk_refused_init=1"
+          ],
+          "observed": {
+            "before": {
+              "running": 0,
+              "init": 1,
+              "mentions_app_id": 0,
+              "reports_no_client": 0,
+              "mentions_client_library": 1,
+              "networking_accessor_export": 1,
+              "networking_accessor_called": 0,
+              "sdk_closed": 1
+            },
+            "live": {
+              "running": 1,
+              "init": 1,
+              "mentions_app_id": 0,
+              "reports_no_client": 0,
+              "mentions_client_library": 1,
+              "networking_accessor_export": 1,
+              "networking_accessor_called": 0,
+              "sdk_closed": 1
+            },
+            "live-alias": {
+              "running": 1,
+              "init": 1,
+              "mentions_app_id": 1,
+              "reports_no_client": 0,
+              "mentions_client_library": 0,
+              "networking_accessor_export": 1,
+              "networking_accessor_called": 0,
+              "sdk_closed": 1
+            },
+            "after": {
+              "running": 0,
+              "init": 2,
+              "mentions_app_id": 0,
+              "reports_no_client": 0,
+              "mentions_client_library": 0,
+              "networking_accessor_export": 1,
+              "networking_accessor_called": 0,
+              "sdk_closed": 1
+            }
+          },
+          "raw_log_sha256": "4bf3fca728f2fc1637cacdcd546b50a796e15d60b0aef0a042c50ab4e65a87bc",
+          "script_sha256": "dcc71cd28e99c36b49301dd313f16efed5ba15984425349d3f52287a99491093",
+          "driver_sha256": "021a2e13c2aff6b2c5b779a4bfca79adbf9ef37f165155d2adaa9749bda86f2d",
+          "appid_injected": false,
+          "networking_accessor_called": false,
+          "physical_qualification": 0
+        },
+        "physical": {
+          "model": "iPad13,1",
+          "lock_service": {
+            "recorded_utc": "2026-12-06T00:14:04.116099+00:00",
+            "model": "iPad13,1",
+            "exit": 1,
+            "domain": "com.apple.dt.CoreDeviceError",
+            "code": -1,
+            "rsd_allocation_refused": true,
+            "state": {},
+            "raw_receipt_sha256": "e6e3b4d57c6007e377ac0318ff57d0afb845a4765efabbc017b1183922b97c1c"
+          },
+          "lock_service_receipt_sha256": "db6a4d334a2a59839ca7b9f652dde59f338f1d51db28bab33b8e143e370d58cf",
+          "final_inventory": {
+            "model": "iPad13,1",
+            "recorded_utc": "2026-12-06T00:21:45.336738+00:00",
+            "present": true,
+            "lastConnectionDate": "2026-12-06T00:14:00.000Z",
+            "transportType": "wired",
+            "tunnelState": "connected",
+            "pairingState": "paired",
+            "newer_registration_since_start": true,
+            "apps": {
+              "exit": 1,
+              "code": -1,
+              "domain": "com.apple.dt.CoreDeviceError",
+              "count": 0,
+              "versions": [],
+              "rsd_allocation_refused": true,
+              "raw_sha256": "c182e70cc46fd3c7c6bac16c8d1bc9d5bd8b8374c1ed010cfaba3dd4a2823d4e"
+            }
+          },
+          "final_inventory_receipt_sha256": "b5b61430e3e3bdf3f45d85b090dde789a9ffe20c89b6d53e808bc3b93a11c84b",
+          "last_verified_installed_build": 130,
+          "signed_candidate_build": 135,
+          "candidate_signed_executable_sha256": "0acab98c1ef62cd5cdae485159383b5c65a2a50da8512bceee8545906179a668",
+          "candidate_has_sdkarm64_alias_function_symbol": true,
+          "device_input_install_or_launch": false,
+          "qualifying_physical_cycles": 0
+        },
+        "next": "Use the genuine one-Play Linux launch context for the game SDK on the retained authenticated client once Air ownership and the current screen can be observed. The Windows-side Steamworks binding still needs a supported proven route and a real prefix execution and return."
+      },
       "dec05_networking_messages002_registered_without_client_pipe": {
         "recorded_utc": "2026-12-06T00:11:41.202430+00:00",
         "source_parent": "d665fdaef11fbad0ee5b528efb882c264c85f6b9",
