@@ -21952,6 +21952,137 @@
     }
   },
   "run83": {
+      "dec05_managed_steamworks_versioned_initializer_vs_flat": {
+        "source_parent": "ebc4c9fc08c1b892a88a614fdced07449fc2e3c0",
+        "host_result_sha256": "f076fdd482a872e56d703402da4e6e7a0584f0844fa03fd2efadbf86cefd6699",
+        "host_result": {
+          "scope": "Two SDK initialization paths in a disposable, genuine signed-out ARM64 Linux Steam wave. No AppID override and no Windows execution.",
+          "companion_windows_sdk_exact_ratatan_dll": true,
+          "probe_source_sha256": "5e78d39b55626da913129888e1792339511a75bd85f52adbb419cc2d993c1d9a",
+          "probe_elf_sha256": "8ea94cf35ffae883ff8cc1ffd9be42cabf0ef8be0da0a74966e44fd53b00b809",
+          "deps_sha256": {
+            "ish": "5190da4b55c269c8b7a73f573364bf533e79293dc3d43444af4379713762976b",
+            "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+            "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+            "glibc": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13"
+          },
+          "source_blob_sha1": {
+            "Steam.cs": "85f16a83bfbfc772b953320078a37e31711d1549",
+            "SteamConstants.cs": "914fe21227e8d0ae56c466e495afaf5c73c1866e"
+          },
+          "source_file_sha256": {
+            "Steam.cs": "aa2c79bbb02b022ec0c1ad7cca3f2904200690aa07d5431afe62b0fb4ce4a8c5",
+            "SteamConstants.cs": "8381f124172522766239857ac40ac53b9d2efc5fdd704b1eb6326d15a7cb2d9e"
+          },
+          "generated_versions_sha256": "35704976d89b7dc3b56b79d6835a472c84d41ed04bd9b113cb60cb30ffb0a59e",
+          "managed_interface_count": 23,
+          "source_distribution_revision": "ba71581f1ed7349e8d0f17ddc6f135dd3bc8a6a3",
+          "prior_fixture_evidence_sha256": "4c5b9a9760a112c1a9f5702443c565ebb9af5f622d2b0116664ca4fe586db036",
+          "runtime_sha256_before": {
+            "redistributable": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508",
+            "stock_probe": "d320f4c4f19e7141766632a14ab66e1f759aa316e9c9612f3ccb3a677bd427a7",
+            "steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+            "distribution_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+            "runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+            "wrapper": "e6bc99d6732cd42af52006ae5803edb93b771051a0d7f78ece63c760ca8ac48e",
+            "manifest": "72e7c569209f4214a5c0082ff44e9e33e38e5f98ee7590a3f2d0559bad3014d3"
+          },
+          "runtime_sha256_after": {
+            "redistributable": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508",
+            "stock_probe": "d320f4c4f19e7141766632a14ab66e1f759aa316e9c9612f3ccb3a677bd427a7",
+            "steam": "7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d",
+            "distribution_sdk": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+            "runtime_sdk": "6a0dc7ac66376b11fb91728ec2fdcf1ca3d062b5c33a6c24a3fd8038df333663",
+            "wrapper": "e6bc99d6732cd42af52006ae5803edb93b771051a0d7f78ece63c760ca8ac48e",
+            "manifest": "72e7c569209f4214a5c0082ff44e9e33e38e5f98ee7590a3f2d0559bad3014d3"
+          },
+          "changed_runtime_files": false,
+          "probe_driver_sha256": "105eebc1d5309a92086952db3ef9b6b8ea2a98e9f7393afadd623003204fdc49",
+          "observer_guest_script_sha256": "7675d6dac15997e24283bc4abbd4b3a18e30e09c503cf4b19f05eebf6427f4ac",
+          "host_log_sha256": "e93d600b0d674a836d518cc675ebab5ac2e872b0720125bc29ef4bbe5259a819",
+          "host_exit": 0,
+          "markers": [
+            "pre_client_sdk_refused_init=1",
+            "exact_sdk_alias_published=1",
+            "same_client_after_alias=1",
+            "same_client_after_paired_init=1",
+            "steam_client_exit=0",
+            "post_client_sdk_refused_init=1"
+          ],
+          "observations": {
+            "before-flat": {
+              "receipt_sha256": "ffeadbcf3eba164893daa3648cb003a5534b64be55eb4bb79f91f9c153f5dec4",
+              "values": {
+                "running": 0,
+                "init": 1,
+                "app_id_missing": 0,
+                "no_client": 0,
+                "mentions_interface": 0
+              }
+            },
+            "before-versioned": {
+              "receipt_sha256": "423409b9335bb2b80076b80727042750037f7b8e67b2d3b3a0d6c7f9a6dda8f9",
+              "values": {
+                "running": 1,
+                "init": 1,
+                "app_id_missing": 0,
+                "no_client": 0,
+                "mentions_interface": 0
+              }
+            },
+            "live-flat": {
+              "receipt_sha256": "7a223cf3147a94151496005f8d118c1df12298efd144fc188b7ac8c348fb6c17",
+              "values": {
+                "running": 1,
+                "init": 1,
+                "app_id_missing": 1,
+                "no_client": 0,
+                "mentions_interface": 0
+              }
+            },
+            "live-versioned": {
+              "receipt_sha256": "7a223cf3147a94151496005f8d118c1df12298efd144fc188b7ac8c348fb6c17",
+              "values": {
+                "running": 1,
+                "init": 1,
+                "app_id_missing": 1,
+                "no_client": 0,
+                "mentions_interface": 0
+              }
+            },
+            "after-flat": {
+              "receipt_sha256": "1ec59ce2d07d2538f46b05453fe9ad841a6c665698d8831b02eb38ee34ada3f4",
+              "values": {
+                "running": 0,
+                "init": 2,
+                "app_id_missing": 0,
+                "no_client": 0,
+                "mentions_interface": 0
+              }
+            },
+            "after-versioned": {
+              "receipt_sha256": "1ec59ce2d07d2538f46b05453fe9ad841a6c665698d8831b02eb38ee34ada3f4",
+              "values": {
+                "running": 0,
+                "init": 2,
+                "app_id_missing": 0,
+                "no_client": 0,
+                "mentions_interface": 0
+              }
+            }
+          },
+          "alias_cleaned": true,
+          "qualified_cycles": 0
+        },
+        "first_private_probe_staging_timeout_sha256": "daa741dd7629afd018a0edfaba1e013e5d737077d07f4094e87ccf8aa23cbfbf",
+        "shell_argument_limit_sha256": "7027b61d609ba972bb8f43b9ff224ebae7f41265bbcfcc0e2cac3617a1ab2c55",
+        "initial_driver_cold_presence_assertion_passed": false,
+        "cold_literal_running_claim_seen_before_client_started": true,
+        "post_shutdown_initializer_returned_documented_no_client_code": 2,
+        "signed_build_136_updated_or_installed": false,
+        "windows_game_invocation_observed": false,
+        "last_air_service_receipt": "run83.dec05_air136_usable_ddi_and_intermittent_coredevice_reads"
+      },
       "dec05_air136_usable_ddi_and_intermittent_coredevice_reads": {
         "source_parent": "a2ec7ab937d49b94b7d4d5debd6cadb4edc9fb75",
         "before_services_receipt_sha256": "1ac6284ea3431da676c7678d42c2335c726d88a1cdc2faef05619174542defd0",

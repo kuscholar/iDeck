@@ -1,3 +1,13 @@
+## Run83 follow-up — Compare the Steamworks.NET initializer with the flat SDK probe
+
+The exact public SDK exposes the flat and versioned initializer paths.
+The companion Steamworks.NET reference sends 23 versions before its
+managed context and callbacks. In one signed-out host wave both paths
+reported the missing AppID with the client live and returned code 2 after
+shutdown. One pre-start presence flag reported running even though
+initialization failed. The licensed Windows context and on-Air Play remain open.
+Build 136 is unchanged. See `run83.dec05_managed_steamworks_versioned_initializer_vs_flat`.
+
 ## Run83 follow-up — Isolate the Air device service failure before deploying Build 136
 
 The exact Air is still visible by USB with a compatible, usable DDI.

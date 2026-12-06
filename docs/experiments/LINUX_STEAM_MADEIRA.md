@@ -4,6 +4,39 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Compare the Steamworks.NET initializer with the flat SDK probe
+
+The public Steamworks.NET source at the revision that shipped a DLL
+byte-identical to the one copied from Ratatan uses the versioned SDK
+initializer, then acquires managed interfaces and registers callbacks.
+The reference client initialization requests 23 interface versions. Its
+source blob hashes and the generated version-list hash were verified.
+The public source establishes the reference path. Ratatan's actual call
+site has not been observed.
+
+Both initialization entry points ran in separate ARM64 LinuxRunner
+processes against the same genuine signed-out client lifetime with the
+Lab's exact SDK alias. Both detected that client and reported the missing
+AppID before any version failure was observed. Both returned Valve's
+no-client result code after normal shutdown. Before launch, the SDK
+presence flag returned zero in the flat run and one in the versioned run,
+while both refused initialization. The guest experiment exited normally,
+but that presence result invalidated the host driver's strict cold
+presence assertion. Client presence alone cannot qualify the Play.
+No AppID override, account data or
+Windows game was involved. The exact SDK, client files and package
+manifest kept their hashes, and the temporary alias was removed.
+An earlier attempt timed out staging the private probe. The next exceeded
+the guest shell argument length, so the completed run staged its test script
+as a file. Neither preliminary attempt started Steam.
+
+Build 136 remains signed and uninstalled and still uses the flat probe.
+Its eventual authenticated SDK readout needs the original Play, followed
+by a supported Windows game-side path for interface acquisition and
+callbacks under the same authorized Linux session. These signed-out
+observations do not exercise the 23 interfaces in a real game context.
+See `run83.dec05_managed_steamworks_versioned_initializer_vs_flat`. [Pinned Steamworks.NET client initialization](https://github.com/rlabrecque/Steamworks.NET/blob/ba71581f1ed7349e8d0f17ddc6f135dd3bc8a6a3/com.rlabrecque.steamworks.net/Runtime/Steam.cs#L51)
+
 ## Run83 follow-up — Isolate the Air device service failure before deploying Build 136
 
 The physical USB registry matched the exact selected Air before and after
