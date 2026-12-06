@@ -77,10 +77,18 @@ static int parse_appid(const char *text, uint32_t *result) {
     *result = (uint32_t)value;
     return 0;
 }
+#ifdef IDECK_COMPAT_STEAM_SDK_PROBE
+void ideck_probe_launch_sdk(uint32_t launch_id, uint32_t inherited_steam_id);
+int main(int libc_argc, char **argv, char **vars) {
+    unsigned long argc = (unsigned long)libc_argc;
+#else
 int compatibility_main(unsigned long *stack) {
     unsigned long argc = *stack;
+#endif
     if (argc < 3 || argc > IDECK_LAUNCH_MAX_ARGS + 2) return 126;
+#ifndef IDECK_COMPAT_STEAM_SDK_PROBE
     char **argv = (char **)(stack + 1), **vars = argv + argc + 1;
+#endif
     static struct ideck_launch_request r;
     r.magic = IDECK_LAUNCH_MAGIC; r.version = IDECK_LAUNCH_VERSION;
     r.verb = equal(argv[1], "waitforexitandrun") ? 1 : equal(argv[1], "run") ? 2 : 0;
@@ -110,6 +118,10 @@ int compatibility_main(unsigned long *stack) {
     long fd = call(56, -100, (long)"/dev/ideck-madeira", 2, 0);
     if (fd < 0) return 126;
     if (call(64, fd, (long)&r, sizeof r, 0) != sizeof r) { call(57, fd, 0, 0, 0); return 126; }
+#ifdef IDECK_COMPAT_STEAM_SDK_PROBE
+    // This observation does not change the native reply or authorize Wine.
+    ideck_probe_launch_sdk(r.appid, steam_appid);
+#endif
     struct ideck_launch_response response;
     int read_result = read_response(fd, &response);
     call(57, fd, 0, 0, 0);

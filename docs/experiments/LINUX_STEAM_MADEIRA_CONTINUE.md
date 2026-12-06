@@ -1,3 +1,12 @@
+## Run83 follow-up — Observe the Steam SDK context at the original Play boundary
+
+The opt-in observer is attached to the compatibility tool's original
+launch environment. The normal ELF is byte-identical and the two variants
+passed 14 host bridge cases with the same request counts and status codes.
+The observer has not run on Air or with a genuine Play. Confirm Lab owner
+and screen before staging it. Verify the licensed Windows SDK boundary
+against the same retained Linux session. See `run83.dec05_observe_inherited_steam_sdk_in_play_wrapper`.
+
 ## Run83 follow-up — Test Ratatan’s matching public ARM64 Steamworks SDK
 
 Steamworks.NET provides the ARM64 Linux game SDK paired with the exact

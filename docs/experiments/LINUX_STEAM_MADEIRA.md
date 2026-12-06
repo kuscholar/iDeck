@@ -4,6 +4,32 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Observe the Steam SDK context at the original Play boundary
+
+An opt-in ARM64 compatibility wrapper calls the public Steamworks SDK
+using the SteamAppId inherited by the original tool process after the
+existing request checks. It observes client presence, SDK initialization
+and the matching SDK AppID when available. The marker carries only
+status flags and a result code. The probe does not supply an AppID or
+authorize a native game. The freestanding wrapper remains byte-identical.
+
+In the host LinuxRunner harness, seven cases per wrapper exercised the
+real Lab device and native bridge with synthetic environments and an inert
+PE header. Each admitted request was submitted once and returned 125.
+Missing, conflicting and duplicate AppID fields were refused with 126.
+The opt-in wrapper detected the absent equivalent SteamAppId or missing
+SDK according to the case. The first diagnostic run confirmed that the
+embedding directs guest stderr to `/dev/null`. The second captured the
+same guest stderr through a private file opened by the inert test launcher.
+No Steam client or SDK library was staged in these cases.
+
+This wrapper has not been installed on Air. The last AXe attempt failed
+during CoreDevice device details before returning a screen. The next
+physical discriminator is public SDK initialization under the one original
+Play while the user's Linux Steam session stays live. A matching Linux
+SDK AppID leaves the Windows Steamworks binding and real game cycle to
+verify. See `run83.dec05_observe_inherited_steam_sdk_in_play_wrapper`.
+
 ## Run83 follow-up — Test Ratatan’s matching public ARM64 Steamworks SDK
 
 The publicly released Steamworks.NET 1.65a package contains a Windows
