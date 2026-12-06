@@ -4,6 +4,25 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Check the Air process service independently of app inventory
+
+The exact selected Air's wired roster returned another registration epoch.
+The independent filtered process query reached tunnel acquisition, then
+CoreDevice rejected the RSD allocation with nested MobileDevice code
+`0xE8000003`. This was an explicit service refusal, distinct from the
+prior timed-out lock query. No process count or Lab owner was obtained.
+
+The private Build 136 app still matches the verified signed hash. Both
+embedded development profiles matched the bundle and selected Air on
+readback and were unexpired. The existing Mac toolchain is Xcode 27.0.
+Apple's requirements list iPadOS 15–27 device support for Xcode 27 and
+provide a 27.2 SDK with Xcode 27.2. This does not identify the cause of
+the RSD refusal. The existing Xcode and the Air were left in place.
+
+Build 136 remains uninstalled. A readable current Lab, terminal receipt
+and foreground screen are still needed before a safe in-place upgrade.
+See `run83.dec05_air136_independent_process_service_rsd_refusal`. [Apple Xcode device support](https://developer.apple.com/xcode/system-requirements)
+
 ## Run83 follow-up — Compare the Steamworks.NET initializer with the flat SDK probe
 
 The public Steamworks.NET source at the revision that shipped a DLL

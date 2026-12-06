@@ -21952,6 +21952,45 @@
     }
   },
   "run83": {
+      "dec05_air136_independent_process_service_rsd_refusal": {
+        "source_parent": "d7a976519af61473fd337d25d99d391a4e8d02aa",
+        "service_receipt_sha256": "d73cb5294963291bb7596e64e50ee546186652fc82b2175a3cd4df4ed1eced74",
+        "service_result": {
+          "model": "iPad13,1",
+          "candidate_receipt_sha256": "fddc67f91e3130259b56cb6b84bb28fc4dfed239966742b27b65d509d468d4bc",
+          "device_mutated": false,
+          "roster": {
+            "lastConnectionDate": "2026-12-06T01:04:00.000Z",
+            "transportType": "wired",
+            "pairingState": "paired",
+            "tunnelState": "connected"
+          },
+          "started_utc": "2026-12-06T01:19:19.335348+00:00",
+          "driver_sha256": "36a1560ddfe00d7889337e381b155287090ace24d8577bc846e560d97685cdbd",
+          "processes": {
+            "exit": 1,
+            "tunnel_acquired": true,
+            "timed_out": false,
+            "allocating_rsd_failed": true,
+            "private_json_sha256": "9ec8c4afa8eae7e34670d2c5ca856b0522f3031f9aa37489aacbdc01acf1102d",
+            "private_trace_sha256": "6b3ee5fa514220c72f6ef9f500a1dc00e5e7824e396780c5aed7145a9e847024",
+            "error": {
+              "code": -1,
+              "domain": "com.apple.dt.CoreDeviceError"
+            }
+          }
+        },
+        "nested_mobiledevice_error": "0xE8000003",
+        "xcode_version": "27.0",
+        "candidate_still_matches_signed_app_hash": true,
+        "embedded_profiles_match_exact_air_and_bundle_at_readback": true,
+        "profiles_expire_utc": {
+          "app": "2026-12-10T22:54:17Z",
+          "helper": "2026-12-10T22:54:14Z"
+        },
+        "os_kernel_or_guest_failure_demonstrated": false,
+        "qualifying_physical_cycles": 0
+      },
       "dec05_managed_steamworks_versioned_initializer_vs_flat": {
         "source_parent": "ebc4c9fc08c1b892a88a614fdced07449fc2e3c0",
         "host_result_sha256": "f076fdd482a872e56d703402da4e6e7a0584f0844fa03fd2efadbf86cefd6699",

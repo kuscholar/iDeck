@@ -1,3 +1,11 @@
+## Run83 follow-up — Check the Air process service independently of app inventory
+
+The wired Air acquired a tunnel, then its independent process request
+failed RSD allocation with `0xE8000003`. No Lab owner was recovered. The
+signed Build 136 hash and both existing Air profile authorizations still
+match. Keep the installed session intact until process and foreground
+readback recover. See `run83.dec05_air136_independent_process_service_rsd_refusal`.
+
 ## Run83 follow-up — Compare the Steamworks.NET initializer with the flat SDK probe
 
 The exact public SDK exposes the flat and versioned initializer paths.
