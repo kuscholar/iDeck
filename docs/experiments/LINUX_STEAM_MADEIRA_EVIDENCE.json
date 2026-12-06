@@ -21952,6 +21952,65 @@
     }
   },
   "run83": {
+      "dec05_air136_signed_original_play_sdk_candidate": {
+        "source_parent": "b100e44dc4c1192422dd933c43aef13c0bdae209",
+        "selected_model": "iPad13,1",
+        "build": 136,
+        "tool_payload_header_sha256": "ffb2f4adab07237d5e19c3c24903401b55c5ed7e43e65f1235680a9222ccf9fd",
+        "frontend_adapter_source_sha256": {
+          "ToolInstall.c": "4c6916d788a3afafe7124d14a839fe3e3642fae07ddf5bbfbdc2d23c82097794",
+          "LinuxSteamViewController.m": "6d281de614732a6cfec972723a7b1fc31b8fc478db61704a9bc54ba67dac4959",
+          "LinuxLabRuntime.c": "f86e89efb1be37b79c09766a86f5fea801983ca6396348d1d4d8be2b80344b48",
+          "RetainedFrontend.c": "90f4572886cf2100608f1bcb97f4f86a39756e6ca111bef0edb8bdefe6ab0944"
+        },
+        "frontend_adapter_object_sha256": {
+          "ToolInstall.o": "fd43494b24c6747c6067e95ed0425e18bdd4a9eb2abb8485db9040ea3c286b6c",
+          "LinuxSteamViewController.o": "d3194aae95ee65f87699eb73fde773d8585d591d53608047e11c584285480919",
+          "LinuxLabRuntime.o": "cb0bc38201809dc3954f910e2e649849ee1fa763e7d1a00bc1510e16e6a9ac1d",
+          "RetainedFrontend.o": "b129e065bc5d2f18412528121d6278808c0ae37d7824c08fa264ff3f86629615"
+        },
+        "frontend_archive_sha256": "7ab80489ec05ffd7810181acf18030006877fec58be8acf2d6a4d747b3089b3f",
+        "previous_frontend_archive_sha256": "daa431c511c0670ecab2830e97ff6ee675e800a8e90cff5450af37bb8f0492b5",
+        "package_verifier_receipt_sha256": "c5a48639195415019520e90578ee9e2b232c55dfd115b485206b8318a66a80f6",
+        "dependency_sha256": {
+          "libfakefs.a": "2449f444cfae6f8b27c496ba6c2fc92ae679d9c49958add333e8be25ff65e51d",
+          "libish.a": "88e54030cd6bd2989b3533cb7797b67398afe92cf4fc1021d9b55d19b12f8236",
+          "libish_emu.a": "01ce353fb5fb8a44696326b96e3641e5a4aee59193f30b0cd3cec084bf80361a"
+        },
+        "xcode_build_log_sha256": "ff3d410dd92ee5d091ef4a1bb70c62b722554002e33458798513aaaaed6c25ab",
+        "private_sign_verification_sha256": "fddc67f91e3130259b56cb6b84bb28fc4dfed239966742b27b65d509d468d4bc",
+        "signed_mach_o_sha256": "61699325dcf363e2144c99c71d323b14d7d22e0e09376263f368f4d899aff94c",
+        "signed_text_sections_sha256": {
+          ".": "78f3499f60fc38455b1b79e2335e59845f10d596ff9492ba842b48b180fa5c8c",
+          "PlugIns/MadeiraJITHelper.appex": "d282ac5659cbdfd9c531dcf07989b5bd53adbd58ee549d1daa3898df2b042e90"
+        },
+        "unsigned_app_and_helper_sha256": {
+          "app_mach_o_sha256": "5c776910386c1af97ac88f3bd619a848b4e84ecff2142d61379ff89a74818e7a",
+          "helper_mach_o_sha256": "e9351a70c9213e8ca38c94d2e8c243f270e08a3607ab7c710c59dad467cda378"
+        },
+        "resources_sha256": {
+          "ideck-madeira": "f911c2142557644af2ea35e47853fbe69a4954fae8f42fe41e457480d5fe3efe",
+          "libnm0_1.52.1-1_arm64.deb": "084202c4c7b53f30352bc2ad5048479a246198e1a1ef205763a18cb5e907b861",
+          "ideck-live-http-parent.exe": "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d",
+          "owned-steam-http-mailbox": "f4a2701b1d783067e0684b1d39429069d29dca3d38d1d0df47653084322cc8d9",
+          "ideck-live-http-child.exe": "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4",
+          "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+          "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8",
+          "libsteam_api.so": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508"
+        },
+        "rootfs_sha256": "8afdfb2b9dfa76eef305865ec64994451a7cf953fd1bc2eb3a53fd10d066d84a",
+        "deep_strict": true,
+        "verified_matching_air_profiles": true,
+        "compiled_sdk_arm64_alias_symbol": true,
+        "device": {
+          "lastConnectionDate": "2026-12-06T00:39:00.000Z",
+          "transportType": "wired",
+          "app_inventory_result": "ArgumentParserInternal.ExitCode 2",
+          "current_owner_verified": false,
+          "input_experiment_install_or_launch": false
+        },
+        "full_cycles": 0
+      },
       "dec05_guarded_play_probe_install_and_ios_wiring": {
         "source_parent": "36990e123ef41849be2d9517dbb3fcf9a7699c98",
         "host_vfs_sha256": "4f8381f47c664db27f4f0d52a1445e4bb62d3c1c21223158dc828002855d268b",

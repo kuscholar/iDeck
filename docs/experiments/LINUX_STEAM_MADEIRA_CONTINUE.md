@@ -1,3 +1,11 @@
+## Run83 follow-up — Build and sign the exact original-Play SDK candidate
+
+Private Build 136 is signed and deep-strict verified for the selected Air.
+The exact tool and SDK and the existing `sdkarm64` alias are in its final
+resources and adapters. It remains uninstalled because fresh CoreDevice
+inventory failed before establishing the current Lab owner. Confirm the
+current session and screen before one authenticated Play test. See `run83.dec05_air136_signed_original_play_sdk_candidate`.
+
 ## Run83 follow-up — Stage the Play probe through the existing managed tool installer
 
 The ordinary Lab startup now accepts the opt-in tool and SDK as an exact

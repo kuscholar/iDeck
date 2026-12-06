@@ -4,6 +4,27 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Build and sign the exact original-Play SDK candidate
+
+Private iOS Build 136 relinked four tested retained-frontend adapters and
+packaged the verified optional ARM64 Play wrapper and public SDK. The
+actual output passed the app and helper identity, rootfs pin, and resource
+checks. The existing `sdkarm64` alias function is present in the final
+binary. The prior private app and archive retained their hashes.
+
+CLI signing used both existing profiles, which authorized the exact Air
+and bundle identities and matched the existing development certificate.
+The signed result passed deep-strict verification. The app and helper
+text, resources and effective entitlements matched the verified inputs.
+Build 136 is signed and has never been installed or launched on Air.
+
+A new wired CoreDevice connection epoch still did not return the app
+inventory or current Lab owner. Confirm that owner, terminal receipt and
+foreground before installing. The candidate is limited to observing the
+existing authenticated Linux Steam context of one original Play. The
+same-session game-facing Windows SDK and complete game cycle remain
+unverified. See `run83.dec05_air136_signed_original_play_sdk_candidate`.
+
 ## Run83 follow-up — Stage the Play probe through the existing managed tool installer
 
 The isolated Air build can accept an explicit private pair consisting of
