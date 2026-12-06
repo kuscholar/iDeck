@@ -209,12 +209,15 @@ final class LabOwnedHTTPWine {
     private func finish(_ result: String, terminal: LabWindowsExitFixture.JoinedTerminal? = nil,
                         stopUnclaimedServer: Bool = false, requireLiveOwner: Bool = false) {
         DispatchQueue.main.async {
-            let holdInput = requireLiveOwner || terminal?.serverJoinedNormally == false
+            // This early-stop path has no joined initial Wine snapshot. Keep
+            // its input lease even though background server cleanup is requested.
+            let holdInput = requireLiveOwner || stopUnclaimedServer || !self.linuxStillLive ||
+                terminal?.serverJoinedNormally == false
             let resumed = !holdInput && self.steamController.map {
                 IDECKLabResumeSteamInput($0, self.fixture.reportID)
             } == true
             self.writeReceipt(result, terminal: terminal, stopUnclaimedServer: stopUnclaimedServer,
-                              inputResumed: resumed, unresolvedOwner: holdInput)
+                              inputResumed: resumed, unresolvedOwner: holdInput && self.steamController != nil)
             // Record before cleanup because joining the unclaimed server can block.
             if stopUnclaimedServer {
                 DispatchQueue.global(qos: .utility).async { wineserver_stop() }

@@ -21952,6 +21952,105 @@
     }
   },
   "run83": {
+      "dec05_retained_wine_unclaimed_server_preserves_input_owner": {
+        "source_parent": "eaa291eefbb6e7a0d1069718dc7fe3a0bd5bc7e6",
+        "host_proof_sha256": "a5c187455338f3f019dc5382a65705d2fd7a5e990836cefd2395ae8f97f89279",
+        "host_proof": {
+          "source_parent": "eaa291eefbb6e7a0d1069718dc7fe3a0bd5bc7e6",
+          "utc": "2026-12-06T02:18:08.674552+00:00",
+          "source_sha256_before": "2869ab62399de38dba6c7eea15529dd688f19e498f3ad9ed28d90ee3952eb81c",
+          "source_sha256_after": "be23cedf88f18e3dae22abe39d893f06b59ea8873a33d34e308434af65f54c6d",
+          "server_source_sha256": "aa17ac899a88e682f755856af1d9ad04a2d45b8d89c28dd54c7c1662425c690e",
+          "server_adapter_sha256": "5da79af377dfbc099e608212843a86146b64bcd803c17139e9e3330cd9327220",
+          "harness_sha256": "179b292c4d8c785c9ef37c76b1dcd115ea27cc889cd3fab73a313817179ea625",
+          "native_adapter_fixture_sha256": "3bc37fc6857d3b49ac980070337ff2ed4c4df00526705793112294f41a8ad124",
+          "results": {
+            "original-pending-server": {
+              "stdout": "pending-server resumed=true held=false cleanup_joined=1",
+              "log_sha256": "9a7f0c92cc4e24d93ea86bfe611325689885ef08f39f7530a3f7643e5e3ac421",
+              "exit": 0
+            },
+            "original-matched-terminal": {
+              "stdout": "matched-terminal resumed=true held=false cleanup_joined=0",
+              "log_sha256": "b9fd67bda2e8dda6be8abfef7401e91ade7062f34e2a3c9f539c091c2ea0aba8",
+              "exit": 0
+            },
+            "original-other-linux-wave": {
+              "stdout": "other-linux-wave resumed=true held=false cleanup_joined=0",
+              "log_sha256": "146cff59e3fc3d1ec61483327b9e8820e05aa99dd67cbc4231f02cf60e159ccd",
+              "exit": 0
+            },
+            "original-no-native-owner": {
+              "stdout": "no-native-owner resumed=true held=false cleanup_joined=0",
+              "log_sha256": "692f1af1973320174bc75a3ebebe6ee4659824d49624c8b3c1df7ff4b86afab8",
+              "exit": 0
+            },
+            "original-no-input-lease": {
+              "stdout": "no-input-lease resumed=false held=true cleanup_joined=0",
+              "log_sha256": "34965129fee2b16e95e150dbef8bcca52327a9ecee10543fbfb8af3a74690b38",
+              "exit": 0
+            },
+            "original-failed-terminal": {
+              "stdout": "failed-terminal resumed=false held=true cleanup_joined=0",
+              "log_sha256": "97d36dcd1b9a4ce30ee2c2ad198eb3c9ce79a01cca95c59f675c639ea94e45d0",
+              "exit": 0
+            },
+            "updated-pending-server": {
+              "stdout": "pending-server resumed=false held=true cleanup_joined=1",
+              "log_sha256": "c4ae5d072ec52024c40ee68c629dfa92eae152ff78fe1ff5ab4b4bf1a6185df0",
+              "exit": 0
+            },
+            "updated-matched-terminal": {
+              "stdout": "matched-terminal resumed=true held=false cleanup_joined=0",
+              "log_sha256": "b9fd67bda2e8dda6be8abfef7401e91ade7062f34e2a3c9f539c091c2ea0aba8",
+              "exit": 0
+            },
+            "updated-other-linux-wave": {
+              "stdout": "other-linux-wave resumed=false held=true cleanup_joined=0",
+              "log_sha256": "7795f9c8d218d31471c318b80d73481e2bd5065346273b5af9374de1804ec8ad",
+              "exit": 0
+            },
+            "updated-no-native-owner": {
+              "stdout": "no-native-owner resumed=true held=false cleanup_joined=0",
+              "log_sha256": "692f1af1973320174bc75a3ebebe6ee4659824d49624c8b3c1df7ff4b86afab8",
+              "exit": 0
+            },
+            "updated-no-input-lease": {
+              "stdout": "no-input-lease resumed=false held=false cleanup_joined=0",
+              "log_sha256": "3a47288b51e789e6b6366d42d0543ccce6884a4e4fe444eae38b31a8bf20a612",
+              "exit": 0
+            },
+            "updated-failed-terminal": {
+              "stdout": "failed-terminal resumed=false held=true cleanup_joined=0",
+              "log_sha256": "97d36dcd1b9a4ce30ee2c2ad198eb3c9ce79a01cca95c59f675c639ea94e45d0",
+              "exit": 0
+            }
+          },
+          "observer_sources_sha256": {
+            "original": "77d9f621ecc466e7bfe9c86b76e977cfb223cf216824f23975adfda9c74d6245",
+            "updated": "1d6c5dbd6b7c7c7777a4d4ef4020ffed1dadaf662082d0546dd52554a447678d"
+          },
+          "observer_binaries_sha256": {
+            "original": "ad7233c99a670e50613e7c0da68e662168d1474380e761a91c6c924d03906850",
+            "updated": "01caa77cf6bb8b1c9afdadd691dfe014c774a016614a9dab428892dc35c7ef18"
+          },
+          "ios_source_set_count": 77,
+          "ios_target": "arm64-apple-ios17.0",
+          "terminal_reader_sha256": "6e6c3392bb75d21808eda07ad38d17a13032107b5db49949e0d65a9eccb7fe6a",
+          "ios_typecheck_sha256": "b10e0862fa556628bf9a4f6a2c8a6eb79bb4f0f501b2eefb50c3103d79e8ff4d",
+          "ios_typecheck_exit": 0,
+          "last_device_evidence_sha256": "e10ed97ef192d09aa60150d34b6f059ae0747ef5f3c65369a8f9a1e536274853",
+          "device_changes": false,
+          "qualifying_physical_cycles": 0
+        },
+        "private_artifact_path": "run83/dec05-retained-unclaimed-server-input-hold-v4",
+        "candidate_build": 137,
+        "candidate_signing_evidence_sha256": "2f5ac48d1903681445a1f95beac6132313b7fe574da0715bfc674cb81d65aecf",
+        "earlier_controls_failed_in_harness_setup": true,
+        "older_ios_snapshot_needed_committed_terminal_reader": true,
+        "signed_candidate_changed": false,
+        "qualifying_cycles": 0
+      },
       "dec05_air137_signed_probe_on_host_shared_library": {
         "host_proof_sha256": "aca3d2a9dbd61fbb54100ce4c9a7fd7dc6cf6d760af68c7b4217bbdc4726a1b0",
         "host_proof": {

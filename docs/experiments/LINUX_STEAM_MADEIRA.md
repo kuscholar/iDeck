@@ -4,6 +4,37 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Keep Steam input held while an unclaimed wineserver stops
+
+The isolated retained-Wine fixture could relinquish the original Steam
+input lease after wineserver started but before an initial Wine pthread
+could be admitted. The failure branch wrote a resumed receipt on main
+and only then started the background wineserver join. The old order
+was reproduced with the actual private stop adapter and a deliberately
+held pthread. The patched path preserves that lease while cleanup lacks
+an attempt-bound terminal observation. It requests the same background
+cleanup. A changed or absent Linux wave cannot reopen input, and a run
+that never acquired the controller does not report a held input lease.
+
+The exact original and updated Swift completion methods ran six modes
+each with ASan, the private native join adapter and a controlled UI
+callback. The old pending-server case reopened input before the
+controlled server joined. The new path did not reopen it, and the
+actual test pthread subsequently joined. The matched ordinary terminal
+and the pre-start refusal still reopened input. Failed terminal,
+different guest wave and missing input owner were checked separately.
+The iOS ARM64 Swift source set typechecked with the current terminal
+reader, which the archived Build 133 project predates. Two earlier
+attempts stopped in harness setup.
+
+A successful standalone cleanup still lacks the Wine-generation receipt
+needed for automatic resumption after that failure path. This patch is
+scoped to the owned diagnostic source. Signed Build 137 is unchanged and
+uninstalled. The preceding Air owner lookup failed RSD allocation after
+tunnel acquisition. This host test exercised no game, linked Steam
+authorization or on-device return. See
+`run83.dec05_retained_wine_unclaimed_server_preserves_input_owner`.
+
 ## Run83 follow-up — Exercise the signed Play probe on the real shared-library route
 
 The Build 137 probe and matching public SDK were copied byte-for-byte

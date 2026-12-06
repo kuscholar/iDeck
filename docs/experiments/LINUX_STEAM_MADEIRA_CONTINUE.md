@@ -1,3 +1,13 @@
+## Run83 follow-up — Keep Steam input held while an unclaimed wineserver stops
+
+The startup-failure route now holds the original Steam input lease when
+unclaimed wineserver cleanup is pending or the original Linux wave is
+gone. Twelve host comparisons reproduced the old premature release and
+verified the new guard and ordinary release cases. The iOS source set
+typechecked. A separate attempt-bound cleanup receipt is still needed
+for automatic resumption after that failure. Signed Build 137 and the Air
+were untouched. See `run83.dec05_retained_wine_unclaimed_server_preserves_input_owner`.
+
 ## Run83 follow-up — Exercise the signed Play probe on the real shared-library route
 
 The exact signed Build 137 probe reported on the same capture sequence
