@@ -4,6 +4,28 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Isolate the Air device service failure before deploying Build 136
+
+The physical USB registry matched the exact selected Air before and after
+the read-only CoreDevice probes. DDI metadata read successfully with
+automatic mounting disabled. The installed developer image reports its
+content is compatible and usable. The lock-state read logged acquisition
+of the tunnel, then timed out at 16 seconds without a lock-state reply.
+It showed no explicit lock or trust refusal.
+
+One subsequent details query with an updated wired connection epoch
+returned the selected hardware and platform metadata. The fresh app
+inventory still exited 2. AXe 2.2.0 failed when it issued its own device
+details query, before returning a screenshot. AXe's documented physical
+device path requires CoreDevice. These observations distinguish the
+available enumeration and metadata from the unavailable sustained
+app inventory and screen needed for safe installation.
+
+Build 136 remains signed and uninstalled. No new pairing, mount, unlock,
+launch, or input was attempted during these device observations. Resume
+deployment only with a fresh matching owner, terminal receipt and screen.
+See `run83.dec05_air136_usable_ddi_and_intermittent_coredevice_reads`. [AXe physical device service documentation](https://www.axe-cli.com/docs/physical-devices)
+
 ## Run83 follow-up — Build and sign the exact original-Play SDK candidate
 
 Private iOS Build 136 relinked four tested retained-frontend adapters and

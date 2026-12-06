@@ -21952,6 +21952,109 @@
     }
   },
   "run83": {
+      "dec05_air136_usable_ddi_and_intermittent_coredevice_reads": {
+        "source_parent": "a2ec7ab937d49b94b7d4d5debd6cadb4edc9fb75",
+        "before_services_receipt_sha256": "1ac6284ea3431da676c7678d42c2335c726d88a1cdc2faef05619174542defd0",
+        "before_services": {
+          "observed_utc": "2026-12-06T01:01:08.471663+00:00",
+          "device_model": "iPad13,1",
+          "candidate_build": 136,
+          "candidate_receipt_sha256": "fddc67f91e3130259b56cb6b84bb28fc4dfed239966742b27b65d509d468d4bc",
+          "usb_before": {
+            "hardware_usb_match": true,
+            "usb_roster_sha256": "2e435695c40dc80cde4111e68a9929b269532fdf8cf8799caec27e76f9d49f31"
+          },
+          "roster": {
+            "transportType": "wired",
+            "pairingState": "paired",
+            "tunnelState": "connected",
+            "lastConnectionDate": "2026-12-06T00:55:00.000Z"
+          },
+          "ddiServices": {
+            "exit": 0,
+            "errors": [],
+            "fields": [
+              "ddiMetadata",
+              "deviceIdentifier"
+            ],
+            "allocating_rsd_failed": false,
+            "explicit_lock_gate": false,
+            "explicit_trust_gate": false,
+            "private_json_sha256": "29dcc49f664cb800297f6dd2b5536d4e14c5f8b926493f5ec3a34d0bd315617c",
+            "private_trace_sha256": "dfc7f5bd710b4d1faed95d602f284c024cac38a01d1f8c243a2b107f4ebc0af9"
+          },
+          "lockState": {
+            "exit": 2,
+            "errors": [
+              {
+                "domain": "ArgumentParserInternal.ExitCode",
+                "code": 2
+              }
+            ],
+            "fields": [],
+            "allocating_rsd_failed": false,
+            "explicit_lock_gate": false,
+            "explicit_trust_gate": false,
+            "private_json_sha256": "3eef0fde6dccdef88fcf93f95e4f0d8b5d03cce10c9647be44f7426b8d8e81b9",
+            "private_trace_sha256": "eb6ad2e6c67fc97e1cb631e50a3af3d03ff4cbb655755190ccf67c3d93f005f7"
+          },
+          "usb_after": {
+            "hardware_usb_match": true,
+            "usb_roster_sha256": "2e435695c40dc80cde4111e68a9929b269532fdf8cf8799caec27e76f9d49f31"
+          },
+          "device_mutation": false,
+          "foreground_verified": false,
+          "probe_sha256": "a80cbbc3a23e6bd2e70a787d0eb59c5af625a17b32df65b5cb3fcd5a126f7a1e"
+        },
+        "lock_read_acquired_tunnel_before_16s_timeout": true,
+        "ddi_usable_and_content_compatible": true,
+        "used_ddi_no_auto_mount_option": true,
+        "details_receipt_sha256": "b66354eeeac55b62db66dfba1c8d065787a2dc567abf1f77f76b5c577a2dfbe2",
+        "details_result": {
+          "model": "iPad13,1",
+          "previous_bounded_observer_sha256": "1ac6284ea3431da676c7678d42c2335c726d88a1cdc2faef05619174542defd0",
+          "exit": 0,
+          "observer_sha256": "1d1044bd53fe1554d2266052b767006199c1bf69ce4718c88a5f59a25daf07ce",
+          "acquired_tunnel": false,
+          "timed_out": false,
+          "rejected_rsd": false,
+          "observed_explicit_lock_or_trust": false,
+          "device_write": false,
+          "private_artifact_sha256": {
+            "details.stdout": "daa0908edbfe252bbaf2b1564cf72318efe17ca12878c58fb345d424c75ebee1",
+            "details.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "details.json": "925671988286af7013283a844e2041a217f94196238ff5545f39be3fb23bad1b",
+            "details.trace": "1d478a15e29d230b76ca27e44fba1412dd78493f7362beef833c8d635749704b"
+          },
+          "fields": [
+            "_deprecationNotice",
+            "capabilities",
+            "connectionProperties",
+            "deviceProperties",
+            "hardwareProperties",
+            "identifier",
+            "properties",
+            "propertyDisplayNames",
+            "visibilityClass"
+          ]
+        },
+        "details_epoch_utc": "2026-12-06T01:02:00.000Z",
+        "details_developer_mode": "enabled",
+        "details_ddi_services_available": true,
+        "followup_app_inventory_error": "ArgumentParserInternal.ExitCode 2",
+        "axe_summary_sha256": "4baa93157c4c2a4456f5c15479049237cbe6fcb9d851d86a963d2879ee914585",
+        "axe_result": {
+          "exit": 1,
+          "device_model": "iPad13,1",
+          "device_owner_verified": false,
+          "exact_device_details_sha256": "b66354eeeac55b62db66dfba1c8d065787a2dc567abf1f77f76b5c577a2dfbe2",
+          "raw_ax_log_sha256": "410fee8c45f22920a6b66293dad033067f7b0395b2d313a7d551968bafa52c9f",
+          "input_sent": false,
+          "failing_stage": "CoreDevice device info details"
+        },
+        "last_candidate_build": 136,
+        "qualifying_physical_cycles": 0
+      },
       "dec05_air136_signed_original_play_sdk_candidate": {
         "source_parent": "b100e44dc4c1192422dd933c43aef13c0bdae209",
         "selected_model": "iPad13,1",

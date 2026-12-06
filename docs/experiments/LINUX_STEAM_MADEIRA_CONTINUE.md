@@ -1,3 +1,12 @@
+## Run83 follow-up — Isolate the Air device service failure before deploying Build 136
+
+The exact Air is still visible by USB with a compatible, usable DDI.
+CoreDevice obtained the tunnel and then timed out reading lock state.
+One direct details query returned metadata, but app inventory still
+failed, and AXe's independent details query failed before capture.
+Keep the signed Build 136 uninstalled until current Lab and screen can
+be read together. See `run83.dec05_air136_usable_ddi_and_intermittent_coredevice_reads`.
+
 ## Run83 follow-up — Build and sign the exact original-Play SDK candidate
 
 Private Build 136 is signed and deep-strict verified for the selected Air.
