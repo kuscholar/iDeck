@@ -4,6 +4,38 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Build and sign the capture-aware Play observer
+
+Private Build 137 was rebuilt with a capture-enabled Linux frontend
+for the Air Lab. Its native link includes retained Linux Steam,
+tracked Metal, the shared library, game-file policy, and the
+same-descriptor SDK observation. This configuration uses the ordinary
+Linux Steam root and existing physical library layout. The isolated HTTP fixture
+entry and the manual native setup transition are absent. The older
+Build 136 signed executable and the pinned namespace base archives
+matched their recorded hashes after the rebuild. Checked-in component
+notices and the private dependency provenance are recorded in the
+prepared manifest.
+
+Both final arm64 Mach-O files, the rootfs pin, UIKit scene, and all four
+exact compatibility resources were checked. The linked app contains
+the native game-file capture, the SDK alias preparation and the SDK
+receipt writer. The existing matched Air and helper profiles and their
+signing leaf were checked before ordinary CLI signing. The disposable
+Build 137 passed deep-strict verification with effective entitlements
+matching the verified Build 136. Signing preserved the app and helper
+executable text and the verified resources.
+
+A fresh bounded AXe read of the selected Air returned no screen.
+It failed while requesting CoreDevice details and sent no input.
+There is no verified current foreground or terminal Lab owner, so the
+signed candidate remains uninstalled. The next device action is a
+readable screen, owner and terminal receipt before any replacement.
+The revised tool still diagnoses a single genuine Linux Play. It
+does not execute Wine or establish a game-facing Steamworks binding,
+gameplay, or a return to Steam. Full physical cycles remain at zero.
+See `run83.dec05_air137_signed_capture_aware_play_observer`.
+
 ## Run83 follow-up — Require a capture-enabled runtime for Play observations
 
 The exact adapter commands used as the Build 136 reference compile

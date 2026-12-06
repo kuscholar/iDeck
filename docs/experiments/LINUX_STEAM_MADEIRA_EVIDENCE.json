@@ -21952,6 +21952,103 @@
     }
   },
   "run83": {
+      "dec05_air137_signed_capture_aware_play_observer": {
+        "source_parent": "b7050fd88c2bcd99c4b464a5a31a5cd5782c1bc8",
+        "dependency_source": {
+          "linuxrunner": "d1419782da2e299fe22f1ddb85c70ae3d1e276b1",
+          "namespace_evidence_sha256": "39008d941ced958686eec46b5b5015e17edd4f7f3a68bc5a7f9dd4a184f360a0",
+          "archives_sha256": {
+            "libfakefs.a": "2449f444cfae6f8b27c496ba6c2fc92ae679d9c49958add333e8be25ff65e51d",
+            "libish.a": "b3de466bcb91f813acc2490236aad91b0e5829cca08174947066a448e6a900b0",
+            "libideck_linux_frontend.a": "7844d769e4f35f84faf2475cd20d4d9ee9dc62f0e5dbdf1b2ce0ad815cfa31fc",
+            "libish_emu.a": "62cbff90503dd9f61f3c361ee1ad5c724ef533409dc52d8f42582c8a205f8158"
+          },
+          "captured_adapter_sources_sha256": {
+            "experiments/linux-steam/app/LinuxLabRuntime.c": "f86e89efb1be37b79c09766a86f5fea801983ca6396348d1d4d8be2b80344b48",
+            "experiments/linux-steam/app/LabDeviceFS.c": "a11988cd786f8cadde9c991d8fb9482ade6a3ecf99a8cc2713d362362fdc17cd",
+            "experiments/linux-steam/app/LabBridge.c": "be2eaff5c83f39c52e4607edfb04a1512f04c4bfc73883b55a87e1c194eb74ab",
+            "experiments/linux-steam/app/LaunchProtocol.c": "7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b",
+            "experiments/linux-steam/app/ToolInstall.c": "378dbbb4fd54707248d6907ba766c5aebc79c17c38df74482a168b450439d523",
+            "experiments/linux-steam/app/NativeKernelLog.c": "1511c13c8c82ecf9e22569d92f4a88e72bcae62bde00fcb725e0e83e6fa068d4",
+            "experiments/linux-steam/app/NativeSignalLease.c": "1b701f036fdfe5e8dfe51e473b1ee7c3c27700a04e804425335bd7eb7bf55e36",
+            "experiments/linux-steam/app/RetainedFrontend.c": "90f4572886cf2100608f1bcb97f4f86a39756e6ca111bef0edb8bdefe6ab0944",
+            "experiments/linux-steam/app/LabRootFS.m": "dfd82d44edc6d2b9f1552c8475ae7f117ec2e2ffc3509d6e964aceaaf3643c7b",
+            "experiments/linux-steam/app/LabSocketPrefix.m": "d12ae5dfd6683962692873d1ab73af6a112dd9b7d487670f22b6e9b3df997611",
+            "experiments/linux-steam/app/LinuxSteamViewController.m": "6d281de614732a6cfec972723a7b1fc31b8fc478db61704a9bc54ba67dac4959",
+            "experiments/linux-steam/app/LabRFBClient.m": "d4fb96ee859c14b7d3a133904b584ebae11ca2a12648361ece3fc2c31f3ed618",
+            "experiments/linux-steam/app/LabNativeJIT.c": "41df82894c7035e021939287021a2b4baafd4ccc6870be949f83d6df0a0273cd",
+            "vendor/LinuxRunner/app/LinuxRunner/RFBProtocol.c": "5eee04757a3b59f53e712a75aadaf6a70ef7e43c5668b9003b2f3c83a0570744",
+            "experiments/linux-steam/app/FrameSnapshotPool.m": "3ff21cfbf2c2fb132267810001ab8a9bc30ac9dfbac7086880304338dd702077",
+            "experiments/linux-steam/app/SharedFileReserve.c": "393b7e8d29833fec06afdccbaa47332a9e31546e8b411af347bc709b7a544802",
+            "experiments/linux-steam/app/GameFilePolicy.c": "dedd00fbe593a74520442d02098e488455f26a062b58d5cf0607bb9eb3aba0a7",
+            "experiments/linux-steam/app/GameFiles.c": "968bafde6f9bb7f54a28cee3900aa2d58025e0cf735a9c0527e5526e92d4350a",
+            "experiments/linux-steam/app/WindowsLaunchMap.c": "39bdbb8203d1f86d2b0692d5fe4bd0761d8401eb211ddb03a919c3e9c43910cf",
+            "experiments/linux-steam/app/LabWindowsLibrary.m": "5dbeac2cffbfae10de10c0daa391a5c1f4ecfe18c13d42030faae6dedc31c892",
+            "experiments/linux-steam/app/SharedSteamLibrary.c": "ae546b573e0cdda1a7780038a9c5b7ef8126e19febb3f9d1d87d930990a5ae14",
+            "experiments/linux-steam/app/SharedLibraryConfig.c": "a7aaf6fef49f50dfbb3a235d61e30ef6b46141988e741b2a4b02aac148e73480",
+            "experiments/linux-steam/app/SharedLibraryRegister.c": "c9adf065fa116a88b11b2f34d07fc495caee1f184a48b37dc2f5eff23b2b4f92",
+            "experiments/linux-steam/app/LabMetalDrain.m": "4c5a0eb6da8fe92c340a623517cc3dd1070340a59f664416fbe58896ef74ad20",
+            "/Volumes/easystore/GitHub/FunProjects/.madeira-install/linux-steam-ipad/run83/dec05-air137-capture-frontend-v1/metal/MetalFramebufferView.m": "e01f3c56fe4c8b12c5836360500659680a608ceaa39a8f282516f33bd3e74b2e"
+          },
+          "prepared_native_payload_manifest_sha256": "2ad245e21205c7062b1a47a3bdd1ccc14f66bc011f7ae66b0f216281c9fe6dd6"
+        },
+        "runtime_evidence_sha256": "c9650cb29ed4827936db0f4433bfb0e02fc97eceb6ae7f49af53e32f488e1802",
+        "runtime_build_log_sha256": "8764d72b00489c2bd03335bec9d6a6aac32aa1b6d9a12ad8d74434c6869aa79b",
+        "package_validation_sha256": "4064e11a875f32d8f5cd9eee5b757485a7368c193ad3b59a2bc992af826f893a",
+        "xcode_log_sha256": "57d13857db20cab1565133624a287a9a2763d8ee46195179c48c93568dd68819",
+        "signing_verification_sha256": "2f5ac48d1903681445a1f95beac6132313b7fe574da0715bfc674cb81d65aecf",
+        "signed_package": {
+          "schema": 1,
+          "build": 137,
+          "deep_strict": true,
+          "matching_air_and_profile_certificates": true,
+          "effective_entitlements_match_verified_build_136": true,
+          "unsigned_mach_o_sha256": "b9a16592917433f82e03f8bd37dc8f301edca91edd8515a74214c08d387c2ab7",
+          "signed_mach_o_sha256": "6af4a68ff0850ad17ebd507fa1abf6f59757a3d5c90c7f4e96aa137b3fe74f2e",
+          "text_section_sha256": {
+            ".": "1a728f1c5f1482bd7704aa2eac1a7fb054d9c75fcaa1d0586e315211f078edb3",
+            "PlugIns/MadeiraJITHelper.appex": "d282ac5659cbdfd9c531dcf07989b5bd53adbd58ee549d1daa3898df2b042e90"
+          },
+          "packaged_resource_sha256": {
+            "ideck-madeira": "683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba",
+            "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+            "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8",
+            "libsteam_api.so": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508"
+          },
+          "rootfs_pin": "8afdfb2b9dfa76eef305865ec64994451a7cf953fd1bc2eb3a53fd10d066d84a",
+          "runtime_evidence_sha256": "c9650cb29ed4827936db0f4433bfb0e02fc97eceb6ae7f49af53e32f488e1802",
+          "package_validation_sha256": "4064e11a875f32d8f5cd9eee5b757485a7368c193ad3b59a2bc992af826f893a",
+          "present_capture_symbols": [
+            "_ideck_game_file_policy_start_shared",
+            "_ideck_prepare_steam_sdk_alias",
+            "_ideck_shared_steam_prepare",
+            "_write_play_sdk"
+          ],
+          "absent_owned_diagnostic_symbols": [
+            "_ideck_lab_owned_http_arm",
+            "_ideck_lab_wine_start_owned_typed_fixture"
+          ],
+          "source_sign_script_sha256": "366e458786854c7b84edc6b5c07bd63199d0d88ab9ba80aa77286b783c085ede",
+          "preflight_script_sha256": "f3095d8954dfb6796fb3a67f7b5885c939e0c38e0599f18d81209ff87c3470bc",
+          "install_observed": false,
+          "launch_observed": false
+        },
+        "read_only_fresh_screen": {
+          "observed_utc": "2026-12-06T02:03:56.808759+00:00",
+          "device_model": "iPad13,1",
+          "candidate_signing_evidence_sha256": "2f5ac48d1903681445a1f95beac6132313b7fe574da0715bfc674cb81d65aecf",
+          "previous_ax_read_sha256": "b6abcd552c104615e230e9f8b7a854c79be171890702db6b747edf4bf1a66a7f",
+          "device_input_or_install": false,
+          "exit": 1,
+          "screen_returned": false,
+          "log_sha256": "410fee8c45f22920a6b66293dad033067f7b0395b2d313a7d551968bafa52c9f",
+          "failing_stage": "CoreDevice device info details"
+        },
+        "read_only_fresh_screen_receipt_sha256": "b2f3965e67ff57ffbfdb7141d545a52e9e6cfc1a08bd26fa9db5ce676048fa5d",
+        "signed_build_136_unchanged": true,
+        "physical_qualifying_cycles": 0,
+        "private_artifact_root": "run83/dec05-air137-capture-package-v1"
+      },
       "dec05_play_observation_resource_pin_and_capture_requirement": {
         "installer_proof_sha256": "afb92bcfa99751356795f69fad4a2ca6f150e7d803d5240f8d9f7d9dc36231bc",
         "installer_proof": {

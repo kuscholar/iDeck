@@ -1,3 +1,13 @@
+## Run83 follow-up — Build and sign the capture-aware Play observer
+
+Build 137 is privately built, linked with native capture, and signed
+with both existing Air profiles. The checked package includes the
+original-Play receipt and ordinary Linux Steam runtime. AXe still
+failed at CoreDevice details before returning a screen. Build 137 is
+uninstalled. Require the active owner, terminal receipt and foreground
+before an upgrade. No game or return was verified. See
+`run83.dec05_air137_signed_capture_aware_play_observer`.
+
 ## Run83 follow-up — Require a capture-enabled runtime for Play observations
 
 The revised probe is pinned in the installer and package builder. The
