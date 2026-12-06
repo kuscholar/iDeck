@@ -4,6 +4,21 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Distinguish a known Networking Messages version from a live lookup
+
+The same Air ARM64 Valve library recognized `SteamNetworkingMessages002`
+in a sparse, offline LinuxRunner process. Versions 001 and 999 were refused.
+Sockets013, NetworkingUtils004 and Utils011 were acknowledged controls.
+The probe used only the library's version registry and opened no Steam
+pipe. Library and tool hashes matched the pinned inputs. Missing and
+unrelated libraries were refused before a version query.
+
+The live signed-out probe had returned no generic object for that same
+known name. The version is present. A release fallback and a title-side
+Steamworks failure cannot be inferred from these controls. The normal
+game initialization and its public networking accessor still need an
+authorized original Play. See `run83.dec05_networking_messages002_registered_without_client_pipe`.
+
 ## Run83 follow-up — Resolve Ratatan’s Steamworks interface candidates on one live pipe
 
 The cached Ratatan metadata v39 exposes 20 complete Steamworks interface

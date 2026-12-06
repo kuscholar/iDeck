@@ -21952,6 +21952,61 @@
     }
   },
   "run83": {
+      "dec05_networking_messages002_registered_without_client_pipe": {
+        "recorded_utc": "2026-12-06T00:11:41.202430+00:00",
+        "source_parent": "d665fdaef11fbad0ee5b528efb882c264c85f6b9",
+        "offline_version_control": {
+          "scope": "Actual ARM64 LinuxRunner invokes Steam_IsKnownInterface in the exact copied Valve library. Sparse unauthenticated root; no Steam client process, pipe, network messages or game.",
+          "previous_live_matrix_sha256": "35d58bf2faa2075bf95a2c1fcd28a6831c02410db7642deeab6d3dae708771c2",
+          "cases": {
+            "missing": {
+              "exit": 3,
+              "results": {},
+              "raw_sha256": "324bd6dbdc88070be5f7985bf19ba8931b7c16774a3326a1f6a81c238fd0cd4a"
+            },
+            "unrelated": {
+              "exit": 4,
+              "results": {},
+              "raw_sha256": "51bb8c1961f3f1e67888ac0e26d237e6d9764e43c9b6d43f919145bf0ea58190"
+            },
+            "official": {
+              "exit": 0,
+              "results": {
+                "SteamNetworkingMessages001": false,
+                "SteamNetworkingMessages002": true,
+                "SteamNetworkingMessages999": false,
+                "SteamNetworkingSockets013": true,
+                "SteamNetworkingUtils004": true,
+                "SteamUtils011": true
+              },
+              "raw_sha256": "9dc0cd002d596ef5793f902526a38624780ff43ed03a9f2387a9bf07fe4e3337"
+            }
+          },
+          "dependencies_sha256": {
+            "clang": "1590ac950a3d627817d09ade5cb60b2115f17a72182a3141e010b4bcc482a0c9",
+            "ish": "935ea1c9291bd8fe870b9a8da3183226d33e5b5c71da8b493978dbab579750a3",
+            "ld.lld": "117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa",
+            "steamclient.so": "33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e",
+            "xlib-glibc-start.S": "83dfd00f6627928523d3a9a15b9be609475c6b9fe55dc91f26e5a8e1ec5b9b59",
+            "create_fakefs.py": "9fa1903e7e08cbf4ff7e92a1a74513d5bc1224a23aa98e87508970a39812d7b3",
+            "ld-linux-aarch64.so.1": "1b882eddacd494b060413a8aa4f0a4754ee3f84775e68cecbf8a86092b59cca6",
+            "libc.so.6": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+            "libm.so.6": "a8afb2d1f4a0c5e14c0fc82f794ec839eafe29738907aa92895410f57630bbe2",
+            "libdl.so.2": "8023ba7cb6ecabb57d1910ecd24ce347cba5653d1b547d9c7950301ed59716ca",
+            "librt.so.1": "a4b07c4b8bf45da4ec97170e6cd15097c42af1f94124a9ab251551a9a0a79556",
+            "libpthread.so.0": "b4f0bcbb029e42861545757592356a490d87ef42cfa8a7f2d4295846e42698b5"
+          },
+          "source_sha256": "3d4ab345a3d4d0352520bbbace5fa1f8aed7d69fb7fb08411cf9d1874b57046e",
+          "driver_sha256": "ca5e439894b6896304edf13b1ee3ecaabde178cd568284b5e438a83b96e74c84",
+          "elf_sha256": "e200d9ac7e719fee965ba4a8a7f6b00bc04f9255b1867722a4fbff5503c8aebe",
+          "licensed_game_proven": false,
+          "accepted_gameplay_runs": 0
+        },
+        "offline_version_receipt_sha256": "62b4bb3a170ed2d3d58d40a21f5ea816e440d75880577a8690f4cab2c1922fb7",
+        "live_factory_receipt_sha256": "35d58bf2faa2075bf95a2c1fcd28a6831c02410db7642deeab6d3dae708771c2",
+        "interpretation": "The exact Valve library recognizes the name. The separate signed-out user and pipe lookup returned no object. Neither result determines support in a game-initialized authorized context.",
+        "next": "Check the public SteamNetworkingMessages accessor only in a genuinely initialized and authorized Steamworks game process. Do not infer an older interface fallback or supply an object independently."
+      },
       "dec05_ratatan_typed_and_generic_interfaces_live_arm64": {
         "recorded_utc": "2026-12-06T00:09:12.850360+00:00",
         "source_parent": "0a3c3ad857c0b3c47fa4b674eb554582ec229c88",

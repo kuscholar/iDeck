@@ -1,3 +1,10 @@
+## Run83 follow-up — Distinguish a known Networking Messages version from a live lookup
+
+The exact ARM64 Steam library recognizes `SteamNetworkingMessages002`
+offline, despite the absent generic object on the separate signed-out live
+pipe. Verify the official game-context accessor under the original Play.
+See `run83.dec05_networking_messages002_registered_without_client_pipe`.
+
 ## Run83 follow-up — Resolve Ratatan’s Steamworks interface candidates on one live pipe
 
 The matched signed-out ARM64 Steam factory returned 19 of 20 generic
