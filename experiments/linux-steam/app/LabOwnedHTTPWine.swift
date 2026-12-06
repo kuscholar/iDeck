@@ -6,6 +6,7 @@ import UIKit
 /// One owned diagnostic. The original Steam guest stays live while the
 /// fixed Windows fixture runs in a disposable Wine prefix.
 final class LabOwnedHTTPWine {
+    private enum UnclaimedStop { case idle, waiting, published }
     private static let mode = "linux-steam-owned-http-wine-control"
     private static let sequence: UInt64 = 1
     private let fixture: LabWindowsExitFixture
@@ -15,6 +16,7 @@ final class LabOwnedHTTPWine {
     private var machPortsWhileRunning: UInt32 = 0
     private var assessedRunningPorts = false
     @MainActor private var awaitingJITTap = false
+    @MainActor private var unclaimedStop = UnclaimedStop.idle
     @MainActor private weak var steamController: UIViewController?
 
     static func offer(_ fixture: LabWindowsExitFixture, prefix: URL) {
@@ -150,8 +152,10 @@ final class LabOwnedHTTPWine {
             return
         }
 
-        guard wineserver_start(prefix.path) == 0 else {
-            finish("wineserver_start_refused")
+        let token = fixture.reportID.uuidString.lowercased()
+        let serverStart = ideck_lab_owned_wineserver_start(prefix.path, Self.sequence, token)
+        guard serverStart == 0 else {
+            finish("wineserver_start_refused", requireLiveOwner: serverStart != EIO)
             return
         }
         let deadline = DispatchTime.now() + .seconds(15)
@@ -161,12 +165,11 @@ final class LabOwnedHTTPWine {
         }
         guard wineserver_is_ready() != 0, wineserver_is_running() != 0,
               linuxStillLive, fixture.stagedPathMatches(directoryIn: prefix) else {
-            finish("wineserver_or_live_wave_unready", stopUnclaimedServer: true)
+            finishAfterUnclaimedStop("wineserver_or_live_wave_unready", token: token)
             return
         }
-        let token = fixture.reportID.uuidString.lowercased()
         guard ideck_lab_wine_start_owned_typed_fixture(prefix.path, Self.sequence, token) == 0 else {
-            finish("typed_start_refused", stopUnclaimedServer: true)
+            finishAfterUnclaimedStop("typed_start_refused", token: token)
             return
         }
         observe()
@@ -206,36 +209,55 @@ final class LabOwnedHTTPWine {
         }
     }
 
-    private func finish(_ result: String, terminal: LabWindowsExitFixture.JoinedTerminal? = nil,
-                        stopUnclaimedServer: Bool = false, requireLiveOwner: Bool = false) {
+    private func finishAfterUnclaimedStop(_ result: String, token: String) {
         DispatchQueue.main.async {
-            // This early-stop path has no joined initial Wine snapshot. Keep
-            // its input lease even though background server cleanup is requested.
-            let holdInput = requireLiveOwner || stopUnclaimedServer || !self.linuxStillLive ||
-                terminal?.serverJoinedNormally == false
-            let resumed = !holdInput && self.steamController.map {
-                IDECKLabResumeSteamInput($0, self.fixture.reportID)
-            } == true
-            self.writeReceipt(result, terminal: terminal, stopUnclaimedServer: stopUnclaimedServer,
-                              inputResumed: resumed, unresolvedOwner: holdInput && self.steamController != nil)
-            // Record before cleanup because joining the unclaimed server can block.
-            if stopUnclaimedServer {
-                DispatchQueue.global(qos: .utility).async { wineserver_stop() }
+            guard self.unclaimedStop == .idle else { return }
+            self.unclaimedStop = .waiting
+            let deadline = DispatchTime.now() + .seconds(15)
+            DispatchQueue.main.asyncAfter(deadline: deadline) {
+                self.acceptUnclaimedStop(result, status: ETIMEDOUT)
+            }
+            DispatchQueue.global(qos: .utility).async {
+                let status = ideck_lab_owned_wineserver_stop(Self.sequence, token)
+                DispatchQueue.main.async {
+                    self.acceptUnclaimedStop(result, status: DispatchTime.now() < deadline ? status : ETIMEDOUT)
+                }
             }
         }
     }
 
+    @MainActor
+    private func acceptUnclaimedStop(_ result: String, status: Int32) {
+        guard unclaimedStop == .waiting else { return }
+        unclaimedStop = .published
+        finish(result, requireLiveOwner: status != 0, unclaimedStopStatus: status)
+    }
+
+    private func finish(_ result: String, terminal: LabWindowsExitFixture.JoinedTerminal? = nil,
+                        requireLiveOwner: Bool = false, unclaimedStopStatus: Int32? = nil) {
+        DispatchQueue.main.async {
+            let holdInput = requireLiveOwner || !self.linuxStillLive ||
+                terminal?.serverJoinedNormally == false
+            let resumed = !holdInput && self.steamController.map {
+                IDECKLabResumeSteamInput($0, self.fixture.reportID)
+            } == true
+            self.writeReceipt(result, terminal: terminal, unclaimedStopStatus: unclaimedStopStatus,
+                              inputResumed: resumed, unresolvedOwner: holdInput && self.steamController != nil)
+        }
+    }
+
     private func writeReceipt(_ result: String, terminal: LabWindowsExitFixture.JoinedTerminal?,
-                              stopUnclaimedServer: Bool, inputResumed: Bool, unresolvedOwner: Bool) {
+                              unclaimedStopStatus: Int32?, inputResumed: Bool, unresolvedOwner: Bool) {
         var receipt: [String: Any] = [
             "schema": 1, "scope": "owned_http_wine_control_only", "result": result,
             "pid": getpid(), "build": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
             "report_token": fixture.reportID.uuidString.lowercased(),
             "linux_wave_at_callback": wave, "linux_wave_at_receipt": Self.liveWave(),
-            "requires_owned_server_stop": stopUnclaimedServer,
+            "requires_owned_server_stop": unclaimedStopStatus != nil,
             "steam_input_reopened": inputResumed, "steam_input_held_pending_join": unresolvedOwner,
             "gameplay_qualified": false
         ]
+        receipt["owned_server_stop_status"] = unclaimedStopStatus
         receipt["exceptions_after_debugger_detach"] = machPortsAtStart
         if assessedRunningPorts { receipt["exceptions_observed_before_join"] = machPortsWhileRunning }
         if let terminal {

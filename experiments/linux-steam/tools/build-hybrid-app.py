@@ -297,10 +297,15 @@ if a.observe_wine_initial_join:
                 header.write('#include '+json.dumps(str(lab/'app'/name))+'\n')
             header.write('#include "WineInitialJoin.h"\n'
                          'int ideck_lab_wine_start_owned_typed_fixture(const char *, uint64_t, const char *);\n'
+                         'int ideck_lab_owned_wineserver_start(const char *, uint64_t, const char *);\n'
+                         'int ideck_lab_owned_wineserver_stop(uint64_t, const char *);\n'
                          'int ideck_lab_owned_wine_exception_coverage(uint32_t *);\n')
     bridge.write_text(bridge_text)
     cold_sources['private-adapted/WineProcessBridge.m']=hashof(bridge)
-    server=native/'WineServerBridge.m';server.write_text(join_hook.patched_server(server.read_text()))
+    server=native/'WineServerBridge.m';server_text=join_hook.patched_server(server.read_text())
+    if a.owned_http_wine_control:
+        server_text=owned_hook.patched_server(server_text)
+    server.write_text(server_text)
     cold_sources['private-adapted/WineServerBridge.m']=hashof(server)
     build_id='C0E100000000000000000013';ref_id='C0E100000000000000000014'
     assert build_id not in text and ref_id not in text

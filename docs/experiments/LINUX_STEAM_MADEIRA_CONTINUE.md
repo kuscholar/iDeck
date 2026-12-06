@@ -1,3 +1,12 @@
+## Run83 follow-up — Verify pre-Wine server cleanup before reopening input
+
+The owned fixture can now recover its Linux Steam input after the
+matching pre-Wine server has joined with zero main return. The original
+wave must be live and the result timely. Six host controls and both
+iOS typechecks passed. Build 137 is unchanged and uninstalled. The
+game-facing Steamworks path and full physical return remain pending.
+See `run83.dec05_retained_unclaimed_wineserver_join_bound_to_attempt`.
+
 ## Run83 follow-up — Keep Steam input held while an unclaimed wineserver stops
 
 The startup-failure route now holds the original Steam input lease when

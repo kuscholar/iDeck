@@ -8,6 +8,95 @@ def replace_once(source, old, new):
     return source.replace(old, new)
 
 
+def patched_server(source):
+    """Keep the pre-Wine server handle tied to the owned report identity."""
+    signature = 'int wineserver_start(const char *prefix_path) {'
+    source = replace_once(source, signature, 'static '+signature.replace('wineserver_start', 'start_wineserver'))
+    before, stop = source.split('void wineserver_stop(void) {', 1)
+    assert 'ideck_server_zero_token' in before and 'IDECK_WINE_SERVER_MAIN_RETURNED_ZERO' in stop
+    assert stop.rstrip().endswith('}') and stop.count('pthread_join(t, &value)') == 1
+    return '#include <errno.h>\n#include <string.h>\n' + before + r'''
+/* Scoped to the owned fixture, with no Windows game or Steam authorization. */
+static pthread_mutex_t owned_server_lock = PTHREAD_MUTEX_INITIALIZER;
+static struct ideck_wine_report_identity owned_server_report;
+static pthread_t owned_server_thread;
+
+int wineserver_start(const char *prefix_path) {
+    pthread_mutex_lock(&owned_server_lock);
+    int result = owned_server_thread || (g_wineserver_thread && !g_wineserver_running)
+        ? -1 : start_wineserver(prefix_path);
+    pthread_mutex_unlock(&owned_server_lock);
+    return result;
+}
+
+int ideck_lab_owned_wineserver_start(const char *prefix, uint64_t sequence, const char *token) {
+    struct ideck_wine_report_identity report;
+    if (!prefix || ideck_lab_wine_report_identity(&report, sequence, token)) return EINVAL;
+    pthread_mutex_lock(&owned_server_lock);
+    struct ideck_wine_initial_snapshot observed;
+    int error = ideck_lab_wine_initial_snapshot(&observed);
+    if (!error && (observed.generation || owned_server_thread ||
+                   g_wineserver_running || g_wineserver_thread)) error = EBUSY;
+    if (!error) {
+        if (start_wineserver(prefix)) error = EIO;
+        else {
+            owned_server_report = report;
+            owned_server_thread = g_wineserver_thread;
+        }
+    }
+    pthread_mutex_unlock(&owned_server_lock);
+    return error;
+}
+
+/* Called with the owned server lock held. Keep a failed join observable and
+ * preserve the handle until it can be positively joined. */
+static int join_wineserver(unsigned *outcome) {
+    *outcome = IDECK_WINE_SERVER_MAIN_UNKNOWN;
+    pthread_t thread = g_wineserver_thread;
+    if (!thread) return ENOENT;
+    g_wineserver_should_stop = 1;
+    void *value = NULL;
+    int error = pthread_join(thread, &value);
+    if (error) return error;
+    if (value == &ideck_server_zero_token) *outcome = IDECK_WINE_SERVER_MAIN_RETURNED_ZERO;
+    if (value == &ideck_server_nonzero_token) *outcome = IDECK_WINE_SERVER_MAIN_RETURNED_NONZERO;
+    g_wineserver_thread = NULL;
+    g_wineserver_running = 0;
+    owned_server_thread = NULL;
+    owned_server_report = (struct ideck_wine_report_identity){0};
+    return 0;
+}
+
+void wineserver_stop(void) {
+    pthread_mutex_lock(&owned_server_lock);
+    unsigned outcome;
+    int error = join_wineserver(&outcome);
+    pthread_mutex_unlock(&owned_server_lock);
+    if (error == ENOENT) (void)ideck_lab_wine_initial_report_server_join(0, 0, outcome);
+    else (void)ideck_lab_wine_initial_report_server_join(1, error, outcome);
+}
+
+int ideck_lab_owned_wineserver_stop(uint64_t sequence, const char *token) {
+    struct ideck_wine_report_identity report;
+    if (ideck_lab_wine_report_identity(&report, sequence, token)) return EINVAL;
+    pthread_mutex_lock(&owned_server_lock);
+    struct ideck_wine_initial_snapshot observed;
+    int error = ideck_lab_wine_initial_snapshot(&observed);
+    if (!error && observed.generation) error = EBUSY;
+    if (!error && (!owned_server_thread || g_wineserver_thread != owned_server_thread ||
+                   owned_server_report.capture_sequence != report.capture_sequence ||
+                   strcmp(owned_server_report.report_token, report.report_token))) error = ESTALE;
+    if (!error) {
+        unsigned outcome;
+        error = join_wineserver(&outcome);
+        if (!error && outcome != IDECK_WINE_SERVER_MAIN_RETURNED_ZERO) error = EIO;
+    }
+    pthread_mutex_unlock(&owned_server_lock);
+    return error;
+}
+'''
+
+
 def patched(source):
     signature = 'static void *wine_process_thread(void *arg) {'
     source = replace_once(source, signature, 'static char owned_fixture_marker;\n\n' + signature)

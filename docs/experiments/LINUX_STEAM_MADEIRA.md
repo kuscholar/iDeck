@@ -4,6 +4,43 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Verify pre-Wine server cleanup before reopening input
+
+The isolated retained-Wine fixture now records its pre-Wine server
+thread under the original diagnostic sequence and report UUID. A
+startup refusal can request cleanup of that exact thread while the
+initial Wine generation is still unused. Only a successful
+pthread join with the server's explicit zero main-return token gives a
+successful cleanup result. The native check rejects a foreign attempt,
+a reused receipt, or an already started Wine generation. Regular
+server reuse and the initial Wine thread's ordinary server-join
+observer remain available in that disposable fixture build.
+
+The owning Steam input resumes for a matched successful cleanup within
+15 seconds when its original Linux guest wave is still live. The main
+queue publishes at most one terminal receipt with the native cleanup
+status. An unknown or nonzero result, expired deadline, or different
+guest wave preserves the input lease. A late native join remains
+observable by the host fixture and cannot change an expired input
+decision.
+
+Six sanitizer-backed macOS controls ran the actual generated native
+adapter with owned pthreads and the actual Swift completion methods.
+A held native thread proved that zero-result recovery waits for the
+join. Nonzero and unknown returns, a changed wave, and a successful
+join after the scaled timeout each kept input held. The native case
+also checked malformed, stale and wrong attempt identities, an already
+created Wine owner, the original server-stop observation, and ordinary
+duplicate start reusing its thread. The generated arm64 iOS Objective-C
+adapter and full retained-fixture Swift source set both typechecked.
+
+This change belongs to the owned diagnostic. It supplies no licensed
+Play or game-rendering evidence. The signed Build 137 Play observer
+is unchanged. The preceding Air process lookup still lacked an owner
+because CoreDevice refused RSD allocation after acquiring a tunnel.
+Physical game/return remains at zero of two. See
+`run83.dec05_retained_unclaimed_wineserver_join_bound_to_attempt`.
+
 ## Run83 follow-up — Keep Steam input held while an unclaimed wineserver stops
 
 The isolated retained-Wine fixture could relinquish the original Steam

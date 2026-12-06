@@ -21952,6 +21952,82 @@
     }
   },
   "run83": {
+      "dec05_retained_unclaimed_wineserver_join_bound_to_attempt": {
+        "source_parent": "85d24b7f5a667c14909f6bd98663ea03fbdd0adb",
+        "host_proof_sha256": "de25d8be4d9a4b17da424f31b3091fa9a440a9ae666ab9a46db5442a6efee18e",
+        "host_proof": {
+          "source_parent": "85d24b7f5a667c14909f6bd98663ea03fbdd0adb",
+          "last_device_evidence_sha256": "e10ed97ef192d09aa60150d34b6f059ae0747ef5f3c65369a8f9a1e536274853",
+          "candidate_signing_receipt_sha256": "2f5ac48d1903681445a1f95beac6132313b7fe574da0715bfc674cb81d65aecf",
+          "signed_candidate_changed": false,
+          "source_sha256": {
+            "WineServerBridge.m": "aa17ac899a88e682f755856af1d9ad04a2d45b8d89c28dd54c7c1662425c690e",
+            "wine-initial-join.py": "5da79af377dfbc099e608212843a86146b64bcd803c17139e9e3330cd9327220",
+            "wine-owned-http-launch.py": "29c575a305fa0c1455812e72b6a950965a399befa02b83bef9b1d165bde79853",
+            "LabOwnedHTTPWine.swift": "ca898f3eee6b9bc5a703597a252c456923c6e53ce692fbb52845d7179a4c38d0",
+            "LabWindowsExitFixtureObservation.swift": "6e6c3392bb75d21808eda07ad38d17a13032107b5db49949e0d65a9eccb7fe6a",
+            "WineInitialJoin.c": "37ae9aeb54bc37982a6d9aea3b8be3690db42b31f0396ff8b5e7f55bd17f58d1",
+            "build-hybrid-app.py": "f3572392c352ca2e033bff6e5bb91b9918064d3edd717f5c28cb75935eee9fdf",
+            "test-native.c": "0d519f2131fd8e7ad9a25d2e068c96073358b3b447fc90232bd9c1b9b1fad442",
+            "test-swift.stub": "957c81fafad88840037fdf4439d6232d04ebf9a60bacd6987e7089b378fc0bc8",
+            "control.py": "c9bc86a17e8934bfc464ba326012d9596bd625a39e748df3e0654ad1992e54d6"
+          },
+          "generated_sha256": {
+            "WineServerBridge.m": "cb849b79113dc5dcc228e3b0d1ec29614bf0bdcceb6ed4f6e6040008757098fd",
+            "native.c": "f205809b7f2c29938848dc5a2c1d6f6a9faf5183ea1153fc4f767ee67cc4edcf",
+            "identity.c": "4545932ad2b83f64ae5680aba29ab1503d4c9300eb58ba2a70992ed24d78e429",
+            "test.swift": "6016856de2277cf03da2e570a7067088b90ff859644eb160cbe1b863e1f47908",
+            "DeviceBridge.h": "2fca26d6cbb8f332acae03f4402c31fa76ce0a0eacf642e744e9f7f165acbb08"
+          },
+          "host_control_sha256": "1db002e68555675a04fff9d2fa7dee461ceab9fb5eaf367564897ae14264b99c",
+          "host_results": {
+            "zero": {
+              "stdout": "zero resumed=true held=false receipt=0 join_completed=1",
+              "log_sha256": "a2124d88daa8af5ac25dfa46540c5374870a8acf8b6622fd6e15f7e2f6a91117",
+              "exit": 0
+            },
+            "nonzero": {
+              "stdout": "nonzero resumed=false held=true receipt=5 join_completed=1",
+              "log_sha256": "4531a2f03a0e4c41efc2d254ca285395d5063b39f1721e1fe81b0758be4ef030",
+              "exit": 0
+            },
+            "unknown": {
+              "stdout": "unknown resumed=false held=true receipt=5 join_completed=1",
+              "log_sha256": "b47966db3d084d234549b40e361d0bd1c6ea773cd30157fda1c47994e75e17d6",
+              "exit": 0
+            },
+            "new-wave": {
+              "stdout": "new-wave resumed=false held=true receipt=0 join_completed=1",
+              "log_sha256": "8695c6f4911b95174ec6fb25d0b8771657c0a07ab4ad1ec4c1b9e0cb3caced92",
+              "exit": 0
+            },
+            "late": {
+              "stdout": "late resumed=false held=true receipt=60 join_completed=1",
+              "log_sha256": "addb80fbed8d5e7cc55760229b464f09b87b2fac8bcee591b7eb407e1859e052",
+              "exit": 0
+            },
+            "stale-native": {
+              "stdout": "stale-native passed",
+              "log_sha256": "44b51fa034349904bbb7c72bf41b4802cf814fef1a9516e964f232ed3b7e8a13",
+              "exit": 0
+            }
+          },
+          "host_fixture_deadline_milliseconds": 140,
+          "ios_target": "arm64-apple-ios17.0",
+          "ios_checked_swift_files": 77,
+          "ios_native_typecheck_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ios_swift_typecheck_sha256": "b10e0862fa556628bf9a4f6a2c8a6eb79bb4f0f501b2eefb50c3103d79e8ff4d",
+          "device_mutation": false,
+          "qualifying_cycles": 0
+        },
+        "earlier_host_proof_sha256": "f8f693e78e34e29c0489e966381ad27400618460ee45e45667ad4d4a84df97da",
+        "private_artifact_path": "run83/dec05-retained-unclaimed-server-join-v2",
+        "signed_candidate_build": 137,
+        "production_deadline_seconds": 15,
+        "signed_candidate_changed": false,
+        "device_mutation": false,
+        "qualifying_cycles": 0
+      },
       "dec05_retained_wine_unclaimed_server_preserves_input_owner": {
         "source_parent": "eaa291eefbb6e7a0d1069718dc7fe3a0bd5bc7e6",
         "host_proof_sha256": "a5c187455338f3f019dc5382a65705d2fd7a5e990836cefd2395ae8f97f89279",
