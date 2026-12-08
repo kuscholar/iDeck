@@ -4,6 +4,37 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Verify the wrapper migration and real Big Picture input on Air
+
+Build 138 was produced with Xcode 27.2 and the official Metal toolchain.
+Only ToolInstall.o changed in the Linux adapter archive. The rootfs pin
+and four compatibility resources matched Build 137. The existing Air
+profiles and signing leaf were used in a private disposable copy. After
+an external-volume signing timeout, strict validation completed using
+macOS temporary signing storage and the sealed bundle was copied to the
+external private artifact directory.
+
+Build 138 replaced the positively identified terminal Build 137 in place.
+The Ratatan installation manifest hash agreed before and after. The
+device-read wrapper and public SDK matched the signed package. The old
+startup refusal did not recur. Steam's updater verified its files, exited
+with 42 and opened a second retained Linux wave in the same Lab process.
+The second wave rendered genuine Big Picture and reused the existing
+Steam session. Lab menu input visibly opened the Steam sidebar, then
+Down and Enter opened Library with Ratatan under Installed. A first
+desktop-library shortcut had moved the pointer without opening Library.
+
+The Ratatan detail page showed Play and Steam Cloud Out of Sync. AXe
+rejected simulator-specific process options before dispatching a tap.
+The single subsequent bounded Play notification timed out after 25
+seconds. AXe's post-attempt screen read failed at CoreDevice details,
+and a later native-log read through the wired tunnel also exited 2.
+Delivery of Play and any subsequent Steam prompt remain unverified.
+The session was left available. Recover its current screen and matching
+logs before considering another Play. Treat an actual cloud save choice
+as user-controlled. Game execution and return qualification remain 0 of 2.
+See `run83.dec07_air138_legacy_tool_retest`.
+
 ## Run83 follow-up — Upgrade Air to Build 137 and reproduce the legacy installer refusal
 
 Xcode 27.2 installed Build 137 in place over the verified terminal Lab.

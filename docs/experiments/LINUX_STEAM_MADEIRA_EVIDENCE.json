@@ -21952,6 +21952,308 @@
     }
   },
   "run83": {
+      "dec07_air138_legacy_tool_retest": {
+        "source_parent": "80d2ca00cf58c7b8cf67e96f449bce97ffa98660",
+        "iPad_model": "iPad13,1",
+        "build": {
+          "build": 138,
+          "xcode_build": "27B52",
+          "sdk": "iPhoneOS.sdk",
+          "source_sha256": "457111dd41873d2c9e33eb7a3f4a2d0b7720014e6571fc722ac49dd0211707e5",
+          "test_evidence_sha256": "1581a426048ec1b98e7ecf41d2619917c603478dc13ff19b8c50a9d1c1075b17",
+          "old_runtime_evidence_sha256": "c9650cb29ed4827936db0f4433bfb0e02fc97eceb6ae7f49af53e32f488e1802",
+          "old_package_evidence_sha256": "2ad245e21205c7062b1a47a3bdd1ccc14f66bc011f7ae66b0f216281c9fe6dd6",
+          "old_frontend_archive_sha256": "7844d769e4f35f84faf2475cd20d4d9ee9dc62f0e5dbdf1b2ce0ad815cfa31fc",
+          "new_frontend_archive_sha256": "d56063d2479ddda4dba24cafd9fa043dace6d554bcf91f65c72da340c51917b3",
+          "new_tool_object_sha256": "9d76cc313f65ac87970a60215d50321fa042367171900a897bc3c8ed1fe87c1f",
+          "unchanged_member_count": 24,
+          "new_private_project_sha256": "ac97ed144a8fca4cb0e2f05ecfe3cb9e7aefb27c35869b6e6225f3d79e4b877f",
+          "unsigned_macho_sha256": "5b158a25b49ac2ebeebd3811a1d020e5611e82b59fb4fce998e469bf12875302",
+          "unsigned_helper_sha256": "986266bccae7b7767821f0b9ebbb1cb86c003822f739491e48fc23b93e0acb35",
+          "old_rootfs_and_compatibility_assets_match": true,
+          "xcode_build_log_sha256": "d908966f87a2e3be10626f001eee1098e741456ec48f1aba5427d82a289bcdac",
+          "missing_metal_log_sha256": "ed65f250a77310f39455f7192f1cf3b7455bc8b1bc620ef1d84f1dc6343fd8aa",
+          "missing_mingw_env_log_sha256": "7624cd24a5f0eed74bf5d8bc5df28c692528e82fb2ce090481ccd9ac5e7dcc8a",
+          "metal_compiler": "Apple metal version 32023.922 (metalfe-32023.922.4)",
+          "llvm_mingw_wrapper_sha256": "c9b86311ade81d53235c93fafabdf98328d094de344ea9a9038e0dab6695ee9f",
+          "device_mutated": false
+        },
+        "build_summary_sha256": "7562cf7b43f3861d0112efdb69906f63e4b206d5f41d3a40863828dc1f4b1f95",
+        "signing_result": {
+          "build": 138,
+          "deep_strict": true,
+          "profiles_matched_app_leaf_and_device": true,
+          "signed_mach_o_sha256": "e5c12f26f89e358a47e584c35f818e443d0bace09ff351fd6435c8cdbf1fdd54",
+          "signed_helper_sha256": "40f14b61f74c992dd85d2ef472bf22f005e3f511b30fde877cf5241eee4995ae",
+          "unsigned_build_summary_sha256": "7562cf7b43f3861d0112efdb69906f63e4b206d5f41d3a40863828dc1f4b1f95",
+          "same_effective_entitlements_as_build137": true,
+          "device_mutated": false,
+          "unsigned_bundle_copied_to_system_signing_scratch": true,
+          "strict_verified_before_copy": true,
+          "signing_records_sha256": "a80d7defa314ff72e2d6701584fd39cefe602512e38b1f7d5fea70466a14a7e8"
+        },
+        "signing_summary_sha256": "f351bd21ba845eb5dda85a606083c2da4e65beb5206256f5b6b9fb40219747db",
+        "device_observation": "Build 138 replaced the positively identified terminal Build 137 in place.\nThe Ratatan installation manifest hash agreed before and after. The\ndevice-read wrapper and public SDK matched the signed package. The old\nstartup refusal did not recur. Steam's updater verified its files, exited\nwith 42 and opened a second retained Linux wave in the same Lab process.\nThe second wave rendered genuine Big Picture and reused the existing\nSteam session. Lab menu input visibly opened the Steam sidebar, then\nDown and Enter opened Library with Ratatan under Installed. A first\ndesktop-library shortcut had moved the pointer without opening Library.\n\nThe Ratatan detail page showed Play and Steam Cloud Out of Sync. AXe\nrejected simulator-specific process options before dispatching a tap.\nThe single subsequent bounded Play notification timed out after 25\nseconds. AXe's post-attempt screen read failed at CoreDevice details,\nand a later native-log read through the wired tunnel also exited 2.\nDelivery of Play and any subsequent Steam prompt remain unverified.\nThe session was left available. Recover its current screen and matching\nlogs before considering another Play. Treat an actual cloud save choice\nas user-controlled. Game execution and return qualification remain 0 of 2.",
+        "full_qualification_cycles": 0,
+        "preflight_sha256": "2d5a23b8c28cebbdbdf9469ea3b60de4483bdb158501767d342978b53c1164ae",
+        "installation_sha256": "109e0a182544fdeb29749521009e2bfe3d2b61a72a89042c06b42a16026fa29a",
+        "installation": {
+          "prior_build": 137,
+          "installed_build": 138,
+          "ratatan_manifest_sha256": "d12a14270f9c05448a8a3a2bf349f1ebeacb870bd49226bbdd772ffb59ae10e1",
+          "ratatan_manifest_preserved": true,
+          "did_uninstall": false,
+          "signed_mach_o_sha256": "e5c12f26f89e358a47e584c35f818e443d0bace09ff351fd6435c8cdbf1fdd54"
+        },
+        "launch_sha256": "d1438b28f59f02401b2b56c88acb82b84d6b7d7bc429052e3a8e3504e7aeca9d",
+        "initial_sha256": "b3ddad0462ed5e0b63a4ded5b445f1885e6136f299ff0cd80daad0770b0e874c",
+        "initial": {
+          "observed_utc": "2026-12-08T04:38:44.069524+00:00",
+          "input_sent": false,
+          "model": "iPad13,1",
+          "native": {
+            "exit": 0,
+            "sha256": "aa998eacd10c871d4a9809e6f021c9d75bb047574995906daf31b884da9dbe87",
+            "matching_launch": true,
+            "fields": {
+              "schema": 1
+            }
+          },
+          "terminal": {
+            "exit": 0,
+            "sha256": "1b4b7802c6481ac5db2f5f36af5855cddd29dd3e6ece767cc29eea4dcd057da5",
+            "matching_launch": false,
+            "fields": {}
+          },
+          "wrapper": {
+            "exit": 0,
+            "sha256": "683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba"
+          },
+          "play_sdk": {
+            "exit": 0,
+            "sha256": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508"
+          },
+          "screen_exit": 0,
+          "screen_sha256": "5e2901e9aee8522b2dddb9bc210ef0b4135c77bea0439462ec4cce59821b7033"
+        },
+        "settled_sha256": "38751836875da898b59226d557c5494741dc9afcfd35eaa2f8bc21e25b504832",
+        "settled": {
+          "observed_utc": "2026-12-08T04:39:48.728561+00:00",
+          "input_sent": false,
+          "model": "iPad13,1",
+          "native": {
+            "exit": 0,
+            "sha256": "aa998eacd10c871d4a9809e6f021c9d75bb047574995906daf31b884da9dbe87",
+            "matching_launch": true,
+            "fields": {
+              "schema": 1
+            }
+          },
+          "terminal": {
+            "exit": 0,
+            "sha256": "1b4b7802c6481ac5db2f5f36af5855cddd29dd3e6ece767cc29eea4dcd057da5",
+            "matching_launch": false,
+            "fields": {}
+          },
+          "wrapper": {
+            "exit": 0,
+            "sha256": "683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba"
+          },
+          "play_sdk": {
+            "exit": 0,
+            "sha256": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508"
+          },
+          "screen_exit": 0,
+          "screen_sha256": "73b73ea2fdb02dee865a4185f41bbf5c55381f671f8ea7dd2c9363a4f63d1298"
+        },
+        "readback_sha256": {
+          "observe-later/summary.json": "99439fbd61c798fa1fd694f68f614987d4ac3b5c7ff7ae10450786d6f6a32e2a",
+          "observe-final/summary.json": "3a160c61e6f98cb67dd99a03a1b9c5b0cba0d5f6f3ecf2e6515625109000a801",
+          "updater-progress/summary.json": "2ca5803b53396edd3d2eac42fd13b4d573e6bcc3b57cd489e448815f85bff0ea",
+          "updater-progress-second/summary.json": "394d3edc734b6de720a89772ed6c861c33efb32c4321d34d59cafe3eb8e11995",
+          "automatic-restart/summary.json": "6b7a722c1500293f8e27ffb587f93f77bad39b22e559bf1fc889d0d3ea3b6b2b",
+          "updater-progress-third/summary.json": "8e58ab8a59fe88ca0efaa6deeef69a365c41d86c0cd51ec47e9e9246adafcb2a",
+          "updater-progress-third/screen-private.png": "caa79cc7295b65dcbc503d77d5685471db6715872667bf26e29a8759cd5922c4",
+          "steam-menu-navigation/menu-settled-private.png": "3124b4e021430d5016f63643bf8a0fbdb07871b083c1f9e710894cba5d92a899",
+          "bpm-library/library-settled-private.png": "d4ac7293a071d635675c60eba43132a4f8ca244423c8b0eda40b6470b8f51a99",
+          "ratatan-detail/screen-private.png": "986d8a384ecbd290535c805bedb137b8ae989166da3a3141f8f7a4cf8ff47b4f",
+          "ratatan-one-play/tap-status.json": "8ec4aed20f01ebfd08415af640a655429636c65368fb7f9aaf246045d4a86762",
+          "ratatan-one-play/screen-private.png": "ff9f0f617974e5db2785fc5422840fc591c65dcf086af08df58e7d856ae51c69",
+          "ratatan-one-play/observation-summary.json": "2164264b27331bb8edaa1133d191fd913995697a155c4aa942f1a69f97448e85"
+        },
+        "readback": {
+          "observe-later/summary.json": {
+            "observed_utc": "2026-12-08T04:41:36.705221+00:00",
+            "input_sent": false,
+            "model": "iPad13,1",
+            "native": {
+              "exit": 0,
+              "sha256": "aa998eacd10c871d4a9809e6f021c9d75bb047574995906daf31b884da9dbe87",
+              "matching_launch": true,
+              "fields": {
+                "schema": 1
+              }
+            },
+            "terminal": {
+              "exit": 0,
+              "sha256": "1b4b7802c6481ac5db2f5f36af5855cddd29dd3e6ece767cc29eea4dcd057da5",
+              "matching_launch": false,
+              "fields": {}
+            },
+            "wrapper": {
+              "exit": 0,
+              "sha256": "683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba"
+            },
+            "play_sdk": {
+              "exit": 0,
+              "sha256": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508"
+            },
+            "screen_exit": 0,
+            "screen_sha256": "9c1d193cb310617f3f9d2fc605e0ee07fe56c959a337a58d40237982bf22baad"
+          },
+          "observe-final/summary.json": {
+            "observed_utc": "2026-12-08T04:42:22.981933+00:00",
+            "input_sent": false,
+            "model": "iPad13,1",
+            "native": {
+              "exit": 0,
+              "sha256": "aa998eacd10c871d4a9809e6f021c9d75bb047574995906daf31b884da9dbe87",
+              "matching_launch": true,
+              "fields": {
+                "schema": 1
+              }
+            },
+            "terminal": {
+              "exit": 0,
+              "sha256": "381d39b01a5ad583d1d3e38c029ad7bb2670796ea283ff35fb6c5b40c17d5f9d",
+              "matching_launch": true,
+              "fields": {
+                "native_error": 0,
+                "guest_status": 10752,
+                "backend_phase": 4,
+                "reaped": 1,
+                "actual_game": false,
+                "capture_error": -35
+              }
+            },
+            "wrapper": {
+              "exit": 0,
+              "sha256": "683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba"
+            },
+            "play_sdk": {
+              "exit": 0,
+              "sha256": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508"
+            },
+            "screen_exit": 0,
+            "screen_sha256": "ed5be93d9a23eed719b313ba4b7083d1b876fe14e925ec3a92488fd9b9348890"
+          },
+          "updater-progress/summary.json": {
+            "observed_utc": "2026-12-08T04:40:21.867058+00:00",
+            "health_exit": 0,
+            "health_sha256": "5030981dc9d0f0b20f6236e4a82c95f51ec4e740a47731f607672ba7bdde0569",
+            "health": {
+              "sequence": 11,
+              "phase": 7,
+              "tracked_guest_entries": 21,
+              "tracked_linux_workers": 0,
+              "initial_call_returned": false,
+              "cpu_user_us": 167011091,
+              "cpu_system_us": 8369306
+            },
+            "bootstrap_exit": 0,
+            "bootstrap_sha256": "18af1ad4642ad6e7915549945196cc7f8d4d27bd4c1caa190f4ec8ca57756cd6",
+            "bootstrap_line_count": 2814,
+            "last_bootstrap_stage": {
+              "timestamp_as_logged": "2026-12-08 04:38:39",
+              "extracting": true,
+              "verifying": false,
+              "restart": false,
+              "updating": false
+            }
+          },
+          "updater-progress-second/summary.json": {
+            "observed_utc": "2026-12-08T04:42:15.993673+00:00",
+            "health_exit": 0,
+            "health_sha256": "bdaa90e3b8cfd0825af5cd77b0c4635c2b61b45f88997f885b04fcb686d6e5fd",
+            "health": {
+              "sequence": 23,
+              "phase": 8,
+              "tracked_guest_entries": 104,
+              "tracked_linux_workers": 0,
+              "initial_call_returned": true,
+              "cpu_user_us": 367339667,
+              "cpu_system_us": 27784893
+            },
+            "bootstrap_exit": 0,
+            "bootstrap_sha256": "81ba097ef498e5f7581c6cb40076038a206801c6140a4278c6914a5bc635d3f5",
+            "bootstrap_line_count": 2831,
+            "last_bootstrap_stage": {
+              "timestamp_as_logged": "2026-12-08 04:41:56",
+              "extracting": false,
+              "verifying": true,
+              "restart": false,
+              "new_stage": "Verification complete"
+            }
+          },
+          "automatic-restart/summary.json": {
+            "exit": 0,
+            "matched_launch": true,
+            "native_sha256": "ca0e386bc9f8fc606788d248daa06d4117be9ab4ef55ed952314ac8f26a2be49",
+            "auto_restart_seen": false,
+            "sdk_link_stages": [
+              "IDECK_LAB_STEAM_SDK_LINK_V1 error=0 created=0 retained=0",
+              "IDECK_LAB_STEAM_SDK_LINK_V1 error=0 created=0 retained=1"
+            ],
+            "latest_retained_state": [
+              2,
+              2,
+              0,
+              0
+            ]
+          },
+          "updater-progress-third/summary.json": {
+            "observed_utc": "2026-12-08T04:44:07.461739+00:00",
+            "health_exit": 0,
+            "health_sha256": "0efd50a0dd56a748c746b9562266c4e7ba8e3b438e460e23f4cd19346958a70e",
+            "health": {
+              "sequence": 34,
+              "phase": 8,
+              "tracked_guest_entries": 152,
+              "tracked_linux_workers": 0,
+              "initial_call_returned": true,
+              "cpu_user_us": 751410440,
+              "cpu_system_us": 65658445
+            },
+            "bootstrap_exit": 0,
+            "bootstrap_sha256": "0a44be5c0e85e32df8b755723e0bb8c9fd647117c9dafc1a6672a4103988fbf3",
+            "bootstrap_line_count": 2836,
+            "last_bootstrap_stage": {
+              "timestamp_as_logged": "2026-12-08 04:44:03",
+              "extracting": false,
+              "verifying": false,
+              "restart": false,
+              "new_stage": null
+            }
+          },
+          "ratatan-one-play/observation-summary.json": {
+            "ax_selected_tap_dispatched": false,
+            "play_notification_exit": 2,
+            "play_notification_timed_out": true,
+            "after_play_screen_returned": false,
+            "after_play_ax_log_sha256": "410fee8c45f22920a6b66293dad033067f7b0395b2d313a7d551968bafa52c9f",
+            "screen_error_coredevice_details": true,
+            "roster_exit": 0,
+            "matching_device_count": 1,
+            "transport": {
+              "transportType": "wired",
+              "pairingState": "paired",
+              "tunnelState": "connected",
+              "lastConnectionDate": "2026-12-08T04:50:00.000Z"
+            },
+            "native_read_exit": 2
+          }
+        }
+      },
       "dec07_air137_legacy_tool_startup_and_host_fix": {
         "source_parent": "1e3382c7fbdf7ae97bf7a8e667d761b464aeb8ce",
         "xcode_build": "27B52",
