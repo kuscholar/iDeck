@@ -1,3 +1,21 @@
+## Run83 follow-up — Upgrade Air to Build 137 and reproduce the legacy installer refusal
+
+Build 137 is installed on Air 4. Both the screen and matched native receipt
+show startup error `-17`; Ratatan's manifest is intact. The Air still has
+a known 3,152-byte diagnostic wrapper. Its guarded migration passed 31
+host checks after adding its exact pin. The next iPad test is retained
+startup in the updated Lab against the same root. Original Play, licensed
+game execution and return remain unverified. See `run83.dec07_air137_legacy_tool_startup_and_host_fix`.
+
+## Run83 follow-up — Read the selected Air with Xcode 27.2
+
+The paired Air 4 is readable under Xcode 27.2. The inventory, live PID,
+dependency receipt and AXe screen agree on terminal Build 130. Recheck
+the signed Build 137 profile, current owner and manifest before upgrading
+in place. Validate the retained Linux Steam UI before attempting the
+original-Play diagnostic. Full physical qualification remains 0 of 2.
+See `run83.dec07_air_xcode_27_2_receipt_owner_and_screen`.
+
 ## Run83 follow-up — Isolate the native Steam library format and Air owner gates
 
 The Mac loader refused both exact Steam ARM64 ELF inputs as invalid

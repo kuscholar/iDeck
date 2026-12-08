@@ -160,6 +160,13 @@ struct tool_pin {
     unsigned char digest[CC_SHA256_DIGEST_LENGTH];
 };
 
+/* Original diagnostic wrapper found in Lab containers upgraded in place. */
+static const struct tool_pin legacy_lab_tool = {3152, {
+    0x5d, 0x18, 0xe8, 0xd9, 0x29, 0xee, 0x79, 0xc7,
+    0x6c, 0xa0, 0x09, 0x27, 0x85, 0x07, 0x60, 0xe4,
+    0x60, 0x5b, 0xa3, 0x69, 0x16, 0x1e, 0x43, 0xe7,
+    0x24, 0x66, 0x44, 0x7e, 0x16, 0x9c, 0x40, 0x72
+}};
 static const struct tool_pin tool_v1 = {3200, {
     0xd5, 0x23, 0xcb, 0x29, 0x2e, 0xf6, 0x15, 0x3b,
     0xaf, 0x58, 0xab, 0x39, 0x17, 0x5b, 0xf6, 0x79,
@@ -216,7 +223,9 @@ static const struct tool_pin *installed_tool(void) {
     }
     int closed = fd_close(fd);
     if (closed || offset != size) return NULL;
-    const struct tool_pin *const known[] = {&tool_v1, &tool_v2, &previous_play_probe, &play_probe};
+    const struct tool_pin *const known[] = {
+        &legacy_lab_tool, &tool_v1, &tool_v2, &previous_play_probe, &play_probe
+    };
     for (unsigned index = 0; index < sizeof known / sizeof known[0]; index++)
         if (pinned(known[index], payload, size)) return known[index];
     return NULL;
@@ -225,7 +234,8 @@ static const struct tool_pin *installed_tool(void) {
 static int upgrade_tool(const struct ideck_tool_payload *payload, int use_play_sdk, int *created) {
     const struct tool_pin *old = installed_tool();
     if (use_play_sdk) {
-        if (old != &tool_v1 && old != &tool_v2 && old != &previous_play_probe) return _EEXIST;
+        if (old != &legacy_lab_tool && old != &tool_v1 && old != &tool_v2 &&
+            old != &previous_play_probe) return _EEXIST;
     } else {
         if ((old != &tool_v1 && old != &previous_play_probe && old != &play_probe) ||
             !pinned(&tool_v2, payload->executable, payload->executable_size)) return _EEXIST;

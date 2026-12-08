@@ -4,6 +4,45 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Upgrade Air to Build 137 and reproduce the legacy installer refusal
+
+Xcode 27.2 installed Build 137 in place over the verified terminal Lab.
+The old and new app used the same signing leaf, application identifier and
+keychain groups. The Ratatan manifest hash matched before and after the
+upgrade. The retained front end started with a new native PID. Its screen
+and same-PID terminal receipt showed startup failure `-17` before Steam UI.
+
+The Air root had no legacy `SharedSteamLibrary` entry. Both existing
+compatibility descriptors matched the candidate. The installed 3,152-byte
+iDeck diagnostic wrapper matched the earlier Lab artifact and was absent
+from the accepted Play-observer upgrade pins. The host control reproduced
+that exact refusal using the Air-read bytes and signed candidate resources.
+The new pin admits only that exact wrapper to the existing atomic
+Play-observer upgrade. All 31 real fakefs/VFS host checks passed, including
+preservation of a one-byte-modified copy, manifests and occupied stage
+files. These checks did not establish Steam initialization or gameplay.
+
+Keep Build 137's terminal App data intact. Rebuild the same private
+candidate with the tested pin and repeat retained startup against the
+unchanged Air root. See `run83.dec07_air137_legacy_tool_startup_and_host_fix`.
+
+## Run83 follow-up — Read the selected Air with Xcode 27.2
+
+Xcode 27.2 (27B52) passed first-launch checks. On the exact wired Air 4,
+CoreDevice acquired the tunnel and copied the Lab dependency terminal
+receipt without an RSD refusal. Filtered app inventory returned Build
+130. The single live Lab PID matches the receipt, which records
+`guest-exited` with status 512. AXe captured the foreground Lab showing
+the same terminal dependency status and a prompt to restart the Lab.
+
+Xcode and the wired connection epoch both changed since the previous
+failed read, so the comparison does not isolate a toolchain-only cause.
+These reads did not modify the iPad. The next test is to revalidate the
+signed Build 137 and current terminal owner, then perform a single
+in-place upgrade and compare the Ratatan manifest before starting the
+retained Linux front end. A client/game authorization round trip remains
+unverified. See `run83.dec07_air_xcode_27_2_receipt_owner_and_screen`.
+
 ## Run83 follow-up — Isolate the native Steam library format and Air owner gates
 
 On native arm64 macOS, dyld loaded the system control and rejected

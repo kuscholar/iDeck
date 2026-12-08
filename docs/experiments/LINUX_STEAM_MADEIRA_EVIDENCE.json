@@ -21952,6 +21952,101 @@
     }
   },
   "run83": {
+      "dec07_air137_legacy_tool_startup_and_host_fix": {
+        "source_parent": "1e3382c7fbdf7ae97bf7a8e667d761b464aeb8ce",
+        "xcode_build": "27B52",
+        "device_model": "iPad13,1",
+        "deployment": {
+          "prior_build": 130,
+          "installed_build": 137,
+          "ratatan_manifest_sha256": "d12a14270f9c05448a8a3a2bf349f1ebeacb870bd49226bbdd772ffb59ae10e1",
+          "ratatan_manifest_preserved": true,
+          "did_uninstall": false,
+          "signed_mach_o_sha256": "6af4a68ff0850ad17ebd507fa1abf6f59757a3d5c90c7f4e96aa137b3fe74f2e"
+        },
+        "checked_terminal_owner_sha256": "798869cb8a7570f818424f7581c488648ee95d1265a74512a919a1712c42ed29",
+        "current_signature_check_sha256": "e8a40a765b50a394cd3877dc060000b023fddf8f229ed8f0779f1905dab6d4fa",
+        "launch_sha256": "b0adef0e5d356f844f1b0b586bfbe66a2a95987291c876c7c30e7b5e7bcf2712",
+        "post_launch_summary_sha256": "b1ff30779b7e7d8c8722ea8d760a79d159e13f407fe393bcaf784111373b92e7",
+        "terminal_and_native_log_summary_sha256": "35dd99a18ce4e0cbbeda69b1deed06517e50d380f812a1cf298f277984fd6afa",
+        "terminal_receipt_sha256": "1b4b7802c6481ac5db2f5f36af5855cddd29dd3e6ece767cc29eea4dcd057da5",
+        "native_log_sha256": "66ebec0f4a668ca48996f032fe7d1514748b5876b3af70c56097a52359fc6726",
+        "startup_screen_sha256": "ac46421f056899a9b3345e2287a334bbec5201577a7a4329e4129db09c39358f",
+        "native_startup_error": -17,
+        "legacy_shared_directory_observed": false,
+        "legacy_layout_summary_sha256": "5a88b7228b5d0adf4cff77a4efb942152fca87a07463ac9723102e7a712e5083",
+        "own_compatibility_file_identity": {
+          "compatibilitytool.vdf": {
+            "exit": 0,
+            "candidate_sha256": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+            "existing_sha256": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+            "matches_candidate": true,
+            "byte_count": 269
+          },
+          "toolmanifest.vdf": {
+            "exit": 0,
+            "candidate_sha256": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8",
+            "existing_sha256": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8",
+            "matches_candidate": true,
+            "byte_count": 138
+          },
+          "ideck-madeira": {
+            "exit": 0,
+            "candidate_sha256": "683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba",
+            "existing_sha256": "5d18e8d929ee79c76ca00927850760e4605ba369161e43e72466447e169c4072",
+            "matches_candidate": false,
+            "byte_count": 3152
+          },
+          "libsteam_api.so": {
+            "exit": 1,
+            "candidate_sha256": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508",
+            "error_domain": "com.apple.dt.CoreDeviceError",
+            "error_code": 7000
+          }
+        },
+        "host_reproduction_sha256": "d9f5309bccae2caa764412bf6ff857d517abb93e7b46dd83eeb59dd77beb96c8",
+        "host_repair_sha256": "1581a426048ec1b98e7ecf41d2619917c603478dc13ff19b8c50a9d1c1075b17",
+        "host_repair_cases": 31,
+        "host_verified_tool_source_sha256": "457111dd41873d2c9e33eb7a3f4a2d0b7720014e6571fc722ac49dd0211707e5",
+        "host_dependencies_sha256": {
+          "libish.a": "dbe9c22a57e4ab266269a0a8d7d51ae19aa68b06568431122084c5a3b7c7c79b",
+          "libish_emu.a": "4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4",
+          "libfakefs.a": "298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368",
+          "clang": "04988adaddb282c8c074a1a55f8221452f18f64df3ca0006135f62031710377b"
+        },
+        "qualifying_device_cycles": 0
+      },
+      "dec07_air_xcode_27_2_receipt_owner_and_screen": {
+        "source_parent": "1e3382c7fbdf7ae97bf7a8e667d761b464aeb8ce",
+        "xcode_build": "27B52",
+        "xcode_first_launch_status": 0,
+        "devicectl_sha256": "34989b6df82728e5f9a2014cdd2761703f89bd994a88a3d177a10e1e484cc4dd",
+        "ax_cli_sha256": "da91a7821fd21868579e02f9ac32d5b275870e9a73c56ac17c7ba7591959a86f",
+        "scoped_read_driver_sha256": "c16c4ea1d0172e0de3b9498af0abecabc1aa9c476d43a9e4f1ab2aa92f719cf4",
+        "screen_driver_sha256": "5b2544c7b8ccdb44867189357cc375643e759b9453d40cae6d6c29f4e64fb93d",
+        "receipt_summary_sha256": "b67c50f3455881dcbde166c52ededc6d5faf01ec3131553e35d607bc283f37e0",
+        "owner_summary_sha256": "9c5f226f3194e8b9514db9ae479c7b19457c6d0aba8c881e7e27e097fa3741da",
+        "screen_summary_sha256": "44558b77051f0a1198642648fb3e09b17c72cc2571862def7791e3477be1c2b6",
+        "terminal_receipt_sha256": "35a430514af10dd7e062be33cb4aa90d9546070ac85ec0a0df43790046b2cdc8",
+        "screen_sha256": "2dca0736a77fdb40c7bf4f30a9e6aecdb7b748a770ae1a577059961eb4b901c5",
+        "selected_air_model": "iPad13,1",
+        "roster": {
+          "lastConnectionDate": "2026-12-08T00:05:00.000Z",
+          "transportType": "wired",
+          "pairingState": "paired",
+          "tunnelState": "connected"
+        },
+        "installed_lab_build": 130,
+        "receipt_matches_live_pid": true,
+        "terminal_stage": "guest-exited",
+        "terminal_status": 512,
+        "foreground_observation": "iDeck Linux Lab. Dependency control ended (status 512). Restart the Lab for Steam.",
+        "screen_classification": "manual visual verification of the saved private screenshot",
+        "candidate_signing_receipt_sha256": "2f5ac48d1903681445a1f95beac6132313b7fe574da0715bfc674cb81d65aecf",
+        "different_connection_epoch": true,
+        "device_changed_during_read_only_check": false,
+        "qualification_cycles": 0
+      },
       "dec05_air137_darwin_elf_format_and_physical_owner_gate": {
         "source_parent": "ba41a37a6c88ea87dd2d111096e6f4f31d5bfc10",
         "host_proof_sha256": "ec47cc85047cb3bbf53338fdd20292db3b9fcf38a3ffeb444d9e9c228f644418",
