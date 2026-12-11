@@ -4,6 +4,22 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Check Air readback after the wired connection changed
+
+The exact Air 4 appeared wired and paired with a newer connection
+timestamp than the previous read. AXe still failed at CoreDevice details.
+The exact hardware identifier reached the CoreDevice tunnel for both the
+Lab receipt and lock-state queries. Both timed out without returning
+the requested state or an explicit RSD refusal. The new connection
+epoch alone did not restore screen or receipt access.
+
+Play delivery, the current Lab owner and any Ratatan cloud prompt remain
+unverified. The user's choice remains the local Ratatan save if Steam
+presents that explicit choice. No input, save overwrite, installation or
+restart occurred. A current physical screen observation can distinguish
+the Play page, a Steam prompt and game output while preserving the Lab.
+Full qualifying cycles remain zero. See `run83.dec11_air_new_wired_epoch_readback_timeout`.
+
 ## Run83 follow-up — Verify the wrapper migration and real Big Picture input on Air
 
 Build 138 was produced with Xcode 27.2 and the official Metal toolchain.

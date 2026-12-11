@@ -21952,6 +21952,60 @@
     }
   },
   "run83": {
+      "dec11_air_new_wired_epoch_readback_timeout": {
+        "source_parent": "4d97475271faaeee59661c168eb234d5badfbf88",
+        "model": "iPad13,1",
+        "last_verified_installed_build": 138,
+        "current_installed_build_observed": false,
+        "new_connection_epoch": true,
+        "roster_and_screen": {
+          "roster_exit": 0,
+          "matches": 1,
+          "connection": {
+            "transportType": "wired",
+            "pairingState": "paired",
+            "tunnelState": "connected",
+            "lastConnectionDate": "2026-12-11T04:52:00.000Z"
+          },
+          "screen_exit": 1,
+          "screen_error_at_details": true
+        },
+        "hardware_id_readback": {
+          "fresh-native": {
+            "exit": 2,
+            "acquired_tunnel": true,
+            "timed_out": true,
+            "rsd_refused": false,
+            "mobiledevice_0xe8000003": false,
+            "log_sha256": "e4dce340a6c7c2444e7877d9f786bb7cd219fbd9e0c1333a2db7d1fecd3132f3",
+            "error": {
+              "domain": "ArgumentParserInternal.ExitCode",
+              "code": 2
+            }
+          },
+          "fresh-lock": {
+            "exit": 2,
+            "acquired_tunnel": true,
+            "timed_out": true,
+            "rsd_refused": false,
+            "mobiledevice_0xe8000003": false,
+            "log_sha256": "05099a0fb4eefdd9c51941fcfaa50801dcc083d8290959261ff1e923bba1ea62",
+            "error": {
+              "domain": "ArgumentParserInternal.ExitCode",
+              "code": 2
+            }
+          }
+        },
+        "ratatan_local_save_authorized_on_explicit_conflict": true,
+        "play_delivery_verified": false,
+        "device_mutated": false,
+        "qualification_cycles": 0,
+        "private_sha256": {
+          "summary.json": "0626a6ad854851f8bf719607daa47bd16b1d8f5417c728c7af64a3f0d01f8edf",
+          "readback.json": "80148af77440941717a9c9c023b9393b2702d3f2e270629848b68235beb74dcc",
+          "screen.log": "410fee8c45f22920a6b66293dad033067f7b0395b2d313a7d551968bafa52c9f"
+        }
+      },
       "dec07_air138_legacy_tool_retest": {
         "source_parent": "80d2ca00cf58c7b8cf67e96f449bce97ffa98660",
         "iPad_model": "iPad13,1",

@@ -1,3 +1,11 @@
+## Run83 follow-up — Check Air readback after the wired connection changed
+
+The wired Air connection timestamp advanced. AXe details and the
+same-device Lab receipt and lock-state reads still failed. Preserve the
+session and use a current physical screen observation to determine
+whether Play advanced. If an explicit Ratatan cloud conflict is present,
+use the local save per the user's authorization. See `run83.dec11_air_new_wired_epoch_readback_timeout`.
+
 ## Run83 follow-up — Verify the wrapper migration and real Big Picture input on Air
 
 Build 138 replaced the positively identified terminal Build 137 in place.
