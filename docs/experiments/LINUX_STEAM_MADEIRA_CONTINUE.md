@@ -1,3 +1,15 @@
+## Run83 follow-up — Restore the original Personal Team's Xcode authorization
+
+The same-team command-line renewal targeting the exact Air 4 reported
+No Accounts and missing development profiles for both Build 139 targets.
+Use the original Personal Team in Xcode's Apple Accounts settings to
+restore signing access. When refreshed profiles are present, verify
+both against the existing team, certificate and exact Air 4 before
+signing the staged Build 139. The Air was on its Home Screen, with
+Build 138 installed and the Ratatan manifest unchanged. Refresh these
+device observations before upgrading. See
+`run83.dec12_air139_provisioning_exact_destination_retry`.
+
 ## Run83 follow-up — Restore signing for the rebuilt Air candidate
 
 Build 139 is compiled and private. Renew the development profiles for

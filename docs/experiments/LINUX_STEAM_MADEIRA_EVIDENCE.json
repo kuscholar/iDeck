@@ -21952,6 +21952,34 @@
     }
   },
   "run83": {
+    "dec12_air139_provisioning_exact_destination_retry": {
+      "source_parent": "f4faa0c8ee1f0f8b40a87a5ce65da33f34d75b63",
+      "candidate_build": 139,
+      "device_model": "iPad13,1",
+      "xcode": "27.2 (27B52)",
+      "same_team_exact_destination_automatic_provisioning_exit": 65,
+      "cli_no_accounts_targets": [
+        "Lab",
+        "JIT Helper"
+      ],
+      "cli_missing_profile_targets": [
+        "Lab",
+        "JIT Helper"
+      ],
+      "private_signing_log_sha256": "a301ca0469dc22a3df60735c5d6cb9876b592ae5e6795bf2a03958a145245d6f",
+      "existing_development_identity_visible": true,
+      "distinct_profile_files_examined": 10,
+      "matching_unexpired_profiles": 0,
+      "current_installed_build": 138,
+      "lab_running_processes": 0,
+      "axe_screen_observed": "iPad Home Screen",
+      "private_screen_sha256": "8d77d3db78de84dd343f3ec3aed73e789929eeda20294595bf02fce954c00247",
+      "ratatan_manifest_sha256": "6c9e3791a75e357b03c1dee5e1647a3b7860b61dab0b9b2367ebc769529bd750",
+      "ratatan_manifest_matches_prior_readback": true,
+      "installed_or_launched_build139": false,
+      "new_input_or_save_action": false,
+      "full_qualification_cycles": 0
+    },
     "dec12_air139_current_rebuild_and_axe": {
       "source_parent": "9fb301d7db0f2f0fe4566976dc601aa5135c27a7",
       "device_model": "iPad13,1",

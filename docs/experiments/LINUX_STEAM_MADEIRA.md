@@ -4,6 +4,24 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Retry Build 139 provisioning with Air 4 as the Xcode destination
+
+Xcode 27.2 retried automatic provisioning for the existing signing team
+and both existing bundle identifiers with the paired Air 4 as its exact
+destination. Xcode exited 65. The Lab and JIT Helper each reported
+No Accounts and a missing development profile. The established Apple
+Development identity remains visible in the login keychain. The scoped
+profile scan found no unexpired profile matching the original team,
+device, signing certificate and effective entitlements.
+
+A new CoreDevice inventory confirmed Build 138 and an absent Lab process.
+AXe showed the iPad Home Screen. The Ratatan manifest matched the earlier
+readback. Build 139 remains unsigned and uninstalled. This retry stopped
+before launch, input or any save action. The next prerequisite is a
+usable Apple Account authorization for the original Personal Team in
+Xcode, or a matching pair of renewed profiles. See
+`run83.dec12_air139_provisioning_exact_destination_retry`.
+
 ## Run83 follow-up — Rebuild Air candidate 139 and read back the earlier Play
 
 Xcode 27.2 (27B52) rebuilt the device app and JIT helper as Build 139
