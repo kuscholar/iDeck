@@ -4,6 +4,34 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Rebuild Air candidate 139 and read back the earlier Play
+
+Xcode 27.2 (27B52) rebuilt the device app and JIT helper as Build 139
+from the current experiment inputs. All 406 recorded source paths
+matched the Build 138 prepared inputs, including its guarded legacy tool
+migration. The frontend archive and prepared project were reused with
+verified hashes. The unsigned app and helper have the expected Lab
+bundle identifiers and version. The app was kept private.
+
+CoreDevice confirmed the exact Air 4 still had Build 138. The Lab had no
+running process, and AXe returned the iPad Home Screen. The current
+Ratatan installation manifest was readable before any upgrade. The fresh
+Build 138 startup receipt and the retained Steam updater exit belonged
+to different owners. A separate read recovered the actual diagnostics
+of the earlier owner that had reached Ratatan's Play page. Its final
+health recorded five navigation dispatches, two Activate entries in the
+log, zero submissions to the game file policy and no launch recorded
+by that policy. The text log was capped. Steam handling of the final
+input and any cloud prompt remain unverified.
+
+The existing app and helper development profiles both expired December
+10. No valid matching pair was found in the Xcode caches or the scoped
+private download and build locations. Automatic provisioning with the
+existing signing team exited 65 and reported No Accounts and missing
+profiles for both exact targets. Build 139 stays unsigned and uninstalled.
+No touch, cloud action or new game attempt was issued. Full qualifying
+cycles remain zero. See `run83.dec12_air139_current_rebuild_and_axe`.
+
 ## Run83 follow-up — Check Air readback after the wired connection changed
 
 The exact Air 4 appeared wired and paired with a newer connection

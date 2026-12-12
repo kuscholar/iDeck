@@ -1,3 +1,23 @@
+## Run83 follow-up — Restore signing for the rebuilt Air candidate
+
+Build 139 is compiled and private. Renew the development profiles for
+`com.kuschqin.ideck.freshtest` and
+`com.kuschqin.ideck.freshtest.JITHelper` on the existing team. Use fresh
+profiles that cover this Air and the same development certificate. The
+terminal's automatic refresh reported No Accounts, and both prior
+profiles are expired. Sign the existing verified unsigned candidate
+when the renewed profiles are available.
+
+Recheck live device ownership and the screen via AXe, then upgrade
+the idle Lab in place and compare the Ratatan manifest. Launch the
+retained Linux frontend and pair a fresh screenshot and health reading
+before a single Play. Check whether the real client presents a cloud
+prompt or invokes the compatibility tool. If Steam presents an explicit
+Ratatan save conflict, the user's authorization covers choosing the
+local save. The earlier Play owner's live-sampled health had no policy
+submission, and its text log was capped. See
+`run83.dec12_air139_current_rebuild_and_axe`.
+
 ## Run83 follow-up — Check Air readback after the wired connection changed
 
 The wired Air connection timestamp advanced. AXe details and the

@@ -21952,6 +21952,58 @@
     }
   },
   "run83": {
+    "dec12_air139_current_rebuild_and_axe": {
+      "source_parent": "9fb301d7db0f2f0fe4566976dc601aa5135c27a7",
+      "device_model": "iPad13,1",
+      "build": {
+        "version": 139,
+        "xcode": "27.2 (27B52)",
+        "ios_sdk": "27.2 (24B8118)",
+        "unsigned_build_succeeded": true,
+        "bundle": "com.kuschqin.ideck.freshtest",
+        "helper_bundle": "com.kuschqin.ideck.freshtest.JITHelper",
+        "source_paths_matched": 406,
+        "source_audit_sha256": "3e7a5240f13d10997e69cf5b4ac662f445ee87d5b50409aa2db6428d0b71f4b6",
+        "original_dependency_evidence_sha256": "c9650cb29ed4827936db0f4433bfb0e02fc97eceb6ae7f49af53e32f488e1802",
+        "pinned_frontend_archive_sha256": "d56063d2479ddda4dba24cafd9fa043dace6d554bcf91f65c72da340c51917b3",
+        "prepared_project_sha256": "ac97ed144a8fca4cb0e2f05ecfe3cb9e7aefb27c35869b6e6225f3d79e4b877f",
+        "unsigned_macho_sha256": "f44daa3d6d75c72ce2aa37c7414c18bbf0461a36e396f1e58aa6ca6277d3947b",
+        "unsigned_helper_sha256": "7f846b103df1c1adf17b9604e7831e4c495d3bad6b26c26d1807d515cd8a780b",
+        "private_build_log_sha256": "278d433c2d133caeb287529e90dc8484fa76ae0f72692e4d7ccfdce7f2d1ac90"
+      },
+      "signing": {
+        "previous_app_profile_expires_utc": "2026-12-10T22:54:17Z",
+        "previous_helper_profile_expires_utc": "2026-12-10T22:54:14Z",
+        "matching_unexpired_pairs_found": 0,
+        "same_team_cli_automatic_provisioning_exit": 65,
+        "cli_reported_no_accounts_and_both_profiles_missing": true,
+        "private_automatic_signing_log_sha256": "c43ae2420a0b8f3cd6073319a351795c44a027e00c5745374f3d49a7369d3666",
+        "candidate_signed": false,
+        "device_install_attempted": false
+      },
+      "preflight": {
+        "installed_build": 138,
+        "lab_running_processes": 0,
+        "axe_screen_observed": "iPad Home Screen",
+        "private_screen_sha256": "c53026b5e47fccd59a271273142a0b85a6837e9a29e0932def73122c7cabab1e",
+        "ratatan_manifest_sha256_before_install": "6c9e3791a75e357b03c1dee5e1647a3b7860b61dab0b9b2367ebc769529bd750",
+        "newer_startup_receipt_sha256": "ec241136b332c93e39e8717e10d8c30c2a31c10f7a9a9ced328fd8c9b0e09585",
+        "startup_and_old_retained_exit_same_owner": false
+      },
+      "earlier_play_owner_readback": {
+        "private_log_sha256": "a281c599d949b2ba10d5fd9e17081150bd7eab7622f87e5c76dabaa16fb351b5",
+        "private_health_sha256": "fb3a6acb181adb31829a23d08e9761ac5309111924521ca7cdc40f667c4a496b",
+        "health_sequence": 3683,
+        "host_navigation_dispatches": 5,
+        "game_file_policy_submissions": 0,
+        "game_launched_in_file_policy": false,
+        "text_log_capped": true,
+        "visible_play_result_or_cloud_prompt_verified": false
+      },
+      "new_input_issued": false,
+      "save_action_taken": false,
+      "full_qualification_cycles": 0
+    },
       "dec11_air_new_wired_epoch_readback_timeout": {
         "source_parent": "4d97475271faaeee59661c168eb234d5badfbf88",
         "model": "iPad13,1",
