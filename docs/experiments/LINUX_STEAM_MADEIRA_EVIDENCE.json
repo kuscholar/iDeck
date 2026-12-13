@@ -21952,6 +21952,52 @@
     }
   },
   "run83": {
+    "dec13_air139_xcode_apple_events_renewal_install_trust": {
+      "source_parent": "1bb7ff8f3cdd16db7140e453f442197a706c42d2",
+      "device_model": "iPad13,1",
+      "installed_build_before": 138,
+      "installed_build_after": 139,
+      "profile_renewal": {
+        "method": "Xcode workspace build via official Apple Event from osascript using existing session",
+        "xcode": "27.2 (27B52)",
+        "target_validated_by_exact_named_destination_and_both_profile_device_lists": true,
+        "active_destination_readback_available": false,
+        "action_terminal_status": "failed at stub codesign errSecInternalComponent",
+        "event_log_sha256": "e15221ca529c5db588e98d6753e292bac4ba286c7e2f8a2394d3cc197c7e98a5",
+        "stub_installed": false,
+        "original_bundle_team_device_certificate_and_entitlements_match": true,
+        "expires_utc": [
+          "2026-12-20T05:09:32Z",
+          "2026-12-20T05:09:31Z"
+        ]
+      },
+      "build139_signature": {
+        "deep_strict_pass": true,
+        "effective_entitlements_equal_to_build138": true,
+        "signed_main_and_helper_sha256": {
+          "Madeira": "1a10c7cd0c2f1852df7f7b53318e20d55f4e58af668dfb6dad9c7102b5dc002c",
+          "PlugIns/MadeiraJITHelper.appex/MadeiraJITHelper": "58b8c8bb6d2e39148fe324ea03525c7857b388b0a924e4c8aa027ccfec353133"
+        },
+        "verified_receipt_sha256": "085a0196da02792d45fadd6fb392544cd4f3b8762137e251c2a8d476541a3d26"
+      },
+      "installation": {
+        "in_place": true,
+        "install_receipt_sha256": "c2f5911cc89b9dc198e84613274b522dbda55736c29e324c599a8eb762bdb397",
+        "ratatan_manifest_sha256": "6c9e3791a75e357b03c1dee5e1647a3b7860b61dab0b9b2367ebc769529bd750",
+        "ratatan_manifest_matches_preflight": true
+      },
+      "launch": {
+        "coredevice_error": 10002,
+        "sbs_reason": "Security",
+        "private_log_sha256": "020f204be57533fbc52658c23fa0e83795a5ec27261034e45f7398329b8d8722",
+        "axe_observation": "Untrusted Developer",
+        "private_screen_sha256": "04cfa442f61a75351a85eeb9d51be7117650f86b5392c2c6ae13fbd81e2b3d58",
+        "native_startup_verified": false
+      },
+      "ratatan_play_issued": false,
+      "save_action_taken": false,
+      "full_qualification_cycles": 0
+    },
     "dec12_air139_provisioning_exact_destination_retry": {
       "source_parent": "f4faa0c8ee1f0f8b40a87a5ce65da33f34d75b63",
       "candidate_build": 139,

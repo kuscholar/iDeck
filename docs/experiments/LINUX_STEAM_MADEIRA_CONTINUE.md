@@ -1,3 +1,18 @@
+## Run83 follow-up — Resume the installed Build 139 after iPad developer trust
+
+Build 139 is signed and installed on Air with the original team. Both
+renewed development profiles cover the exact Air and expire December 20.
+The Ratatan installation manifest is unchanged. AXe observed Untrusted
+Developer after CoreDevice refused launch. The user must complete the
+developer trust or verification prompt on Air before runtime testing.
+
+After the user's confirmation, read the fresh screen and exact Lab
+process list. If idle, launch the existing Build 139 into the retained
+Linux frontend and correlate its startup and health receipts with the
+process. Then use AXe on a current Steam frame to test one Ratatan Play
+and inspect its matching game policy and output. See
+`run83.dec13_air139_xcode_apple_events_renewal_install_trust`.
+
 ## Run83 follow-up — Restore the original Personal Team's Xcode authorization
 
 The same-team command-line renewal targeting the exact Air 4 reported

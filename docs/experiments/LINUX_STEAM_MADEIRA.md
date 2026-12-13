@@ -4,6 +4,31 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Renew and install Build 139 using the Steam64 signing workflow
+
+The Steam64 experiment's recorded Xcode Apple Events procedure recovered
+both development profiles after the earlier `xcodebuild` `No Accounts`
+failure. An isolated signing-only project requested a build through the
+existing Xcode session after the unrelated build finished. The named
+destination matched the selected physical Air. Xcode did not return an
+active-destination readback. Only a build was requested.
+
+The scheme action finished at a stub `errSecInternalComponent` codesign
+failure. Independent CMS readback found both newly issued profiles. Their
+original team, exact application IDs, existing development certificate,
+Air 4 coverage and entitlement sets matched. Both expire on December 20.
+The stub was never installed. The resource-complete Build 139 was signed
+on a disposable copy, passed deep strict verification and retained the
+prior effective app and helper entitlements and compatibility resources.
+
+CoreDevice reported a successful in-place install and read back Build 139
+on Air. The Ratatan installation manifest was byte-identical before and
+after. An exact-device launch returned CoreDevice 10002 and
+SBMainWorkspace Security. AXe showed the system's Untrusted Developer
+dialog. User confirmation on the Air is pending. No Build 139 startup,
+game input, save change or full qualification cycle was observed. See
+`run83.dec13_air139_xcode_apple_events_renewal_install_trust`.
+
 ## Run83 follow-up — Retry Build 139 provisioning with Air 4 as the Xcode destination
 
 Xcode 27.2 retried automatic provisioning for the existing signing team
