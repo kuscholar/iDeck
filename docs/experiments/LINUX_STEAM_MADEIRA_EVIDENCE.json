@@ -21952,6 +21952,127 @@
     }
   },
   "run83": {
+    "dec13_air139_manual_ratatan_play_diagnostic_return": {
+      "source_parent": "b45e6b40f65bc99199f2f344b2109dcbb2d22c12",
+      "device_model": "iPad13,1",
+      "installed_build": 139,
+      "coredevice_and_axe_readback_failed": true,
+      "USB_app_files_readback": {
+        "tool": "go-ios v1.3.2 fsync pull via app file service",
+        "release_archive_sha256": "100f225bfdd039081bcbdaf45029df3e67032673f3e0ca1fa3c050898c230c57"
+      },
+      "manual_Play": {
+        "steam_game_action": 1,
+        "steam_log_clock_from": "2026-12-13T17:43:13",
+        "steam_log_clock_removed": "2026-12-13T17:43:14",
+        "AppID": 2949320,
+        "lab_health_sequence": 4367,
+        "same_cli_launch_PID": true,
+        "game_file_policy": {
+          "query_status": 0,
+          "submitted": 1,
+          "completed_sequence": 1,
+          "pending_shared_sequence": 1,
+          "appid": 2949320,
+          "status": 0,
+          "library": 1,
+          "machine": 34404,
+          "diagnostic_only": true,
+          "game_launched": false
+        },
+        "installed_tool_sha256": "683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba",
+        "staged_public_sdk_sha256": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508",
+        "diagnostic_wrapper_result_from_verified_source": 125,
+        "sdk_attempt_observation_unavailable_in_capped_log": true,
+        "actual_game": false
+      },
+      "private_evidence_sha256": {
+        "last-native-log.json": "ed670182aae9c0074c4c8fdfaff058e92f6b070917894c2557d42e07a7f32e0f",
+        "health-kernel-22321-3295578-429235000.log.json": "a949870a01a8e972187a5a667bf2483e3523d7c430f38a61178332ca9ace53d4",
+        "kernel-22321-3295578-429235000.log": "fb93b7fef8b411b574ab06889905d661300834ee88f3fcb7dd9a9ec3b2a272a7",
+        "last-retained-frontend.json": "393e5ef32c461e41914b02c1080e1921393d8e7b7f0917fa70a2c5bac2b16412",
+        "console_log.txt": "804380e81c8cb8d05df6c7fba67774f0e44d0200564bb07a5971755ff72134b8",
+        "gameprocess_log.txt": "ede4fe09cbeddce7ba331af04d515b17bff16e4311258ea564061965b989927e"
+      },
+      "host_validation": {
+        "arm64_file_bridge": {
+          "scope": "HOST real ARM64 exec/helper/IPC into native file policy; synthetic AppID480/PE identity only. Wrapper125 is NOT a game/Steam Play/license/device success. Native wrapper/policy units sanitized, dependency not fully.",
+          "tests": [
+            {
+              "mode": "default",
+              "status": 0,
+              "log_sha256": "b28e50526a1510db46a9502c9d4b7e3daac266bede73d8bc1cda215390dfdc39",
+              "health_sha256": "d3ed512131f5ebb80918952d90429bc0cd993e1b3e07c674e1e8da5c6f19cb0d"
+            },
+            {
+              "mode": "shared",
+              "status": 0,
+              "log_sha256": "089cc57698af77d24a251b851d536055ba7c9fc8e7d44ed748afe57719df96a2",
+              "health_sha256": "58c3c14640fe40a98b5e10e73c46bcf95f648f1ff9d10fc01c124d81d29c2f05"
+            },
+            {
+              "mode": "symlink",
+              "status": 0,
+              "log_sha256": "788b8e2290c0a21483517ba9b505572cc2e2b1d5334dd70b2e303bcf110f03b5",
+              "health_sha256": "48fbc56a1986077161f43dae6627f816a4dc5a69dea63ac7f6304718b720a368"
+            }
+          ],
+          "helper_sha256": "5005aec4a9ecd5c70d4f2c2a32a137740a56cb6facb49ba610e59489f1112bd9"
+        },
+        "capped_sdk_health_sha256": "fb50acabfc7ce4af667ffe204b7dd7e1496336b35aa8c15800b70b992311444d",
+        "diagnostic_hint_sha256": "b4e9922bde69bc46e583c2e8e6ca0a58a42fd492975eed15edc967b9ef5a2d13",
+        "existing_native_setup_controls_passed": true
+      },
+      "candidate": {
+        "build": 140,
+        "iOS_adapter_compiles_passed": true,
+        "adapter_receipt": {
+          "inputs": [
+            {
+              "name": "GameFilePolicy.c",
+              "sha256": "df19b90c9d902ee76ee29c06609b5dfe88a5b81c70cedcdc783eef69ed78fbbb",
+              "object": "7c5c0c88075c1a20f29fcf5d01c3cfdfe2e60ce3820f9a979c10303c66bda631"
+            },
+            {
+              "name": "LabBridge.c",
+              "sha256": "6b002e21cbda561358ad4ac65de43c430d0c662758e40898f044ad2fa414ad9e",
+              "object": "4ef9a30da230ba7cfda91d4b94e1de7c22f9ff1aeb414cc514e7f149e2ec2edd"
+            },
+            {
+              "name": "LinuxSteamViewController.m",
+              "sha256": "a7e7debfcf066d883a546b2c9be29cb9082fe229e0324393d120d657590b2fec",
+              "object": "ca9b912887b071489210d825052436aec96296202c7c041ca6435ee4b884e53b"
+            },
+            {
+              "name": "NativeKernelLog.c",
+              "sha256": "4d27bd2dce0965d5e8a6782d14eb8abdb13e137424ea8df7ade9dcbbdcfd9388",
+              "object": "2b3e3a9a06000c33800ab0dbbe9bc243fae19ff789b24968f5f7a3b236ac1e99"
+            },
+            {
+              "name": "GameFilePolicy.h",
+              "sha256": "a3d1cd190cb3eebd40d946b13b60d421bd0da1a0d4aa21487372df1a8c0e780b"
+            }
+          ],
+          "source_head": "b45e6b40f65bc99199f2f344b2109dcbb2d22c12",
+          "unchanged_archive_members": 21,
+          "previous_archive_sha256": "d56063d2479ddda4dba24cafd9fa043dace6d554bcf91f65c72da340c51917b3",
+          "new_archive_sha256": "6b11def972ba66d90e5117fd1c1b3011617c9e95a1139e1b0c67f4086aa4d2a8"
+        },
+        "signed": true,
+        "device_install_attempted": false,
+        "xcode_exit": 0,
+        "private_build_log_sha256": "612a3cd97f67ade56f2f4feaf8f6976749522fc222bb6f8324a9fc9b451e851a",
+        "unsigned_main_sha256": "a3620d6e0e975a7013cf704ba86403156799803c33eda00787a5d94165cbb577",
+        "unsigned_helper_sha256": "21ebfe03315cc6394c83fa383538646d769862de3d349f628e33536fd19ffb87",
+        "sign_receipt_sha256": "7c849e782772aff877b59c6404eee2949a590f01103ecfd01f54bed6a96c61d7",
+        "deep_strict_signature": true,
+        "signed_main_sha256": "c2dd66aa476019cc4ab2de8c4c983ce4c715ea8ee5db59e8f4c570700542b71e",
+        "signed_helper_sha256": "9a4d2f574e9450306918a905c7f0c9386c11076f26d3292f7a34c9b22c19111e"
+      },
+      "existing_session_preserved": true,
+      "new_play_or_save_action": false,
+      "full_qualification_cycles": 0
+    },
     "dec13_air139_post_trust_ratatan_axe": {
       "source_parent": "2a6abc4947e71f6476d27d7eb9feceaa6b635b85",
       "device_model": "iPad13,1",

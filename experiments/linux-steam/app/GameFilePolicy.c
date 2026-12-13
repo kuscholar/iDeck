@@ -12,6 +12,8 @@ static pthread_mutex_t lock=PTHREAD_MUTEX_INITIALIZER;
 static int root=-1,shared=-1;
 static pid_t native_owner;
 static struct ideck_game_file_observation last={.status=-EAGAIN,.library=-1};
+static struct ideck_play_sdk_receipt last_sdk;
+static uint64_t last_sdk_sequence;
 static struct ideck_launch_request pending;
 static uint64_t pending_sequence;
 static int pending_library=-1;
@@ -86,10 +88,20 @@ void ideck_game_file_policy_inspect_with_receipt(const struct ideck_launch_reque
 void ideck_game_file_policy_inspect(const struct ideck_launch_request *request) {
     ideck_game_file_policy_inspect_with_receipt(request,false,NULL);
 }
+void ideck_game_file_policy_note_sdk(uint64_t sequence,const struct ideck_play_sdk_receipt *receipt) {
+    pthread_mutex_lock(&lock);
+    if(root>=0&&native_owner==getpid()&&sequence>last_sdk_sequence&&sequence<=last.completed_sequence){
+        last_sdk_sequence=sequence;
+        last_sdk=*receipt;
+    }
+    pthread_mutex_unlock(&lock);
+}
 int ideck_game_file_policy_observation(struct ideck_game_file_observation *out) {
     if(!out)return -EINVAL;
     pthread_mutex_lock(&lock);
     *out=last;
+    out->sdk_sequence=last_sdk_sequence;
+    out->sdk_appid=last_sdk.appid;out->sdk_stage=last_sdk.stage;out->sdk_init_result=last_sdk.init_result;
     int result=root<0?-ENODEV:native_owner!=getpid()?-EXDEV:0;
     if(!result&&shared>=0&&pending_library==IDECK_LIBRARY_SHARED)
         out->pending_shared_sequence=pending_sequence;

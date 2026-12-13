@@ -73,6 +73,7 @@
 #endif
 #include "GameFilePolicy.h"
 #include "LaunchProtocol.h"
+#include <errno.h>
 #if IDECK_LAB_DOCK_STORAGE
 #include "WindowsLaunchMap.h"
 #import "LabWindowsLibrary.h"
@@ -178,10 +179,12 @@ static NSDictionary *LabIdentifiedResult(NSDictionary *fields) {
 @property(nonatomic,strong) NSURL *retainedRoot;
 @property(nonatomic,strong) UIButton *restartSteamButton;
 @property(nonatomic) unsigned automaticUpdateRestarts;
-#if IDECK_LAB_NATIVE_SETUP_TRANSITION
-@property(nonatomic,strong) UIButton *nativeSetupButton;
+#if IDECK_LAB_NATIVE_SETUP_TRANSITION || IDECK_LAB_GAME_FILE_POLICY
 @property(nonatomic,strong) UILabel *pendingPlayHint;
 @property(nonatomic,strong) NSTimer *pendingPlayTimer;
+#endif
+#if IDECK_LAB_NATIVE_SETUP_TRANSITION
+@property(nonatomic,strong) UIButton *nativeSetupButton;
 @property(nonatomic) uint64_t nativeRequestSequence;
 @property(nonatomic) uint64_t unstagedRestartSequence;
 @property(nonatomic) BOOL nativeSetupTransferred;
@@ -230,8 +233,15 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
         self.nativeSetupButton.translatesAutoresizingMaskIntoConstraints=NO;
         [self.nativeSetupButton addTarget:self action:@selector(openNativeMadeiraSetup) forControlEvents:UIControlEventTouchUpInside];
         [self.view addSubview:self.nativeSetupButton];
+        [NSLayoutConstraint activateConstraints:@[[self.nativeSetupButton.trailingAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.trailingAnchor constant:-8],
+            [self.nativeSetupButton.bottomAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.bottomAnchor constant:-8]]];
+#endif
+#if IDECK_LAB_NATIVE_SETUP_TRANSITION || IDECK_LAB_GAME_FILE_POLICY
         self.pendingPlayHint=[[UILabel alloc]init];
+#if IDECK_LAB_NATIVE_SETUP_TRANSITION
         self.pendingPlayHint.text=@"Play request saved. Choose Exit Steam in Steam’s menu to continue in Madeira.";
+#endif
+        self.pendingPlayHint.userInteractionEnabled=NO;
         self.pendingPlayHint.textColor=UIColor.whiteColor;
         self.pendingPlayHint.backgroundColor=[UIColor colorWithWhite:0 alpha:.85];
         self.pendingPlayHint.textAlignment=NSTextAlignmentCenter;
@@ -249,8 +259,6 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
             else [timer invalidate];
         }];
         [NSRunLoop.mainRunLoop addTimer:self.pendingPlayTimer forMode:NSRunLoopCommonModes];
-        [NSLayoutConstraint activateConstraints:@[[self.nativeSetupButton.trailingAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.trailingAnchor constant:-8],
-            [self.nativeSetupButton.bottomAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.bottomAnchor constant:-8]]];
 #endif
         [NSLayoutConstraint activateConstraints:@[[self.restartSteamButton.leadingAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.leadingAnchor constant:8],
             [self.restartSteamButton.bottomAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.bottomAnchor constant:-8]]];
@@ -291,7 +299,7 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),^{[weakSelf startFrontend];});
 }
 - (void)dealloc {
-#if IDECK_LAB_NATIVE_SETUP_TRANSITION
+#if IDECK_LAB_RETAINED_FRONTEND && (IDECK_LAB_NATIVE_SETUP_TRANSITION || IDECK_LAB_GAME_FILE_POLICY)
     [self.pendingPlayTimer invalidate];
 #endif
 #if IDECK_LAB_CLI_INPUT
@@ -440,7 +448,7 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
     dispatch_async(dispatch_get_main_queue(),^{
         self.acceptsFrames=NO;[self.input releaseInput];self.input.client=nil;
         self.inputOwner=nil;
-#if IDECK_LAB_NATIVE_SETUP_TRANSITION
+#if IDECK_LAB_RETAINED_FRONTEND && (IDECK_LAB_NATIVE_SETUP_TRANSITION || IDECK_LAB_GAME_FILE_POLICY)
         self.pendingPlayHint.hidden=YES;
 #endif
         LRRFBClient *client=self.client;
@@ -606,6 +614,20 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
     ideck_native_log_line("IDECK_NATIVE_SETUP_PRESENT_REQUEST_V1 captured_request=1 linux_restarts_disabled=1 game_started=0");
     // Native user signs in/enables JIT/chooses Play normally. Do not resume
     // Linux merely because this UI disappears or the initial Wine game exits.
+}
+#elif IDECK_LAB_GAME_FILE_POLICY
+- (void)refreshPendingPlayHint {
+    struct ideck_game_file_observation observation;
+    BOOL visible=self.view.window&&UIApplication.sharedApplication.applicationState==UIApplicationStateActive&&
+        self.client&&self.acceptsFrames&&!self.guestEnded&&!self.presentedViewController&&
+        !ideck_game_file_policy_observation(&observation)&&observation.completed_sequence;
+    self.pendingPlayHint.hidden=!visible;
+    if(!visible)return;
+    if(observation.status==0||(observation.status==-EBUSY&&observation.pending_shared_sequence)){
+        self.pendingPlayHint.text=@"Play captured for diagnostics. Windows game launch is unavailable in this build.";
+    }else{
+        self.pendingPlayHint.text=[NSString stringWithFormat:@"Could not validate the game files (code %d).",observation.status];
+    }
 }
 #endif
 - (void)startRetainedOwnerRoot:(NSURL *)root lab:(NSURL *)lab binary:(NSData *)binary discovery:(NSData *)discovery manifest:(NSData *)manifest playSDK:(NSData *)playSDK {

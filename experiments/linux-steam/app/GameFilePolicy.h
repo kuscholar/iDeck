@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 struct ideck_launch_request;
+struct ideck_play_sdk_receipt;
 /* Host-only registration API; a guest cannot register a native descriptor.
  * Call before guest execution. Retains one root capability for this one native
  * lifetime; no reusable teardown or all-native-clean certificate is implied.
@@ -23,6 +24,9 @@ struct ideck_game_file_observation {
     uint32_t appid;
     int status,library;
     unsigned machine;
+    uint64_t sdk_sequence;
+    uint32_t sdk_appid,sdk_stage;
+    int32_t sdk_init_result;
 };
 /* Snapshot for this inspection only. submitted and completed_sequence identify
  * the same request. pending_shared_sequence is set only if this request
@@ -34,6 +38,9 @@ void ideck_game_file_policy_inspect_with_receipt(const struct ideck_launch_reque
                                                bool shared_capture_only,
                                                struct ideck_game_file_observation *receipt);
 int ideck_game_file_policy_observation(struct ideck_game_file_observation *out);
+/* The bridge supplies the sequence and AppID from its validated transaction.
+ * Keep the latest SDK observation separately from newer file-check outcomes. */
+void ideck_game_file_policy_note_sdk(uint64_t sequence,const struct ideck_play_sdk_receipt *receipt);
 /* One bounded owned request snapshot. Diagnostic receipt only, NOT exclusive
  * storage/Wine/licensing permission. A second successful inspection remains
  * busy until native discard. Arguments stay in app memory for the launch contract;

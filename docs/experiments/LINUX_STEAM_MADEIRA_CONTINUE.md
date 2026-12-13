@@ -1,3 +1,21 @@
+## Run83 follow-up — Preserve the captured original Play and expose diagnostic refusal
+
+Build 139's observed Ratatan Play reached the iDeck tool on Air from
+the original Linux Steam Play flow. The shared game check passed
+and the diagnostic bridge returned 125. The game was never executed.
+The newer candidate surfaces that outcome in the Lab and keeps the
+attempt-bound Linux SDK observation in native health even after log
+saturation. Use the ordinary USB app file channel for scoped receipts
+when CoreDevice's container service fails.
+
+The remaining blocker is the Windows Steamworks client/session dispatcher
+that binds embedded Madeira Wine to the same live authorized Linux Steam
+client. Read the preserved Lab before any new test. After a candidate
+upgrade with an idle Lab and a fresh screen, correlate a single Play and its
+SDK result by sequence. A captured request is insufficient for game start
+or stability. See
+`run83.dec13_air139_manual_ratatan_play_diagnostic_return`.
+
 ## Run83 follow-up — Recover the AXe connection to the running Build 139
 
 The user's developer trust action cleared the launch gate. Build 139

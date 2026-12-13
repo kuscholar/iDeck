@@ -137,7 +137,7 @@ int ideck_native_health(unsigned build,const char *stage,int guests,int workers)
 #elif IDECK_LAB_COW_BROKER
     char body[3072],temporary[160];
 #else
-    char body[1536],temporary[160];
+    char body[1792],temporary[160];
 #endif
     uint64_t sequence=++health_sequence;
     int length=snprintf(body,sizeof body,"{\"schema\":1,\"pid\":%ld,\"build\":%u,\"native_log\":\"%s\",\"sequence\":%llu,\"mono_ms\":%llu,\"phase\":%u,\"initial_call_returned\":%s,\"tracked_guest_entries\":%d,\"tracked_linux_workers\":%d,\"footprint_valid\":%d,\"footprint_bytes\":%llu,\"cpu_valid\":%d,\"cpu_user_us\":%llu,\"cpu_system_us\":%llu,\"append_log_capped\":%s,\"append_log_stopped\":%s}\n",
@@ -151,10 +151,11 @@ int ideck_native_health(unsigned build,const char *stage,int guests,int workers)
         struct ideck_game_file_observation observed={0};
         int policy=ideck_game_file_policy_observation(&observed);
         size_t used=(size_t)length-2;
-        int added=snprintf(body+used,sizeof body-used,",\"file_policy\":{\"query_status\":%d,\"submitted\":%llu,\"completed_sequence\":%llu,\"pending_shared_sequence\":%llu,\"appid\":%u,\"status\":%d,\"library\":%d,\"machine\":%u,\"diagnostic_only\":true,\"game_launched\":false}}\n",
+        int added=snprintf(body+used,sizeof body-used,",\"file_policy\":{\"query_status\":%d,\"submitted\":%llu,\"completed_sequence\":%llu,\"pending_shared_sequence\":%llu,\"appid\":%u,\"status\":%d,\"library\":%d,\"machine\":%u,\"diagnostic_only\":true,\"game_launched\":false},\"play_sdk\":{\"sequence\":%llu,\"appid\":%u,\"stage\":%u,\"init_result\":%d}}\n",
             policy,(unsigned long long)observed.submitted,(unsigned long long)observed.completed_sequence,
             (unsigned long long)observed.pending_shared_sequence,observed.appid,observed.status,
-            observed.library,observed.machine);
+            observed.library,observed.machine,(unsigned long long)observed.sdk_sequence,
+            observed.sdk_appid,observed.sdk_stage,observed.sdk_init_result);
         length=added<0||(size_t)added>=sizeof body-used?-1:(int)used+added;
     }
 #endif

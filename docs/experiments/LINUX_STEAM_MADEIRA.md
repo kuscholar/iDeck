@@ -4,6 +4,37 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Diagnose the user’s original Ratatan Play on Air
+
+The user manually pressed Play in the retained Build 139 session. CoreDevice
+and AXe still had device service errors. The authorized USB app file service
+returned private receipts from the same Build 139 PID as the known start.
+Steam's console logged AppID 2949320 receiving a real Play, proceeding to
+CreatingProcess and invoking the installed iDeck tool with
+`waitforexitandrun`. Steam removed the tracked processes about one second
+later. The exact installed tool and staged public SDK matched the signed
+Build 139 resources.
+
+The live Lab health sample reports AppID 2949320, one submission, completed
+sequence 1, shared pending sequence 1, file status 0, and AMD64 PE. That
+pins the observed event to a valid capture. Build 139's bridge handler
+answered diagnostic 125 and has no Windows launch on that path. Steam's
+launcher process exit is not a game exit. The capped text log contains no
+result for this Play’s Steamworks API probe. The older retained terminal receipt
+belongs to the update restart and is unrelated to this Play.
+
+The new candidate presents a passive, non-intercepting Play result in the
+diagnostic build. It also retains the validated SDK result by AppID and
+sequence in numeric native health after the append log caps, including
+when a later request receives a busy file result. The host regression
+with a real iDeck-owned PE confirmed that ordering without executing it.
+The same-source view controls checked the capture and refusal messages
+and the existing native setup guard. Under the existing launch policy,
+the Windows game-side handoff to the original Linux Steam client remains
+unimplemented. Build 140 compiled, linked and passed deep strict signing with the existing Air
+profiles. Its Windows resources match Build 139 and the on-Air session was preserved. See
+`run83.dec13_air139_manual_ratatan_play_diagnostic_return`.
+
 ## Run83 follow-up — Launch trusted Build 139 and observe the Steam restart on Air
 
 After the user's trust confirmation AXe showed the Build 139 fallback

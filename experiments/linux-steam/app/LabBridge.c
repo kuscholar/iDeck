@@ -378,6 +378,7 @@ static ssize_t write_play_sdk(struct transaction *t, const void *bytes) {
     if (t->inspected_sequence && t->response.appid == receipt.appid &&
         !t->sdk_reported && !t->offset) {
         t->sdk_reported = true;
+        ideck_game_file_policy_note_sdk(t->inspected_sequence, &receipt);
         char line[144];
         snprintf(line, sizeof line,
                  "IDECK_PLAY_SDK_OBSERVATION_V1 submitted=%llu appid=%u stage=%u init_result=%d",
