@@ -4,6 +4,29 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Launch trusted Build 139 and observe the Steam restart on Air
+
+After the user's trust confirmation AXe showed the Build 139 fallback
+screen, which explicitly had no Linux session. The current process and
+startup log matched that fallback. Only that idle shell was closed. A
+CLI launch with the retained frontend argument passed and its startup
+receipt matched Build 139 and its new process. The native log recorded
+selection of the Linux frontend and Metal readiness.
+
+AXe observed the genuine Steam updater extracting its package. Health
+advanced from phase 0 through phase 7 to phase 8. The native log
+recorded an updater-triggered restart within the same Lab process and
+a second SDK link observation. AXe then showed Steam's startup animation.
+The latest matching health read reported zero game policy submissions.
+
+Subsequent CoreDevice receipt readback failed to allocate RSD. Two AXe
+screen attempts failed at device details. The exact paired Air roster
+listed a wired connected tunnel, but process lookup by its CoreDevice
+identifier timed out. The active Lab was preserved. Library input,
+Ratatan Play, and gameplay remain unverified. The last good screen
+contained the startup animation. See
+`run83.dec13_air139_post_trust_ratatan_axe`.
+
 ## Run83 follow-up — Renew and install Build 139 using the Steam64 signing workflow
 
 The Steam64 experiment's recorded Xcode Apple Events procedure recovered

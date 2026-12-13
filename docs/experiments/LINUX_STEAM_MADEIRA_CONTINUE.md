@@ -1,3 +1,17 @@
+## Run83 follow-up — Recover the AXe connection to the running Build 139
+
+The user's developer trust action cleared the launch gate. Build 139
+started via CoreDevice, Steam updated and restarted within that same Lab,
+and AXe showed the Steam startup animation. CoreDevice readback then hit
+an RSD allocation failure and AXe details stopped returning a frame.
+Recheck the paired Air over USB and inspect an actual current screenshot
+and exact Build 139 process. Keep any running Lab session.
+
+Navigate a current real Library frame with AXe, observe Ratatan's page,
+then issue one Play and inspect its matching native policy and output.
+Full physical qualification remains zero. See
+`run83.dec13_air139_post_trust_ratatan_axe`.
+
 ## Run83 follow-up — Resume the installed Build 139 after iPad developer trust
 
 Build 139 is signed and installed on Air with the original team. Both
