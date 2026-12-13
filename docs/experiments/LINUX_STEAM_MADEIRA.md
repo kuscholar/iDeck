@@ -4,6 +4,44 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Build 140 preserves the ARM64 Play SDK result after the log fills
+
+The selected Air's USB app file service returned Build 139 health for the
+same original PID, advancing to sequence 6390 with Linux guest entries
+still tracked. The original Ratatan Play remains captured as sequence 1,
+shared library 1, AMD64, with the diagnostic-only game result false.
+The Steam game-process log has the exact previous hash and the health
+marks the append log capped. AXe did not obtain a fresh screen. The Lab
+and its Play receipt were preserved. No repeat Play, upgrade or save
+change was attempted. The sealed Build 140 payload hashes match the prior
+signing receipt. A separate ordinary host trust-context verification
+returned `CSSMERR_TP_NOT_TRUSTED`. No device admission was attempted and
+no host trust configuration was changed.
+
+One host discriminator tested whether Build 140 keeps the real wrapper's
+categorical SDK result when logging is already capped. The pinned ARM64
+LinuxRunner ran the exact sealed `ideck-madeira` against an inert owned
+AMD64 file and a synthetic Play envelope. The host used the Build 140
+bridge, file policy and health sources, and verified their build-manifest
+source hashes. Both controls submitted one shared-file capture, returned
+125 and saw no game launch. With the exact sealed ARM64 public SDK present,
+health recorded sequence 1, synthetic AppID 1879048193, stage 4
+(`CLIENT_NOT_SEEN`), init result −1. Without that library, the same
+path recorded stage 2 (`LOAD_FAILED`). The two append logs were identical
+and contained no SDK line. This rejects losing the result solely due to
+the log cap in the tested wrapper-to-health path. No live client, SDK
+initialization, ownership, game execution or return was exercised in
+this host control.
+
+After a fresh screen and device receipt establish the current session
+state, recheck Build 140 signing and the existing Air profile before any
+upgrade. The next physical discriminator is the SDK result bound to one
+original Linux Steam Play. A successful Linux SDK observation still
+leaves the supported Windows Steamworks dispatcher to that same live
+Linux client to be proved. Private receipts and exact input/result
+digests are indexed by
+`run83.dec13_air140_capped_sdk_path_host_and_live_air139`.
+
 ## Run83 follow-up — Diagnose the user’s original Ratatan Play on Air
 
 The user manually pressed Play in the retained Build 139 session. CoreDevice

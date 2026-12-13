@@ -1,3 +1,16 @@
+## Run83 follow-up — Read a single real Play through the durable SDK receipt
+
+Host validation of the sealed Build 140 ARM64 compatibility wrapper now
+distinguishes SDK load failure from SDK loaded/client absent in health
+after the append log is full. Build 139's original Ratatan attempt was
+still present on the selected Air and AXe delivered no fresh frame. Keep
+that active Lab. After a fresh screen and receipt confirm an idle or
+terminal Lab and signing/profile are reverified, the next device test
+is one original Steam Play on Build 140 and its sequence-matched SDK
+and file-policy readback. Qualification still requires the live
+authorized Linux Steamworks route into embedded Wine, real game stability
+and return. See `run83.dec13_air140_capped_sdk_path_host_and_live_air139`.
+
 ## Run83 follow-up — Preserve the captured original Play and expose diagnostic refusal
 
 Build 139's observed Ratatan Play reached the iDeck tool on Air from
