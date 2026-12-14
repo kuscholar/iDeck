@@ -52,7 +52,12 @@ int main(int argc,char **argv){
         const char *prior=IDECK_X11_STATE_BASE "/x11-window-state-v1";
         const char *prior_stage=IDECK_X11_STATE_BASE "/.x11-window-state-v1.installing";
         if(generic_mkdirat(AT_PWD,IDECK_X11_STATE_BASE,0755)||!put(prior,"prior-version",13)||!put(prior_stage,"prior-stage",11))return 5;
+        const char *v2=IDECK_X11_STATE_BASE "/x11-window-state-v2";
+        const char *v2_stage=IDECK_X11_STATE_BASE "/.x11-window-state-v2.installing";
+        if(!put(v2,"v2-probe",8)||!put(v2_stage,"v2-stage",8))return 5;
         check("next-version-installs",!ideck_x11_state_install_prepared());
+        check("v2-probe-preserved",equals(v2,"v2-probe",8));
+        check("v2-stage-preserved",equals(v2_stage,"v2-stage",8));
         check("next-version-exact",equals(IDECK_X11_STATE_FILE,bytes,size));
         check("previous-probe-preserved",equals(prior,"prior-version",13));
         check("previous-stage-preserved",equals(prior_stage,"prior-stage",11));

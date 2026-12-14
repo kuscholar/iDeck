@@ -4,6 +4,72 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Live Steam with a white frame and an independent X11 pixel count
+
+The exact Air 4 still ran Build 139 under the original Lab PID.
+AXe initially failed at device-details readback. One supported host
+CoreDevice recovery followed immediately by AXe screenshot restored
+capture. The physical screenshot showed the white guest area and the
+disabled native Restart Steam control. The scoped guest console had
+fresh UI/JavaScript entries during the white interval. The latest
+CEF entries and the historical GPU exits are from different time
+windows. The log does not establish a current browser process crash.
+The Ratatan game-process log has the exact unchanged hash from the
+original Play, and the health receipt still records only sequence 1
+and game_launched false.
+
+One AXe Home input followed by regular CoreDevice activation restored
+the same PID to the front. AXe rejected the launcher icon as outside a
+hittable area and the first CoreDevice form rejected its option order
+before delivery. The corrected invocation returned the same PID. The
+guest-center crops before and after are identical. The final read
+needed the existing USB file service because the CoreDevice receipt
+copy timed out. The Ratatan install state, build, bytes and depots
+match the installation checkpoint. Only Steam's LastPlayed field has
+changed in the manifest since that checkpoint.
+
+One fixed Big Picture menu action sent F1 through the existing Lab
+navigation path. The short in-flight receipt initially showed no
+dispatch. The later same-owner health sample advanced the navigation
+sequence and recorded two successful RFB local key writes. The
+before/after AXe screenshots are byte-identical and no new frame was
+counted at the settled sample. A local write does not prove delivery
+to the focused X11 window. Do not retry the same menu action or
+interpret these results as a game attempt.
+
+Build 139 has no independent live X11 window observer. The experiment's
+explicit opt-in X11 watcher now reads a fixed 8×8 center rectangle
+directly from the Xvfb root with GetImage and reports only total and
+near-white counts, alongside its existing focus and window data. The
+read validates the fixed 24-bit TrueColor and 32-bpp reply contract.
+Other display formats are explicitly unsupported. The watcher uses
+new v3 executable and receipt names to preserve the old diagnostic
+files. The proc, focus and pixel readings are not atomic and a center
+sample cannot classify an entire window or identify the renderer.
+The X11 center threshold is 245 per color channel. The existing
+native sampler uses 250 on a spaced grid. Treat these as separate
+observations rather than point-for-point pixel comparisons.
+
+The prior wire controls and the actual ARM64 LinuxRunner/Xvfb/Xlib
+fixture passed. The own colored frame reported zero of 64 near white
+and each of three own white frames reported 64 of 64. The clone
+carried a historical harness lock marker. Move only the stale copy
+out of a verified stopped clone before repeating the host fixture.
+The command-line integration controls verified the X11 feature gate.
+The VFS installer passed 48 checks including preservation of both
+older slots. Build 141 linked with the exact Build 140 compatibility
+payload and the new observer. It was signed using the matching
+existing Air main/helper profiles and passed strict verification on
+the signing scratch copy. The easystore copy's ordinary strict check
+reported CSSMERR_TP_NOT_TRUSTED. A repeat verification exceeded its
+deadline. The transferred sealed payload hashes matched. The
+candidate was kept private and was not installed.
+Pairing, user data, game installation, save state and the active
+Lab were preserved. No new Play, gameplay, exit or Steam-return
+qualification. Exact private artifact digests, installer checks
+and candidate build status are under
+`run83.dec13_air139_white_live_client_and_x11_root_center`.
+
 ## Run83 follow-up — AXe transport recovery and the retained Air 4 white frame
 
 On the exact Air 4, the pinned AXe 2.2.0 doctor failed at

@@ -1,3 +1,20 @@
+## Run83 follow-up — Compare Xvfb root pixels and the native Steam display
+
+The same Air 4 Build 139 is white even with live Steam JavaScript log
+activity. One F1 attempt produced the two local RFB writes with no
+new displayed frame. Keep the original Ratatan capture. The new v3
+optional X11 observer passed the real ARM64 host colored/white
+controls. Its candidate and signing status are in the evidence.
+When a fresh Air observation and a verified exact profile permit an
+idle Lab upgrade, correlate the X11 center count with AXe captures
+and native viewer counts as the white screen occurs. If root pixels
+are already white, pursue the focused guest window and CEF
+presentation. If Xvfb is colored while the native input is white,
+check the RFB capture/decoding path using the matched frames.
+A new playable Linux Steam scene alone does not resolve the genuine
+Steamworks handoff to embedded Wine. See
+`run83.dec13_air139_white_live_client_and_x11_root_center`.
+
 ## Run83 follow-up — AXe reads and taps again while Steam remains white
 
 Use the verified official AXe 2.3.0 for the exact Air, starting with its

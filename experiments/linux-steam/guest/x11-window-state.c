@@ -2,9 +2,9 @@
  * Read-only, one-shot Linux AArch64 X11 state discriminator, fixed display :99.
  * Own implementation from X.Org core protocol definitions, not copied code:
  * https://www.x.org/releases/X11R7.7/doc/xproto/x11protocol.html
- * Queries ONLY setup, attributes, geometry, tree and input focus. No property,
- * title, pixel, key, selection, auth, client mutation or WM replacement. Output
- * is numeric metadata; a successful query is NOT Steam/UI/WM health proof.
+ * Reads setup, geometry, attributes, focus, tree and a fixed 8x8 root sample.
+ * The sample emits counts only. No raw images, properties, input or mutations.
+ * The result is not Steam or UI health proof.
  * A window may disappear between requests; record BadWindow/BadDrawable rather
  * than inventing an unmapped window or claiming an atomic server snapshot.
  */
@@ -15,6 +15,7 @@ typedef unsigned long u64;
 #define WINDOW_LIMIT 32U
 #define WIRE_LIMIT 65536U
 #define FOCUS_TREE_LIMIT 8U
+#define ROOT_SAMPLE_EDGE 8U
 #ifdef IDECK_X11_STATE_CONTROL
 extern long ideck_x11_call(long,long,long,long,long,long,long);
 #define call ideck_x11_call
@@ -34,6 +35,8 @@ struct window_state {u32 id,error,event_mask;unsigned attributes_valid,geometry_
 static struct {
     u32 root,focus,focus_root_child;
     unsigned width,height,children,recorded,focus_extra,revert,sequence,error,focus_tree_queries,focus_tree_error;
+    u32 root_visual;
+    unsigned root_sampled,root_near_white,root_sample_error,root_sample_supported;
     struct window_state root_state,windows[WINDOW_LIMIT+1];
     long begin_ms,end_ms,deadline;
 } state;
@@ -59,8 +62,8 @@ static int transfer(long fd,void *buffer,unsigned count,int writing){
     return 0;
 }
 /* Returns X error as a positive code, transport/protocol error as -1. */
-static int query(long fd,unsigned opcode,u32 window,unsigned bytes){
-    u8 request[8]={0};request[0]=(u8)opcode;put16(request+2,(u16)(bytes/4));put32(request+4,window);
+static int exchange(long fd,u8 *request,unsigned bytes,u32 window){
+    u8 opcode=request[0];
     state.sequence++;
     if(transfer(fd,request,bytes,1)||transfer(fd,reply,32,0))return -1;
     /* No events are selected by this connection. Unexpected packets, lengths,
@@ -74,6 +77,10 @@ static int query(long fd,unsigned opcode,u32 window,unsigned bytes){
     u32 extra=get32(reply+4);if(extra>(WIRE_LIMIT-32)/4){state.error=75;return -1;}
     if(transfer(fd,reply+32,extra*4,0))return -1;
     return 0;
+}
+static int query(long fd,unsigned opcode,u32 window,unsigned bytes){
+    u8 request[8]={0};request[0]=(u8)opcode;put16(request+2,(u16)(bytes/4));put32(request+4,window);
+    return exchange(fd,request,bytes,window);
 }
 static int attributes(long fd,struct window_state *w){
     int r=query(fd,3,w->id,8);if(r<0)return -1;
@@ -104,16 +111,68 @@ static int collect_focus_parent(long fd){
     state.focus_tree_error=40;
     return 0;
 }
+static unsigned supports_root_sample(unsigned formats_offset,unsigned root_offset,unsigned size){
+    const u8 *root=reply+root_offset;
+    if(reply[22]!=0||root[38]!=24)return 0;
+    unsigned format_ok=0;
+    for(unsigned i=0;i<reply[21];i++){
+        const u8 *format=reply+formats_offset+i*8;
+        if(format[0]==24&&format[1]==32&&format[2]==32)format_ok=1;
+    }
+    unsigned offset=root_offset+40;
+    for(unsigned i=0;format_ok&&i<root[39];i++){
+        if(size-offset<8)return 0;
+        unsigned visuals=get16(reply+offset+2);
+        unsigned correct_depth=reply[offset]==24;
+        offset+=8;
+        if(visuals>(size-offset)/24)return 0;
+        for(unsigned j=0;correct_depth&&j<visuals;j++){
+            const u8 *visual=reply+offset+j*24;
+            if(get32(visual)==state.root_visual)
+                return visual[4]==4&&get32(visual+8)==0xff0000&&
+                    get32(visual+12)==0xff00&&get32(visual+16)==0xff;
+        }
+        offset+=visuals*24;
+    }
+    return 0;
+}
+static int sample_root(long fd){
+    if(!state.root_sample_supported||state.width<ROOT_SAMPLE_EDGE||state.height<ROOT_SAMPLE_EDGE){
+        state.root_sample_error=95;return 0;
+    }
+    u8 request[20]={73,2}; /* GetImage, ZPixmap */
+    put16(request+2,5);put32(request+4,state.root);
+    put16(request+8,(u16)((state.width-ROOT_SAMPLE_EDGE)/2));
+    put16(request+10,(u16)((state.height-ROOT_SAMPLE_EDGE)/2));
+    put16(request+12,ROOT_SAMPLE_EDGE);put16(request+14,ROOT_SAMPLE_EDGE);
+    put32(request+16,0xffffffU);
+    int result=exchange(fd,request,sizeof request,state.root);
+    if(result<0)return -1;
+    if(result){state.root_sample_error=1000+(unsigned)result;return 0;}
+    if(reply[1]!=24||get32(reply+8)!=state.root_visual||get32(reply+4)!=ROOT_SAMPLE_EDGE*ROOT_SAMPLE_EDGE){
+        state.error=71;return -1;
+    }
+    for(unsigned i=0;i<ROOT_SAMPLE_EDGE*ROOT_SAMPLE_EDGE;i++){
+        u8 *pixel=reply+32+i*4;
+        if(pixel[0]>=245&&pixel[1]>=245&&pixel[2]>=245)state.root_near_white++;
+        pixel[0]=pixel[1]=pixel[2]=pixel[3]=0;
+    }
+    state.root_sampled=ROOT_SAMPLE_EDGE*ROOT_SAMPLE_EDGE;
+    return 0;
+}
 static int collect(long fd){
     u8 setup[12]={0};setup[0]='l';put16(setup+2,11);
     if(transfer(fd,setup,12,1)||transfer(fd,reply,8,0))return -1;
     unsigned size=get16(reply+6)*4;
     if(reply[0]!=1||get16(reply+2)!=11||size<32||size>WIRE_LIMIT){state.error=71;return -1;}
     if(transfer(fd,reply,size,0))return -1;
-    unsigned root_offset=32+((get16(reply+16)+3)&~3U)+reply[21]*8;
+    unsigned formats_offset=32+((get16(reply+16)+3)&~3U);
+    unsigned root_offset=formats_offset+reply[21]*8;
     if(!reply[20]||root_offset+40>size){state.error=71;return -1;}
     state.root=get32(reply+root_offset);state.width=get16(reply+root_offset+20);state.height=get16(reply+root_offset+22);
     if(!state.root||!state.width||!state.height){state.error=71;return -1;}
+    state.root_visual=get32(reply+root_offset+32);
+    state.root_sample_supported=supports_root_sample(formats_offset,root_offset,size);
     state.root_state.id=state.root;if(attributes(fd,&state.root_state))return -1;
     if(state.root_state.error){state.error=1000+state.root_state.error;return -1;}
     int r=query(fd,43,0,4);if(r){if(r>0)state.error=1000+(unsigned)r;return -1;}
@@ -132,7 +191,8 @@ static int collect(long fd){
     }
     if(!found){state.focus_extra=1;state.windows[state.recorded].id=state.focus;}
     for(unsigned i=0;i<state.recorded+state.focus_extra;i++)if(attributes(fd,&state.windows[i]))return -1;
-    return collect_focus_parent(fd);
+    if(collect_focus_parent(fd))return -1;
+    return sample_root(fd);
 }
 static int snapshot(void){
     state.begin_ms=now_ms();if(state.begin_ms<0)return -1;state.deadline=state.begin_ms+20000;
@@ -165,6 +225,8 @@ static int report(int status){
     field("focus_root_child",state.focus_root_child);field("focus_tree_queries",state.focus_tree_queries);field("focus_tree_error",state.focus_tree_error);
     field("children_total",state.children);field("children_recorded",state.recorded);field("focus_extra",state.focus_extra);
     field("elapsed_ms",state.end_ms>=state.begin_ms?(u64)(state.end_ms-state.begin_ms):0);
+    text(",\"root_center\":{\"sampled_pixels\":");number(state.root_sampled);
+    field("near_white_pixels",state.root_near_white);field("error",state.root_sample_error);text("}");
     text(",\"atomic_snapshot\":false,\"Steam_UI_qualified\":false,\"root_attributes\":");window_json(&state.root_state);
     text(",\"windows_bottom_to_top_then_extra_focus\":[");
     for(unsigned i=0;i<state.recorded+state.focus_extra;i++){if(i)text(",");window_json(&state.windows[i]);}

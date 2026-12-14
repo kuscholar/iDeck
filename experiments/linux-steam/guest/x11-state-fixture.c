@@ -8,6 +8,8 @@ extern void *XOpenDisplay(const char *);
 extern word XDefaultRootWindow(void *);
 extern word XCreateSimpleWindow(void *,word,int,int,unsigned,unsigned,unsigned,word,word);
 extern int XMapWindow(void *,word);
+extern int XSetWindowBackground(void *,word,word);
+extern int XClearWindow(void *,word);
 extern int XUnmapWindow(void *,word);
 extern int XSetInputFocus(void *,word,int,word);
 extern int XSync(void *,int);
@@ -79,12 +81,14 @@ int main(void){
     word b=XCreateSimpleWindow(display,root,119,123,160,90,0,0,0x327ac4);
     word c=XCreateSimpleWindow(display,root,-9,8,45,27,0,0,0x444444);
     if(!a||!b||!c)return 71;
+    XSetWindowBackground(display,root,0x224466);XClearWindow(display,root);
     XMapWindow(display,a);XMapWindow(display,b);XSetInputFocus(display,a,1,0);XSync(display,0);
 #if X11_STATE_WATCH_CONTROL
     int result=watch_control(display,a,b);if(result)return result;
 #else
     int result=observe(0);if(result)return result;
     XUnmapWindow(display,a);XSetInputFocus(display,b,1,0);XSync(display,0);
+    XSetWindowBackground(display,root,0xfafafa);XClearWindow(display,root);XSync(display,0);
     if((result=observe(1)))return result;
     XMapWindow(display,a);XSetInputFocus(display,a,1,0);XSync(display,0);
     if((result=observe(2)))return result;

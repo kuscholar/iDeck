@@ -21952,6 +21952,136 @@
     }
   },
   "run83": {
+    "dec13_air139_white_live_client_and_x11_root_center": {
+      "source_head": "6da7abd69617861d84c4fe4a87d67d118eca5520",
+      "device_model": "iPad13,1",
+      "installed_build": 139,
+      "why_no_new_Play": "white retained frontend; original attempt still captured; no new Steam UI action selected",
+      "fresh_Air_Axe_sha256": "d446ded2e4ec6298eba84f21578963d707af5dc049d76192bcfd527e32aba70c",
+      "first_health_sequence": 8229,
+      "latest_health_sequence": 8325,
+      "same_original_lab_process": true,
+      "no_new_compat_requests": true,
+      "final_capture": {
+        "query_status": 0,
+        "submitted": 1,
+        "completed_sequence": 1,
+        "pending_shared_sequence": 1,
+        "appid": 2949320,
+        "status": 0,
+        "library": 1,
+        "machine": 34404,
+        "diagnostic_only": true,
+        "game_launched": false
+      },
+      "guest_console_newest_UI_event_utc": "2026-12-14 04:42:38",
+      "current_browser_crash_established": false,
+      "game_manifest_before_after_since_install_changes": [
+        "LastPlayed"
+      ],
+      "game_depots_and_install_state_equal": true,
+      "native_menu": {
+        "notification_posts": 1,
+        "new_local_RFB_key_writes": 2,
+        "same_frame_pool_calls": 44829,
+        "same_full_AXe_screen": true,
+        "guest_input_delivery_proven": false,
+        "no_menu_visible": true
+      },
+      "foreground_cycle": {
+        "AXe_home": true,
+        "home_icon_AXe_result": "elementNotHittable",
+        "same_owner_activated": true,
+        "same_normalized_guest_crop": "852aad42795f401e21ded6e51fc392da9d94e2f386cacc08327046c319e903fc",
+        "UI_restored": false,
+        "first_CoreDevice_form_failed_before_delivery": true,
+        "final_health_readback": "ordinary USB app file service"
+      },
+      "working_source_sha256": {
+        "guest/x11-window-state.c": "58a7eef09c17429f8c1e510d2c0421f40eb76b3458caa206c0ca9f1597cdb205",
+        "guest/x11-state-fixture.c": "16d02c166e6eedb5156c912dee5063ca388a6ff083174b9e640289b5bb3e5da4",
+        "app/X11StateInstall.h": "d23883d66b5ff79bb3ae79af9ec3212c471c535ce47e637b5da41b96c555f6fb",
+        "app/LinuxSteamSession.h": "c0d75cfd454ceb1f9e1fc768e2608db95e839403f8817722cccd8aad362c18f5",
+        "tools/build-hybrid-linux-runtime.py": "655882fd9cf55ff7a84af1325548f4d2f3d60b55cb51cae8cbc82b6747df027a",
+        "tools/run-x11-state-control.py": "6d035658d498d61e754e9797be03bd458cb5b88f872db85fd4a2671de5335ada",
+        "tools/test-x11-state-integration.py": "3591f0b9a93d41f6262d2a27ddc4a66e548eee54ef10297b097d086732057fe1",
+        "tools/x11-state-control.c": "34a6cecc1aa06a9171f8cfb085536c8f350e94e3fb6d7a6731ba196d0da11680",
+        "tools/x11-state-install-control.c": "af3e7065304c3d729fa77c7d8d4eaec9aab34e233dce2e4cd30b9fdad083bcc1"
+      },
+      "x11_wire_mock_cases": 24,
+      "x11_source_center_cases": [
+        {
+          "sampled_pixels": 64,
+          "near_white_pixels": 0,
+          "error": 0
+        },
+        {
+          "sampled_pixels": 64,
+          "near_white_pixels": 64,
+          "error": 0
+        },
+        {
+          "sampled_pixels": 64,
+          "near_white_pixels": 64,
+          "error": 0
+        },
+        {
+          "sampled_pixels": 64,
+          "near_white_pixels": 64,
+          "error": 0
+        }
+      ],
+      "guest_fixture_dependencies_sha256": {
+        "usr/lib/aarch64-linux-gnu/libX11.so.6.4.0": "94938979e2e2030f3471823a186eec66f994b128125ea2f4b4c18b502444b0a0",
+        "usr/lib/aarch64-linux-gnu/libc.so.6": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13"
+      },
+      "guest_fixture_artifacts_sha256": {
+        "ish": "935ea1c9291bd8fe870b9a8da3183226d33e5b5c71da8b493978dbab579750a3",
+        "x11-window-state.elf": "85a8d9c2b2480740bb8b8c9f60ab453646a33fa952b3f14a7f04077b40593453",
+        "fixture.elf": "b469e445233f448d7efc1308cb719708e76bead5ac8952586b2d954425bcacdf",
+        "runtime.log": "61703af85110acb187b7dc64963df7c7f46ce9381d4364ffe3a5a6affbfae333"
+      },
+      "x11_state_v3_install_checks": 48,
+      "candidate": {
+        "version": 141,
+        "signed": true,
+        "installed": false,
+        "main_sha256": "67bb4b66e0e0d3966f3dfc1c6a3de251d19c7897d1162e4e5487578b1068bd86",
+        "root_watcher_sha256": "e1af6cc5e597ee90e9dd1d2ceb0f2e84ca91642ba8310d256e149322543d389e",
+        "build_sha256": "776457a65136a0a65a92fa94d7581c998830f15066b60b2c2f1b3be66271ae04",
+        "sign_receipt_sha256": "f8be9e2e540042cce77695ace1b45090de5712bbef4d5a94673d8d7243ad527c",
+        "unchanged_other_archive_members": 22,
+        "compatibility_wrapper_sha256": "683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba",
+        "transfer_verification": {
+          "easystore_verification": {
+            "exit": 1,
+            "trust_refusal": true
+          },
+          "fresh_copy_verification": "unavailable; repeat external verification timed out after a matching temporary copy"
+        }
+      },
+      "private_evidence_sha256": {
+        "current_lab_screen": "f34b3ad14633d6c4236885ff827ceaa29ee2eae280cfc4905995dfd2c5887f7b",
+        "initial_health": "a2ab060b90597a573518af5eb42adf7569689ee71da5d1254895533bee1d8754",
+        "current_guest_console": "25a1ef03a51b3356987afd3ba5ed844f86dad93bab8527921259922ab3e45fef",
+        "current_guest_cef": "42ab0e105538442039990fef5388426c6bfe922b998f31bc2a2164689c6340b1",
+        "gameprocess": "ede4fe09cbeddce7ba331af04d515b17bff16e4311258ea564061965b989927e",
+        "game_install_manifest": "fa882c04f0b381facfdb1fd8d8d0629d0b5925145ff8a5bb3068f3914d8711c6",
+        "menu_screen_before_and_after": "dec04b304630415fa052af2306604bfee163f7067aa52ae3870c855f69665197",
+        "menu_settled_health": "0a7a843ab5e01c7a09ffe5056850e88b04ae71dc345b81adf68db3caa1e31a2e",
+        "foreground_screen": "ff4b7540b7dae9f7a589e77bd352ce0b347ffc90609a09bee9c906822b354fb6",
+        "final_health": "d065664c8255e6480229bef96ceaf36ced372a3c6a1f97f5a8c3005762325750",
+        "wire_host": "810dad0bef29f4dd3e71f487b9f260bffc357320fba6c98ec19d89d24fda3cd3",
+        "fixture_host": "b61d726b452c27b2ba841ac810703c8cf508331ee308eef5aa124c62d6bfbfe1",
+        "integration_host": "ca8fe9f4bd83df1896c892cef3565e359795dfb8269ea923215d57bcf8fe738b",
+        "installer_host": "6928a28b5e5ce3b79a99c62b6458d897c137dc7c5dab860bd1ee8ef98246a503"
+      },
+      "new_play": false,
+      "game_started": false,
+      "normal_game_exit": false,
+      "steam_return": false,
+      "qualified_physical_cycles": 0
+    },
     "dec13_air139_axe23_recovery_and_full_frame_white": {
       "source_head": "bec851d",
       "device_model": "iPad13,1",

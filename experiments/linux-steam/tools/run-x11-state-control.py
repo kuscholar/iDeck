@@ -84,6 +84,7 @@ timeout 90 /x11-state-fixture
         (out/('state-'+str(i)+'.json')).write_bytes(raw);d=json.loads(raw);reports.append(d)
         assert d['status']==0 and d['error']==0 and d['root']==ids['root'] and not d['atomic_snapshot'] and not d['Steam_UI_qualified']
         assert d['root_width']==640 and d['root_height']==480 and not d['root_attributes']['event_mask']&(1<<20)
+        assert d['root_center']=={'sampled_pixels':64,'near_white_pixels':64 if i else 0,'error':0}
         windows={w['id']:w for w in d['windows_bottom_to_top_then_extra_focus']}
         assert d['children_total']==(2 if i==3 else 3) and d['focus']==ids['b' if i==1 else 'a']
         for name in ('a','c') if i==3 else ('a','b','c'):

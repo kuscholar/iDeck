@@ -98,6 +98,7 @@ static void run(unsigned test,int success){
     assert(report(result)==(success?0:1));assert(strstr(emitted,"\"atomic_snapshot\":false"));assert(strstr(emitted,"\"Steam_UI_qualified\":false"));
     if(success){
         assert(!state.error&&state.root==0x100&&state.width==1280&&state.height==800);
+        assert(!state.root_sampled&&state.root_sample_error==95);
         assert(state.children==tree_count&&state.recorded==(tree_count<WINDOW_LIMIT?tree_count:WINDOW_LIMIT));
         if(test==MANY){assert(state.windows[0].id==0x200009&&state.windows[31].id==0x200028&&state.focus_extra&&state.windows[32].id==0x200001);}
         if(test==FOCUS_NONE)assert(!state.focus&&!state.focus_extra&&!state.focus_tree_queries);
