@@ -1,3 +1,15 @@
+## Run83 follow-up — Ready signed Build 141 and confirm fresh Air display
+
+Build 141's sealed disk copy passed full strict signing verification
+using a 120-second budget. Use the exact Air after its USB connection
+is refreshed. A paired roster and AXe doctor did not imply usable
+display access. Apple direct capture exposed RSD 0xE8000003. Read the
+fresh screen, game receipt, and exact Lab owner before acting on the
+authorized obsolete Lab. The signed watch payload was independently
+validated through successive colored and white root samples.
+No full qualification cycle was added. See
+`run83.dec14_air141_strict_admission_and_rsd_boundary`.
+
 ## Run83 follow-up — Compare Xvfb root pixels and the native Steam display
 
 The same Air 4 Build 139 is white even with live Steam JavaScript log

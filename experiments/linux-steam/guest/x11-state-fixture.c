@@ -49,7 +49,12 @@ static int watch_control(void *display,word a,word b){
         close(fd);execl("/x11-window-state","x11-window-state",(char *)0);_exit(83);
     }
     int stage=wait_lines(1,20000);
-    if(!stage){XUnmapWindow(display,a);XSetInputFocus(display,b,1,0);XSync(display,0);stage=wait_lines(2,45000);}
+    if(!stage){
+        XUnmapWindow(display,a);XSetInputFocus(display,b,1,0);
+        XSetWindowBackground(display,XDefaultRootWindow(display),0xfafafa);
+        XClearWindow(display,XDefaultRootWindow(display));XSync(display,0);
+        stage=wait_lines(2,45000);
+    }
     /* This is OUR synthetic child, not an observer timeout or device process.
      * Test deliberate SIGTERM delivery/reaping. Never escalate to SIGKILL or
      * target a guessed/reused PID. WNOHANG bounds the wait on this exact child. */

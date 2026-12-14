@@ -4,6 +4,48 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — Build 141 sealed signature passes; Air display endpoint fails
+
+A new verification on the sealed easystore Build 141 confirmed every
+sealed payload hash and both embedded profiles against the exact Air,
+Lab and helper bundle identifiers and the installed development leaf.
+The user-session CoreDevice host's strict, deep codesign check passed
+in 105.09 seconds. A 120-second budget permitted it to complete.
+The previous 30-second transfer recheck had exceeded its deadline.
+No profile, private key, or trust setting was changed.
+
+The existing paired USB app file service returned Build 139 health
+8489 with the original owner and the original Ratatan capture only.
+The install manifest hash is unchanged from the previous read.
+AXe 2.3.0 twice reported ready after its official service check and
+failed the very next screenshot at device details. Gracefully closing
+the previous Device Hub viewer did not change that outcome. With a
+longer deadline, CoreDevice independently returned the device details
+after 20.11 seconds with a paired wired tunnel and developer image
+services available. AXe 2.3.0 uses a fixed 10-second detail query. The
+official direct screenshot, with a 40-second budget, failed after
+20.18 seconds allocating the RSD device, error 0xE8000003. Ordinary
+USB app file reads remained available. The same pinned USB CLI's
+screenshot endpoint requires an available Instruments tunnel on this
+iPadOS version. An AXe timeout adjustment alone has insufficient
+evidence as a transport fix.
+
+The exact signed-package v3 observer ran on the Mac in an isolated
+ARM64 LinuxRunner/Xvfb/Xlib fixture. Two samples were 30,012 ms apart.
+The first colored center reported zero of 64 near-white pixels.
+After the fixture changed its own root to white, the second sample
+reported 64 of 64. The fixture reaped its own observer. The replay
+asserts those samples for observers that report a root-center field
+and still accepts archived pre-sampling observer artifacts.
+
+Build 141 is validly signed and remains off device. The next physical
+discriminator requires a fresh Air screen and exact latest Lab state.
+An ordinary USB cable reseat on the Air was requested to reset the
+display connection. No device input, install, Steam login, new Play,
+game launch, or return evidence was added. Exact hashes and the
+transport results are indexed by
+`run83.dec14_air141_strict_admission_and_rsd_boundary`.
+
 ## Run83 follow-up — Live Steam with a white frame and an independent X11 pixel count
 
 The exact Air 4 still ran Build 139 under the original Lab PID.

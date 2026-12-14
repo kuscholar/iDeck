@@ -73,6 +73,14 @@ timeout 90 /x11-state-fixture
             assert d['focus']==ids['a' if i==0 else 'b'] and d['children_total']==3
             windows={w['id']:w for w in d['windows_bottom_to_top_then_extra_focus']}
             assert windows[ids['a']]['map_state']==(2 if i==0 else 0) and windows[ids['b']]['map_state']==2 and windows[ids['c']]['map_state']==0
+        # Older archived watcher builds had no pixel sample. Keep their
+        # replay checks while validating both samples from current builds.
+        centers=[d.get('root_center') for d in records]
+        if any(center is not None for center in centers):
+            assert centers==[
+                {'sampled_pixels':64,'near_white_pixels':0,'error':0},
+                {'sampled_pixels':64,'near_white_pixels':64,'error':0},
+            ]
         delta=records[1]['begin_mono_ms']-records[0]['begin_mono_ms'];assert delta>=30000
         (out/'before.jsonl').write_bytes(stream[:stream.index(b'\n')+1]);(out/'after.jsonl').write_bytes(stream)
         evidence=dict(scope='HOST real ARM64 LinuxRunner/Xvfb/Xlib with exact packaged watch ELF, two actual timed samples and own child SIGTERM/reap; NOT Air/Steam/game or full-runtime teardown',exit=status,samples=2,sample_delta_ms=delta,child=child,ids=ids,records=records,watch_ELF_sha256=hashlib.sha256(elf.read_bytes()).hexdigest(),fixture_ELF_sha256=hashlib.sha256((out/'fixture.elf').read_bytes()).hexdigest(),host_ish_sha256=hashlib.sha256(ish.read_bytes()).hexdigest(),elapsed_seconds=round(time.monotonic()-start,3))
