@@ -21952,6 +21952,120 @@
     }
   },
   "run83": {
+    "dec13_air139_axe23_recovery_and_full_frame_white": {
+      "source_head": "bec851d",
+      "device_model": "iPad13,1",
+      "xcode": "27.2 (27B52)",
+      "installed_build": 139,
+      "installed_artifact_sha256_prior_signature": {
+        "Madeira": "1a10c7cd0c2f1852df7f7b53318e20d55f4e58af668dfb6dad9c7102b5dc002c",
+        "PlugIns/MadeiraJITHelper.appex/MadeiraJITHelper": "58b8c8bb6d2e39148fe324ea03525c7857b388b0a924e4c8aa027ccfec353133"
+      },
+      "axe_2_2_0_executable_sha256": "da91a7821fd21868579e02f9ac32d5b275870e9a73c56ac17c7ba7591959a86f",
+      "axe_release": "https://github.com/cameroncooke/AXe/releases/tag/v2.3.0",
+      "axe_release_published_at": "2026-12-13T20:17:23Z",
+      "axe_archive_verified_against_release_digest": true,
+      "axe_2_3_0_archive_sha256": "30ce35792b98bf65374383ff68c764a55241402b4948f8bf660b156ddcb0357a",
+      "axe_2_3_0_executable_sha256": "d446ded2e4ec6298eba84f21578963d707af5dc049d76192bcfd527e32aba70c",
+      "axe_2_3_0_codesign_strict_verified": true,
+      "old_doctor_error": "commandFailed",
+      "new_initial_doctor_error": "deviceServiceUnresponsive",
+      "first_recovery_doctor_ready": true,
+      "first_recovery_screenshot_error": "commandFailed",
+      "direct_details_timeout_seconds": 14,
+      "second_recovery_followed_immediately_by_axe": {
+        "doctor": {
+          "seconds": 14.09,
+          "exit": 0
+        },
+        "screenshot": {
+          "seconds": 0.78,
+          "exit": 0
+        }
+      },
+      "keyboard_toggle_observed": true,
+      "keyboard_dismiss_observed": true,
+      "text_entered": false,
+      "restart_steam_control_enabled": false,
+      "full_refresh": {
+        "prior_receipt_build": "120",
+        "current_receipt": {
+          "native_log": "kernel-22321-3295578-429235000.log",
+          "ui_verified": false,
+          "updates_decoded_after": 44787,
+          "display_after": {
+            "near_white_pixels": 64,
+            "completed_commands": 44790,
+            "completed_generation": 44792,
+            "display_failed": false,
+            "input_generation": 44792,
+            "received": 44790,
+            "display_hidden": false,
+            "sampled_pixels": 64,
+            "submitted_generation": 44792,
+            "commands_pending": 0
+          },
+          "schema": 2,
+          "display_before": {
+            "near_white_pixels": 64,
+            "completed_commands": 44789,
+            "completed_generation": 44791,
+            "display_failed": false,
+            "input_generation": 44791,
+            "received": 44789,
+            "display_hidden": false,
+            "sampled_pixels": 64,
+            "submitted_generation": 44791,
+            "commands_pending": 0
+          },
+          "observed_after_ms": 2077,
+          "refresh_sequence": 1,
+          "updates_decoded_before": 44786,
+          "observation_complete": true,
+          "updates_started_before": 44786,
+          "full_refresh_written": true,
+          "updates_started_after": 44787,
+          "pid": 22321,
+          "build": "139"
+        },
+        "byte_equal_screens": true
+      },
+      "final_health_sequence": 7932,
+      "final_health_capture": {
+        "query_status": 0,
+        "submitted": 1,
+        "completed_sequence": 1,
+        "pending_shared_sequence": 1,
+        "appid": 2949320,
+        "status": 0,
+        "library": 1,
+        "machine": 34404,
+        "diagnostic_only": true,
+        "game_launched": false
+      },
+      "same_lab_process_preserved": true,
+      "new_play": false,
+      "game_started": false,
+      "save_action": false,
+      "qualifying_cycles": 0,
+      "private_receipt_sha256": {
+        "axe_before_2_2_0": "455b7d564869085f3eb0a906a5c811221b30171e2896b6b05f7886658949740c",
+        "axe_before_2_3_0": "0ebf706c268fbc6e609dcddd0ee92f5240c6b1e04b6405d8ec8a700b0a54df39",
+        "first_recovery_doctor": "c07463384442810bb42ccff125088c573d73e0d760d6f433775f0777d998e990",
+        "first_recovery_screenshot_error": "960595ac0c61cef79e4bc729a985188f9a637bfdcace3a8669d04107066ef010",
+        "second_recovery_doctor": "c07463384442810bb42ccff125088c573d73e0d760d6f433775f0777d998e990",
+        "first_verified_screen": "89189aaac9f1e08a6c49c1a97b2323eda2b62bc5adcfbfef699f8eb866bff1c9",
+        "control_open": "881676bc7d04e3ea96a8bf86416c7658f509a9d0abb25a68379a4be2d3a64bb9",
+        "control_open_readback": "8a8c8ad7abad4752b320c3ff7d6e7100b6fafe62827281e2a787ca2578a28ca3",
+        "control_close": "881676bc7d04e3ea96a8bf86416c7658f509a9d0abb25a68379a4be2d3a64bb9",
+        "control_close_readback": "21eb75165c4e112515d6cb6c05597e906c4a9c3e58b66ed886360045771d5739",
+        "pre_refresh": "65d12793ec2f8faaef332a41f7b24c8ca37a9b83de1f3a63b5a710a77c6fe03c",
+        "post_refresh": "65d12793ec2f8faaef332a41f7b24c8ca37a9b83de1f3a63b5a710a77c6fe03c",
+        "refresh_before_receipt": "2f64a4a51bd5dbb871c79eccbd9767e03ff7c36942b7abb237cb13a155097c76",
+        "refresh_after_receipt": "f64683b1083ece252059a5bfbd2b9ec225116aee8072da455e2fe34511b50a8c",
+        "final_health": "378838c454169f1194244dee5c547a7853a44fcb342ca687ea3d333893009441"
+      }
+    },
     "dec13_air140_capped_sdk_path_host_and_live_air139": {
       "source_head": "56202c6a1dd6a3478ea52c687e7a759ff2122127",
       "sources_sha256": {

@@ -1,3 +1,16 @@
+## Run83 follow-up — AXe reads and taps again while Steam remains white
+
+Use the verified official AXe 2.3.0 for the exact Air, starting with its
+read-only doctor and a fresh physical screen. An AXe host service recovery
+restored screenshot, native accessibility and reversible native taps.
+Avoid interrupting unrelated device clients and do not treat doctor alone
+as proof that the display is usable. The same Build 139 Lab produced a
+new decoded frame and completed presentation after one full refresh, but
+the byte-identical white screenshots kept Ratatan Play unreachable.
+Preserve the original capture. Recheck the live guest UI and runtime
+admission before any fresh single-Play cycle. See
+`run83.dec13_air139_axe23_recovery_and_full_frame_white`.
+
 ## Run83 follow-up — Read a single real Play through the durable SDK receipt
 
 Host validation of the sealed Build 140 ARM64 compatibility wrapper now

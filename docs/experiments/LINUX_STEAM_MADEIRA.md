@@ -4,6 +4,49 @@ Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big
 Started 2026-11-06 America/New_York. Branch `experiment/linux-steam-madeira-ipad`.
 This log is the resumption point; preserve uncommitted experiments between runs.
 
+## Run83 follow-up — AXe transport recovery and the retained Air 4 white frame
+
+On the exact Air 4, the pinned AXe 2.2.0 doctor failed at
+`devicectl device info details`. The official signed AXe 2.3.0 archive
+matched the release digest and was extracted alongside 2.2.0. Its
+doctor classified the same endpoint as `deviceServiceUnresponsive`,
+and a direct 14-second CoreDevice details check timed out after the
+first recovery. AXe's supported host CoreDevice restart initially made
+doctor report ready, but the next screenshot failed. A second bounded
+recovery with the very next device operation an AXe capture completed
+doctor in 14.09 seconds and saved a genuine physical screenshot in
+0.78 seconds. This does not identify the trigger for the temporary
+relapse. Pairing and device settings were preserved. The existing
+Lab stayed on Build 139 and the same PID.
+
+The first fresh AXe frame showed a white guest surface under the
+native Linux Lab overlay. The AXe accessibility tree reported
+`Restart Steam` disabled. AXe tapped the visible native keyboard
+toggle and the next tree contained the system keyboard's controls.
+A second tap on `Hide keyboard` returned the tree to its original
+state. No text was entered. An attempted read with `--minimal-keys`
+was refused by this physical AXe tool before input. Ordinary
+`describe-ui`, screenshot and label taps worked.
+
+One existing observer-only full-frame request ran on the same Lab.
+Before and after AXe capture hashes were byte-identical. The refresh
+receipt replaced a Build 120 receipt with Build 139, sequence 1,
+and recorded one additional decoded update and one additional
+completed rendering command. Both sampled frames had 64/64 near-white
+pixels with zero pending display commands and no Metal failure. This
+rules out the absence of replies or a stuck native render queue for
+this particular refresh. It does not identify the producer of the
+white source pixels.
+
+Final health sequence 7932 still contained only the original Ratatan
+Play sequence 1 and `game_launched=false`. There was no new Play,
+Lab restart, install, authentication, or save action. The next
+discriminator needs an independent guest-display observation or a
+verified idle Lab and reverified candidate admission before a new
+Play. Host repair and native control verification do not qualify as
+Steam gameplay or return. See
+`run83.dec13_air139_axe23_recovery_and_full_frame_white`.
+
 ## Run83 follow-up — Build 140 preserves the ARM64 Play SDK result after the log fills
 
 The selected Air's USB app file service returned Build 139 health for the
