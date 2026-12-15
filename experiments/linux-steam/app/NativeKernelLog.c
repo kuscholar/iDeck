@@ -14,6 +14,9 @@
 #if IDECK_LAB_NATIVE_JIT
 #include "LabNativeJIT.h"
 #endif
+#if IDECK_LAB_RETAINED_FRONTEND
+#include "RetainedFrontend.h"
+#endif
 #if IDECK_LAB_LAZY_STACK
 extern _Atomic uint64_t ideck_stack_map_requests, ideck_stack_map_reserved;
 extern _Atomic uint64_t ideck_stack_map_no_hole, ideck_stack_map_metadata_failures;
@@ -144,6 +147,26 @@ int ideck_native_health(unsigned build,const char *stage,int guests,int workers)
         (long)owner_pid,build,filename,(unsigned long long)sequence,mono,phase,phase==8?"true":"false",guests,workers,valid,(unsigned long long)footprint,cpu_valid,
         cpu_valid?(unsigned long long)cpu.ru_utime.tv_sec*1000000+cpu.ru_utime.tv_usec:0,
         cpu_valid?(unsigned long long)cpu.ru_stime.tv_sec*1000000+cpu.ru_stime.tv_usec:0,capacity_reached?"true":"false",saturated?"true":"false");
+#if IDECK_LAB_RETAINED_FRONTEND
+    if (length > 1 && (size_t)length < sizeof body) {
+        // The original Linux adapter's stage stops changing after its first
+        // call. The retained owner still reports later waves and teardown.
+        // Its snapshot takes only the state lock and never writes a log.
+        struct ideck_frontend_result frontend = {.phase = -1};
+        int query = ideck_retained_frontend_snapshot(&frontend);
+        if (query) frontend = (struct ideck_frontend_result){.phase = -1};
+        char wait_status[24] = "null";
+        if (!query && frontend.wave && !frontend.error &&
+            frontend.phase == IDECK_FRONTEND_DORMANT && frontend.guest_status >= 0)
+            snprintf(wait_status, sizeof wait_status, "%d", frontend.guest_status);
+        size_t used = (size_t)length - 2;
+        int added = snprintf(body + used, sizeof body - used,
+            ",\"retained_frontend\":{\"query_status\":%d,\"wave\":%u,\"phase\":%d,"
+            "\"error\":%d,\"reaped\":%u,\"guest_wait_status\":%s}}\n",
+            query, frontend.wave, frontend.phase, frontend.error, frontend.reaped, wait_status);
+        length = added < 0 || (size_t)added >= sizeof body - used ? -1 : (int)used + added;
+    }
+#endif
 #if IDECK_LAB_GAME_FILE_POLICY
     // Fixed categorical fields only. Never emit guest arguments, paths,
     // environment, account payloads or any claim that Wine/game ran.

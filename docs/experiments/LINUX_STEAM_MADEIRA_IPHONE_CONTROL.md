@@ -463,3 +463,58 @@ All raw receipts and frames are private.
 | Air owner health | `e6c19b7b51e4f02722ae7e50d66fb8d6c31a2341105e9dd854439a18cc5d0d8d` |
 | Final Air owner health | `64ee2dcd516a3c57383b18094aab045ad07877ddacb1a2e826d265622bcee455` |
 | Host pinned interpreter | `935ea1c9291bd8fe870b9a8da3183226d33e5b5c71da8b493978dbab579750a3` |
+
+## Report the live retained wave after Steam's updater exits
+
+The selected paired Air 4 still had the Build 141 Lab owner. The first
+Linux adapter reported phase 8 and `initial_call_returned=true`, as it
+had after the normal Valve updater exit. The same owner's later receipt
+still counted 155 guest entries and advanced by 112.755 seconds of user
+CPU over 80.000 seconds. The first adapter's result could not establish
+that the retained wave had finished.
+
+The existing native health file keeps the old fields for compatible
+readers. A retained build also includes the current wave, phase, error,
+and reaped count from the retained frontend's own snapshot. The raw
+Linux wait status is present only once that owner has reached dormant
+without an error. A running or draining wave cannot advertise an exit
+status, and an unavailable snapshot is explicit. This observation grants
+no permission to launch Wine or replace a live application.
+
+Sixteen ASan/UBSan controls passed with the field enabled and disabled.
+They include a running second wave while the old adapter reports exit,
+a drained updater exit 42, normal exit, a poisoned wave, and unavailable
+snapshot. The running-wave receipt remained readable after the append log
+capped. The changed writer also compiled as iOS arm64 with Xcode 27.2.
+These are serializer and target compilation controls.
+
+With the Lab confirmed foreground and unlocked, one supported Lab Back
+action dispatched Escape down/up. The same owner logged action 7 at
+navigation sequence 2, two additional local RFB key writes and no write
+failure. Matched iPhone Control captures had zero changed RGB pixels
+in the central dark viewport crop. The white panel and diagnostic notice
+remained visible. This rules out recovery from that single action.
+It establishes local delivery to the RFB stream, with Steam's handling
+unverified.
+
+The same Build 141 owner kept one Ratatan Play and
+`game_launched=false`. Over 370.005 seconds user CPU rose by another
+526.599 seconds. No normal Steam exit control was visible, and there
+was no new Play, upgrade or save selection. The signed Build 142 remains
+available for the isolated Wine runtime test when the old Lab reaches
+the normal replacement boundary. Qualification remains zero of two.
+
+Source base `11edf4ec8c1fb3fa1338568cba53e7ed02943f64` uses the existing
+LinuxRunner pin `d1419782da2e299fe22f1ddb85c70ae3d1e276b1`. The evidence
+files and image data remain private.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Scoped patch | `5ec534c5c8c99678e794c033afa7fb6bffd10ec6ba845e9c0e8fb4b73f49beb2` |
+| Serializer controls | `da3ed108975d867a96ffb2ee19a3c951efc179645167451767bd9135fe56aca8` |
+| iOS native health object | `d245ac68ca4a06e4653dd3b91c07721c316bf388a41dee7effe94588fcb025c5` |
+| First owner health | `ec5550c4e3782fef353784d252c164ce7362a251266d112b7708b4be45281d27` |
+| Owner health after Back | `2653d3f73cea6e997e50c19c3a800dc0b0de3cd0e110e6abb8318c70bcbc1ec9` |
+| Physical frame before Back | `59c194dd7b80cc0df50e947ba018c247e5fa1b61044faa56b8b9a92a2bb3f119` |
+| Physical frame after Back | `661ddb4c2113a38aeed25c9de0b11df4a5e85ac1457a534b7199abf4ac81942f` |
+| Private decoded-frame comparison | `9ca80ef516019ab49b8dcf5c6de3ae5fe200fe844b4c8b3c6a763ffb1f8aba15` |
