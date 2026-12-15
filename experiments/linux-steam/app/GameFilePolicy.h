@@ -42,6 +42,16 @@ int ideck_game_file_policy_observation(struct ideck_game_file_observation *out);
 /* The bridge supplies the sequence and AppID from its validated transaction.
  * Keep the latest SDK observation separately from newer file-check outcomes. */
 void ideck_game_file_policy_note_sdk(uint64_t sequence,const struct ideck_play_sdk_receipt *receipt);
+/* Native bridge only. Bind the exact shared capture to its original descriptor.
+ * Reading yields one SDK observation while the descriptor is awaiting reply.
+ * It returns -EAGAIN before the observation, -ENODATA without a bound waiter,
+ * -ECANCELED after the first reply bytes or close, and -ESTALE for another capture.
+ * The snapshot can expire immediately; it grants neither a lease nor permission
+ * to launch, and makes no claim that a guest SDK context remained initialized.
+ */
+int ideck_game_file_policy_bind_sdk_waiter(uint64_t sequence);
+int ideck_game_file_policy_read_sdk_waiter(uint64_t sequence, struct ideck_play_sdk_receipt *out);
+void ideck_game_file_policy_retire_sdk_waiter(uint64_t sequence);
 /* One bounded owned request snapshot. Diagnostic receipt only, NOT exclusive
  * storage/Wine/licensing permission. A second successful inspection remains
  * busy until native discard. Arguments stay in app memory for the launch contract;

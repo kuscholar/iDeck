@@ -35,6 +35,7 @@ struct transaction {
     pthread_mutex_t lock;
 #if IDECK_LAB_LOG_PLAY_SDK
     uint64_t inspected_sequence;
+    uint64_t sdk_waiter_sequence;
     bool sdk_reported;
 #endif
 #if IDECK_LAB_OWNED_HTTP
@@ -441,6 +442,9 @@ static ssize_t write_bridge(struct fd *fd, const void *bytes, size_t size) {
 #if IDECK_LAB_NATIVE_LOG
     if (observation.status == 0 && observation.submitted == observation.completed_sequence)
         t->inspected_sequence = observation.completed_sequence;
+    if (observation.pending_shared_sequence &&
+        !ideck_game_file_policy_bind_sdk_waiter(observation.pending_shared_sequence))
+        t->sdk_waiter_sequence = observation.pending_shared_sequence;
     char category[180];
     snprintf(category,sizeof category,"IDECK_NATIVE_LAUNCH_CAPTURE_V1 submitted=%llu completed=%llu status=%d library=%d machine=%u wrapper_result=125 game_started=0",
         (unsigned long long)observation.submitted,(unsigned long long)observation.completed_sequence,observation.status,observation.library,observation.machine);
@@ -473,6 +477,10 @@ static ssize_t read_bridge(struct fd *fd, void *bytes, size_t size) {
 #endif
     size_t left = sizeof t->response - t->offset;
     if (size > left) size = left;
+#if IDECK_LAB_LOG_PLAY_SDK
+    if (size && !t->offset)
+        ideck_game_file_policy_retire_sdk_waiter(t->sdk_waiter_sequence);
+#endif
     memcpy(bytes, (const char *)&t->response + t->offset, size);
     t->offset += size;
 #if IDECK_LAB_TERMINAL_CONTROL
@@ -485,6 +493,9 @@ static int close_bridge(struct fd *fd) {
     struct transaction *t = fd->data;
 #if IDECK_LAB_OWNED_HTTP
     if (t->owned_http) close_owned_http();
+#endif
+#if IDECK_LAB_LOG_PLAY_SDK
+    ideck_game_file_policy_retire_sdk_waiter(t->sdk_waiter_sequence);
 #endif
 #if IDECK_LAB_TERMINAL_CONTROL
     retire_terminal(t->terminal_sequence);

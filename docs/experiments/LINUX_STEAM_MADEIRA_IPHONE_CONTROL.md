@@ -1467,3 +1467,76 @@ full physical cycles remain unverified.
 | Linked ARM64 text verification | a27e1b2544e7b25a11c0e64a597303833d057d5c5b5c1a7440324b2c78c03747 |
 | Signed package validation | 9ac0aae206baec9e01c113962e558b04f6b73b1442c544af79fcad26289b17ad |
 | Fresh active Air Lab health | d5c1349446892d22072f1d91cbc95b8dd4312231b0790dc6da7d6b1b662a358e |
+
+#### Bind the SDK observation to the original Play descriptor
+
+Fresh CoreDevice readback found the same live Build 141 owner on the selected
+wired Air 4. Its health advanced to sequence 1671 with 151 tracked guest entries,
+one diagnostic completion, and no game launch. iPhone Control 0.5.1 read the
+unlocked Lab foreground through the existing wired connection. The 04:48 EST
+frame was white with the cursor and the diagnostic banner visible, a disabled
+Restart Steam control, and no usable Steam Library or Big Picture control.
+No new Play, touch, install, or save-sync choice was made. The diagnostic Play
+had finished while the Linux guest remained live. Signed Build 147 is still
+the uninstalled display discriminator.
+
+The previous policy exposed the latest historical SDK receipt after the
+transaction that produced it had already replied or closed. The native bridge
+now binds one observation to its exact shared-library capture sequence and
+original descriptor. Only an AppID-matched report on that descriptor can
+populate it. A zero-byte read leaves the observation available. Starting the
+reply or closing the descriptor cancels it, while a close from an older
+sequence cannot cancel a newer request. Historical diagnostic reporting is
+unchanged. The observation remains a snapshot and grants no runtime lease
+or ownership, and the default bridge still returns 125.
+
+The ASan/UBSan descriptor control verified wrong AppID and duplicate refusal,
+zero-byte and partial reads, closing without reading, old descriptor close
+during a new capture, and unchanged diagnostic 125. The LinuxRunner ARM64 ELF
+control observed its exact SDK fixture while awaiting the host terminal reply
+and verified history remained after reply and close. The synthetic host Wine
+join control returned zero and the fixture marker changed from I to IS. The
+same controls passed with the existing working-tree game file identity edits,
+which are outside this checkpoint. The two changed C objects compiled for
+iOS ARM64 against the existing enabled capture configuration. No new
+combined application was signed or tested on Air for this checkpoint.
+
+Valve documents client-context requirements in its
+[Steamworks API reference](https://partner.steamgames.com/doc/api/steam_api).
+The [Proton lsteamclient source](https://github.com/ValveSoftware/Proton/tree/proton_11.0/lsteamclient)
+shows an implementation coupled to a running native Linux client. The
+reviewed sources do not establish a supported Windows Steamworks
+initialization interface from embedded iOS Madeira to the existing Linux
+Steam session. A reported subscription or active descriptor alone cannot
+supply that interface.
+
+Source base `a47269fbeff5d0356dca4419d829cbe4c417f01e`, LinuxRunner
+`d1419782da2e299fe22f1ddb85c70ae3d1e276b1`, and unchanged Build 147 signed
+receipt `a5a5ea03d5083718cf5850d8e998305816be5b6c16c5cfa5c7ca968c2ea20c2e`.
+The next physical discriminator is the paired X11, RFB and native frame
+readback on Build 147 when the obsolete Lab can be safely replaced. The
+original-Play implementation still needs a supported runtime boundary that
+preserves genuine client ownership, launches the real game, and returns to
+the same usable Steam session. Qualified device cycles remain 0 of 2.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Clean source GameFilePolicy.c | 260182a61b94806a737ba053af014bf0cabbeb4af7ba6ee1e4ce8d9b87794c15 |
+| Clean source GameFilePolicy.h | 357b54a1c3c2c88913b1924f995a4743f0f6fbc56b8f27dff7cb471687a111eb |
+| Clean source LabBridge.c | cb3fd3bec2fc73c9b1c4092806428bd22c58f81e473c1cd425133a2ebab9a290 |
+| iOS ARM64 object GameFilePolicy.c | fe280a00a95bfc86ca2e3ff84e8b0984665a5ab2feb02aa910d3dd467c109b4e |
+| iOS ARM64 object LabBridge.c | 4887aab4afd5a6486ac9ec5fee6e4d12d1a5ab4fe602d2c844e0fae364bf0ee8 |
+| LinuxRunner host dependency libish.a | d58170f0d0124d0f740ffb7c60ed802ac462d428d710c3a41e7fccd7b8d7d70c |
+| LinuxRunner host dependency libish_emu.a | 4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4 |
+| LinuxRunner host dependency libfakefs.a | 298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368 |
+| LinuxRunner host dependency ideck-madeira | 9f8098647d0f98a5af9904a499bb8c2aeea01b132e05c3b5b1e7d64ed64a5e45 |
+| LinuxRunner host dependency libsteam_api.so | 551ea150cb89f218d441a82caabc5ea278e418cc3b2edc8523c08d85f9969d77 |
+| Sanitized host descriptor control | 063787df528356cb008ba3e822207fb6e4fafea6e8476b3ffab9c1f2f24d6509 |
+| Sanitized host ARM64 guest control | 55face3f72d9d1a91929148e51ec4e6793c9da1157c5860cf5c2eec6e8212010 |
+| Descriptor controller source | c84dc0acb65080f9f7f97c73886407a40e657396898769fe1446d02311b526b2 |
+| ARM64 guest controller source | 7e8fa102a26435e4744b3c46f5bde45ac296374ffc0412d722cab2c39ba2b4ea |
+| Host descriptor result | 39fda642306df84a86bc0e9bd5033250dd3a32da931ca5682a81aa94634970da |
+| Host guest result | 7e9b327692d76a29f339aba481e837d1ab99c60f33c42e37e566b2d939d16160 |
+| Private test manifest including working-tree check | bbb29ffa8f560aeae53119cb9adf2c36bd0fb0596a999527590ba0927fb0528c |
+| Fresh same-owner Build 141 Air health | 0779a7703986ab62c3b6564a36a392cef57f209a360d0c2a145ae615a874b48a |
+| Current Air foreground frame from iPhone Control | eab2da9e376a3f9c42a373a529a70592db9c732dcf0efa7dcff924602bdfb51c |

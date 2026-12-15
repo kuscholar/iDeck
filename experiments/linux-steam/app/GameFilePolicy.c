@@ -17,6 +17,13 @@ static uint64_t last_sdk_sequence;
 static struct ideck_launch_request pending;
 static uint64_t pending_sequence;
 static int pending_library=-1;
+static enum {
+    SDK_WAITER_UNBOUND,
+    SDK_WAITER_AWAITING_RECEIPT,
+    SDK_WAITER_REPORTED,
+    SDK_WAITER_RETIRED,
+} pending_sdk_waiter;
+static struct ideck_play_sdk_receipt pending_sdk_receipt;
 static int pending_compat_prefix=-1;
 #if IDECK_LAB_CAPTURE_LAUNCH
 static uint64_t capture_reservation;
@@ -101,8 +108,62 @@ void ideck_game_file_policy_inspect_with_receipt(const struct ideck_launch_reque
 void ideck_game_file_policy_inspect(const struct ideck_launch_request *request) {
     ideck_game_file_policy_inspect_with_receipt(request,false,NULL);
 }
-void ideck_game_file_policy_note_sdk(uint64_t sequence,const struct ideck_play_sdk_receipt *receipt) {
+/* Called only under the policy lock. */
+static int check_shared_sequence(uint64_t sequence) {
+    if (root < 0) return -ENODEV;
+    if (native_owner != getpid()) return -EXDEV;
+    if (pending_sequence != sequence) return -ESTALE;
+    if (pending_library != IDECK_LIBRARY_SHARED) return -EXDEV;
+    return 0;
+}
+
+int ideck_game_file_policy_bind_sdk_waiter(uint64_t sequence) {
+    if (!sequence) return -EINVAL;
     pthread_mutex_lock(&lock);
+    int result = check_shared_sequence(sequence);
+    if (!result) {
+        if (pending_sdk_waiter != SDK_WAITER_UNBOUND) result = -EALREADY;
+        else pending_sdk_waiter = SDK_WAITER_AWAITING_RECEIPT;
+    }
+    pthread_mutex_unlock(&lock);
+    return result;
+}
+
+int ideck_game_file_policy_read_sdk_waiter(uint64_t sequence, struct ideck_play_sdk_receipt *out) {
+    if (!sequence || !out) return -EINVAL;
+    pthread_mutex_lock(&lock);
+    int result = check_shared_sequence(sequence);
+    if (!result) {
+        switch (pending_sdk_waiter) {
+        case SDK_WAITER_UNBOUND: result = -ENODATA; break;
+        case SDK_WAITER_AWAITING_RECEIPT: result = -EAGAIN; break;
+        case SDK_WAITER_REPORTED: *out = pending_sdk_receipt; break;
+        case SDK_WAITER_RETIRED: result = -ECANCELED; break;
+        }
+    }
+    pthread_mutex_unlock(&lock);
+    return result;
+}
+
+void ideck_game_file_policy_retire_sdk_waiter(uint64_t sequence) {
+    if (!sequence) return;
+    pthread_mutex_lock(&lock);
+    if (!check_shared_sequence(sequence) && pending_sdk_waiter != SDK_WAITER_UNBOUND) {
+        pending_sdk_waiter = SDK_WAITER_RETIRED;
+        pending_sdk_receipt = (struct ideck_play_sdk_receipt){0};
+    }
+    pthread_mutex_unlock(&lock);
+}
+
+void ideck_game_file_policy_note_sdk(uint64_t sequence,const struct ideck_play_sdk_receipt *receipt) {
+    if (!sequence || !receipt) return;
+    pthread_mutex_lock(&lock);
+    if (!check_shared_sequence(sequence) &&
+        pending_sdk_waiter == SDK_WAITER_AWAITING_RECEIPT &&
+        pending.appid == receipt->appid) {
+        pending_sdk_receipt = *receipt;
+        pending_sdk_waiter = SDK_WAITER_REPORTED;
+    }
     if(root>=0&&native_owner==getpid()&&sequence>last_sdk_sequence&&sequence<=last.completed_sequence){
         last_sdk_sequence=sequence;
         last_sdk=*receipt;
@@ -176,6 +237,8 @@ int ideck_game_file_policy_discard(uint64_t sequence) {
         pending=(struct ideck_launch_request){0};
         pending_sequence=0;
         pending_library=-1;
+        pending_sdk_waiter = SDK_WAITER_UNBOUND;
+        pending_sdk_receipt = (struct ideck_play_sdk_receipt){0};
         prefix=pending_compat_prefix;
         pending_compat_prefix=-1;
     }
