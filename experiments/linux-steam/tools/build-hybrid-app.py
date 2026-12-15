@@ -64,6 +64,7 @@ if play_probe_enabled:
         source=lab/'app'/name
         assert adapter_hashes[str(source.relative_to(repo))]==hashof(source), name
 owned_http_enabled = e.get('owned_http_diagnostic_enabled', False)
+assert not (play_probe_enabled and owned_http_enabled), 'Original Play and the signed-out Windows control use separate runtime paths'
 assert not a.owned_http_libnm0 or (owned_http_enabled and a.lab_bundle_identifier=='com.kuschqin.ideck.freshtest')
 assert not a.owned_http_wine_control or (owned_http_enabled and e.get('host_wake_signal') == 'SIGURG' and
                                        e.get('sigpipe_policy') == 'shared-ignore-for-process')
@@ -135,6 +136,7 @@ if play_probe_enabled:
         (a.play_probe_elf,'ideck-madeira',(
             '683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba',
             '0bbf7e8f3af35dba2e12afef152f2113513c25fe078396cf7f77979e68795ab3',
+            '7bf2a274bb7923afd8cdd47ed9daaf2c42e9665cc8f6ca9ab0e09cc17bd8ffc6',
         )),
         (a.play_probe_sdk,'libsteam_api.so',('6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508',)),
     ):

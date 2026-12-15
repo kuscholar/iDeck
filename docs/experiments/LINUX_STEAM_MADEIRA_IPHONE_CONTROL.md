@@ -1360,3 +1360,110 @@ physical runs remain zero.
 | Build 146 signed JIT Helper executable | df6339c9d115dc3bd1b3985b6eed92660bfbffc6734356ea44c52d7fb6b5a3ac |
 | Linked ARM64 text verification | 7aae0144f771874035cf2c27c822f0966f3b25b23ecf5519bc7ee8893e41674e |
 | Fresh selected-Air health | 53e5a9e0f3fd2c0c2f7ef8d58bb16458bfd6316be062128f7845887366a98629 |
+
+### 2026-12-15 — Keep the original Play capture in the paired display candidate
+
+The signed Build 146 preparation and its runtime manifest both set
+native launch capture and the Play SDK observer to false. That
+candidate exercises the separately gated, signed-out Windows fixture.
+The capture runtime explicitly reserves the physical shared library
+for the existing Steam installation. Enabling the signed-out fixture
+in that capture package would mix distinct runtime paths.
+
+Build 147 uses the physical shared-library capture configuration of the
+Air-tested Build 141 with the matched X11/RFB display observer from
+Build 145/146. It retains the pinned Linux SDK and selects the ARM64
+wrapper that holds the SDK context through the original terminal reply.
+The captured Play continues to return diagnostic status 125. The
+supported dispatch from the Linux session into the actual game's
+Windows Steamworks client still needs to be established.
+
+The installer now accepts the exact retained-context wrapper and
+supports an upgrade from the earlier AppID observer shipped on Air or
+the later subscribed observer. A repeat install retains the matching
+payload. It rejects a tampered payload, an unselected SDK mode and an
+implicit downgrade from the retained wrapper. The explicit ordinary
+tool selection remains available. Six real LinuxRunner fakefs cases
+passed in both the clean and combined source variants with 55
+assertions each. They covered the exact original Air and subscription
+ELFs, repeat/old payloads, and normal and injected failure publication.
+The previous subscription observer was rebuilt byte for byte from
+`ee43f6f`. The original SDK file and compatibility manifests stayed
+byte-identical in those tests. Two package verifier controls refused
+an original-Play package without capture and a mixed signed-out mode.
+
+Eleven iOS ARM64 objects compiled with the capture and shared-library
+switches. Their first archive kept 15 other Build 141 objects
+byte-identical. The initial link exposed a reference in Build 141's
+retained RFB client to its local input-write counters. The standalone
+tracked NativeKernelLog lacked that symbol. The controlled retry keeps
+the existing counters from the working source in the private assembly.
+Those counters establish only local RFB writes. The retry changed
+only that object from the first assembled archive.
+
+The latest selected-Air admission read still showed the original
+Build 141 Lab owner and one completed diagnostic Play for AppID
+2949320. The build did not start a new Play or modify app, account,
+game or save data. Build 146 remains signed for the owned D3D11
+fixture. The capture candidate needs an admitted physical test of
+the existing Library and the matched display/Play receipts. The
+qualifying physical count remains zero.
+
+Source base `ae7bc8236d01a6e70e075a2eee448d60e794a24b`, Xcode 27.2
+(27B52), LinuxRunner `d1419782da2e299fe22f1ddb85c70ae3d1e276b1`.
+The Windows support payload, Wine
+`9129e9684daaeae70da9435e7c6060e59392634e`, and FEX
+`f59cab95659e8add0c88f0c76ec1cf483c536dbf` derive from the pinned
+Build 141 source. SDK binaries and raw evidence remain private.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Scoped source patch | f37429f3cddfd9aab314ba7cafd90c63cbd33d4fb736ff8d4d387051fb70befe |
+| Patch over existing uncommitted changes | e3aaee9055990d7fc71b679e614575c996356f79089c0588d1b117e82604632f |
+| Host fakefs migration controls | f06bd913593d88a9ea410ea316f7e96d348d08dfa7385c5d685aae9e5b56d32d |
+| Mode verifier controls | f0124c22ccbfff99229222f8e7ae31441102f54c47e1a609ff777464086eef9d |
+| Build 141 capture archive | 2b5ee9a6c016b8137fc9366e8cbb64515e6b51aade17df5c36cdd55842b3bd9c |
+| First composed native archive and compilation report | 977c3eeff5fa125b8354bc8c2ff71cdb747af83a646819260c1ec2e554d2ed7c |
+| Retained-context ARM64 wrapper | 7bf2a274bb7923afd8cdd47ed9daaf2c42e9665cc8f6ca9ab0e09cc17bd8ffc6 |
+| Original ARM64 SDK | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Physical Build 141 admission readback | f1641687c920b4368011b964f082243a808ef27202093edce17dc1f0c677585d |
+
+The relink completed after preserving the RFB write counters. The
+final bundle verifier matched the Lab identifier, ARM64 ELF,
+rootfs pin and exactly five compatibility resources. They are the
+retained-context wrapper, the unchanged SDK, the two tool manifests
+and the paired X11 observer. The bundle contains no signed-out
+Windows fixture resources. Build 147 is a private diagnostic build.
+
+| Final build evidence | SHA-256 |
+| --- | --- |
+| Recovered archive | cb924cff785b528659544ad25ced791fcfbf2d89b4fb1f3ab539b089d39fa113 |
+| RFB counter compatibility and archive-member readback | 0449fef53ff9a0fc4e241aebcae0bc0f9c505b8c57f007c72bbfa3ce1f744204 |
+| Build 147 final package verifier result | 9ac0aae206baec9e01c113962e558b04f6b73b1442c544af79fcad26289b17ad |
+| Final prepared package record | 96440eed5d06bbfda40ef969dbd10453774b6c33a21415f67f3bee8646c7447f |
+
+#### Build 147 signing and Air admission check
+
+The private Build 147 Lab and JIT Helper passed deep-strict CLI
+verification with the existing development profiles and certificate
+matched to the selected Air. The linked ARM64 text hashes and the
+five compatibility resource hashes matched before and after signing.
+The package retains the physical shared-library layout and the
+original Play diagnostic. Build 146 remains available as the
+separate owned graphics test.
+
+After signature verification, CoreDevice still found the same live
+Build 141 Lab on the selected wired iPad13,1. Health advanced to 1663,
+with one diagnostic completion, no Ratatan start, and unchanged
+input counters. The in-place upgrade was withheld at this admission
+check. No save or account state was changed. The two required
+full physical cycles remain unverified.
+
+| Signing and physical admission evidence | SHA-256 |
+| --- | --- |
+| Exact Build 147 strict signing receipt | a5a5ea03d5083718cf5850d8e998305816be5b6c16c5cfa5c7ca968c2ea20c2e |
+| Signed Build 147 Lab executable | 59131cfd97c5faf907c0d65fc6282eebe9b31feabdddd53cef69d9069e4e23dc |
+| Signed Build 147 JIT Helper executable | e26292f648fcb071b3301896e1129528429a6fd387fa8bdec12d4db99fc0b764 |
+| Linked ARM64 text verification | a27e1b2544e7b25a11c0e64a597303833d057d5c5b5c1a7440324b2c78c03747 |
+| Signed package validation | 9ac0aae206baec9e01c113962e558b04f6b73b1442c544af79fcad26289b17ad |
+| Fresh active Air Lab health | d5c1349446892d22072f1d91cbc95b8dd4312231b0790dc6da7d6b1b662a358e |
