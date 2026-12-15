@@ -685,3 +685,53 @@ private. Physical qualifying cycles remain zero.
 | Launcher PE readback | `4a9e28c53c4110416cf2a8bf0759b598f3bdc6f6e6acfe91c7297ffc724655a3` |
 | SDK PE readback | `4b54a2ddf5da0dbd6f2b229ef82272003a329c143fe421abae5ab98a905a19e4` |
 | Scoped metadata summary | `cf88c274f6f3e6790a0055825fec8e89a3f706772db13b3a68ebcb036c8d38ad` |
+
+### Ratatan SDK export coverage
+
+A fresh receipt on the paired iPad13,1 still matched Build 141's active
+Lab, original captured Play, one completion, and no game start. A
+bounded read-only inspection of the installed Ratatan IL2CPP data then
+compared the title's own compiled logic to the SDKs. The ordinary
+global metadata string table contained none of the selected exact SDK
+names. That negative result was resolved by inspecting the same
+installation's x86-64 GameAssembly.dll, which contains the
+`steam_api64` library name and 53 distinct null-terminated
+Steamworks SDK symbol names. These include
+`SteamAPI_RestartAppIfNecessary`, `SteamInternal_SteamAPI_Init`,
+and all five `SteamAPI_ManualDispatch_*` calls. The compiled
+assembly was read without running it and the temporary copy was
+removed after analysis.
+
+All 53 names matched exports of the unmodified Steamworks DLL shipped
+with this game and exports of the pinned official ARM64 Linux SDK
+used in the original-Play experiment. This rules out a
+missing flat export among these 53 names for the paired artifacts.
+It does not show the title called all 53 names, the call signatures
+and callback payloads match across ABIs, or that the actual Windows
+client interface can connect to the Linux session. Valve documents
+manual dispatch as retrieving callbacks and call results from an
+initialized context. The next integration discriminator is a real
+Windows request reaching the original live Linux context and a
+matching completion reaching the Windows caller. It must preserve
+initialization, ownership, and relaunch behavior. Neither a copied
+library, a success stub, nor the owned HTTP fixture's synthetic
+Windows result establishes that path.
+[Valve Manual Callback Dispatch](https://partner.steamgames.com/doc/sdk/api)
+
+The current checkpoint used source base
+`12f9f06abfa2a8de3bc2829dac79caddcfbf1a09` and Xcode 27.2 Build
+27B52 for PE and ELF inspection. No device input, upgrade, game
+launch, or save write occurred. Qualifying physical runs remain
+zero. Exact assets, full symbol inventory, and receipts remain
+private.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Fresh matching current health | `2446bab935072491e32912ae0189d2e87b295b29182ac3682f4aa680ea71bf64` |
+| Ratatan global metadata | `573caa29f4b1ef8d4c819df3ea712577d7e2d603fee37419ebc2d9a887aea683` |
+| Bounded metadata result | `b197d70649e5b199a628ba541ef685b7a6602882b74ca821bd7e46f3a34b46ee` |
+| Ratatan compiled game assembly | `dbaf1548b8b92d148018d0a775bba6cca6d60e6d72b5ad14ccd73d02199b2518` |
+| Compiled game assembly result | `ea8d13d457c031c95272e475576cd2eb92c7cf4ce3072e2358797879c4fb1369` |
+| Game Windows SDK | `e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d` |
+| Official ARM64 Linux SDK | `6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508` |
+| Cross-SDK export comparison | `20b0f4b600b9b2e4ebc0f2e2d21e3917338c5af3bcfc3a565b810e36de7d2c33` |
