@@ -2216,3 +2216,65 @@ zero of two.
 | Native template test C source | 1ae8304a8bbd4db1190f7f844f1fd05b5e029ec8ceae3e743f3e97efaff98f7f |
 | Native template test executable | cb88f2640ce8d565535220f06bef52238f22c6c94d69951675b58754e74f744b |
 | Native template control result | ce3c3f2640a6c90061cae94148132913b7d62960d7775d89f0d8a9b43fdeeb9e |
+
+#### Bind a seeded Wine prefix to only the original shared-library title
+
+The new binding accepts native directory capabilities and the verified
+files for the original shared-library `waitforexitandrun` capture.
+It verifies the seeded Wine registries and prepares one title link
+inside the unpublished prefix's C-drive view. The relative link points
+to that title under the same SteamLibrary and continues to work when
+the app container moves. The original game stays in place. Exclusive
+publication refuses an existing `pfx`. After publication, the binder
+reopens the canonical AppID prefix through the original no-symlink
+resolver and compares the executable and working-directory inodes
+against the native capture. A failed check supplies no Wine launch
+decision. The caller must still serialize prefix and game writers.
+
+The private control used the exact signed Build 149 prefix template
+and a new owned x86-64 Windows PE. The sanitizer run rejected an
+unseeded directory, a symlink in place of staging, another AppID,
+the non-waiting launch verb, an existing prefix and substituted
+prefix, title link or executable. The owned executable and working
+directory matched through the C-drive path and the sibling title
+was absent from that view. This used both the clean baseline in the
+standalone fixture and the experiment worktree with its existing
+unstaged file-identity and Windows path changes.
+
+The LinuxRunner host test mounted the prepared library with the
+same physical-layout realfs adapter used by the Lab. A genuine
+ARM64 guest ELF read identical PE bytes through the shared library
+and the bound C-drive path, read the seeded registry and the owned
+working-directory marker, and verified the sibling was absent.
+The captured PE hash did not change. The binding compiled to an
+iPhoneOS ARM64 object. The owned Windows readback compiled with a
+KERNEL32-only import table and can check the actual Win32 module
+path, initial CWD and file visibility. No Windows process was run
+in these controls. Build 149 does not contain the binding.
+
+The paired Air 4 still held Build 149, native PID 44428, retained
+wave 2 and the one completed Ratatan diagnostic Play with SDK stage
+9. The later physical capture showed the Steam Away artwork and
+the recorded diagnostic notice. No new Play, prefix publication,
+save transfer, upgrade or termination occurred on Air. The next
+runtime admission needs a Windows readback with the bound prefix
+on the device and the genuine Steamworks callback path attached to
+the original Linux Play. Complete physical game-and-return cycles
+remain zero of two.
+
+Source base `c406033`, LinuxRunner
+`d1419782da2e299fe22f1ddb85c70ae3d1e276b1`.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Verified Air stage-9 readback before isolated storage test | 91770168250599d6eea2a889ec28f5f1624803b8f2734dcc924f68693f2df125 |
+| Physical Air read-only capture after storage test | a3c937d302233b446a5ec0389b904191c98f8294a460c7589e52a3282ca33232 |
+| Current-worktree binding and guest evidence | 8ec9c4267fee5dde8e02c27631d3d46b4d84914bcb67fd431e1d27763206f21a |
+| Native guarded control results | 89894a3ce8687353469c2a48b1702bfe1a149686ebadfa9b55c9a3c8e6a362cb |
+| Guest LinuxRunner ARM64 result | c7297f396272b789d49b4a14a17d0cb0d41068f870f89fc550e9074d987369e2 |
+| Written guest-only readback in scratch fakefs | b6dd2d3f6ab53d06e903bd3e2e2eb40607f9c4fdb8f47ce902d4b745516fe6b8 |
+| Exact built owned Windows PE | 92e13c2ada5e4bda7174a3ce6bea41b70026342591dd1793feb2d80540db56a1 |
+| Native prefix binding iPhoneOS object | dccd8a6b145fbb51da6b813ffd0b7b4b0b44d958f7357d5b0204367d297cd3f0 |
+| Prepared LinuxRunner host libish.a | dbe9c22a57e4ab266269a0a8d7d51ae19aa68b06568431122084c5a3b7c7c79b |
+| Prepared LinuxRunner host libish_emu.a | 4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4 |
+| Prepared LinuxRunner host libfakefs.a | 298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368 |
