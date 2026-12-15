@@ -2034,3 +2034,109 @@ Source base `5ceaf926f13e8014fee90b31c844b2a9cb30c80b`, LinuxRunner
 | Native mode and refusal control | 043c4655a149eeb6253dfda5c9c11b125606b57be6eb0f483590b919d804d2e2 |
 | iOS ARM64 object | 4541de54a235a56e13fc6f4ccd79d23ed255e89ae748d90239acbed90ef62fa5 |
 | iOS compile receipt | 6e07b827b29aba381619aa55ea7b1d8ebc020a9a1f9768b0fdc38ccf80ad1b60 |
+
+#### Verify the Air backing mode and sign the correction
+
+CoreDevice metadata directly confirmed mode 0644 on the selected
+Air's Build 147 readiness marker and sample FIFO. The marker size
+and shape matched the correct request. This confirms the physical
+source of the X11 diagnostic rejection recorded above. The two
+later physical screenshots showed the account's Away state and
+rotating Steam idle artwork. This establishes that the dark idle
+frame was followed by normal artwork. The record still lacks a
+matched sample at the instant the dark screen was displayed.
+
+Build 149 recompiled only the X11 installation/request object
+against the private Build 148 diagnostic archive. The other archive
+members and all packaged resources matched Build 148. The isolated
+Lab and JIT Helper were signed with the exact existing development
+profiles. Deep-strict verification, package validation and text
+comparison passed on the signed copy. No game execution path changed.
+
+The previous Lab showed Steam's idle artwork, with no changed
+input counts, Play submissions, game execution, content activity
+or cloud activity. The exact retired owner was Build 147 PID 43888.
+
+The Ratatan installation manifest was identical before and after
+the in-place upgrade.
+
+CoreDevice and app launch/health receipts matched Build 149 PID 44428.
+
+The first physical screenshot after the verified upgrade displayed
+Valve's actual update and extraction dialog. Both the Build 147 and
+Build 149 initial updater logs had the same upstream manifest version,
+1792618285, and reported installed version 0. This observation does
+not tell us why the updater treated this specific container as needing
+installation again. The preserved game manifest is independent
+evidence of retaining the existing app container.
+
+The same process advanced to retained wave 2. Its Steam log reported
+starting the ARM64 runtime helper as guest PID 247, followed by that
+helper's announcement of the expected LaunchAlongsideSteam name. This
+is positive physical startup evidence for the launcher candidate. The
+guest log does not independently attribute ownership of the D-Bus name
+to the reported process or prove that the service is still present
+later. It did not grant any Windows Steamworks authorization.
+
+The physical Valve Big Picture frontend accepted scoped USB touches
+on Recommended, the Steam menu and Library. The installed Ratatan
+tile loaded and the original Library appeared without a sign-in
+prompt. The Air was left in this Library. No Play button was pressed
+during this diagnostic cycle.
+
+With the cursor outside the center, one corrected native request on
+Build 149 PID 44428 and retained wave 2 returned status zero. The one
+X11 sample fell within the native refresh bracket. X11 and the RFB
+observation each counted zero near-white and zero near-black pixels
+in the 64-pixel center sample. One new RFB update was decoded. The
+center count was unchanged in RFB. This confirms the corrected
+sample path in a living Steam Library and does not establish
+whole-frame correspondence or explain an earlier white frame.
+Post-request device metadata confirmed mode 0600 on the same marker
+and FIFO. The health receipt still recorded zero submitted Play
+requests and no game execution.
+
+Main at c969c9a4 uses the genuine client inside the Wine session, which
+owns login and Play. Its return helper checks focus of the existing
+responsive Big Picture window. The corresponding experiment still
+needs a supported Windows Steamworks initialization and callback route
+from the original licensed Linux Play to embedded Madeira. Preserve
+the working Linux UI while validating that boundary. The ARM64 service
+announcement and a diagnostic sample are independent of it.
+
+No cloud conflict was acted on. No qualifying game-and-return cycle
+was observed. The build remains diagnostic-only for Windows Play.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Build 147 Air metadata for the marker and FIFO | d2bdd737b56531191eb1df405c5c3b25a0274ddc615f7933876cd72d0b51370d |
+| Build 149 package preparation | 3fd53abbaa8f9a077afef3588825d3b7075b7cb0ff5c3f55eaf0111d5df85d6a |
+| Build 149 unsigned package validation | 13cb5aa6c151678f2025cc9d08f6e3c54c7124c17f126058b62d660d33c31824 |
+| Build 149 strict signing receipt | 35dbf38a40ffb71cb1f202628b7a615410a38f1597ec5e4a8cd64398c5adeb12 |
+| Build 149 matching unsigned and signed ARM64 text sections | 7d0fddef11c65f181fc2f5858f8afb64bc4fa5532394e5112194cb70a6a708b0 |
+| Build 149 signed package validation | 13cb5aa6c151678f2025cc9d08f6e3c54c7124c17f126058b62d660d33c31824 |
+| Exact obsolete Build 147 retirement receipt | 4fc3556e7867b06e663fd9ae253ca38780b8a8d51af2d4e9dc891474b1af9c02 |
+| Bounded inactive Lab evidence | 1d642034a63ace6fc9207113851f78fda58c13a49e1480680e2d71c19543eea1 |
+| CoreDevice Build 149 installation operation | 49cb78cffcd35f0a3490d9e4c006453362f63b2b36882d5419aadac6efa5b44c |
+| Ratatan manifest before and after in-place installation | 3588b9d3aa8167420be26edcf6d0f16f8cc9c00b433ba4016581a2f1099096bd |
+| CoreDevice Build 149 launch operation | d50c35da3dcab3353e6bb766de7d5a6d4cfbc2c1ef18eb18bce155f64f3073c1 |
+| Exact Build 149 startup receipt | 7ae662a039ee3ffb1c1bf97faf7ac05b4c6af2ccead8dda7ff307c0215904eb7 |
+| Matched Build 149 health receipt | e052ec6f2b140925e87f066204028debfdad5e5e53168cd35a7fd9c07a1f4e2b |
+| Corrected Build 149 Air permissions and unchanged Play policy | e8eb3da7f32ad2d8a0cb753d1c04acf12084606fb79959099e7a13f4fc6790b3 |
+| Build 149 matched X11/RFB readback | e85e319693b5546345e7b7d6cf2ffdbf159da1e4ba39797d8bbfd5beedd7cd9d |
+| Matched Air Steam and launcher self-report | 9633fe2d64c74f9760465cd21c83ea109f42897af22d146a281a88e1f4590a39 |
+| Bounded retained Steam monitor 1797333785 | 94b3825e7d0a29c829cb488efa211c8445bba5d8bec49f62f96f909529c97420 |
+| Bounded retained Steam monitor 1797333871 | 1417ad4cfad29f0de8e20677626bc469cce61c4e4c0c846461deb6b7603375ce |
+| Bounded retained Steam monitor 1797333972 | ecd2f41dc7b05b103a41f038b9e2dcb29794b3f65aa670053dbdc2ba341c5f93 |
+| after-pair-library-149.jpg | dcac810ea16dc4d29e8133db09deb831dd9d00883dfd5fee80799f17aba3b29d |
+| first-149.jpg | ea2fb1b36c6aee954846055bfe94b65436f275289025a1b77c6e30aabde113f2 |
+| library-149.jpg | a5d19b470ed3bcab4bacd34b56e1eb8bcac4df49db853074cddcc5116d284261 |
+| menu-final-149.jpg | 6b5da9ccbb231d3b75ebdacc6e00ed6c184cb09286a06ab3d6504d51201f4741 |
+| menu-labels-149.jpg | 009472bc3d3c9e3ee3396c84f36df09443026e354730a02f17a5e0828ec73206 |
+| pre-pair-149.jpg | c714c45e119baa15a433ff28d443b2b6ec50bd1e5a68e665d160a7b8a49695e7 |
+| scoped-away-pointer.jpg | eaf9d93003d00cdde2db20c901db13ea4c3a799a7d2c8bba55766f922728ec34 |
+| settled-library-149.jpg | 8c48d0b9fb23e3d4f44fc0b308b8d8b561d57ffa158c4a0b7ac0f4cc4cb48bc3 |
+| steam-149-menu.jpg | cb33a76780affa106a1c273176f4122fcd920e65776d4e81ebb9e8d057db8fa0 |
+| steam-149-readback.jpg | 062e46c9fa776859b8886f9c68848b51d5f0887ee280a12fd19b4178f810e676 |
+| steam-149-settling.jpg | 3381606106792f0b9844e1557db20a78818001c11766e5fae84b288e46d13ae1 |
+| wave-two-149.jpg | 4f225e15dea4f5050e9adfb19cbac5deb4dddc4085a10d9e80bfe0b9b7da5b3a |
