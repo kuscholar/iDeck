@@ -367,7 +367,7 @@ static ssize_t write_play_sdk(struct transaction *t, const void *bytes) {
     memcpy(&receipt, bytes, sizeof receipt);
     if (receipt.magic != IDECK_PLAY_SDK_MAGIC ||
         receipt.stage < IDECK_PLAY_SDK_NO_MATCHING_APPID ||
-        receipt.stage > IDECK_PLAY_SDK_APPID_DIFFERS) return _EINVAL;
+        receipt.stage > IDECK_PLAY_SDK_MATCHING_APP_NOT_SUBSCRIBED) return _EINVAL;
     if (receipt.stage < IDECK_PLAY_SDK_INIT_FAILED && receipt.init_result != -1) return _EINVAL;
     if (receipt.stage == IDECK_PLAY_SDK_INIT_FAILED &&
         (receipt.init_result < 1 || receipt.init_result > 4)) return _EINVAL;

@@ -191,6 +191,12 @@ static const struct tool_pin play_probe = {6704, {
     0xef, 0xe4, 0xbb, 0x22, 0xc8, 0x9d, 0x2d, 0xfe,
     0x39, 0x7e, 0x46, 0xa2, 0x02, 0x7c, 0x03, 0xba
 }};
+static const struct tool_pin subscribed_play_probe = {5480, {
+    0x0b, 0xbf, 0x7e, 0x8f, 0x3a, 0xf3, 0x5d, 0xba,
+    0x2e, 0x12, 0xaf, 0xef, 0x15, 0x2f, 0x21, 0x13,
+    0x51, 0x3c, 0x25, 0xfe, 0x07, 0x83, 0x96, 0xcf,
+    0x7f, 0x77, 0x97, 0x9e, 0x68, 0x79, 0x5a, 0xb3
+}};
 static const struct tool_pin play_sdk = {390376, {
     0x60, 0x10, 0xff, 0x50, 0x49, 0xf0, 0x15, 0x4a,
     0x27, 0x00, 0x92, 0xcb, 0x93, 0x72, 0x9f, 0x1f,
@@ -224,7 +230,7 @@ static const struct tool_pin *installed_tool(void) {
     int closed = fd_close(fd);
     if (closed || offset != size) return NULL;
     const struct tool_pin *const known[] = {
-        &legacy_lab_tool, &tool_v1, &tool_v2, &previous_play_probe, &play_probe
+        &legacy_lab_tool, &tool_v1, &tool_v2, &previous_play_probe, &play_probe, &subscribed_play_probe
     };
     for (unsigned index = 0; index < sizeof known / sizeof known[0]; index++)
         if (pinned(known[index], payload, size)) return known[index];
@@ -234,10 +240,13 @@ static const struct tool_pin *installed_tool(void) {
 static int upgrade_tool(const struct ideck_tool_payload *payload, int use_play_sdk, int *created) {
     const struct tool_pin *old = installed_tool();
     if (use_play_sdk) {
+        const int upgrading_play_probe = old == &play_probe &&
+            pinned(&subscribed_play_probe, payload->executable, payload->executable_size);
         if (old != &legacy_lab_tool && old != &tool_v1 && old != &tool_v2 &&
-            old != &previous_play_probe) return _EEXIST;
+            old != &previous_play_probe && !upgrading_play_probe) return _EEXIST;
     } else {
-        if ((old != &tool_v1 && old != &previous_play_probe && old != &play_probe) ||
+        if ((old != &tool_v1 && old != &previous_play_probe && old != &play_probe &&
+             old != &subscribed_play_probe) ||
             !pinned(&tool_v2, payload->executable, payload->executable_size)) return _EEXIST;
     }
 
@@ -256,7 +265,8 @@ static int install_tool(const struct ideck_tool_payload *p, int use_play_sdk, in
     if(created)*created=0;if(!created||!current||!valid(p))return -22;
     if(current->pid!=1)return -16;
     if (!use_play_sdk && (pinned(&play_probe, p->executable, p->executable_size) ||
-                          pinned(&previous_play_probe, p->executable, p->executable_size))) return _EINVAL;
+                          pinned(&previous_play_probe, p->executable, p->executable_size) ||
+                          pinned(&subscribed_play_probe, p->executable, p->executable_size))) return _EINVAL;
     int r=directory("/Steam",0);if(r<0)return r;
     r=directory("/Steam/compatibilitytools.d",1);if(r<0)return r;
     const void *data[]={p->executable,p->compatibility,p->manifest};
@@ -292,7 +302,8 @@ static int install_play_probe(const struct ideck_tool_payload *payload,
     static const char stage[] = "/ideck-diagnostics/play-sdk/.libsteam_api.installing";
     if (created) *created = 0;
     if (!created || !current || !valid(payload) ||
-        !pinned(&play_probe, payload->executable, payload->executable_size) ||
+        (!pinned(&play_probe, payload->executable, payload->executable_size) &&
+         !pinned(&subscribed_play_probe, payload->executable, payload->executable_size)) ||
         !pinned(&play_sdk, sdk, sdk_size)) return _EINVAL;
     if (current->pid != 1) return _EBUSY;
     int error = directory("/ideck-diagnostics", 1);

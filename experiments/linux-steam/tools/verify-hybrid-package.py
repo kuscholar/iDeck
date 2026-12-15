@@ -25,7 +25,10 @@ if e.get('play_probe_enabled'):
  assert e.get('native_launch_capture_enabled') is True, 'Play observation requires native launch capture'
  names.add('libsteam_api.so')
  assert expected['libsteam_api.so']=='6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508'
- assert expected['ideck-madeira']=='683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba'
+ assert expected['ideck-madeira'] in (
+     '683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba',
+     '0bbf7e8f3af35dba2e12afef152f2113513c25fe078396cf7f77979e68795ab3',
+ )
 else:
  assert not play_sdk.exists() and not play_sdk.is_symlink(), 'Unexpected disabled Play SDK resource'
 if e.get('x11_window_state_enabled'):names.add('x11-window-state')

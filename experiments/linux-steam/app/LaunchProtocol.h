@@ -26,6 +26,9 @@ enum ideck_play_sdk_stage {
     IDECK_PLAY_SDK_APPID_UNAVAILABLE,
     IDECK_PLAY_SDK_APPID_MATCHES,
     IDECK_PLAY_SDK_APPID_DIFFERS,
+    /* Both stages require successful initialization and a matching AppID. */
+    IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED,
+    IDECK_PLAY_SDK_MATCHING_APP_NOT_SUBSCRIBED,
 };
 /* Observation from the opt-in guest probe. Never launch authorization. */
 struct ideck_play_sdk_receipt { uint32_t magic, appid, stage; int32_t init_result; };

@@ -175,3 +175,69 @@ executable start cannot stand in for that lifecycle.
 | cloud-after-refresh.jpg | `c8818be6342e8d198265012f272a60f823633814a61aa5dbb5cc38702190cfb5` |
 | cloud-after-menu-settled.jpg | `a615cf7dbaa816b99f46532de3bd31a85c81e144cc83c1bbc2e91a6cac81869e` |
 | shared-game-compat.json | `7a4ce0e212bb4e50bfaf4b92d7704b023b1316f43193c6af145bcd7c23941178` |
+
+## Original Play subscription readback and wrapper migration
+
+A fresh iPhone Control frame on the selected Air 4 showed the original
+Build 141 Lab's diagnostic notice and partially drawn Steam menu
+after idle. No Steam Cloud choice offering a local upload appeared.
+The physical session was preserved and no second Play or save operation
+was issued.
+
+The exact ARM64 SDK packaged with Build 141 exports
+`SteamAPI_SteamApps_v009` and `SteamAPI_ISteamApps_BIsSubscribed`.
+The opt-in compatibility observer now queries the current-app
+subscription only after initialization and exact AppID readback from
+Valve's original Play. Stages 9 and 10 record true and false. Stage 7
+continues to record only the matching AppID when the subscription
+accessor or context is unavailable. Valve documents limits for
+`BIsSubscribed`, including a true result for certain DRM or restart
+paths, so this result is observational. The 16-byte receipt format,
+attempt binding and diagnostic exit 125 are unchanged. No account ID,
+ticket or credentials are added to the receipt. [Valve ISteamApps](https://partner.steamgames.com/doc/api/ISteamApps#BIsSubscribed)
+
+Twelve sanitizer cases exercised the observer's initialization,
+unavailable API, exact AppID and subscription branches. Four real
+ARM64 ELF runs in a host LinuxRunner fixture checked the native
+transaction and durable result with the native append log already
+at its cap. The exact pinned SDK without a live Steam client returned
+stage 4 and the missing SDK returned stage 2. Two explicitly synthetic
+SDK responses tested stages 9 and 10. All runs produced a single capture
+and diagnostic exit 125, with no game launch. Seven actual fakefs cases
+passed 53 assertions covering upgrade from the Build 141 payload,
+republishing an identical pair, refusal of an implicit downgrade or
+tampering, and preservation of the existing SDK and unrelated files.
+The independent builder and package verifier accepted both pinned
+wrappers and rejected an altered one. The ordinary ELF rebuilt
+byte-for-byte unchanged.
+
+| Exact host input or output | SHA-256 |
+| --- | --- |
+| New opt-in ARM64 wrapper, 5,480 bytes | `0bbf7e8f3af35dba2e12afef152f2113513c25fe078396cf7f77979e68795ab3` |
+| Paired unmodified ARM64 Steamworks SDK | `6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508` |
+| Existing Build 141 wrapper | `683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba` |
+| Pinned LLD | `117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa` |
+| Pinned ARM64 glibc | `70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13` |
+| Ordinary wrapper control output | `5005aec4a9ecd5c70d4f2c2a32a137740a56cb6facb49ba610e59489f1112bd9` |
+| Four host LinuxRunner replay receipts | `19de6e4f8295d711d9028914700d6ed3f4aaa1a9160b6d9379b7429a565bbb1c` |
+
+The opt-in ELF uses the source under `experiments/linux-steam/guest`
+with the pinned compiler, linker and libc. The reproducible compile
+command, with inputs supplied by the private build, is:
+
+```sh
+xcrun clang --target=aarch64-linux-gnu --ld-path="$LD_LLD" -nostdlib \
+  -fno-stack-protector -ffreestanding -fno-builtin -O2 -Wall -Wextra -Werror \
+  -DIDECK_COMPAT_STEAM_SDK_PROBE=1 \
+  experiments/linux-steam/guest/compatibility.c \
+  experiments/linux-steam/guest/steam-launch-sdk-observer.c \
+  experiments/linux-steam/guest/glibc-start.S "$LAB_ARM64_LIBC" \
+  -Wl,-e,_start,--dynamic-linker=/lib/ld-linux-aarch64.so.1,--strip-all \
+  -o "$PLAY_PROBE_ELF"
+```
+
+No new app was installed. The physical Linux SDK success from the prior
+Play is still stage 7. The next runtime integration needs a real
+Windows Steamworks endpoint able to consume the original Linux Play
+without a second login. The save test also needs a valid Steam-facing
+prefix and a genuine local save before selecting a local upload.

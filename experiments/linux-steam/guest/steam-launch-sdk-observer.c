@@ -16,6 +16,8 @@ typedef bool (*SteamRunning)(void);
 typedef void (*SteamShutdown)(void);
 typedef void *(*SteamUtilsAccessor)(void);
 typedef uint32_t (*SteamUtilsAppID)(void *);
+typedef void *(*SteamAppsAccessor)(void);
+typedef bool (*SteamAppSubscribed)(void *);
 
 void ideck_probe_launch_sdk(struct ideck_play_sdk_receipt *receipt, uint32_t inherited_steam_id) {
     if (!inherited_steam_id || inherited_steam_id != receipt->appid) {
@@ -52,6 +54,16 @@ void ideck_probe_launch_sdk(struct ideck_play_sdk_receipt *receipt, uint32_t inh
             receipt->stage = !view ? IDECK_PLAY_SDK_APPID_UNAVAILABLE :
                 app_id(view) == receipt->appid ? IDECK_PLAY_SDK_APPID_MATCHES :
                 IDECK_PLAY_SDK_APPID_DIFFERS;
+            if (receipt->stage == IDECK_PLAY_SDK_APPID_MATCHES) {
+                SteamAppsAccessor apps = (SteamAppsAccessor)dlsym(sdk, "SteamAPI_SteamApps_v009");
+                SteamAppSubscribed subscribed = (SteamAppSubscribed)dlsym(sdk, "SteamAPI_ISteamApps_BIsSubscribed");
+                void *app = apps && subscribed ? apps() : 0;
+                if (app) {
+                    receipt->stage = subscribed(app) ?
+                        IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED :
+                        IDECK_PLAY_SDK_MATCHING_APP_NOT_SUBSCRIBED;
+                }
+            }
             shutdown();
         }
     }

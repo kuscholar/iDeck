@@ -128,12 +128,15 @@ info.write_bytes(plistlib.dumps(metadata))
 compat=native/'LabCompatibility';compat.mkdir()
 resource_cmd=['xcrun','clang','--target=aarch64-linux-gnu','--ld-path='+str(ld_lld),'-nostdlib','-static','-ffreestanding','-fno-builtin','-fno-stack-protector','-O2','-Wall','-Wextra','-Werror',str(lab/'guest/compatibility.c'),str(lab/'guest/compat-start.S'),'-Wl,-e,_start','-o',str(compat/'ideck-madeira')]
 if play_probe_enabled:
-    for resource, name, digest in (
-        (a.play_probe_elf,'ideck-madeira','683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba'),
-        (a.play_probe_sdk,'libsteam_api.so','6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508'),
+    for resource, name, digests in (
+        (a.play_probe_elf,'ideck-madeira',(
+            '683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba',
+            '0bbf7e8f3af35dba2e12afef152f2113513c25fe078396cf7f77979e68795ab3',
+        )),
+        (a.play_probe_sdk,'libsteam_api.so',('6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508',)),
     ):
         assert resource.is_file() and not resource.is_symlink()
-        assert str(resource.resolve()).startswith('/Volumes/easystore/') and hashof(resource)==digest
+        assert str(resource.resolve()).startswith('/Volumes/easystore/') and hashof(resource) in digests
         shutil.copy2(resource,compat/name)
     assert (compat/'ideck-madeira').stat().st_mode & 0o111
 else:
