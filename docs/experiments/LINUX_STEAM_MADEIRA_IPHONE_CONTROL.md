@@ -581,3 +581,59 @@ Windows fixture, and exact build logs remain private.
 | Host staged libish.a | `dbe9c22a57e4ab266269a0a8d7d51ae19aa68b06568431122084c5a3b7c7c79b` |
 | Host staged libish_emu.a | `4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4` |
 | Host staged libfakefs.a | `298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368` |
+
+### Original Play Steamworks context lifetime
+
+The opt-in ARM64 compatibility wrapper previously called
+`SteamAPI_Shutdown` and unloaded the official library immediately after
+reading the original Play's app and subscription status. This ended the
+probe's client context before the wrapper received a terminal reply.
+The wrapper now retains that context through the wait only after the
+original nonzero app ID matches and the SDK reports a subscription. It
+releases the context once after reply or failed wait, and immediately
+on rejection. The regular wrapper is byte-identical. The binary
+request frame and native diagnostic result (125) keep their existing
+behavior. Subscription status is an observation. The runtime still
+needs a supported Windows Steamworks client interface for the existing
+Linux session. [Valve Steamworks API](https://partner.steamgames.com/doc/api/steam_api#SteamAPI_Shutdown)
+
+Nine host sanitizer controls passed. Actual LinuxRunner ARM64 IPC
+replays covered the missing SDK, the genuine SDK without a Steam
+client, and app match/mismatch with a test fixture. All four ended with
+diagnostic 125. In a separate bounded LinuxRunner host control the
+owned SDK fixture recorded init before terminal reply and shutdown
+afterward for both a delayed reply and a timeout. The game and Wine
+were outside these controls.
+
+The selected Air still reported Build 141. Over 420.005 seconds the
+same owner accumulated 603.852 seconds of user CPU. The previously
+captured Ratatan attempt showed one Play, one completion and no game
+launch. The earlier read-only inventory found no local Ratatan save
+in the four examined directories. This checkpoint performed no device
+input, termination, installation or cloud write. Qualifying physical
+game-and-return cycles remain zero.
+
+Build 142 passed deep signature verification with the same matching
+app and helper profiles as Build 141. Its in-app owned Wine fixture
+can test coexistence after the running owner is cleared. That fixture
+and the SDK lifetime checkpoint address separate questions.
+
+Source base `a3402e78ac09434f8f46f6b0986f1ac9508eaab1`,
+LinuxRunner `d1419782da2e299fe22f1ddb85c70ae3d1e276b1`. Private
+SDK libraries, packages, profile details and raw receipts remain
+outside Git.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Scoped source patch | `232644747dc87e3c210fdbcbc42d34594743329dff6f6d0cfb0f4ba665d3147a` |
+| Nine host sanitizer controls | `46d7e54e342fded102daa234aaa321702fa8eefa784543af8c458d2976d254ee` |
+| ARM64 IPC replay report | `a4e6888e86f6c4ded9d46dce954781bc11f6154da667101a0f2cecb8333e22c8` |
+| ARM64 SDK wrapper | `7bf2a274bb7923afd8cdd47ed9daaf2c42e9665cc8f6ca9ab0e09cc17bd8ffc6` |
+| Ordinary ARM64 wrapper before and after | `5005aec4a9ecd5c70d4f2c2a32a137740a56cb6facb49ba610e59489f1112bd9` |
+| Pinned Linux libc | `70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13` |
+| Official SDK library used in the replay | `6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508` |
+| Timed fixture delayed reply receipt | `5909fe3dfab6974cf4fa3ee38e60512cd8170f8264fa08d9024d7f975744baed` |
+| Timed fixture timeout receipt | `9667f0e2b7300b24270863b9ee8cecc8c000312bb53f1df670e71b50612ae0f1` |
+| Air Lab health | `d52eea062923e2569e229f3a9a0f835e0b63b6fb6bcae144f1bd41ca93af61cf` |
+| Air Lab startup receipt | `af7bb55b2a8c3d6ad0e766174d1acf9d93e87e06dad656b5fddeb23dcf85e517` |
+| Build 142 signing preflight | `87b62fc294b64b056b2f933783b3ce1e16b3ff4d1de8ddb1f0caa69799f36159` |

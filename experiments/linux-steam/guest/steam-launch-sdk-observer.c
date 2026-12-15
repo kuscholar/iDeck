@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
 #include <stdbool.h>
-#include "../app/LaunchProtocol.h"
+#include "SteamPlaySDK.h"
 
 #ifndef IDECK_COMPAT_STEAM_SDK_PROBE
 #error This source belongs to the explicit ARM64 Steam Play SDK diagnostic.
@@ -13,13 +13,19 @@ extern int dlclose(void *);
 typedef char SteamErrorMessage[1024];
 typedef int (*SteamInitialize)(SteamErrorMessage *);
 typedef bool (*SteamRunning)(void);
-typedef void (*SteamShutdown)(void);
 typedef void *(*SteamUtilsAccessor)(void);
 typedef uint32_t (*SteamUtilsAppID)(void *);
 typedef void *(*SteamAppsAccessor)(void);
 typedef bool (*SteamAppSubscribed)(void *);
 
-void ideck_probe_launch_sdk(struct ideck_play_sdk_receipt *receipt, uint32_t inherited_steam_id) {
+void ideck_play_sdk_end(struct ideck_play_sdk_scope *scope) {
+    if (scope->shutdown) scope->shutdown();
+    if (scope->library) dlclose(scope->library);
+    *scope = (struct ideck_play_sdk_scope){0};
+}
+
+void ideck_play_sdk_begin(struct ideck_play_sdk_scope *scope,
+                          struct ideck_play_sdk_receipt *receipt, uint32_t inherited_steam_id) {
     if (!inherited_steam_id || inherited_steam_id != receipt->appid) {
         receipt->stage = IDECK_PLAY_SDK_NO_MATCHING_APPID;
         return;
@@ -33,9 +39,10 @@ void ideck_probe_launch_sdk(struct ideck_play_sdk_receipt *receipt, uint32_t inh
         return;
     }
 
+    scope->library = sdk;
     SteamInitialize initialize = (SteamInitialize)dlsym(sdk, "SteamAPI_InitFlat");
     SteamRunning running = (SteamRunning)dlsym(sdk, "SteamAPI_IsSteamRunning");
-    SteamShutdown shutdown = (SteamShutdown)dlsym(sdk, "SteamAPI_Shutdown");
+    void (*shutdown)(void) = (void (*)(void))dlsym(sdk, "SteamAPI_Shutdown");
     SteamUtilsAccessor utils = (SteamUtilsAccessor)dlsym(sdk, "SteamAPI_SteamUtils_v011");
     SteamUtilsAppID app_id = (SteamUtilsAppID)dlsym(sdk, "SteamAPI_ISteamUtils_GetAppID");
     if (!initialize || !running || !shutdown || !utils || !app_id) {
@@ -49,6 +56,7 @@ void ideck_probe_launch_sdk(struct ideck_play_sdk_receipt *receipt, uint32_t inh
             receipt->init_result = status >= 1 && status <= 3 ? status : 4;
             receipt->stage = IDECK_PLAY_SDK_INIT_FAILED;
         } else {
+            scope->shutdown = shutdown;
             void *view = utils();
             receipt->init_result = 0;
             receipt->stage = !view ? IDECK_PLAY_SDK_APPID_UNAVAILABLE :
@@ -64,8 +72,11 @@ void ideck_probe_launch_sdk(struct ideck_play_sdk_receipt *receipt, uint32_t inh
                         IDECK_PLAY_SDK_MATCHING_APP_NOT_SUBSCRIBED;
                 }
             }
-            shutdown();
         }
     }
-    dlclose(sdk);
+    // Only keep the matched subscription context for the bounded original
+    // request. A recorded subscription neither launches Wine nor grants it
+    // authorization. Inconclusive and negative observations close here.
+    if (receipt->stage != IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED)
+        ideck_play_sdk_end(scope);
 }
