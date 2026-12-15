@@ -348,3 +348,50 @@ Source base was `023bb5d27205c5f494fd5c08335640b065382506` with LinuxRunner
 | Host libish_emu | `4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4` |
 | Host libfakefs | `298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368` |
 | Read-only Air frame | `bd77c949c14475ba4d6d03fabc7ec7088dd31fe555a95e5529b556884a433bcb` |
+
+## Build 142 package and current Build 141 owner
+
+Build 142 was assembled from clean source
+`1cfa318dac9913e89ef9897807dc91a2ee1a4f6f` with LinuxRunner
+`d1419782da2e299fe22f1ddb85c70ae3d1e276b1`, FEX
+`f59cab95659e8add0c88f0c76ec1cf483c536dbf`, and Wine
+`9129e9684daaeae70da9435e7c6060e59392634e`. Existing archived compile
+commands still referenced the removed iPhoneOS 27.0 SDK directory. The
+private rebuild substituted the current Xcode 27.2 SDK path for that exact
+argument and left the archived inputs and original checkout intact. The
+iOS arm64 build and package verification succeeded. The package contains
+the owned Windows fixture and its isolated dependency path. It is a
+runtime control and carries no original licensed Ratatan Play adapter.
+
+CoreDevice verified the paired wired Air 4 and the existing Build 141 Lab
+owner. Two health receipts from the same process, 280.002 seconds apart,
+showed 428.509 seconds of user CPU and 27.390 seconds of system CPU. Both
+samples had 155 tracked guest entries and no game execution. The dark
+Steam screen alone did not establish that the Lab was idle. A bounded
+Xcode Time Profiler request for that exact confirmed owner returned
+`Cannot find process for provided pid` (exit 21), so there is no trace
+attributing the CPU use to CEF or another thread. No install, termination,
+Play, or local/cloud save operation was performed.
+
+The disposable package was signed with the existing matching Air 4 Lab
+and JIT Helper profiles and signing leaf. Deep-strict verification passed.
+
+The next physical discriminator is to run the package's isolated owned
+fixture after the existing Lab reaches an idle or terminal boundary.
+This would test Wine start and exit across the retained frontend, with
+the original logged-in root left alone. Qualification remains zero full
+licensed cycles. The game-facing Windows dispatch to the original live
+Linux Steam client and the cause of the dark guest viewport remain open.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Native runtime assembly | `53cf838f404f089e97f6b721415968612f929338d8768c4e87625e15e749f7a5` |
+| App build inputs | `890173c34ad1de72cbbbfc71bd41631c98828ef9b23bea57499f9e78a3cd919c` |
+| iOS package verification | `0440032e15b2fbdb66d1222a42637dd7601db465580fec04540731c7abee18c4` |
+| First current health sample | `b7b1f9bbd2e5800a4a7d3ce937622942d68c6c30c90250c9cfa43cf146804b5f` |
+| Second current health sample | `ae0743a91fdc0a318af662bf28eb1fcf2393493135af337313437be33d36ba22` |
+| Bounded profiler result | `2b5c2622375519578e5922eae2db6339805009bed313332cdfaea9b5d509dfb8` |
+| Strict signing receipt | `20ba4a4daeef7269134cd83735c8918ae06a6004f45cc51f2726a48b82fd36fc` |
+| Signed Lab executable | `d333f89f54747836fe75d0675d59a70b408f68d3ced726790af016972c6c0ea1` |
+| Signed JIT Helper executable | `143c2dffb645a8265ba2bd9ab87fb91ffb589a336f2b6b5e94dfc57aaa691984` |
+| Bounded signer sample | `70bab7de048c7fa11a3f8d7d2f85c77b045da0d5a566cb8cb62612187afd7cd8` |
