@@ -291,3 +291,60 @@ an upload direction.
 | snapshot/evidence.json | `8e624f78a1b9d9ec877c611f6fb67987d65bc0bbeeb30d1238b4f99220aa2c06` |
 | ios-prefix.o | `58a1a909e24ac30e683a6d6a1d3f1d3b70aae06af5a5e5412a10cbdf3be72ff5` |
 | ios-prefix-policy.o | `048a6dd4ec305c74e2bbe5ef02ef661c8f3d38e7fc7f6d0bd55bca28a5097d37` |
+
+## Preserve the owned Wine control across the Valve updater exit
+
+The selected Air 4 (iPad13,1) still showed the existing iDeck Linux Lab
+Build 141. A read-only iPhone Control frame showed the dark guest surface,
+the white left panel and the visible Play diagnostic notice. The previous
+Play remains the only observed attempt. Build 141 does not contain the
+owned Wine control used in this checkpoint. The new frame had no Steam
+Cloud conflict choice. No save or app data was changed.
+
+The retained frontend always supplied the normal Steam script on the first
+restart, even after the ordinary Valve updater exit 42 that Build 141
+observed. That discarded the owned Wine fixture if its one-shot request
+was still pending. The Swift worker also required the initial Linux
+adapter's `guest-running` stage on the retained wave. The new code passes
+the owned script on the first normal updater restart only when that mailbox
+is still unused and open, and revalidates the guest fixture before passing
+its original arguments. Subsequent eligibility uses the retained frontend
+snapshot. An expired, consumed, closed or altered control leaves ordinary
+Steam startup available.
+
+Seven macOS fakefs/mailbox controls passed with ASan and UBSan. They covered
+a pending request, content change, symbolic link, expired origin, successful
+origin with late guest publication, submitted request, and abandoned
+request. Seven host Swift checks covered initial startup, a live retained
+wave with a stale initial marker, preparation, drain and error. The
+retained frontend compiled for iOS arm64 with the owned control enabled.
+No Wine or licensed game executed in these controls.
+
+The next discriminating physical test is the owned Windows fixture after
+one ordinary updater exit in a fresh signed Lab candidate. It must provide
+a matched Wine start and terminal result while the retained Linux UI stays
+interactive. This distinguishes runtime coexistence from the missing
+licensed-game interface. Valve's Proton adapter calls the actual platform
+Steam client from its Unix-side Wine code. A Windows PE in the embedded
+Darwin Wine runtime still needs a compatible, supported dispatch to the
+live Linux client for this acceptance path. The owned fixture does not
+supply or validate that interface. No external client login or local/cloud
+save selection was performed. [Valve Wine adapter source](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp)
+
+Source base was `023bb5d27205c5f494fd5c08335640b065382506` with LinuxRunner
+`d1419782da2e299fe22f1ddb85c70ae3d1e276b1`. Compiler was Xcode 27.2
+(27B52). The bounded evidence and full frame remain private.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Scoped source patch | `bc9ba16171054c6ff5708abdd2c55920b4b65fa76ab5e5aa345cbfc6a6c0b0e2` |
+| Host control source | `945837567ad2c6a9bfe64ef5d5aa185c47bdafeb70ad73388c6dfd77e9b1b985` |
+| Host control binary | `911f649599f912e049674b3f833a8247a7601cc506a970cf5a63d6697ea3cf83` |
+| Retained frontend iOS object | `3174796139fd9e46f2b46a986ec97b8bf75bd3495b9dd5ec0c0ee30e86de3b92` |
+| Host Swift control source | `755c4815c43c214f048ec686d6f5be39855604bbb175a3c53c46dcdc018b1e82` |
+| Host Swift result | `6cd608b14d905bc95682c1a3f8f8566a1d617a951a60bf60449a49c7eeb601da` |
+| Host control guest fixture bytes (Build 141 compatibility ELF) | `683e50f2c96a8a991a7a384e74835788efe4bb22c89d2dfe397e46a2027c03ba` |
+| Host libish | `dbe9c22a57e4ab266269a0a8d7d51ae19aa68b06568431122084c5a3b7c7c79b` |
+| Host libish_emu | `4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4` |
+| Host libfakefs | `298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368` |
+| Read-only Air frame | `bd77c949c14475ba4d6d03fabc7ec7088dd31fe555a95e5529b556884a433bcb` |

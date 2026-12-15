@@ -9,6 +9,9 @@ int ideck_cache_owned_libnm(const void *data, size_t size);
 /* Zero means the diagnostic was never activated, one means installed. */
 int ideck_owned_http_probe_install(void);
 int ideck_owned_http_probe_arguments(char *out, size_t capacity, const char *base, size_t size);
+/* For the first drained updater restart only. 1 passes arguments for the
+ * still-unused, revalidated probe. 0 omits it; negative refuses that probe. */
+int ideck_owned_http_probe_restart_arguments(char *out, size_t capacity, const char *base, size_t size);
 #endif
 #define IDECK_COMPAT_TOOL_DIR "/Steam/compatibilitytools.d/ideck-madeira-lab-v1"
 #define IDECK_COMPAT_TOOL_EXE IDECK_COMPAT_TOOL_DIR "/ideck-madeira"

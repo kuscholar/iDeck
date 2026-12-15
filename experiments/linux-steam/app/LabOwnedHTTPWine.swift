@@ -37,13 +37,13 @@ final class LabOwnedHTTPWine {
 
     private static func liveWave() -> UInt32 {
         var state = ideck_frontend_result()
-        guard ideck_retained_frontend_snapshot(&state) == 0, state.error == 0,
-              strcmp(ideck_linux_lab_stage(), "guest-running") == 0,
-              state.phase == Int32(IDECK_FRONTEND_RUNNING.rawValue) ||
-                (state.wave == 1 && state.phase == Int32(IDECK_FRONTEND_PREPARING.rawValue)) else {
-            return 0
-        }
-        return state.wave
+        guard ideck_retained_frontend_snapshot(&state) == 0, state.error == 0 else { return 0 }
+        if state.phase == Int32(IDECK_FRONTEND_RUNNING.rawValue) { return state.wave }
+        // Wave 1 uses the startup adapter directly. Later waves report
+        // through the retained owner; the one-shot startup stage is stale.
+        return state.wave == 1 &&
+            state.phase == Int32(IDECK_FRONTEND_PREPARING.rawValue) &&
+            strcmp(ideck_linux_lab_stage(), "guest-running") == 0 ? state.wave : 0
     }
 
     private var linuxStillLive: Bool { wave != 0 && Self.liveWave() == wave }

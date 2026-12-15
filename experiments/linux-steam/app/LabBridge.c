@@ -250,6 +250,7 @@ static pthread_mutex_t owned_http_lock = PTHREAD_MUTEX_INITIALIZER;
 static struct {
     enum { HTTP_UNUSED, HTTP_ARMED, HTTP_STARTED, HTTP_COMPLETED, HTTP_ABANDONED } state;
     enum ideck_lab_http_phase next;
+    bool origin_closed;
     uint8_t token[IDECK_LAB_HTTP_TOKEN_BYTES];
     uint8_t submission[IDECK_LAB_HTTP_SUBMISSION_BYTES];
     uint8_t result[IDECK_LAB_HTTP_RESULT_BYTES];
@@ -267,6 +268,22 @@ int ideck_lab_owned_http_arm(const uint8_t token[IDECK_LAB_HTTP_TOKEN_BYTES]) {
     }
     pthread_mutex_unlock(&owned_http_lock);
     return error;
+}
+
+int ideck_lab_owned_http_pending(void) {
+    pthread_mutex_lock(&owned_http_lock);
+    int pending = owned_http.state == HTTP_ARMED && !owned_http.origin_closed;
+    pthread_mutex_unlock(&owned_http_lock);
+    return pending;
+}
+
+void ideck_lab_owned_http_origin_closed(int succeeded) {
+    pthread_mutex_lock(&owned_http_lock);
+    owned_http.origin_closed = true;
+    // A successful response can arrive before the guest publishes its
+    // submission. Preserve that delivery but never start a second producer.
+    if (!succeeded && owned_http.state == HTTP_ARMED) owned_http.state = HTTP_ABANDONED;
+    pthread_mutex_unlock(&owned_http_lock);
 }
 
 int ideck_lab_owned_http_take(const uint8_t token[IDECK_LAB_HTTP_TOKEN_BYTES],

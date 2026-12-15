@@ -38,7 +38,7 @@ extern void sigusr1_handler(int);
 static void observe(struct task *task,int status){if(task->pid==initial_pid)initial_status=status;}
 static void *enter(void *task){current=task;task_run_current();return NULL;}
 static void phase(int value){pthread_mutex_lock(&state_lock);state.phase=value;pthread_mutex_unlock(&state_lock);}
-static int restart_guest(void){
+static int restart_guest(int resume_owned_probe){
     if(current)return -EBUSY;
     int error=become_new_init_child();if(error)return error;
     initial_pid=current->pid;initial_status=-1;
@@ -46,11 +46,28 @@ static int restart_guest(void){
     for(unsigned i=0;i<4;i++){error=generic_unlinkat(AT_PWD,stale[i]);if(error&&error!=-2)return error;}
     error=create_stdio("/dev/null",MEM_MAJOR,DEV_NULL_MINOR);if(error)return error;
     const char args[]=IDECK_LINUX_STEAM_ARGS;
+    const char *arguments=args;
+    int argument_count=3;
+#if IDECK_LAB_OWNED_HTTP
+    const char owned_script[]=IDECK_LINUX_STEAM_OWNED_HTTP_ARGS;
+    char owned_args[sizeof owned_script+128];
+    if(resume_owned_probe){
+        int resumed=ideck_owned_http_probe_restart_arguments(owned_args,sizeof owned_args,
+            owned_script,sizeof owned_script-1);
+        if(resumed==1){arguments=owned_args;argument_count=6;}
+#if IDECK_LAB_NATIVE_LOG
+        if(resumed==1)ideck_native_log_line("IDECK_OWNED_HTTP_RESTART_V1 probe_retained=1");
+        if(resumed<0)ideck_native_log_line("IDECK_OWNED_HTTP_RESTART_V1 revalidation_refused=1");
+#endif
+    }
+#else
+    (void)resume_owned_probe;
+#endif
     const char *env=ideck_guest_steam_environment();
 #if IDECK_LAB_PTHREAD_STACK_CACHE_OFF && IDECK_LAB_NATIVE_LOG
     ideck_native_log_line("IDECK_GUEST_GLIBC_POLICY_V1 stack_cache_off=1 retained_restart=1 requested_only=1");
 #endif
-    error=do_execve("/bin/sh",3,args,env);if(error)return error;
+    error=do_execve("/bin/sh",argument_count,arguments,env);if(error)return error;
     exit_hook=observe;struct task *child=current;current=NULL;pthread_t thread;
     ideck_guest_lifetime_reserve();error=pthread_create(&thread,NULL,enter,child);
     if(error){ideck_guest_lifetime_retire(NULL);return -error;}
@@ -106,6 +123,9 @@ int ideck_retained_frontend_run(const char *root,const struct ideck_tool_payload
         owned_root=strdup(root);if(!owned_root)error=-ENOMEM;
         else {owner_pid=getpid();owner=pthread_self();owned_transport=*transport;}
     }
+    // Only the first ordinary Valve updater restart may continue an
+    // already-armed owned control. Its mailbox decides whether it was used.
+    int resume_owned_probe=!error&&wave==2&&ideck_frontend_update_exit(state.guest_status);
     if(!error)state=(struct ideck_frontend_result){.wave=wave,.phase=IDECK_FRONTEND_PREPARING};
     *out=state;pthread_mutex_unlock(&state_lock);if(error)return error;
     struct ideck_signal_lease *signals=NULL;unsigned reaped=0;int status=-1;
@@ -119,7 +139,7 @@ int ideck_retained_frontend_run(const char *root,const struct ideck_tool_payload
     }
     signals=ideck_signal_lease_capture(sigusr1_handler);if(!signals){error=-errno;goto finish;}
     if(wave>1){error=handlers();if(error)goto finish;}
-    status=wave==1?ideck_linux_lab_steam_frontend_with_tool(root,tool):restart_guest();
+    status=wave==1?ideck_linux_lab_steam_frontend_with_tool(root,tool):restart_guest(resume_owned_probe);
     if(status<0||strcmp(ideck_linux_lab_stage(),"guest-exited")){error=status<0?status:-EPROTO;goto finish;}
     phase(IDECK_FRONTEND_DRAINING);
     if((error=ideck_signal_lease_claim(signals)))goto finish;

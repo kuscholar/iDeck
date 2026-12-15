@@ -85,6 +85,7 @@ static struct {
     size_t size;
     char url[sizeof("http://127.0.0.1:65535/ideck-lab-callback-000000000000000000000000")];
     char token[33];
+    unsigned char digest[CC_SHA256_DIGEST_LENGTH];
     _Atomic unsigned state;
 } owned_probe;
 
@@ -107,6 +108,7 @@ int ideck_lab_owned_http_probe_configure(const void *bytes, size_t size, uint16_
     }
     owned_probe.bytes = copy;
     owned_probe.size = size;
+    CC_SHA256(copy, (CC_LONG)size, owned_probe.digest);
     snprintf(owned_probe.url, sizeof owned_probe.url, "http://127.0.0.1:%u/ideck-lab-callback-%s",
              (unsigned)port, nonce);
     static const char hex[] = "0123456789abcdef";
@@ -150,6 +152,39 @@ int ideck_owned_http_probe_arguments(char *out, size_t capacity, const char *bas
     memcpy(out + size + sizeof arg0 + url, owned_probe.token, sizeof owned_probe.token);
     out[size + sizeof arg0 + url + sizeof owned_probe.token] = '\0';
     return 0;
+}
+#endif
+
+#if IDECK_LAB_OWNED_HTTP
+int ideck_owned_http_probe_restart_arguments(char *out, size_t capacity, const char *base, size_t size) {
+    if (atomic_load_explicit(&owned_probe.state, memory_order_acquire) != 5 ||
+        !ideck_lab_owned_http_pending()) return 0;
+
+    const char *path = IDECK_OWNED_HTTP_PROBE_FILE;
+    struct statbuf observed;
+    if (generic_statat(AT_PWD, path, &observed, false) || !S_ISREG(observed.mode) ||
+        observed.nlink != 1 || !(observed.mode & 0111) ||
+        (uint64_t)observed.size != owned_probe.size) return _ESTALE;
+    struct fd *fd = generic_open(path, O_RDONLY_ | O_NOFOLLOW_, 0);
+    if (IS_ERR(fd)) return (int)PTR_ERR(fd);
+    unsigned char *buffer = malloc(owned_probe.size);
+    if (!buffer) { fd_close(fd); return _ENOMEM; }
+    size_t offset = 0;
+    while (offset < owned_probe.size) {
+        size_t available = owned_probe.size - offset;
+        ssize_t count = fd->ops->read(fd, buffer + offset, available);
+        if (count <= 0 || (size_t)count > available) break;
+        offset += (size_t)count;
+    }
+    unsigned char digest[CC_SHA256_DIGEST_LENGTH];
+    int closed = fd_close(fd);
+    if (offset == owned_probe.size) CC_SHA256(buffer, (CC_LONG)offset, digest);
+    free(buffer);
+    if (closed < 0 || offset != owned_probe.size ||
+        memcmp(digest, owned_probe.digest, sizeof digest)) return _ESTALE;
+    if (!ideck_lab_owned_http_pending()) return 0;
+    int error = ideck_owned_http_probe_arguments(out, capacity, base, size);
+    return error ? error : 1;
 }
 #endif
 

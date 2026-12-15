@@ -31,7 +31,9 @@ public func ideckLabOwnedHTTPStart(_ path: UnsafePointer<CChar>) -> Int32 {
         origin.start(ready: { url in
             port = url.port.flatMap(UInt16.init(exactly:))
             opened.leave()
-        }, finished: { _ in })
+        }, finished: { success in
+            ideck_lab_owned_http_origin_closed(success ? 1 : 0)
+        })
         guard opened.wait(timeout: .now() + .seconds(5)) == .success, let port else {
             origin.cancel()
             return Int32(ETIMEDOUT)
@@ -79,6 +81,7 @@ private func observeOwnedFixture(_ receiver: LabOwnedHTTPReceiver, origin: LabOw
             result = "evidence_refused"
         }
         timer.cancel()
+        ideck_lab_owned_http_origin_closed(ready ? 1 : 0)
         origin.cancel()
         let report: [String: Any] = [
             "schema": 1, "scope": "owned_http_fixture_only", "result": result,
