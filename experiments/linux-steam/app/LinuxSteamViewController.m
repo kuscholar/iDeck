@@ -411,6 +411,15 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
     if(self.input.isFirstResponder)[self.input resignFirstResponder];else[self.input becomeFirstResponder];
 }
 #if IDECK_LAB_RFB_LIFETIME
+- (IDECKLabSteamInputAdmission)inputAdmission {
+    NSAssert(NSThread.isMainThread,@"Input ownership belongs to main");
+    if(self.inputOwner||self.guestEnded||!self.acceptsFrames||!self.viewIfLoaded.window)
+        return IDECKLabSteamInputAdmissionUnavailable;
+    CGSize pixels=self.input.pixels;
+    if(!self.client||pixels.width<=0||pixels.height<=0)
+        return IDECKLabSteamInputAdmissionWaitingForFrame;
+    return IDECKLabSteamInputAdmissionReady;
+}
 - (BOOL)holdInputForOwner:(NSUUID *)owner completion:(void (^)(BOOL))completion {
     NSAssert(NSThread.isMainThread,@"Input ownership belongs to main");
     LRRFBClient *client=self.client;
@@ -998,6 +1007,16 @@ static int LabDrainRetainedTransport(void *context,int guestStatus){
 - (void)viewDidLoad {[super viewDidLoad];self.view.backgroundColor=UIColor.systemBackgroundColor;UILabel *label=[[UILabel alloc]initWithFrame:self.view.bounds];label.text=@"Linux Steam frontend is not enabled in this build.";label.numberOfLines=0;[self.view addSubview:label];}
 @end
 #endif
+
+IDECKLabSteamInputAdmission IDECKLabSteamInputAdmissionForViewer(UIViewController *controller) {
+#if IDECK_LAB_STEAM_FRONTEND && IDECK_LAB_RFB_LIFETIME
+    if([controller isKindOfClass:LinuxSteamViewController.class])
+        return [(LinuxSteamViewController *)controller inputAdmission];
+#else
+    (void)controller;
+#endif
+    return IDECKLabSteamInputAdmissionUnavailable;
+}
 
 BOOL IDECKLabHoldSteamInput(UIViewController *controller, NSUUID *owner, void (^completion)(BOOL)) {
 #if IDECK_LAB_STEAM_FRONTEND && IDECK_LAB_RFB_LIFETIME

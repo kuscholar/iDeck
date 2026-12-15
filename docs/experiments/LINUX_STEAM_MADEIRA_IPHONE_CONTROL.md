@@ -735,3 +735,85 @@ private.
 | Game Windows SDK | `e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d` |
 | Official ARM64 Linux SDK | `6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508` |
 | Cross-SDK export comparison | `20b0f4b600b9b2e4ebc0f2e2d21e3917338c5af3bcfc3a565b810e36de7d2c33` |
+
+### Wait for the retained Steam viewer before owned Wine takes input
+
+The retained Linux wave can start before its authenticated RFB connection
+has delivered a frame to the iDeck viewer. The owned Wine test previously
+made one input hold attempt as soon as its fixture and JIT were ready.
+At that point a present foreground viewer could still lack an RFB client,
+and the test would fail before calling Wine.
+
+The owned Wine coordinator now waits up to five seconds for the same
+foreground controller and the same live Linux wave to receive a frame.
+Only that pending frame condition is retried. An unavailable or replaced
+owner, a refused hold or a failed input release still ends the attempt.
+The timer expires without claiming input. When a frame is available,
+the existing RFB barrier still releases the original Linux input before
+starting Wine. This change affects only the isolated owned Wine path
+and supplies no evidence of GPU presentation or delivery of input to a
+Windows game.
+
+Seven host cases exercised the actual Swift gating functions with
+controlled viewer and timing states, covering a late frame, an ended
+wave, a changed controller, timeout, unavailable owner, rejected hold
+and failed release. The Objective-C viewer compiled for iOS ARM64 under
+the same frontend flags as Build 142. The Swift code type-checked with
+the actual iOS Objective-C import. The first compiler pass rejected
+a nonexistent CGSize predicate, which was corrected to check the two
+dimensions explicitly and recompiled.
+
+The selected paired Air still reported Build 141, the active native Lab
+owner and the same original Ratatan attempt. Its latest receipt recorded
+one submission, one diagnostic completion and no game launch. Neither
+this lifecycle correction nor an owned fixture proves a licensed Play,
+the Windows Steamworks live callback route, game rendering, game input
+or a return to interactive Steam. The existing Build 141 session and
+save/cloud state were preserved.
+
+Source base `111e4cdd8af3761094f11c7fc918e5898be97b05`, previous
+owned device package base `1cfa318dac9913e89ef9897807dc91a2ee1a4f6f`,
+LinuxRunner `d1419782da2e299fe22f1ddb85c70ae3d1e276b1`,
+Wine `9129e9684daaeae70da9435e7c6060e59392634e`, and
+FEX `f59cab95659e8add0c88f0c76ec1cf483c536dbf`.
+Xcode 27.2 Build 27B52. Packages and raw receipts remain private.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Scoped readiness patch | `d23367a86015edc115f57076f775299952acac0aa03d73ea06958f8955c5d9b7` |
+| Seven host admission controls | `6ff227f171435000219ac42ea9578ca8bc957308c8b74974f6e0946d893d5c00` |
+| ARM64 compile and Swift type-check | `8832b5b4b534b7a40e300aa44d604fb0a2d3e339196e234dce7eba680345fd54` |
+| iOS ARM64 viewer after the correction | `3afc01d65804ad21d66aaac0ac9ba1fa32c60c6ac68f706e0991ec6946e8bfcb` |
+| Scoped frontend archive | `a94981eb6ed6beae9297425098c83fedd857d6de295f236975c6ff74b860d1a7` |
+| Latest selected Air health | `a61830420db49bc37af629520f6890b524c241cd9ae86a22719bb49f0acbe88c` |
+
+The unsigned Build 143 package linked both readiness functions and
+passed the final scene, bundle, rootfs and ARM64 resource validation.
+All seven guest resources matched Build 142 by hash. The first full
+build was unable to write Xcode's build metadata under sandboxing.
+The retry used a fresh DerivedData directory and the same private
+project with signing disabled, and completed successfully. This is
+package evidence. The next physical test should prepare the owned
+root's pinned dependencies and capture the matched Wine start,
+Windows child exit, wineserver join and restored Linux input.
+
+| Package evidence | SHA-256 |
+| --- | --- |
+| Prepared project and dependency record | `15ca63f0eb7dc60dd39e4767274c08c411fd22d49e033d4ab7e2950b22633bca` |
+| Unsigned executable | `92e7ffc5f2d4680e681f1aae5c2f3406cc194a832d8490d63cc2a0fe54cb4653` |
+| Final package validation | `0e824a165f7037020d2fa1838ca6f5e6c1d5f56d2fd5eee040d34bf76322df5c` |
+
+Build 143 was then signed in a disposable private copy with the same
+verified unexpired Air 4 development profiles and signing certificate
+for the Lab and JIT Helper. Deep-strict verification passed. Both ARM64
+`__TEXT,__text` sections were unchanged by signing. The final
+read-only Air admission check still found Build 141's active owner and
+the same completed diagnostic Play. Build 143 was not installed.
+
+| Signed candidate evidence | SHA-256 |
+| --- | --- |
+| Signed Lab executable | `25bad42e930641d81535e1f6253e29a26dfad207e50beaa6ad583d58fa2d850d` |
+| Signed JIT Helper executable | `2d83792ef14287e8699fc56fd227f8e7082cb32656a650ebb273e7fedd30d21b` |
+| Signing verification receipt | `1b64925c767971644fe6a16b5cc6107c5f7b5064ddd59000ceb8020d201ce877` |
+| Linked code equality receipt | `76ceb8c2dabe9e284f5e0037e83250a8ea828d23e463303750b1558489b71222` |
+| Final Air admission health | `59b925eb6f538ce91535f18c5e5e8c3df211e8a779e1705ffa8f257d5e9bd85e` |

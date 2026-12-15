@@ -101,12 +101,44 @@ final class LabOwnedHTTPWine {
 
     @MainActor
     private func acquireSteamInput() {
-        let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-            .filter { $0.activationState == .foregroundActive }.flatMap(\.windows)
-        guard linuxStillLive, let controller = windows.first(where: { $0.isKeyWindow })?.rootViewController else {
+        guard linuxStillLive, let controller = foregroundSteamViewer() else {
             finish("steam_input_owner_unavailable")
             return
         }
+        waitForSteamInput(controller, deadline: .now() + .seconds(5))
+    }
+
+    @MainActor
+    private func foregroundSteamViewer() -> LinuxSteamViewController? {
+        let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .filter { $0.activationState == .foregroundActive }.flatMap(\.windows)
+        return windows.first(where: { $0.isKeyWindow })?.rootViewController as? LinuxSteamViewController
+    }
+
+    @MainActor
+    private func waitForSteamInput(_ controller: LinuxSteamViewController, deadline: DispatchTime) {
+        guard linuxStillLive, foregroundSteamViewer() === controller else {
+            finish("steam_input_owner_unavailable")
+            return
+        }
+        guard DispatchTime.now() < deadline else {
+            finish("steam_input_frame_timed_out")
+            return
+        }
+        switch IDECKLabSteamInputAdmissionForViewer(controller) {
+        case .waitingForFrame:
+            DispatchQueue.main.asyncAfter(deadline: min(deadline, .now() + .milliseconds(100))) {
+                self.waitForSteamInput(controller, deadline: deadline)
+            }
+        case .ready:
+            holdSteamInput(controller)
+        default:
+            finish("steam_input_owner_unavailable")
+        }
+    }
+
+    @MainActor
+    private func holdSteamInput(_ controller: LinuxSteamViewController) {
         let started = ProcessInfo.processInfo.systemUptime
         let accepted = IDECKLabHoldSteamInput(controller, fixture.reportID) { released in
             guard released else { self.finish("steam_input_release_unconfirmed"); return }

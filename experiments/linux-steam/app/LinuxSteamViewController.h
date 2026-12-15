@@ -5,6 +5,12 @@
 @end
 
 /* Main thread, only for the owned runtime control. The viewer stays connected. */
+typedef NS_ENUM(NSInteger, IDECKLabSteamInputAdmission) {
+    IDECKLabSteamInputAdmissionUnavailable = 0,
+    IDECKLabSteamInputAdmissionWaitingForFrame,
+    IDECKLabSteamInputAdmissionReady,
+};
+IDECKLabSteamInputAdmission IDECKLabSteamInputAdmissionForViewer(UIViewController * _Nonnull controller);
 BOOL IDECKLabHoldSteamInput(UIViewController * _Nonnull controller, NSUUID * _Nonnull owner,
                            void (^ _Nonnull completion)(BOOL));
 BOOL IDECKLabResumeSteamInput(UIViewController * _Nonnull controller, NSUUID * _Nonnull owner);
