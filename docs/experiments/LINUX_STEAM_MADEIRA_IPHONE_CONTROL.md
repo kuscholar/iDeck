@@ -817,3 +817,65 @@ the same completed diagnostic Play. Build 143 was not installed.
 | Signing verification receipt | `1b64925c767971644fe6a16b5cc6107c5f7b5064ddd59000ceb8020d201ce877` |
 | Linked code equality receipt | `76ceb8c2dabe9e284f5e0037e83250a8ea828d23e463303750b1558489b71222` |
 | Final Air admission health | `59b925eb6f538ce91535f18c5e5e8c3df211e8a779e1705ffa8f257d5e9bd85e` |
+
+### Require an exact native claim for the original Play terminal
+
+The macOS deferred terminal control allowed a joined native initial
+thread to publish a result to a waiting ARM64 Linux wrapper that had
+never been claimed. It matched the proposed report with the Wine
+snapshot, but did not require the slot's sequence, generation and token
+to match that same report when the slot was unclaimed. The initial
+thread result API now requires the exact prior claim. The separate
+test-only injected result remains available to unclaimed controls.
+This does not grant permission to start Wine or qualify a game exit.
+
+With the old bridge, the owned negative control's second wrapper got
+status 44 from a joined thread despite having no claim. The same four
+actual ARM64 wrapper invocations through LinuxRunner now all time out
+with 126 in the deliberately unclaimed control. The exact-claim
+control retains its expected 126, 125, 44, 125 sequence. This covers
+guest close before the late native join, refusal of a competing
+request, exact delivery to the later claimed wrapper and abort before
+native creation. The ordinary diagnostic path still returns 125 for
+all four invocations. The host ran with ASan and UBSan. The iOS
+capture object was byte-identical before and after and still rejects
+the macOS fixture compile option.
+
+A combined control used the actual ARM64 wrapper and local owned SDK
+fixture. That fixture wrote its init marker before a matching native
+pthread was created, and the thread verified that the SDK was still
+active immediately before reporting normal result zero. The native
+join published only to its exact claimed wrapper, which returned zero
+and shut down the fixture once. Earlier harness attempts exposed
+prerequisites for an empty marker file, a private log directory, and
+using zero for the observer's normal-return result. Corrected controls
+were run in new private roots. No actual Steam client, Wine process,
+game or licensed SDK context participated in these host runs.
+
+A fresh read-back matched the same selected Air 4, active Build 141
+Lab owner, one completed Ratatan diagnostic Play and no game launch.
+The signed Build 143 package still passed resource readback.
+This host-only change does not require rebuilding Build 143.
+The next physical test still needs the obsolete owner to clear.
+The goal remains zero qualifying full cycles.
+
+Source base `67c491e9fb40c713a6dbfc4f5af22be60b727487`,
+LinuxRunner `d1419782da2e299fe22f1ddb85c70ae3d1e276b1`.
+Host LLVM linker SHA-256
+`117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa`.
+Exact source and dependency inventory is bound by the control reports.
+Raw logs, the owned SDK fixture and the build remain private.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Scoped terminal owner patch | `3382f1003de20cf453b5df4e7b1777110e93f5958864745d0e53a11e33e7c440` |
+| Before/after and regression control report | `80a4b37d73988b4b758781ca8b594adbca9906eec4a9a4de609ac6c5bdb7b30b` |
+| ARM64 timed wrapper in the owner control | `84d4c09a3702a4eb2d14ce87ff27064cc856c1df37000c5ab6275f4a19b45996` |
+| Before unclaimed result | `963d6bf9b3907aae1c235a11a6626daebc3377e70a3d020c43983635fafdf92e` |
+| After unclaimed result | `5e85de1eedf50a2d60bf4f62cd056e697f418e8799ad2426b077875b46d5bda2` |
+| After exact-owner result | `185595b5d780a00e14514e829b8e45b5d7dc5cbb8dcec1f15bfa4f1edb324398` |
+| After ordinary diagnostic result | `55797dd23538b059f7ab794ed0628382b0dd7bb8da0fe267cdae6a98978e7d6c` |
+| Combined claimed native join and SDK lifetime report | `fa6e3111f0c4667c69e793c13bf9307a7783c1f37cc3417ced262b1aff31a51a` |
+| Combined claimed native join and SDK lifetime receipt | `7e9b327692d76a29f339aba481e837d1ab99c60f33c42e37e566b2d939d16160` |
+| Default iOS ARM64 native bridge before and after | `a1c16f3fc3c6abb997bb772db0f04c74186ee62ceca9f282844ece85de7dadec` |
+| Current selected Air health | `bc220a430350ae35a5f21c121da9508e32ce3ef1fdf9e6c5a7bad6fa217ac336` |

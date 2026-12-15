@@ -182,8 +182,7 @@ int ideck_lab_terminal_control_complete_initial(uint64_t sequence, const char *t
     }
 
     pthread_mutex_lock(&terminal_lock);
-    if (terminal.sequence != sequence ||
-        (terminal.generation && !owner_matches_locked(&expected, generation))) {
+    if (!owner_matches_locked(&expected, generation)) {
         result = -ESTALE;
     } else if (terminal.complete || terminal.native_finished) {
         result = -EALREADY;

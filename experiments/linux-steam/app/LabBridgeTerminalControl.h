@@ -18,8 +18,9 @@ int ideck_lab_terminal_control_complete(uint64_t sequence, unsigned result);
 int ideck_lab_terminal_control_claim(uint64_t sequence, const char *token, uint64_t *generation);
 int ideck_lab_terminal_control_abort_unstarted(uint64_t sequence, const char *token,
                                                uint64_t generation);
-/* Read the real native initial-thread observer, matching all three fields
- * before delivering an owned host fixture result. Control only. An initial
+/* Read the real native initial-thread observer only for a capture claimed
+ * before creation. The sequence, token and generation must match both the
+ * claim and the observer. Control only. An initial
  * body result cannot represent a child game or authorize a runtime return.
  */
 int ideck_lab_terminal_control_complete_initial(uint64_t sequence, const char *token,
