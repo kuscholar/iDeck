@@ -113,3 +113,65 @@ was left running the same Steam session.
 | Native startup | `af7bb55b2a8c3d6ad0e766174d1acf9d93e87e06dad656b5fddeb23dcf85e517` |
 | Before Play / after Play / final health | `328ff5b1723273469bd8836af651a9c39d352b46d8dc9f0ac68c70eae15b4f5e` / `0fb098b948ceba195849e4a01b7cf8d5d7c9e188b8d055dfee9a1b7e61633834` / `f8a9aa485320f71a2bd029898c91102d7614f58fb367272ea64ff018024c1069` |
 | Big Picture Recent Games / Play diagnostic / responsive Steam frames | `49859a5838fec2582987e5fe57aacafb8fc508b897693f539b479a5821796d3a` / `01a34c8fdd07482118ac09ecb951d8cb57d8458a2eaa207d7bc419219f8fa2fc` / `85b5255b381ffeed4c5efce67549779a819ad9d1f403391aff043db94b343ddb` |
+
+## Build 141 follow-up — Cloud path and live Linux Steamworks
+
+The same paired Air 4 and Build 141 Lab owner (PID 41109) still held the
+original Ratatan Play, with exactly one submission and completion.
+The durable SDK result for sequence 1 was AppID 2949320, stage 7, and
+`init_result=0`. The Build 141 source defines stage 7 as a successful
+`SteamAPI_InitFlat` followed by an exact AppID readback via
+`ISteamUtils`. This is positive evidence for the genuine Linux-side
+Steamworks context during that Play. The same attempt still reports
+`diagnostic_only=true` and `game_launched=false`. The native bridge
+returns 125 by design and the Windows path has no verified client
+factory or callback dispatch bound to that live Linux session.
+
+Steam's Ratatan Cloud log on the original Play recorded three
+`WinAppDataLocalLow` resolution failures on entry and again during
+exit sync. AutoCloud reported that it watched zero files. Its
+sync-complete messages did not establish upload because the same
+sequence explicitly skipped the affected paths. The game's shared
+library compatdata directory was readable and empty. No matching
+directory was returned for the default game library. The separate
+Madeira prefix existed with its Wine registries, but its three checked
+Windows-profile LocalLow directories had no entries. This result is
+limited to the isolated Lab prefix. No Steam choice to upload a verified
+local copy was seen, and no cloud or local save was changed.
+
+A physical iPhone Control tap dismissed the Big Picture screensaver.
+The viewport settled black with the native Lab overlay. A single
+Lab-scoped full-frame refresh advanced RFB decoding from 977 to 978
+and completed Metal work from 982 to 983. The same black viewport
+remained. A single Steam menu key then drew a white left panel, with
+the rest black, and the final physical sample retained that state.
+These controls show transport and presentation completed across the
+fault and the guest responded to input. They leave the guest-side
+rendering cause open. The only 64-pixel X11 center signal in this build
+counts near-white pixels, so it cannot distinguish black from color.
+No Lab restart or second Play occurred.
+
+Valve documents the Windows save root and the developer's
+cross-platform Root Overrides. Ratatan needs a verified Steam-facing
+prefix route to the actual Windows profile's LocalLow before sync, and
+the upload direction must be explicit. Valve's Proton has its own Wine
+client adapter. The cross-runtime endpoint required here is a supported
+Madeira Windows Steamworks factory and callback path connected to the
+same Linux Play, followed by the game's real Windows terminal result.
+The local main branch's Steam focus helper can focus the existing
+client after the Windows game exits. A diagnostic exit and a direct
+executable start cannot stand in for that lifecycle.
+[Steam Auto-Cloud](https://partner.steamgames.com/doc/features/cloud)
+[Steamworks API](https://partner.steamgames.com/doc/api/steam_api)
+[Valve compatibility adapter](https://github.com/ValveSoftware/Proton/tree/proton_11.0/lsteamclient)
+
+| Private evidence | SHA-256 |
+| --- | --- |
+| Ratatan Cloud log | `8c5955cb3dd929b9ad170b2496de6f8ce20c5a6063b46a1e47a2c83f08d1e8b0` |
+| Final durable health | `f578e296d9b67842be84240a17f201db8849c3d9392271b417f11a6b8601773b` |
+| X11 v3 samples | `f86ca439271d8c6afb2ce7f37fa50be5e4217c47ff72bd9361f69a3a1749c7d4` |
+| One full-frame refresh receipt | `38de1557b7124e385ea032d5dd46cbaae60480b24b63197425bc4d8b7b282d16` |
+| cloud-wake-settled.jpg | `1280a2c3a4e9ba902c3394ad934bfc9418d9c8dc2fb6aa098136cf83b6eac650` |
+| cloud-after-refresh.jpg | `c8818be6342e8d198265012f272a60f823633814a61aa5dbb5cc38702190cfb5` |
+| cloud-after-menu-settled.jpg | `a615cf7dbaa816b99f46532de3bd31a85c81e144cc83c1bbc2e91a6cac81869e` |
+| shared-game-compat.json | `7a4ce0e212bb4e50bfaf4b92d7704b023b1316f43193c6af145bcd7c23941178` |
