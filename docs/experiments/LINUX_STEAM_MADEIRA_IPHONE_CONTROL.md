@@ -1819,3 +1819,21 @@ cycles remain 0 of 2.
 | Build 148 frontend archive | e54a1e540d0640010af43da4afa75cfc2078236358b8d6f9d118bf6f06fffa8d |
 | Build 148 exact prepared configuration | 77731f293c0e8505fb952263590d28a98251715a83dd1154755beaeff69d1fd4 |
 | Actual Build 148 package verifier | ac91841a0c2ef3283da75c2492ce889f0bb70a1bf866ea5ccc19bb1d51a35834 |
+
+#### Build 148 signing readback
+
+The private Build 148 Lab and JIT Helper passed CLI signing with the
+existing development identity and the exact Air-authorized profiles.
+Deep-strict verification passed. Both ARM64 text sections and all
+packaged compatibility resources retained their pre-signing hashes.
+Build 148 remains an uninstalled service-path candidate. Keep the
+separately signed Build 147 for the pending X11/RFB display experiment.
+The current physical game-and-return evidence remains 0 of 2.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Exact existing-profile and deep-strict signing receipt | c4dce95620508e1b1a77988720dbb578bfe86f31555b784b4a82f6c51c7379d5 |
+| Signed Build 148 ARM64 Lab executable | a8afa1950d6068e02a9ecfa95a3d9ec82aefad022b1d647cf31f29cff5f4a798 |
+| Signed Build 148 ARM64 JIT Helper executable | 43b59cb8bf14f76cb6587753d779fe980fcec512ae097c6a7e2f1645ea0b5f3d |
+| Linked ARM64 text comparison | 6c6f337accd983b2b0c815085cd2d2877debfcb347d5e8371e89a73029892c0a |
+| Signed Build 148 package verifier | ac91841a0c2ef3283da75c2492ce889f0bb70a1bf866ea5ccc19bb1d51a35834 |
