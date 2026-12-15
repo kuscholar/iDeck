@@ -135,7 +135,11 @@ final class LabWindowsExitFixture {
 
 extension LabWindowsExitFixture {
     private static let httpParentHash = "15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d"
+    #if IDECK_LAB_OWNED_D3D11_READBACK
+    private static let httpChildHash = "0cb1758ec14e786b08339473d344daa9ac3e0030ec7c3b58eb3430284c19bf22"
+    #else
     private static let httpChildHash = "c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4"
+    #endif
     private static let httpSubmissionName = "ideck-owned-abi-submission.bin"
     private static let httpResultName = "ideck-owned-abi.bin"
 

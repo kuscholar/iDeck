@@ -120,6 +120,13 @@ static int verify(const char *directory, const char (&report)[report_size]) {
         ? matched : wrong_result;
 }
 
+#ifdef IDECK_OWNED_D3D11_READBACK
+#ifndef _WIN32
+#error D3D11 readback belongs to the owned Windows child.
+#endif
+int ideck_owned_d3d11_readback();
+#endif
+
 int main(int argc, char **argv) {
     char module[512], report[report_size];
 #ifdef _WIN32
@@ -132,5 +139,9 @@ int main(int argc, char **argv) {
     memcpy(module, argv[1], strlen(argv[1]) + 1);
 #endif
     if (!report_from_module(module, report)) return bad_invocation;
-    return verify(module, report);
+    const int result = verify(module, report);
+#ifdef IDECK_OWNED_D3D11_READBACK
+    if (result == matched) return ideck_owned_d3d11_readback();
+#endif
+    return result;
 }

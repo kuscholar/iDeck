@@ -33,6 +33,8 @@ p.add_argument('--owned-http-wine-control', action='store_true',
                help='Run the fixed owned Windows fixture while the private retained Linux guest is live')
 p.add_argument('--play-probe-elf',type=Path,help='Exact private ARM64 Play probe ELF for the Air Lab')
 p.add_argument('--play-probe-sdk',type=Path,help='Verified private ARM64 public SDK paired with that Play probe')
+p.add_argument('--owned-http-d3d11-readback', action='store_true',
+               help='Use the pinned owned Windows child that also verifies D3D11 readback')
 p.add_argument('--build-number',type=int,default=35)
 p.add_argument('--madeira-setup',action='store_true',help='Explicit cold native setup mode, mutually exclusive with Linux experiments')
 p.add_argument('--observe-wine-initial-join',action='store_true',help='Private Lab only: observe actual initial Wine pthread join; not full shutdown or return permission')
@@ -43,6 +45,7 @@ assert 1 <= a.build_number <= 2147483647
 assert not a.observe_wine_initial_join or a.madeira_setup or a.owned_http_wine_control, 'Wine join observer requires an explicit native launch mode'
 assert not a.owned_http_wine_control or (a.observe_wine_initial_join and not a.madeira_setup and
                                         a.lab_bundle_identifier == 'com.kuschqin.ideck.freshtest')
+assert not a.owned_http_d3d11_readback or a.owned_http_wine_control
 assert re.fullmatch(r'[A-Za-z][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)+',a.lab_bundle_identifier)
 assert a.lab_bundle_identifier.lower().endswith('.linuxlab') or a.lab_bundle_identifier=='com.kuschqin.ideck.freshtest','Never target the working app identity'
 play_probe_enabled=a.play_probe_elf is not None
@@ -163,9 +166,11 @@ if owned_http_enabled:
                       '-Wl,-pie,-e,_start,-dynamic-linker,/lib/ld-linux-aarch64.so.1',
                       '-o',str(compat/'owned-steam-http-mailbox')]
     subprocess.run(owned_http_cmd, check=True)
+    child_hash = ('0cb1758ec14e786b08339473d344daa9ac3e0030ec7c3b58eb3430284c19bf22' if a.owned_http_d3d11_readback
+                  else 'c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4')
     for name, source, expected in (
         ('ideck-live-http-parent.exe', a.owned_http_parent, '15139fd7d2274816c3acd67be75a829e65dcb0e4759333570c70bbad4143bc8d'),
-        ('ideck-live-http-child.exe', a.owned_http_child, 'c3f3ab916a8f4d11c810d3d375d0e1bf97af829f2772f06300891e52031450a4'),
+        ('ideck-live-http-child.exe', a.owned_http_child, child_hash),
     ):
         fixture = source.resolve()
         assert str(fixture).startswith('/Volumes/easystore/') and hashof(fixture)==expected, name
@@ -326,7 +331,10 @@ for identifier,name in [('A8000003','Debug'),('A8000004','Release')]:
     assert text.count(anchor)==1
     text=text.replace(anchor,anchor+'\n\t\t\t\tOTHER_LDFLAGS = '+json.dumps(extra)+';')
     if a.owned_http_wine_control:
-        text = text.replace(anchor, anchor+'\n\t\t\t\tOTHER_SWIFT_FLAGS = "$(inherited) -D IDECK_LAB_OWNED_HTTP_WINE";')
+        swift_flags = '$(inherited) -D IDECK_LAB_OWNED_HTTP_WINE'
+        if a.owned_http_d3d11_readback:
+            swift_flags += ' -D IDECK_LAB_OWNED_D3D11_READBACK'
+        text = text.replace(anchor, anchor+'\n\t\t\t\tOTHER_SWIFT_FLAGS = '+json.dumps(swift_flags)+';')
 text=text.replace('/* End PBXBuildFile section */','\t\tC0E100000000000000000005 /* LabCompatibility in Resources */ = {isa = PBXBuildFile; fileRef = C0E100000000000000000006; };\n/* End PBXBuildFile section */')
 text=text.replace('/* End PBXFileReference section */','\t\tC0E100000000000000000006 /* LabCompatibility */ = {isa = PBXFileReference; lastKnownFileType = folder; path = '+json.dumps(str(compat))+'; sourceTree = "<absolute>"; };\n/* End PBXFileReference section */')
 resource_anchor='A3000003 /* Resources */ = {\n\t\t\tisa = PBXResourcesBuildPhase;\n\t\t\tbuildActionMask = 2147483647;\n\t\t\tfiles = ('
@@ -350,6 +358,7 @@ record.update(play_probe_enabled=play_probe_enabled,
               own_guest_resource_command=None if play_probe_enabled else resource_cmd,
               owned_http_diagnostic_enabled=owned_http_enabled, owned_http_resources=owned_http_resources,
               owned_http_wine_control_enabled=a.owned_http_wine_control,
+              owned_http_d3d11_readback_enabled=a.owned_http_d3d11_readback,
               owned_http_offline_dependency_enabled=a.owned_http_libnm0 is not None)
 (out/'prepare-evidence.json').write_text(json.dumps(record,indent=2)+'\n')
 if a.build:

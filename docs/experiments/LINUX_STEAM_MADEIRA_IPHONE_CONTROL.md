@@ -1243,3 +1243,96 @@ untouched and the qualifying physical run count remains zero.
 | Matching ARM64 code record | `d9f203be9a5df156f5d369c04b73905a4b952af8215d53ea680b78af5f16f515` |
 | Fresh physical screenshot | `ad2cbb566755193929681071130b3d99527eae5a733f174c711108fdc541ce07` |
 | Matching live health | `c9b556dcd5a1274c8f89b0f744aa37eb20a21127b7a76641166dd2d73abaaf04` |
+
+### 2026-12-15 — Owned Windows D3D11 readback after the matched callback
+
+The original Ratatan attempt on the selected wired Air still ends at
+the diagnostic compatibility reply. Its Build 141 health advanced
+from sequence 1285 to 1463 under the same Lab owner, with one Play,
+one completion and no game launch or new input. Build 145 remains
+signed and uninstalled while the existing Lab runs. No local or cloud
+save was changed.
+
+The optional owned Windows child now has a graphics discriminator
+after the existing typed callback and report-token validation.
+It resolves D3D11 through the ordinary System32 loader after the
+callback has matched, asks for feature level 11.0 with a hardware
+driver and refuses a software or unverified DXGI adapter. Two
+different colors are cleared to a 16 by 16 target. The child copies
+each result to a CPU-readable staging resource and checks every
+pixel with the actual row pitch. It uses the documented nonblocking
+Map flag and bounds retries to 1,500 ms per color. Exit 7 requires
+both exact colors. Exit codes 110–116 distinguish unavailable
+entry, device refusal, adapter refusal, target failure, readback
+failure and the two color mismatches. The original Wine parent
+continues to obtain the child status through its existing process
+handle and join receipt.
+[Windows library loading](https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryexw)
+[D3D11 device creation](https://learn.microsoft.com/en-us/windows/win32/api/d3d11/nf-d3d11-d3d11createdevice)
+[D3D11 nonblocking map](https://learn.microsoft.com/en-us/windows/win32/api/d3d11/ne-d3d11-d3d11_map_flag)
+
+The private build option requires the existing owned Wine control and
+pins the alternate child independently in the packager and the native
+stager. The graphics option by itself was rejected before any package creation. The
+ordinary variant has identical host machine code and
+identical exits on 16 existing callback cases. Seven host mocked
+readback cases passed with address and undefined-behavior sanitizers,
+including stale colors, insufficient pitch and bounded GPU-busy
+handling. The first compiler attempts timed out while processing the
+Windows header set. The successful retry used a verified private
+MinGW header clone and the smaller COM include set. The resulting
+AMD64 PE has the expected loader imports and no eager D3D11 or
+Steam DLL import.
+
+The host controls establish the owned executable and bounded
+verification logic. An actual on-Air result needs a matching native
+Wine child and terminal receipt, plus DXMT module and device evidence.
+The previously signed ARM64EC D3D11 resource imports winemetal.dll.
+That import is static package evidence. This offscreen control covers graphics command execution independently
+of presentation or input. It gives no Windows Steamworks factory for
+Ratatan. The original authorized Play, gameplay, normal exit, and
+return to the existing Linux login remain to be verified. Qualifying
+physical cycles remain zero.
+
+Source base `f200caa801a62ca35ea288d0c08b5e1ec05ced5b`, Xcode 27.2
+(27B52), llvm-mingw 20260421 UCRT, public SDK 1.65 header snapshot
+`e78e12322b45bb31e95420a98d41e9aa13c2c07f`. LinuxRunner
+`d1419782da2e299fe22f1ddb85c70ae3d1e276b1`, Wine
+`9129e9684daaeae70da9435e7c6060e59392634e`, FEX
+`f59cab95659e8add0c88f0c76ec1cf483c536dbf`, and DXMT
+`128b297c6e9a00014408dc68b4c2c2373b5813de` use the prior pins.
+SDK inputs, the PE and native receipts remain private.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Scoped source checkpoint | `dca28a12387d20b8a2b88fc5839b5cf75f455983a8987f2ffef529fd2167043a` |
+| Same source changes over the existing working edits | `6f5c4374fb67b31fa77295d408fdb860ccf7c038bbc0dca8f5f17eb497e99678` |
+| Public SDK header hashes | `73e2bbd2d6f271f5e2ab669b27f9518e30e92c63efea42b4581a84030844d75c` |
+| Compiler command | `d1cfc95982f42da06c9570bf658d9b1d2ea916fecaa0f2830deac203992772af` |
+| Owned Windows x64 graphics child | `0cb1758ec14e786b08339473d344daa9ac3e0030ec7c3b58eb3430284c19bf22` |
+| PE architecture and loader import verification | `3b2883845a6063221131bc386741392e7564b5db19ca4a33704ec9edf6d377ee` |
+| Seven mocked host readback controls | `ff7ec5d422b276609dd52b331958dbcbc1f37a428f857f4373ab53c50e36199b` |
+| Rejected graphics option without the owned Wine lane | 86c02a120472d8ec09af751f5a0edf676b92a0f1996a785bc61b510a51af370e |
+| Existing default callback controls | `89029320caf634a4e44c5e88a26b0406f4fe922f401f33edc1dff3acfc172d07` |
+| Startup receipt for still-live physical Lab | `af7bb55b2a8c3d6ad0e766174d1acf9d93e87e06dad656b5fddeb23dcf85e517` |
+| Latest physical Build 141 health | `559dd6da3051d44bcf94956f64392f61ef6c4471570b27c6504096cd923ed66c` |
+
+Build 146 linked with the private graphics option and passed the
+final package verifier. The rootfs pin and seven other compatibility
+resources match Build 145. The exact changed resource is the owned
+Windows child. The final ARM64EC D3D11 module is from the pinned Wine
+payload. Its runtime selection remains an Air-side observation.
+
+| Final package evidence | SHA-256 |
+| --- | --- |
+| Build 146 final unsigned package readback | 1a027126ba07c913fa4ee6236c403f590a646beeb125c07df5d273c4511072cb |
+| Original and new resource parity | 4f1e545237bff5dd5ddb436ad1985219aa5f70181f150e44e17fb48a85cf0696 |
+| Prior signed ARM64EC D3D11 module with winemetal imports | 08e2eccae5a758ed6c15a3e8ca34de0d56266565aa69f1d0e87d07449d318671 |
+
+The first CLI signing attempt matched the existing Air Lab and
+helper profiles and certificate. The nested helper was signed, and
+the outer bundle still lacked CodeResources after the original
+360-second sign operation timed out and its process ended. A second
+pass on the isolated copy is running with the same normal signing
+path and a longer bounded wait. The unsigned package still verifies.
+No device installation was attempted.
