@@ -357,6 +357,7 @@ if owned_http_enabled:
     owned_http_resources['bridging_header_sha256']=hashof(native/'Madeira-Bridging-Header.h')
 record.update(play_probe_enabled=play_probe_enabled,
               native_launch_capture_enabled=e.get('native_launch_capture_enabled',False),
+              steam_session_bus_enabled=e.get('steam_session_bus_enabled', False),
               own_guest_resource_command=None if play_probe_enabled else resource_cmd,
               owned_http_diagnostic_enabled=owned_http_enabled, owned_http_resources=owned_http_resources,
               owned_http_wine_control_enabled=a.owned_http_wine_control,

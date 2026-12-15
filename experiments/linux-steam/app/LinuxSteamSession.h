@@ -67,21 +67,51 @@
 #else
 #define IDECK_LAB_DISPLAY_READY "echo ready > /tmp/ideck-display-ready; "
 #endif
+#if IDECK_LAB_STEAM_SESSION_BUS
+#if !IDECK_LAB_STEAM_FRONTEND
+#error The private D-Bus session requires the Linux Steam frontend
+#endif
+/* One ordinary Debian session bus per frontend wave. The fixed private
+ * address is inherited by Steam and its children, and never leaves the guest.
+ */
+#define IDECK_STEAM_BUS_INIT "bus_pid=; bus_dir=; "
+#define IDECK_STEAM_BUS_CLEANUP \
+    "if test -n \"$bus_pid\"; then kill \"$bus_pid\" 2>/dev/null || :; wait \"$bus_pid\" 2>/dev/null || :; fi; " \
+    "if test -n \"$bus_dir\"; then " \
+    "rmdir \"$bus_dir/dbus-1/services\" \"$bus_dir/dbus-1\" 2>/dev/null || :; " \
+    "rmdir \"$bus_dir\" 2>/dev/null || :; fi; "
+#define IDECK_STEAM_BUS_START \
+    "test -x /usr/bin/dbus-daemon && test -x /usr/bin/dbus-send || exit 69; " \
+    "bus_dir=$(mktemp -d /tmp/ideck-steam-bus.XXXXXXXX); " \
+    "export XDG_RUNTIME_DIR=\"$bus_dir\" DBUS_SESSION_BUS_ADDRESS=\"unix:path=$bus_dir/bus\"; " \
+    "/usr/bin/dbus-daemon --session --nofork --nopidfile --address=\"$DBUS_SESSION_BUS_ADDRESS\" & bus_pid=$!; " \
+    "bus_wait=0; until test -S \"$bus_dir/bus\"; do kill -0 \"$bus_pid\" 2>/dev/null || exit 69; " \
+    "bus_wait=$((bus_wait+1)); test \"$bus_wait\" -lt 100 || exit 69; sleep .1; done; " \
+    "/usr/bin/timeout -k 1 5 /usr/bin/dbus-send --session --print-reply --reply-timeout=3000 " \
+    "--dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.GetId >/dev/null || exit 69; "
+#else
+#define IDECK_STEAM_BUS_INIT ""
+#define IDECK_STEAM_BUS_CLEANUP ""
+#define IDECK_STEAM_BUS_START ""
+#endif
 #define IDECK_LINUX_STEAM_ARGS_IMPL(TRACE_ENV, OWNED_INIT, OWNED_CLEANUP, OWNED_PROBE) \
     "/bin/sh\0-c\0" \
     "set -eu; umask 077; " \
     "head -c 12 /dev/urandom | base64 | head -c 8 > /tmp/ideck-vnc-password; " \
     "Xvfb :99 -screen 0 1280x800x24 -nolisten tcp -extension MIT-SHM > /tmp/ideck-xvfb.log 2>&1 & xpid=$!; " \
-    "vpid=; spid=; qpid=; " OWNED_INIT "cleanup() { test -z \"$spid\" || kill \"$spid\" 2>/dev/null || :; " \
+    "vpid=; spid=; qpid=; " IDECK_STEAM_BUS_INIT OWNED_INIT "cleanup() { test -z \"$spid\" || kill \"$spid\" 2>/dev/null || :; " \
     OWNED_CLEANUP \
     "test -z \"$qpid\" || kill \"$qpid\" 2>/dev/null || :; " \
-    "test -z \"$vpid\" || kill \"$vpid\" 2>/dev/null || :; kill \"$xpid\" 2>/dev/null || :; wait || :; }; trap cleanup EXIT; " \
+    "test -z \"$vpid\" || kill \"$vpid\" 2>/dev/null || :; kill \"$xpid\" 2>/dev/null || :; " \
+    IDECK_STEAM_BUS_CLEANUP \
+    "wait || :; }; trap cleanup EXIT; " \
     "n=0; while ! test -S /tmp/.X11-unix/X99; do kill -0 \"$xpid\"; n=$((n+1)); test \"$n\" -lt 100; sleep .1; done; " \
     "x11vnc " IDECK_LAB_VNC_SHARING "-norc -display :99 -localhost -no6 -rfbport 5993 -passwdfile /tmp/ideck-vnc-password -forever -noshm -noxdamage -noxrecord -noscr -nosel -noclipboard > /tmp/ideck-x11vnc.log 2>&1 & vpid=$!; " \
     "n=0; until lsof -n -P -a -p \"$vpid\" -iTCP:5993 -sTCP:LISTEN -Fn > /tmp/ideck-display-listener; do " \
     "kill -0 \"$vpid\"; n=$((n+1)); test \"$n\" -lt 100; sleep .1; done; " \
     IDECK_LAB_DISPLAY_READY \
     IDECK_X11_STATE_START \
+    IDECK_STEAM_BUS_START \
     IDECK_GUEST_STEAM_STACK_POLICY \
     "cd /Steam; export DISPLAY=:99 STEAM_RUNTIME=1; " \
     "export LD_LIBRARY_PATH=/Steam/steamrtarm64:/Steam/steamrtarm64/libs:/Steam/steamrtarm64/panorama; " \

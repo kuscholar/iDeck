@@ -1679,3 +1679,67 @@ Source base `7425432d8a6d345a7dceabf4441036c72bf0793d`, LinuxRunner
 | Existing packet-pipe archive | b08005d5b2a1466e36e86a0a656652abde4652c68b66c541f3e5e09cf8d2680b |
 | Packet-pipe host CLI fork | 8c11ced5619daeaac8b797b600df12f940d7ea5cb9852987a9ba182c113d0460 |
 | Original signed-out Steam client host diagnostics | 82109868f1e2109faf979fb7e151e4c85453d508f31a682b09c593a14ce19738 |
+
+#### Own the private D-Bus session of a Linux Steam wave
+
+Air 4 still had the same live Build 141 Lab. Its matching health receipt
+advanced to 1869 and recorded the same original Ratatan diagnostic Play,
+unchanged input totals and no game launch. The read-only Valve manifest
+check found an exact byte match between Air and the previous signed-out
+host root. Both startup logs report client version 1792618285 with the
+same updater build time. This rules out a different installed client
+manifest as an explanation for the host and Air launcher-service
+difference. Build 147 remains signed and uninstalled.
+
+The [Valve beta notes](https://github.com/ValveSoftware/steam-for-linux/blob/master/README.beta.md)
+and [Valve's session-bus guidance](https://github.com/ValveSoftware/steam-for-linux/issues/13767)
+describe D-Bus as a client dependency. The Linux Lab shell previously
+started Xvfb and Steam without creating a D-Bus session. This change adds
+the default-off `--steam-session-bus` option to the isolated runtime build.
+Each initial or retained wave uses a new mode-0700 guest runtime directory,
+starts Debian's ordinary session daemon on its Unix socket, and checks the
+bus with a real `GetId` reply before starting Steam. The frontend shell
+holds the daemon PID and reaps it when cleaning up the wave. Steam's
+existing arguments, SDK probe behavior and wait status are preserved.
+The daemon configuration and package signatures are unchanged. The
+runtime and app build receipts identify whether this option was compiled in.
+
+The default and previous launch command bytes match in the clean variant
+and in the variant with local edits preserved. The opt-in shell was
+exercised twice in a signed-out LinuxRunner clone. Each wave had a distinct
+private socket. The official ARM64 launcher service attached on that bus,
+ran the harmless Linux child and returned exit 42. The frontend fixture
+preserved that status and removed its runtime directory after reaping the
+daemon. An injected bind failure returned 69 and cleaned up its private
+directory. Both initial and retained iOS ARM64 adapters compiled with the
+opt-in for both source variants. These controls did not start a signed-in
+Steam client or a game, and no new signed Lab was installed.
+
+The official ARM64 launcher service must still be provided from a verified
+runtime when testing Steam's own auto-registration. Keep that change
+separate from the existing Build 147 X11/RFB discriminator. The white-screen
+cause, real licensed Madeira launch and return to the same Linux Steam
+session still require physical proof. Full cycles remain 0 of 2.
+
+Source base `39429ca0933ce40ad8aedda55013fd4b87060804`, LinuxRunner
+`d1419782da2e299fe22f1ddb85c70ae3d1e276b1`.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Identical Air and host Valve installed manifest | 72e7c569209f4214a5c0082ff44e9e33e38e5f98ee7590a3f2d0559bad3014d3 |
+| Exact installed manifest comparison | 7a1c39a673b1e22eca761eedc64221e07c4e6e6904b15a6fba8da866fcb93368 |
+| Air 4 matching Build 141 health | 6442f9f6b6662177bd206d1cd0a85025a522db4f7b5b3a7955db5d1651602c88 |
+| Baseline Air Steam stdout | b9b476d7db49f94d405e0b8904c1e07c1acaa47b7c3251681eefb5db68d4dbfc |
+| Clean patch | e0f47a761a9bf0c1eb7a8934e6ffc607a0546d06985c6f26622715d0376dee9d |
+| Scoped working-tree overlay | 65ad775397a6f7893de15dc40b95e9cabd0cb6fe54555b7202ed900f5f79d55b |
+| Private exact host control manifest | e94a3b43053466025c9e4bae65865ecfc799e4fd2227b75ccad2955a6f826ff2 |
+| Two real cleanup waves and bind-failure result | 6796354c3e4fec89876f2540540d18512b60555ccbba63a536a169a0b200ac2c |
+| tools/build-hybrid-linux-runtime.py | 68c18ef5e3557549b26b65189c2713a7d6ce5ba0e550df9369b68c773319f615 |
+| tools/build-hybrid-app.py | 5d019714ed397be27efa8a4d848cad2a228eeccc17575565910106a63cc5f447 |
+| LinuxSteamSession.h | 424ae58b44f6cbc2b1971673e163d0bbf8abac2aedd5b21f26f8466b49c0aa9f |
+| iOS ARM64 LinuxLabRuntime.c | 2d143a35b3bf9eb204515ba3e64cd0d5da13f505c46f23f3387e83156ff7737a |
+| iOS ARM64 RetainedFrontend.c | 3581534e91c96d6a111c48a6f3104542a8f950f6e2e8cc504761693af893ff3e |
+| Valve Steam ELF | 7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d |
+| Debian D-Bus daemon | 12be1f31e84f9c1dff01fa2652b3d4ce582b894d3faae470f005da5dac7c5207 |
+| Debian D-Bus client | 4536ad07d8f9514f4c6f169e5ed25aa4d8d544e446538ca0ad70dfed6234295d |
+| LinuxRunner CLI | 935ea1c9291bd8fe870b9a8da3183226d33e5b5c71da8b493978dbab579750a3 |

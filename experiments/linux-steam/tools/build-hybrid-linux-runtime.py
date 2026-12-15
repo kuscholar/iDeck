@@ -51,6 +51,7 @@ p.add_argument('--native-setup-transition',action='store_true',help='Explicit ma
 p.add_argument('--cli-input-controls',action='store_true',help='Development only: nine fixed navigation events through existing RFB; no text or game-launch payload')
 p.add_argument('--x11-window-state',action='store_true',help='Explicit Lab-only bounded read-only X11 window/focus and numeric root sample, no input or raw images')
 p.add_argument('--x11-state-request',action='store_true',help='Collect one X11 sample during an explicit Lab display refresh')
+p.add_argument('--steam-session-bus', action='store_true', help='Default-off per-wave private D-Bus session for the Linux Steam frontend')
 p.add_argument('--steam-big-picture',action='store_true',help='Start Valve Steam with its Big Picture command-line option')
 a=p.parse_args();ns,base,out=(getattr(a,n).resolve() for n in ('namespace_root','artifacts','output'))
 assert all(str(x).startswith('/Volumes/easystore/') for x in (ns,base,out)) and not out.exists()
@@ -219,6 +220,7 @@ if a.native_setup_transition:flags+=['-DIDECK_LAB_NATIVE_SETUP_TRANSITION=1']
 if a.cli_input_controls:flags+=['-DIDECK_LAB_CLI_INPUT=1']
 if a.owned_http_diagnostic:flags+=['-DIDECK_LAB_OWNED_HTTP=1']
 if a.steam_big_picture:flags+=['-DIDECK_LAB_STEAM_BIG_PICTURE=1']
+if a.steam_session_bus:flags+=['-DIDECK_LAB_STEAM_SESSION_BUS=1']
 for source in sources:
     assert source.is_file(),source
     obj=objdir/(source.stem+'.o');cmd=['xcrun','clang',*flags]
@@ -241,6 +243,7 @@ for name,data in original['archives'].items():assert hashof(build/name)==data['s
  'host_wake_signal':wake_signal,'host_wake_patch_sha256':original.get('host_wake_patch_sha256'),
  'child_subreaper_patch_sha256':subreaper_patch_sha,
  'steam_big_picture_startup_enabled':a.steam_big_picture,
+ 'steam_session_bus_enabled':a.steam_session_bus,
  'owned_http_diagnostic_enabled':a.owned_http_diagnostic,
  'native_jit_compiled':a.native_jit,'native_jit_device_activation_validated':False,
  'debugger_prepared_jit_enabled':a.debugger_prepared_jit,
