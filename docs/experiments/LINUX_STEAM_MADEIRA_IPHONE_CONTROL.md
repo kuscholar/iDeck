@@ -2140,3 +2140,79 @@ was observed. The build remains diagnostic-only for Windows Play.
 | steam-149-readback.jpg | 062e46c9fa776859b8886f9c68848b51d5f0887ee280a12fd19b4178f810e676 |
 | steam-149-settling.jpg | 3381606106792f0b9844e1557db20a78818001c11766e5fae84b288e46d13ae1 |
 | wave-two-149.jpg | 4f225e15dea4f5050e9adfb19cbac5deb4dddc4085a10d9e80bfe0b9b7da5b3a |
+
+#### Verify the Linux account subscription on the original Ratatan Play
+
+Build 149 stayed on the selected wired Air, native PID 44428 and
+retained wave 2. The first matching readback reported zero Play
+submissions. On the actual Installed tab, a scoped USB tap on
+Ratatan and one bounded Enter targeted the tile. The visible page
+changed slowly. The Select footer and Steam menu were used during
+navigation. The later menu readback showed the Ratatan detail page
+under the menu, but no unobscured Play button was observed before
+the request arrived. The exact queued input responsible for Play
+cannot be isolated. A proposed full display refresh stopped before
+posting when its zero-submission guard found the first and only
+request. No further input was sent.
+
+The corresponding Steam log recorded AppID 2949320 and
+`waitforexitandrun` at 11:42:01 UTC. The same native launch
+recorded one submitted, completed diagnostic wrapper and a matching
+Linux SDK observation for sequence 1. `init_result=0` and stage 9
+mean the genuine Linux SDK initialized, returned the same AppID
+and reported a subscription through its SteamApps interface.
+The exact signed wrapper references `SteamAPI_SteamApps_v009` and
+`SteamAPI_ISteamApps_BIsSubscribed`, both present in the pinned ELF.
+This establishes the original Linux account subscription in that
+attempt. The installed bridge returned its diagnostic response.
+The later physical image showed Big Picture Home and the app's
+Play-captured notice. No Windows child started, and this is not a
+post-game return. [Valve Steamworks API](https://partner.steamgames.com/doc/sdk/api)
+
+The launch file validated in the shared library as x86-64 PE.
+Prefix validation returned -2. CoreDevice metadata listed the
+matching shared `compatdata/2949320` directory with zero entries,
+including no `pfx`. The isolated Madeira prefix separately had both
+Wine registries and its drive_c. The three checked LocalLow
+directories were empty. The filtered original Play Cloud-log
+window contained six Windows LocalLow resolution failures and no
+upload-file record. No conflict choice or save upload was performed.
+
+A macOS ASan/UBSan control used the unchanged Madeira extractor and
+the exact prefix template from the signed Build 149 package. In a
+disposable host library, the original native resolver rejected the
+missing pfx. The normal template supplied both registries and drive_c.
+Exclusive publication at the canonical AppID path preserved the
+directory's device and inode, which the unchanged resolver reopened.
+A competing publication refused to replace the existing pfx.
+The existing Windows launch map produced
+`C:\SteamLibrary\steamapps\common\Ratatan\game.exe`.
+The fresh seeded prefix had no corresponding C-drive SteamLibrary
+directory. A supported shared-library binding for this new prefix
+and a genuine Windows Steamworks initialization/callback path remain
+separate prerequisites. The host control prepared and validated
+storage only and never executed a game or touched the Air's data.
+
+Source base `43c6938`, LinuxRunner
+`d1419782da2e299fe22f1ddb85c70ae3d1e276b1`. Build 149 is still
+running. All raw files remain private. Full physical cycles remain
+zero of two.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Fresh zero-submission Air baseline | 20b522fb09a027293c920418e9be906f158c5044f27a136019ee7b1c2e528893 |
+| Single physical Ratatan Play and Linux subscription readback | 536fe6743f5638f649899d597b208dba71af900b375dd282c8db71837adcce8e |
+| Original guest game-process log readback | d9e14b30393dd8ac6809c67797d90389dd08e81197539abbedbc98217d98f0e3 |
+| Post-diagnostic physical Steam Home screenshot | 5d6f2049d017e23ad6a4540471fbd92e5958aca67d5420733675921098d6301e |
+| Verified Air compatibility directory and LocalLow metadata | ffd7e03811df22f8dcb4b7f7c1810ce4ef8df9a663c03abe7cd0eb73812629ef |
+| Matched original Play Cloud log filtering | 6e4cb4a31b871fd9324859d021e54407c9417ece6deddc007edf1840eb509f7e |
+| Existing strict signed Build 149 receipt | 35dbf38a40ffb71cb1f202628b7a615410a38f1597ec5e4a8cd64398c5adeb12 |
+| Exact ARM64 original-Play wrapper | 7bf2a274bb7923afd8cdd47ed9daaf2c42e9665cc8f6ca9ab0e09cc17bd8ffc6 |
+| Exact official ARM64 Steamworks SDK | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Signed-bundle Madeira prefix template | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| Existing bundled-prefix extractor source | 93f2b742a2f7dd65e45ae511eab6f1b01909bb05c684deff0fd2c6e29a6af5a0 |
+| Existing canonical prefix check source | aa70cc70fcee6572de93e8cd289d58c0ec6fa53f6d59fe948646c1b344c4ebef |
+| Existing Windows launch map source | 5e2895e3a0e2e85d78c547717110deee81268676ce626688d50701167c11699e |
+| Native template test C source | 1ae8304a8bbd4db1190f7f844f1fd05b5e029ec8ceae3e743f3e97efaff98f7f |
+| Native template test executable | cb88f2640ce8d565535220f06bef52238f22c6c94d69951675b58754e74f744b |
+| Native template control result | ce3c3f2640a6c90061cae94148132913b7d62960d7775d89f0d8a9b43fdeeb9e |
