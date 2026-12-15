@@ -44,7 +44,15 @@ static int run_control(void) {
         GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
     if (sibling != INVALID_HANDLE_VALUE) { CloseHandle(sibling); return 25; }
     DWORD error = GetLastError();
-    return error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND ? 0 : 26;
+    if (error != ERROR_FILE_NOT_FOUND && error != ERROR_PATH_NOT_FOUND) return 26;
+    static const char receipt[] = "owned-win32-paths-v1";
+    HANDLE result = CreateFileW(L"windows-path-readback.txt", GENERIC_WRITE, 0,
+                                NULL, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (result == INVALID_HANDLE_VALUE) return 27;
+    DWORD written = 0;
+    BOOL success = WriteFile(result, receipt, sizeof receipt - 1, &written, NULL);
+    BOOL closed = CloseHandle(result);
+    return success && written == sizeof receipt - 1 && closed ? 0 : 28;
 }
 
 void mainCRTStartup(void) {

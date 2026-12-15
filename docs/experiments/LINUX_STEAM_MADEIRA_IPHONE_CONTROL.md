@@ -2278,3 +2278,107 @@ Source base `c406033`, LinuxRunner
 | Prepared LinuxRunner host libish.a | dbe9c22a57e4ab266269a0a8d7d51ae19aa68b06568431122084c5a3b7c7c79b |
 | Prepared LinuxRunner host libish_emu.a | 4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4 |
 | Prepared LinuxRunner host libfakefs.a | 298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368 |
+
+#### Exercise the isolated title path inside embedded Madeira
+
+Build 149 on the paired wired Air still matched native PID 44428,
+retained wave 2 and the single completed Ratatan Play. The original
+Linux SDK confirmed a matching subscription, and Steam stopped
+tracking that attempt's wrapper. The wrapper remained diagnostic,
+the compatibility prefix was absent, and the game did not start.
+The physical screen showed rotating Steam Away artwork with the
+diagnostic banner. The existing Ratatan cloud and save observations
+did not give a local save and matching conflict to resolve.
+
+Build 150 adds an explicit opt-in owned executable control to a
+private copy of the Build 149 package. Its default launch still
+uses the existing Linux Steam path and the original diagnostic
+Play behavior. The new control creates a private scratch library
+and a seeded prefix with only the owned title mapped into the
+C-drive library. The Windows fixture checks its original module
+path, distinct working directory, relative marker and the absence
+of the sibling from that C-drive view. It creates a result marker
+only after those tests pass. Host receipt qualification requires
+the marker together with the matching Wine initial-thread and
+server joins. Steam input can only be reopened for the same
+retained wave after a known-safe outcome.
+
+The native control passed ASan/UBSan on the Mac with the exact
+signed Build 149 template and the final x86-64 PE. It refused a
+second publication and a non-private scratch root. The owned PE
+imports only KERNEL32. The iPhoneOS ARM64 package linked the
+control with Xcode 27.2 (27B52). Its Linux rootfs pin and existing
+compatibility resources verify against Build 149's evidence. Licensed gameplay also requires the original Play context and
+a supported runtime and client path. The Windows Steamworks client
+initialization and callback path from embedded Madeira to the live
+Linux login remain unverified. The fixture never reads credentials
+or licenses and does not qualify as gameplay. [Steamworks API overview](https://partner.steamgames.com/doc/sdk/api)
+
+Source base `5d346dd67e4604501d9674a444c265577c585a3f`.
+LinuxRunner `d1419782da2e299fe22f1ddb85c70ae3d1e276b1`.
+Build and raw evidence remain private.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Matched Air Build 149 Play and health readback | 8bcebb5cc74ed522e77cc7f5313ef14536c5ca18156b1b60de003d62663f014f |
+| Owned scratch prefix preparation source | 51357d22eadc1f5aeeff1eba9373b18afd97ff2144fb596a453ee0597b19a10f |
+| Owned Windows marker source | 20190e17f81cb97754b371bb856e2ac0690dba41dfe9673c8cb0c2540f5fd75d |
+| Exact owned Windows x86-64 PE | 355b09fa86b6cd68af8e45e4eab280e3a6ad6adbefa88b204d426e49e73e2052 |
+| Existing signed-bundle prefix template | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| Unchanged Build 149 Linux frontend archive | 46754028d60983451105130d76421d174c753e70c7ef5d4b9056a98834fab782 |
+| Build 150 prepared dependency and source receipt | ef13e188f98094837d2083dc77b7bd2a68a6aec72ef7227d024ed06ba9ba276f |
+| Build 150 unsigned package validation | 77ee7c4c2cd5ee42cba520566edaba897bd3f90044495a8a1dfd169631d839c3 |
+
+The source preparation was reproduced from the experiment inputs. The
+first reconstruction copied modified headers from the active worktree.
+The recipe now pins unchanged dependencies and adaptation scripts to the
+verified commit, and its preparation receipt is byte-identical.
+
+Build 150's Lab and JIT Helper were signed using the existing matching
+Air profiles and certificate. Both executables retained their ARM64
+linked code hashes after signing. The initial admission preflight
+refused a changed Ratatan manifest. A read-only comparison showed that
+only Steam's LastPlayed field changed after the original Play. The
+rerun checked the entire manifest except that field against the old
+snapshot, then required exact bytes across the actual upgrade.
+
+| Signing and admission evidence | SHA-256 |
+| --- | --- |
+| Strict Lab and JIT Helper signing receipt | 74fd0e7965bff57b0885ba305d55e940690d030c1ae1a234a88a61e762e715d2 |
+| Matching linked ARM64 code across signing | 43cb2faaede9959503d654047411133074714aaec343f8723502664ecd22f364 |
+| Build 150 signed Lab executable | 666cee4c33387f13624e765542ca770125f746fc293ddcc7e50fec468cf1efb1 |
+| Build 150 signed JIT Helper executable | bab3ce7ded8521334b4042f3cc93d9917eac444d9cd9e22cf8fd736f96ea6009 |
+| Ratatan manifest after Build 149's original Play | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+
+The Air installation replaced only the positively identified, idle Lab
+after fresh screen, owner, input and log checks. The app remained
+`com.kuschqin.ideck.freshtest`. CoreDevice and the in-app startup
+receipt matched Build 150 PID 45183. Ratatan's full manifest was byte
+identical immediately before and after installation. The OS-level screen
+read showed the genuine Steam updater extracting its package. No device
+input or second Ratatan Play was issued in this run.
+
+The owned path control entered retained wave 1 and returned
+`prefix_refused` with `-EPERM` before Wine or JIT admission. The
+private scratch directory was owned by UID 501 with mode `0700` and
+contained only the result receipt. The empty scratch tree localizes the refusal to the first checks. One
+plausible cause was the lexical comparison of Foundation and POSIX path
+spellings. On Darwin the exact Build 150 code reproduced this refusal
+when Foundation supplied `/var/` and POSIX returned `/private/var/`
+for the same directory. An isolated correction admitted that one alias,
+resolved to the same directory identity, prepared and reopened the real
+seeded prefix, and refused an unrelated symlink. The next physical
+candidate adds a preparation receipt to identify the exact stage and
+whether the Air used this system alias. No game, Windows rendering,
+input, return cycle or cloud override was observed. Complete qualifying
+physical cycles remain zero of two.
+
+| Physical Build 150 evidence | SHA-256 |
+| --- | --- |
+| Old-owner and installation admission | f154217f7807021749427ca59909ea894b5d6767ac2652055f7a3d379a15cf98 |
+| CoreDevice install operation | abe91958c263b34063feed4a73d2f27176a1cd900ebb70cc597e75cdd960ed6c |
+| CoreDevice launch operation | 4d332066bc1d06c6010fc068fbd075995a0d63a9946a34f0fb069bb6c8ef9b93 |
+| Matched startup receipt | db862eae23ac29209815118801a624bae57bf90230c49854ca9e93ee212a6662 |
+| Matched wave-one health | c089ebcf5c0ff66c3bd478cfa0f71d0d52801c8d5cc2ae14c8a11273e4327fd2 |
+| Owned path control prefix refusal | aa3c6943cc6a8815985a62d5c1e2729d489de6e6213df4005dbf8987ed6cfc1a |
+| Ratatan installation manifest before and after upgrade | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
