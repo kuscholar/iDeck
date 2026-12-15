@@ -1118,3 +1118,48 @@ future physical run.
 | Final Build 141 owner health | `06f81b8f7b97e06bcdfaa489e2a01421a5db7fb82bc68aa86d509eba692c5bac` |
 | Physical white canvas screenshot | `dceab6596db3ba77c6508adfe336dffa5d0a905331693de5ae99e8bed64aedd0` |
 | New completed Build 141 refresh receipt | `3b0a680423013e3d57fd83cc0cbe5f2fdea5ac334a0d9dac6f29b63c09f07613` |
+
+### 2026-12-15 — Bind the X11 sample to one live refresh
+
+The previous analyzer rejected complete guest records that contained
+root-center pixel counts and focus ancestry. The host analyzer now
+accepts the original periodic format and the actual newer records.
+The paired mode checks the Lab build, process and native log across the
+startup, health and refresh receipts. It requires the same retained
+frontend wave, the requested sampling directory and one complete
+sample within the native monotonic request-to-completion interval.
+The report records a local RFB refresh write and paired X11 evidence.
+Physical input and gameplay still require device observation.
+
+Python 3.9.6 passed 51 checks, including four existing real Xvfb
+fixture records. The analyzer also read 120 earlier physical Build 141
+records. Separate real host X11 controls classified 64 of 64 pixels as
+white and 64 of 64 as black respectively. Matching native receipt
+fields for those two parser controls were synthetic. The actual
+Build 141 white-frame refresh was rejected in paired mode because
+the older Lab did not issue a matching X11 request. A decoded white
+frame remains established. The contemporaneous X11 source is unknown.
+
+The selected Air still reported an active Build 141 Lab and retained
+guest with one completed Ratatan diagnostic attempt and no game
+launch. No input was sent, no candidate was deployed, and neither
+local nor cloud saves were written. The qualifying run count remains
+zero. On the next admitted Build 144 run, collect one matched X11
+sample, completed refresh, current health receipt and physical screen.
+Compare the source pixel counts to the decoded frame before choosing
+between an X11-side investigation and the capture/decoder path.
+
+Source base `c7843453b1b7410cf4cca8087042b512ece5c981`. This
+checkpoint changes the host parser and its controls and uses the
+existing Build 144 signed candidate and guest dependency pins.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Scoped parser and control patch | `217b790c87793b315b38f07d8282de535e646354cd4d9705346972b34d182b24` |
+| Host analyzer | `7cd718172fc0689ef66ce1b2999dc1b044f2073b3721b71dc979cf2c61fe48ed` |
+| Analyzer controls | `77b6a5513ffd377bbb5f352296feacb91eacfea64a382a8206802710e0f7219f` |
+| Previous parser's real-fixture rejection | `c1aaf8e7666ca5a546fce9da4537be8ceec95e3d00d7fc2bf17bda5e7ec75468` |
+| Parser control results | `35e80a5852cdfd86541d6260cbf539afb780afb4f3d9c05fae1e83360e876d7a` |
+| Existing real Xvfb and Air artifact readback | `c433aa259ca6ab519af71fd0e25d95bcc520c798aeeb1ff5fb6e92b9ca4f347e` |
+| Current Build 141 health | `fe414047804e5dc62a82cd9a24385ebcf63de3362c8310b3301506803720680e` |
+| Matched Build 141 startup | `af7bb55b2a8c3d6ad0e766174d1acf9d93e87e06dad656b5fddeb23dcf85e517` |

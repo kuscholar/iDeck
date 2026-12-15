@@ -149,6 +149,83 @@ if a.real_fixture:
         assert (ids['b'] in value['viewable_input_output_root_children']) == (i != 3)
         real.append(dict(case=i, source_sha256=hashlib.sha256(data).hexdigest(), analysis=value))
         previous = current
+
+# A paired receipt is one complete X11 sample from the directory selected
+# by exactly one native refresh. These files are synthetic identities.
+pair = out/'ideck-x11-request-v1.abcd1234'
+pair.mkdir()
+state = pair/'state.json'
+startup_path, health_path, refresh_path = (out/name for name in ('startup.json','health.json','refresh.json'))
+log = 'kernel-123-555-10.log'
+paired_frame = sample(1010)
+paired_frame.update(focus_root_child=2001, focus_tree_queries=1, focus_tree_error=0,
+                    root_center=dict(sampled_pixels=64, near_white_pixels=64, near_black_pixels=0, error=0))
+startup = dict(schema=1, pid=123, build='144', file=log)
+health = dict(schema=1, pid=123, build=144, native_log=log, mono_ms=3000,
+              retained_frontend=dict(query_status=0,error=0,wave=2))
+refresh = dict(schema=2, pid=123, build='144', native_log=log, observation_complete=True,
+               full_refresh_written=True, ui_verified=False, x11_request_status=0, refresh_sequence=1,
+               retained_wave=2, x11_request_directory=pair.name, x11_request_mono_ms=1000,
+               refresh_observed_mono_ms=2999, updates_started_before=12, updates_decoded_before=12,
+               updates_started_after=13, updates_decoded_after=13)
+
+def pair_files(values):
+    frame, start, current, update = values
+    state.write_bytes(encoded(frame))
+    for path, value in ((startup_path,start),(health_path,current),(refresh_path,update)):
+        path.write_bytes(encoded(value))
+
+def validate_pair(path=state):
+    return module.analyze_paired(path, refresh_path, startup_path, health_path)
+
+inputs = paired_frame, startup, health, refresh
+pair_files(inputs)
+paired = validate_pair()
+assert paired['native_launch_artifacts_match'] and paired['guest_sample_in_refresh_window']
+assert paired['root_center']['near_white_pixels'] == 64 and paired['rfb_decoded_delta'] == 1
+assert not any(paired[key] for key in ('physical_input_verified','cause_proven','Steam_UI_qualified','game_return_qualified'))
+checks.append('paired-complete-frame')
+legacy = copy.deepcopy(paired_frame)
+legacy['root_center'].pop('near_black_pixels')
+assert compare('legacy-v3-center-count', b'', encoded(legacy))['latest_after']['root_center']['near_white_pixels'] == 64
+
+for label, change in (
+    ('paired-wrong-pid', lambda d: d[1].update(pid=124)),
+    ('paired-wrong-build', lambda d: d[2].update(build=141)),
+    ('paired-wrong-log', lambda d: d[2].update(native_log='kernel-123-556-10.log')),
+    ('paired-wrong-wave', lambda d: d[2]['retained_frontend'].update(wave=3)),
+    ('paired-unfresh-health', lambda d: d[2].update(mono_ms=2998)),
+    ('paired-wrong-directory', lambda d: d[3].update(x11_request_directory='ideck-x11-request-v1.abcdefgh')),
+    ('paired-path-traversal', lambda d: d[3].update(x11_request_directory='../outside')),
+    ('paired-no-rfb-write', lambda d: d[3].update(full_refresh_written=False)),
+    ('paired-x11-trigger-refused', lambda d: d[3].update(x11_request_status=-6)),
+    ('paired-false-ui-flag', lambda d: d[3].update(ui_verified=True)),
+    ('paired-sample-before-trigger', lambda d: d[0].update(begin_mono_ms=999)),
+    ('paired-sample-after-refresh', lambda d: d[0].update(begin_mono_ms=2998)),
+    ('paired-decode-regressed', lambda d: d[3].update(updates_decoded_after=11)),
+    ('paired-v3-without-black', lambda d: d[0]['root_center'].pop('near_black_pixels')),
+    ('paired-impossible-color-count', lambda d: d[0]['root_center'].update(near_black_pixels=1)),
+    ('paired-incomplete-focus-ancestry', lambda d: d[0].pop('focus_tree_queries')),
+):
+    controlled=copy.deepcopy(inputs)
+    change(controlled)
+    pair_files(controlled)
+    try:
+        validate_pair()
+    except ValueError:
+        checks.append(label)
+    else:
+        raise AssertionError(label)
+pair_files(inputs)
+with state.open('ab') as saved:
+    saved.write(encoded(paired_frame))
+try:
+    validate_pair()
+except ValueError:
+    checks.append('paired-multiple-samples-refused')
+else:
+    raise AssertionError('paired-multiple-samples-refused')
+
 evidence = dict(scope='HOST private artifact parser/interpretation controls, including existing real Linux Xvfb fixture receipts if provided; NOT new runtime/Air/Steam/UI validation',
                 checks=checks, real_Xvfb_artifacts=real, source_sha256=hashlib.sha256(source.read_bytes()).hexdigest())
 (out/'evidence.json').write_text(json.dumps(evidence, indent=2) + '\n')
