@@ -2466,3 +2466,58 @@ cycles remain zero of two.
 | Exact marker created by owned Windows fixture | bce1cfbe3b7c78ea7cca13f52220f329eb4e3d0d6330d3f17ce9e10d13f9d9b4 |
 | Physical same-attempt verification summary | 4d229108a7515bfc85d056cf54998fa36508a3d92dcd4b444a99b543364bc545 |
 | Ratatan manifest before and after upgrade | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+
+#### Verify the termination and restore the Linux-only control
+
+The Build 151 process that successfully executed the Windows fixture
+later stopped. Steam had logged completion of its update. The retained
+frontend's last receipt still showed wave 1 preparing, with five
+guest entries and input previously reopened after the Windows join.
+The selected Air's matching process report identifies PID 45560 and
+`EXC_BREAKPOINT/SIGTRAP`. The faulting guest worker reached
+`sqlite3_mutex_enter` in `db_begin_read` via `fakefs_readlink`
+during `fstatat64`. The system's lock diagnostic reports corruption
+or owner exit. This localizes the failure to the fakefs mount's
+SQLite mutex. The evidence leaves the origin of the invalid mutex
+state unresolved. The runtime failure occurred after the owned
+fixture's joined terminal and during the retained updater transition.
+
+After confirming that the terminated process had no current owner,
+the same signed Build 151 was launched in its ordinary Linux-only
+mode. Native PID 45671 kept the same Ratatan installation manifest.
+This control reached Steam logging and the ARM64 launch service. The
+physical Big Picture Home and existing library appeared without
+credential entry. Scoped USB touches opened the Steam menu, then
+Library. The final frame showed Installed 1 and the Ratatan tile.
+No Play was issued. The control separates successful pure Linux
+startup from the earlier combined lifetime failure. The next runtime
+discriminator is to admit the owned Wine test only after the physical
+Steam Library is responsive, keeping the same guest owner across the
+test and reading both readers' lifetime evidence afterward. Licensed
+Ratatan execution and its return cycle remain outstanding. No save
+conflict was resolved during either control.
+
+| Termination and Linux-only control evidence | SHA-256 |
+| --- | --- |
+| Matching Build 151 process crash report | bb2ad3773dff138d786c01f9546bdcd188bf06cd2229ebbeba2f8f8851cc48ce |
+| Build 151 termination summary | 8270387e12acd7a4789eee28378de82399adabee72cc4ece8a6444ceaa643f24 |
+| Last combined process lifetime summary | ff16400da238bf6ba5e31cd056aecd864052498121a81bc0a75351048e183391 |
+| Exact Linux-only startup and data continuity | 3b2addeeb074b222cdc5b2fd97508534e1f4f126184414ad8d20c75dfdc5a1a1 |
+| Physical Big Picture Home | 8c0fbe4cd06a6c699e7a84e2b570341a1b1bbaa4887efac3924a158ef0302e41 |
+| Physical menu after scoped USB input | 2f8a9c84846925cbc3e8bbc463522fa6912e6ce8180d58ec03f016f60d44ad58 |
+| Physical Installed library with Ratatan | 29e80ba7cce9bf7994e9f521f31d6fcab7f2db6db283937110e5ae524b950ea1 |
+
+A scoped readback of the running Linux-only installation's
+`Steam/linuxarm64/steamclient.so` found the 46,358,128-byte ARM64 ELF
+with SHA-256
+`33ae8d62d122d1fb6a653598259beed34117d09ca4ce87a1d6e31a9af3eb170e`.
+It exports the client factory and all six additional entry points
+loaded by Valve's native compatibility adapter, including the callback
+and async result operations. This was a static check of the installed
+binary under the matched physical owner. The remaining interface gap
+is calling that Linux-native factory and its real callback interfaces
+from the Windows side of embedded Madeira in the original Steam Play.
+The binary and ownership data were kept private. The export-check
+receipt SHA-256 is
+`21ba8c92239a17933711dc00fc5f2a28a80e527d355f2272d327d8f4a7406277`.
+[Valve compatibility adapter](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp)
