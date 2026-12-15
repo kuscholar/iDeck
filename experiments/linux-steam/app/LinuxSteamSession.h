@@ -94,6 +94,15 @@
 #define IDECK_STEAM_BUS_CLEANUP ""
 #define IDECK_STEAM_BUS_START ""
 #endif
+#if IDECK_LAB_STEAM_RUNTIME_LAUNCHER
+#if !IDECK_LAB_STEAM_SESSION_BUS || !IDECK_LAB_COMPAT_TOOL
+#error The official Steam runtime launcher requires the private session bus and signed guest tools
+#endif
+#include "ToolInstall.h"
+#define IDECK_STEAM_RUNTIME_LAUNCHER_PATH "export PATH=" IDECK_RUNTIME_LAUNCHER_DIR ":\"$PATH\"; "
+#else
+#define IDECK_STEAM_RUNTIME_LAUNCHER_PATH ""
+#endif
 #define IDECK_LINUX_STEAM_ARGS_IMPL(TRACE_ENV, OWNED_INIT, OWNED_CLEANUP, OWNED_PROBE) \
     "/bin/sh\0-c\0" \
     "set -eu; umask 077; " \
@@ -112,6 +121,7 @@
     IDECK_LAB_DISPLAY_READY \
     IDECK_X11_STATE_START \
     IDECK_STEAM_BUS_START \
+    IDECK_STEAM_RUNTIME_LAUNCHER_PATH \
     IDECK_GUEST_STEAM_STACK_POLICY \
     "cd /Steam; export DISPLAY=:99 STEAM_RUNTIME=1; " \
     "export LD_LIBRARY_PATH=/Steam/steamrtarm64:/Steam/steamrtarm64/libs:/Steam/steamrtarm64/panorama; " \

@@ -958,6 +958,15 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
             }
         }
 #endif
+#if IDECK_LAB_STEAM_RUNTIME_LAUNCHER
+        NSData *launcherService = [NSData dataWithContentsOfURL:[resource URLByAppendingPathComponent:@"steam-runtime-launcher-service"]];
+        NSData *launcherClient = [NSData dataWithContentsOfURL:[resource URLByAppendingPathComponent:@"steam-runtime-launch-client"]];
+        if (ideck_runtime_launcher_configure(launcherService.bytes, launcherService.length,
+                                             launcherClient.bytes, launcherClient.length)) {
+            [self showStatus:@"Steam runtime launcher resources failed verification. No guest started."];
+            return;
+        }
+#endif
         [self showStatus:@"Starting genuine ARM64 Linux Steam; waiting for its display."];
 #if IDECK_LAB_RETAINED_FRONTEND
         if(retained){[self startRetainedOwnerRoot:root lab:lab binary:toolBinary discovery:toolDiscovery manifest:toolManifest playSDK:playSDK];return;}

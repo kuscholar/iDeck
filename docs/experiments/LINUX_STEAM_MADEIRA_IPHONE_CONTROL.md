@@ -1743,3 +1743,79 @@ Source base `39429ca0933ce40ad8aedda55013fd4b87060804`, LinuxRunner
 | Debian D-Bus daemon | 12be1f31e84f9c1dff01fa2652b3d4ce582b894d3faae470f005da5dac7c5207 |
 | Debian D-Bus client | 4536ad07d8f9514f4c6f169e5ed25aa4d8d544e446538ca0ad70dfed6234295d |
 | LinuxRunner CLI | 935ea1c9291bd8fe870b9a8da3183226d33e5b5c71da8b493978dbab579750a3 |
+
+#### Provision the pinned Valve ARM64 launcher pair in the isolated Lab
+
+Fresh selected-Air receipts matched the same live Build 141 owner and
+health sequence 1912, with the existing diagnostic Ratatan attempt and
+no game launch. A final admission check found the same owner at health
+sequence 1988, so its running Lab was preserved. Build 147 remains the
+separate signed display discriminator. No new Air input, launch, install
+or save write occurred.
+
+The verified Valve pressure-vessel 0.20260824.0 archive supplies two
+ARM64 executables. The real guest loader resolved both against the
+existing Debian dependencies. The optional Lab package adds only those
+exact executables, with digest checks at packaging, final package
+verification and native guest preparation. The LinuxRunner preboot
+installer publishes them as two fixed names in an owner-only directory
+outside Steam. Existing exact files are reused. A conflict, symlink or stale
+installation stage aborts startup without replacing either existing file.
+The Lab prepends this directory to its Linux Steam PATH only when the
+private D-Bus option is also enabled. No Valve file in the existing Steam
+installation is replaced. The public branch contains source and hash
+receipts only.
+
+Nine real fakefs installer controls passed for each clean and combined
+snapshot. They covered fresh installation, exact reuse, partial recovery,
+wrong hashes or order, existing foreign files, stale staging, a symlinked
+parent and incorrect directory mode. The final package verifier accepted
+the exact pair and rejected tampering, disabled extra resources or missing
+D-Bus selection. Four affected iOS ARM64 objects built in both variants.
+In a separate stopped, signed-out guest clone, the native installer
+published the pair at the intended final path. With the same Linux library
+search environment as the Steam frontend, the official D-Bus client
+and service launched the Linux control child and returned 37. The
+pre-existing Valve Steam ELF hash stayed identical. Only the control child
+ran through this path.
+
+Source base `ca9c99eb0fcb9f5205edda82040b3324e0499c87`, LinuxRunner
+`d1419782da2e299fe22f1ddb85c70ae3d1e276b1`.
+
+Build 148 links four changed frontend archive members against the private
+Build 147 base. All other archive members, the existing resources,
+the compiled rootfs pin and original diagnostic Play capture remain
+identical to that prepared base. The finished package passed the
+isolated Lab identity, scene, rootfs and resource verifier.
+
+The Build 148 signing pass was still running when this source and package checkpoint was recorded. No installation was performed.
+
+The next physical discriminator is still the admitted Build 147 display
+sample against the currently stalled surface. A later launcher experiment
+needs the actual Steam client to own the alongside-Steam service on the
+Air and then a real licensed original Play through Madeira followed by
+return to the authorized Linux session. An owned ELF fixture or D-Bus
+method reply provides neither evidence. Full accepted game-and-return
+cycles remain 0 of 2.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Fresh Build 141 health on the selected Air | fcdaa211f4780256c57973a5151cf18e4ccae13aa84b6bb4c955d8bd599f16dc |
+| Final admission health for the same owner, sequence 1988 | 2749c1be14721ef12581dd2bbbf955f80029c890fc82215d1b314101f4429866 |
+| Current Build 141 startup receipt | af7bb55b2a8c3d6ad0e766174d1acf9d93e87e06dad656b5fddeb23dcf85e517 |
+| Scoped clean source patch | e0c2303a300327424dc76097b44435472a55f4efe6d780ba3c41263a8f2e0d6d |
+| Separate working tree overlay | 4804c937fbcf18bf1a4c36eef4265d324725371a05a578bda0af3555cd862a1b |
+| Exact Valve runtime host dependency readback | 85c1cfb2eaca50c9e74e628eaba6d7045a566a1863e44fc36d63de0ed0fba5e3 |
+| Native installer and package control manifest | f689193272bace79709d96bec1560f0a5a0895548aef3cedfd03cbd78981ea91 |
+| Relocated native VFS installation | 523293f9e88bcc97311b39ccd00a2f9e4c9d98259f0a601331acacfcda6ea2d8 |
+| Actual relocated service/client IPC and exit | 521ada79e2324b54b2c149e8f5700cb106458b2c046c216a239d6b2008d3224f |
+| Existing Steam ELF hash in the private clone | 7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d |
+| steam-runtime-launcher-service | 5ac0d6b7ee54a44b91bb759ea13552caac97e084872969f3ab99b47dab307ba6 |
+| steam-runtime-launch-client | 50be2d4cc4f7ac171de6fe2ec345764f0e380a218ab9be96cc6f06be541bfb75 |
+| ToolInstall.c | f0817beccfae59871ccd66448b779be706c1c5015dfa2387c782a131e5eb74b4 |
+| LinuxLabRuntime.c | 421adcfb868894894a84c4e9cb173c8736fc2af34917237eb6857a0c67792663 |
+| RetainedFrontend.c | 20254ab560187f78f79ee060cd9104ac47401973920a42187f9ba3b2cafa112d |
+| LinuxSteamViewController.m | cde1fc36f4fd47f107c03dab01003326a5ed5c11ac18ad642f75e349196ea20b |
+| Build 148 frontend archive | e54a1e540d0640010af43da4afa75cfc2078236358b8d6f9d118bf6f06fffa8d |
+| Build 148 exact prepared configuration | 77731f293c0e8505fb952263590d28a98251715a83dd1154755beaeff69d1fd4 |
+| Actual Build 148 package verifier | ac91841a0c2ef3283da75c2492ce889f0bb70a1bf866ea5ccc19bb1d51a35834 |

@@ -13,6 +13,12 @@ int ideck_owned_http_probe_arguments(char *out, size_t capacity, const char *bas
  * still-unused, revalidated probe. 0 omits it; negative refuses that probe. */
 int ideck_owned_http_probe_restart_arguments(char *out, size_t capacity, const char *base, size_t size);
 #endif
+#if IDECK_LAB_STEAM_RUNTIME_LAUNCHER
+#define IDECK_RUNTIME_LAUNCHER_DIR "/ideck-steam-runtime-20260824"
+int ideck_runtime_launcher_configure(const void *service, size_t service_size,
+                                     const void *client, size_t client_size);
+int ideck_runtime_launcher_install(void);
+#endif
 #define IDECK_COMPAT_TOOL_DIR "/Steam/compatibilitytools.d/ideck-madeira-lab-v1"
 #define IDECK_COMPAT_TOOL_EXE IDECK_COMPAT_TOOL_DIR "/ideck-madeira"
 #define IDECK_COMPAT_TOOL_STAGE "/Steam/compatibilitytools.d/.ideck-madeira-lab-v1-installing"

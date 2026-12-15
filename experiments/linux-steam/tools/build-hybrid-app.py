@@ -31,6 +31,7 @@ p.add_argument('--owned-http-child', type=Path, help='Exact private owned Window
 p.add_argument('--owned-http-libnm0', type=Path, help='Exact authenticated arm64 Debian archive for isolated offline preparation')
 p.add_argument('--owned-http-wine-control', action='store_true',
                help='Run the fixed owned Windows fixture while the private retained Linux guest is live')
+p.add_argument('--steam-runtime-launcher-dir',type=Path,help='Private verified Valve ARM64 launcher service and launch client')
 p.add_argument('--play-probe-elf',type=Path,help='Exact private ARM64 Play probe ELF for the Air Lab')
 p.add_argument('--play-probe-sdk',type=Path,help='Verified private ARM64 public SDK paired with that Play probe')
 p.add_argument('--owned-http-d3d11-readback', action='store_true',
@@ -146,6 +147,22 @@ if play_probe_enabled:
     assert (compat/'ideck-madeira').stat().st_mode & 0o111
 else:
     subprocess.run(resource_cmd,check=True)
+launcher_enabled = e.get('steam_runtime_launcher_enabled', False)
+assert launcher_enabled == (a.steam_runtime_launcher_dir is not None), 'Runtime and supplied official launcher resources must agree'
+if launcher_enabled:
+    assert e.get('steam_session_bus_enabled') is True and a.lab_bundle_identifier == 'com.kuschqin.ideck.freshtest'
+    assert not a.madeira_setup and not owned_http_enabled
+    launcher_dir = a.steam_runtime_launcher_dir
+    assert launcher_dir.is_dir() and not launcher_dir.is_symlink()
+    assert str(launcher_dir.resolve()).startswith('/Volumes/easystore/')
+    launcher_pins = {
+        'steam-runtime-launcher-service': '5ac0d6b7ee54a44b91bb759ea13552caac97e084872969f3ab99b47dab307ba6',
+        'steam-runtime-launch-client': '50be2d4cc4f7ac171de6fe2ec345764f0e380a218ab9be96cc6f06be541bfb75',
+    }
+    for name, digest in launcher_pins.items():
+        resource = launcher_dir / name
+        assert resource.is_file() and not resource.is_symlink() and hashof(resource) == digest
+        shutil.copy2(resource, compat / name)
 state_cmd=None
 x11_request = e.get('x11_state_request_enabled', False)
 assert not x11_request or (e.get('x11_window_state_enabled') and e.get('cli_input_controls_enabled'))
@@ -358,6 +375,7 @@ if owned_http_enabled:
 record.update(play_probe_enabled=play_probe_enabled,
               native_launch_capture_enabled=e.get('native_launch_capture_enabled',False),
               steam_session_bus_enabled=e.get('steam_session_bus_enabled', False),
+              steam_runtime_launcher_enabled=launcher_enabled,
               own_guest_resource_command=None if play_probe_enabled else resource_cmd,
               owned_http_diagnostic_enabled=owned_http_enabled, owned_http_resources=owned_http_resources,
               owned_http_wine_control_enabled=a.owned_http_wine_control,

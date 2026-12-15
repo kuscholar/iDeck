@@ -9,6 +9,10 @@
 #include <string.h>
 #include <stdio.h>
 #include <CommonCrypto/CommonDigest.h>
+#if IDECK_LAB_STEAM_RUNTIME_LAUNCHER
+#include <stdatomic.h>
+#include <stdlib.h>
+#endif
 #if IDECK_LAB_OWNED_HTTP
 #include <stdatomic.h>
 #include <stdlib.h>
@@ -251,6 +255,104 @@ static int pinned(const struct tool_pin *pin, const void *bytes, size_t size) {
     CC_SHA256(bytes, (CC_LONG)size, digest);
     return !memcmp(digest, pin->digest, sizeof digest);
 }
+
+#if IDECK_LAB_STEAM_RUNTIME_LAUNCHER
+static const struct {
+    const char *name;
+    struct tool_pin pin;
+} runtime_launcher_files[] = {
+    {"steam-runtime-launcher-service", {199192, {
+        0x5a, 0xc0, 0xd6, 0xb7, 0xee, 0x54, 0xa4, 0x4b,
+        0x91, 0xbb, 0x75, 0x9e, 0xa1, 0x35, 0x52, 0xca,
+        0xac, 0x97, 0xe0, 0x84, 0x87, 0x29, 0x69, 0xf3,
+        0xab, 0x99, 0xb4, 0x7d, 0xab, 0x30, 0x7b, 0xa6
+    }}},
+    {"steam-runtime-launch-client", {164672, {
+        0x50, 0xbe, 0x2d, 0x4c, 0xc4, 0xf7, 0xac, 0x17,
+        0x1d, 0xe6, 0xfe, 0x2e, 0xc3, 0x45, 0x76, 0x4f,
+        0x0e, 0x38, 0x0a, 0x21, 0x8a, 0xb9, 0xbe, 0x96,
+        0xcc, 0x6f, 0x06, 0xbe, 0x54, 0x1b, 0xfb, 0x75
+    }}},
+};
+
+static void *runtime_launcher_bytes[2];
+static _Atomic unsigned runtime_launcher_state;
+
+int ideck_runtime_launcher_configure(const void *service, size_t service_size,
+                                     const void *client, size_t client_size) {
+    if (!pinned(&runtime_launcher_files[0].pin, service, service_size) ||
+        !pinned(&runtime_launcher_files[1].pin, client, client_size)) return _EINVAL;
+    unsigned expected = 0;
+    if (!atomic_compare_exchange_strong(&runtime_launcher_state, &expected, 1)) return _EBUSY;
+    runtime_launcher_bytes[0] = malloc(service_size);
+    runtime_launcher_bytes[1] = malloc(client_size);
+    if (!runtime_launcher_bytes[0] || !runtime_launcher_bytes[1]) {
+        for (unsigned i = 0; i < 2; i++) {
+            free(runtime_launcher_bytes[i]);
+            runtime_launcher_bytes[i] = NULL;
+        }
+        atomic_store(&runtime_launcher_state, 0);
+        return _ENOMEM;
+    }
+    memcpy(runtime_launcher_bytes[0], service, service_size);
+    memcpy(runtime_launcher_bytes[1], client, client_size);
+    atomic_store_explicit(&runtime_launcher_state, 2, memory_order_release);
+    return 0;
+}
+
+static int publish_runtime_launcher(void) {
+    int error = directory(IDECK_RUNTIME_LAUNCHER_DIR, 1);
+    if (error) return error;
+    struct statbuf status;
+    error = generic_statat(AT_PWD, IDECK_RUNTIME_LAUNCHER_DIR, &status, false);
+    if (error) return error;
+    if (status.uid || (status.mode & 0777) != 0700) return _EPERM;
+
+    // Check the complete pair before writing either file. An exact existing
+    // file can be reused, including a partial install interrupted previously.
+    char target[2][128], stage[2][128];
+    bool missing[2] = {false, false};
+    for (unsigned i = 0; i < 2; i++) {
+        const char *name = runtime_launcher_files[i].name;
+        const size_t size = runtime_launcher_files[i].pin.size;
+        snprintf(target[i], sizeof target[i], IDECK_RUNTIME_LAUNCHER_DIR "/%s", name);
+        snprintf(stage[i], sizeof stage[i], IDECK_RUNTIME_LAUNCHER_DIR "/.%s.installing", name);
+        error = generic_statat(AT_PWD, stage[i], &status, false);
+        if (error != _ENOENT) return error ? error : _EEXIST;
+        error = generic_statat(AT_PWD, target[i], &status, false);
+        if (error == _ENOENT) missing[i] = true;
+        else if (error) return error;
+        else if (matches(target[i], runtime_launcher_bytes[i], size, 1)) return _EEXIST;
+    }
+    for (unsigned i = 0; i < 2; i++) {
+        if (!missing[i]) continue;
+        const size_t size = runtime_launcher_files[i].pin.size;
+        int created = 0;
+        error = write_new(stage[i], runtime_launcher_bytes[i], size, 1, &created);
+        if (!error) error = matches(stage[i], runtime_launcher_bytes[i], size, 1);
+        if (!error) error = generic_linkat(AT_PWD, stage[i], AT_PWD, target[i]);
+        if (created) {
+            int cleanup = generic_unlinkat(AT_PWD, stage[i]);
+            if (!error) error = cleanup;
+        }
+        if (error) return error;
+    }
+    return 0;
+}
+
+int ideck_runtime_launcher_install(void) {
+    if (!current || current->pid != 1) return _EBUSY;
+    unsigned expected = 2;
+    if (!atomic_compare_exchange_strong_explicit(&runtime_launcher_state, &expected, 3,
+                                                  memory_order_acq_rel, memory_order_acquire)) return _EINVAL;
+    int result = publish_runtime_launcher();
+    for (unsigned i = 0; i < 2; i++) {
+        free(runtime_launcher_bytes[i]);
+        runtime_launcher_bytes[i] = NULL;
+    }
+    return result;
+}
+#endif
 
 static const struct tool_pin *installed_tool(void) {
     const char *path = IDECK_COMPAT_TOOL_EXE;

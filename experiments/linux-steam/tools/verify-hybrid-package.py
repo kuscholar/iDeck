@@ -33,6 +33,19 @@ if e.get('play_probe_enabled'):
  )
 else:
  assert not play_sdk.exists() and not play_sdk.is_symlink(), 'Unexpected disabled Play SDK resource'
+launcher_pins = {
+    'steam-runtime-launcher-service': '5ac0d6b7ee54a44b91bb759ea13552caac97e084872969f3ab99b47dab307ba6',
+    'steam-runtime-launch-client': '50be2d4cc4f7ac171de6fe2ec345764f0e380a218ab9be96cc6f06be541bfb75',
+}
+if e.get('steam_runtime_launcher_enabled'):
+ assert e.get('steam_session_bus_enabled') is True and e['lab_bundle_identifier']=='com.kuschqin.ideck.freshtest'
+ assert not e.get('cold_madeira_setup_enabled') and not e.get('owned_http_diagnostic_enabled')
+ names.update(launcher_pins)
+ assert all(expected.get(name)==digest for name,digest in launcher_pins.items()), 'Official launcher asset pin mismatch'
+else:
+ for name in launcher_pins:
+  asset=a.app/'LabCompatibility'/name
+  assert not asset.exists() and not asset.is_symlink(), 'Unexpected disabled official launcher resource: '+name
 if e.get('x11_window_state_enabled'):names.add('x11-window-state')
 owned_http_names={'owned-steam-http-mailbox','ideck-live-http-parent.exe','ideck-live-http-child.exe'}
 owned_http=a.app/'LabCompatibility/owned-steam-http-mailbox'

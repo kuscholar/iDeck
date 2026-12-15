@@ -286,6 +286,9 @@ static int run(const char *root_path, int mode, const struct ideck_tool_payload 
 #else
     if(tool)return -95;
 #endif
+#if IDECK_LAB_STEAM_RUNTIME_LAUNCHER
+    if (frontend && (err = ideck_runtime_launcher_install()) < 0) return err;
+#endif
 #if IDECK_LAB_X11_STATE
     if(frontend&&(err=ideck_x11_state_install_prepared())<0)return err;
 #endif
