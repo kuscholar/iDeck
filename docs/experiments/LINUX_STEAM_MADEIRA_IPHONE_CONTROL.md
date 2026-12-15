@@ -1978,3 +1978,59 @@ Source base `d6ccd7022696a7f34c5d0514fbbcf13e9410a08f`, LinuxRunner
 | 60-sample official Steam host receipt | d0b7879ebaaef877434caeabf23181a39b58ec37f694e44dc5c7fe3cd1fc6131 |
 | Extended official Steam host control | a604ec3a073194dee9f1ce578aece468c7a545cdf5a3cbed2214c96b3d5ee844 |
 | Extended official Steam host receipt | c2c13c3de21415b304ebe256d14e6f3badc859180d29dc1d60648da0d52a0bb1 |
+
+#### Correct the backing-file mode for a bounded X11 sample
+
+A read-only Air screenshot after the host control showed a dark guest
+area, with the cursor outside the sampled center. The same Build 147
+PID 43888 was on retained wave 2 and still recorded zero Play
+submissions. One display-only request completed and the native viewer
+decoded two updates. The X11 request returned -22. The guest readiness
+marker contained the expected directory name and the matching observer
+output and error files were both empty. The refresh did not produce an
+attributable X11/RFB pair. This result does not classify the dark
+surface or establish what caused the earlier post-Play white screen.
+
+A disposable LinuxRunner fixture reproduced the -22. With host umask
+022, the guest reported 0600 for the readiness marker and FIFO while
+the actual host files were 0644. The unchanged native checker rejected
+that combination. It still rejected both mixed cases with one file
+left at 0644. With host umask 077 both backing files were 0600 and the
+same checker sent the single request byte. The observed Air errno and
+marker contents reach the same checking code. Direct mode readback
+on Air is still unavailable.
+
+The fix checks the owned single-link regular file and FIFO by their
+open descriptors and restricts the exact 0644 backing mode to 0600
+before the diagnostic can use them. It also requires an owned request
+directory without group or world write access. No process-wide umask
+change is needed. Ten native checks verified the existing 0600 path,
+all combinations of 0600/0644 fixture modes, malformed marker data,
+group-writable files or directory and hard-linked files. No rejected
+case sent a request byte. The full source compiled as an iOS ARM64
+object. The first compile command referenced a historical header
+snapshot that lacked the request declarations. The successful
+compile used the current header for the full translation unit.
+
+The Air is still on Build 147. The fixed source has not been tested
+on physical hardware. The next bounded device test must verify the
+signed diagnostic build before using one settled sample on a fresh
+retained wave. This change repairs the observer path and does not
+launch a game or supply Steamworks authorization. No save conflict
+was acted upon.
+
+Source base `5ceaf926f13e8014fee90b31c844b2a9cb30c80b`, LinuxRunner
+`d1419782da2e299fe22f1ddb85c70ae3d1e276b1`.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Physical dark screenshot before the single refresh | 56b1d188477fe68c96fc55a1877fb0455edcbfee08f182ef3ec13a78e7169138 |
+| CoreDevice matched Build 147 refresh receipt | 28d09a394e2013081a4ad6b416271cf35f7a12018fcafa0947541b0eea35edff |
+| Readback of the Air guest readiness marker | 95ba8827bc19b00543c1bf074245fa47ebd69244d9574c7044123cc2c430fa00 |
+| Host fakefs permission reproduction | a2590647081381fabf0e0eb22827059d858b320d41c43fa76447fb73f4835eca |
+| Host guest reproduction shell | 0d39a900c6711cf5f99e65caa57ad9219a58cc18589d35a30f619bb2118e18a9 |
+| Before fix source | 5e2389b3f8f9e0f3e06a97c002af0a0073d0787808bc659191919718911980ee |
+| Fixed app source | 1670dfa55a367bc9266040553298ef29a91f70daa60ba03c15daae2eb6c0107b |
+| Native mode and refusal control | 043c4655a149eeb6253dfda5c9c11b125606b57be6eb0f483590b919d804d2e2 |
+| iOS ARM64 object | 4541de54a235a56e13fc6f4ccd79d23ed255e89ae748d90239acbed90ef62fa5 |
+| iOS compile receipt | 6e07b827b29aba381619aa55ea7b1d8ebc020a9a1f9768b0fdc38ccf80ad1b60 |

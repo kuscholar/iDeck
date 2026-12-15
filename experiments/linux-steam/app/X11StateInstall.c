@@ -64,6 +64,16 @@ int ideck_x11_state_install_prepared(void){
 #include <time.h>
 #include <unistd.h>
 
+/* Fakefs preserves guest mode 0600 in metadata. The corresponding objects
+ * may be created by the host process with mode 0644. Restrict that exact
+ * backing mode on the already opened inode before using it. */
+static int restrict_request_mode(int fd, const struct stat *st) {
+    if (st->st_uid != geteuid() || st->st_nlink != 1) return -EINVAL;
+    if (!(st->st_mode & 0077)) return 0;
+    if ((st->st_mode & 07777) != 0644) return -EINVAL;
+    return fchmod(fd, 0600) ? -errno : 0;
+}
+
 static int request_directory(int tmp, char name[IDECK_X11_REQUEST_DIRECTORY_SIZE]) {
     const char prefix[] = IDECK_X11_REQUEST_PREFIX;
     const size_t length=IDECK_X11_REQUEST_DIRECTORY_SIZE;
@@ -72,16 +82,16 @@ static int request_directory(int tmp, char name[IDECK_X11_REQUEST_DIRECTORY_SIZE
     struct stat st;
     int error=0;
     if(fstat(marker,&st))error=-errno;
-    else if(!S_ISREG(st.st_mode)||st.st_uid!=geteuid()||(st.st_mode&0077)||
-            (uint64_t)st.st_size!=length)error=-EINVAL;
+    else if(!S_ISREG(st.st_mode)||(uint64_t)st.st_size!=length)error=-EINVAL;
     else if(read(marker,name,length)!=(ssize_t)length||name[length-1]!='\n'||
             memcmp(name,prefix,sizeof prefix-1))error=-EINVAL;
+    for(size_t i=sizeof prefix-1;!error&&i<length-1;i++){
+        unsigned char c=name[i];
+        if(!((c>='0'&&c<='9')||(c>='a'&&c<='z')||(c>='A'&&c<='Z')))error=-EINVAL;
+    }
+    if(!error)error=restrict_request_mode(marker,&st);
     close(marker);
     if(error)return error;
-    for(size_t i=sizeof prefix-1;i<length-1;i++){
-        unsigned char c=name[i];
-        if(!((c>='0'&&c<='9')||(c>='a'&&c<='z')||(c>='A'&&c<='Z')))return -EINVAL;
-    }
     name[length-1]=0;
     return 0;
 }
@@ -103,9 +113,17 @@ int ideck_x11_state_request(const char *root, struct ideck_x11_request *receipt)
     struct ideck_x11_request request={0};
     error=request_directory(tmp,request.directory);
     int scope=-1;
-    if(!error){scope=openat(tmp,request.directory,flags);if(scope<0)error=-errno;}
+    if(!error){
+        scope=openat(tmp,request.directory,flags);
+        if(scope<0)error=-errno;
+        else {
+            struct stat dir;
+            if(fstat(scope,&dir))error=-errno;
+            else if(dir.st_uid!=geteuid()||(dir.st_mode&0022))error=-EINVAL;
+        }
+    }
     close(tmp);
-    if(error)return error;
+    if(error){if(scope>=0)close(scope);return error;}
     int stream=openat(scope,"sample.fifo",O_WRONLY|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC);
     error=stream<0?-errno:0;
     close(scope);
@@ -113,9 +131,10 @@ int ideck_x11_state_request(const char *root, struct ideck_x11_request *receipt)
     struct stat st;
     struct timespec started;
     if(fstat(stream,&st))error=-errno;
-    else if(!S_ISFIFO(st.st_mode)||st.st_uid!=geteuid()||(st.st_mode&0077))error=-EINVAL;
-    else if(fcntl(stream,F_SETNOSIGPIPE,1)<0||clock_gettime(CLOCK_MONOTONIC,&started))error=-errno;
-    else {
+    else if(!S_ISFIFO(st.st_mode))error=-EINVAL;
+    else error=restrict_request_mode(stream,&st);
+    if(!error&&(fcntl(stream,F_SETNOSIGPIPE,1)<0||clock_gettime(CLOCK_MONOTONIC,&started)))error=-errno;
+    if(!error){
         ssize_t sent=write(stream,"S",1);
         if(sent!=1)error=sent<0?-errno:-EIO;
     }
