@@ -1603,3 +1603,79 @@ does not impose a fixed recovery interval on the Air.
 | Parser control source | fcf1dd747ded8f6be98241c7f4ddb49b1daf23e4617e3fb10f27d015bdc48a65 |
 | 62 parser control results | 7e16466eba971a1434c53da7e549456ad1ec079dc8c96b5f11f7fea2bc62b144 |
 | Delayed-refresh host evidence | 04e439164c222b18041bc409e9f4b0d3f95e5b5a6831cd9312cacaf6289be357 |
+
+#### Verify the missing Steam Runtime Launch Service independently
+
+This was a read-only check on the exact wired Air 4. CoreDevice and the
+owner-bound health receipts identified the same live Build 141 process.
+Health advanced from 1797 to 1798. The Play receipt still has one completed
+Ratatan diagnostic request and no game launch. No input, upgrade, or save
+sync was triggered. Only bounded, named Steam and display logs were read
+from the Lab container. The full logs remain in private storage.
+
+The captured Steam startup log reported that the shell could not find
+`steam-runtime-launcher-service`. Steam had printed a process identifier
+before that exec failure and then reported the launcher process exit.
+The same startup has Vulkan extension and XRandR warnings. They precede
+the observed Library/Big Picture interaction, so none alone explains the
+later stalled surface. The Steam HTML log also mixes many earlier
+launches with this owner's records. Only three BrowserReady entries
+belong to the current date and startup interval, including one much later
+popup, so the lifetime total is not an observed restart loop. The log
+recorded registration and removal of the diagnostic Ratatan wrapper PID.
+The independent file-policy receipt confirms no game was launched.
+
+The offline comparison root contained an x86-64 launcher-service
+entrypoint in its older x64 Steam runtime tree and no matching executable
+on the guest PATH. The ARM64 Steam executable stayed unchanged for the
+standalone service test. Valve's
+[dated ARM64 client runtime snapshot](https://repo.steampowered.com/steamrt3c/images/3c.0.20260824.257593/)
+provides an ARM64 counterpart. Its archive matched Valve's published
+SHA-256 over HTTPS. The unchanged pressure-vessel 0.20260824.0
+entrypoints ran in a new private path outside the Steam installation.
+
+A fresh private D-Bus session established two controls. The client without
+a launcher service refused with 125. After starting the exact ARM64
+service as `LaunchAlongsideSteam`, the official client launched an owned
+Linux child, passed the specified working directory and fixture environment
+and returned that child's exit code 37. The service and fixture closed
+with exit zero. That is a real Linux IPC and lifecycle control. It did not
+run a Steam game, provide Windows Steamworks authorization or sign into
+any account.
+
+The first whole-client host attempt used the baseline LinuxRunner CLI
+and hit the known Steam controller packet-pipe assertion before launcher
+registration. The follow-up used the already verified packet-pipe archive.
+
+The second run passed the previous controller assertion, but the bounded
+signed-out run did not observe Steam registering the launcher-service
+name on its private session bus. The host control hit its 125-second
+limit during cleanup and reported 124. The host test is not yet sufficient to
+promote the runtime addition to the signed Air candidate.
+
+The next physical discriminator remains the paired settled X11, RFB and
+device-frame readback with the cursor outside the sample once the obsolete
+Lab can be safely replaced. The service's effect on the Air white screen
+and the original Play-to-Madeira game path remain unverified. Qualified
+physical runs remain 0 of 2. No binary was distributed.
+
+Source base `7425432d8a6d345a7dceabf4441036c72bf0793d`, LinuxRunner
+`d1419782da2e299fe22f1ddb85c70ae3d1e276b1`.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Selected Air 4 health before bounded logs | a6fa9b741da15382db09a6cd59eb3a567faf079033591ce37c8c90f399c87a75 |
+| Selected Air 4 health after bounded logs | a8c0b4cf609e6a371af447ac07188017e8ceb9d0d84848eb923320d6f25396e9 |
+| Bounded log manifest and private log hashes | 1394d72812dd835ca5849182f3ff1ba333dbdf3c7b2a8cc6c1889f070ba44c3e |
+| Air Steam startup log | b9b476d7db49f94d405e0b8904c1e07c1acaa47b7c3251681eefb5db68d4dbfc |
+| Air Steam HTML events | 80224b8ae54725ee3835103663d2ae04b8db7ee7fb98f70a8945b92b5bf98738 |
+| Air Steam system events | 312444622d8d0f69426585f173ef13b7f0b7e3065e586716b0b1b92337c9e07a |
+| Existing signed Build 147 receipt | a5a5ea03d5083718cf5850d8e998305816be5b6c16c5cfa5c7ca968c2ea20c2e |
+| Valve snapshot checksum list | 05e0d55508e01c34e6bfb0306587c47babf79cc1fdc375eab5e2c2f27c13c19f |
+| Valve verified ARM64 runtime archive | 2f2be461b6a4360828e200e1644e18cd957eedc36a38e5a1e13a39276320b6e2 |
+| Host exact launcher ELF and dependency manifest | c296887dcfcd828c70cbc2d39590c85e44ed785246f2214d18ae6ff2bd896fe3 |
+| Private D-Bus control source | bdaea7219cce76f463669b19f908d71b1c9cff2b5626f26d8915f71c68e04857 |
+| Private D-Bus execution evidence | f9c3a5568421954940f9129aaef14c308c9570285349c72f77c0aaec5dab4751 |
+| Existing packet-pipe archive | b08005d5b2a1466e36e86a0a656652abde4652c68b66c541f3e5e09cf8d2680b |
+| Packet-pipe host CLI fork | 8c11ced5619daeaac8b797b600df12f940d7ea5cb9852987a9ba182c113d0460 |
+| Original signed-out Steam client host diagnostics | 82109868f1e2109faf979fb7e151e4c85453d508f31a682b09c593a14ce19738 |
