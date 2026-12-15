@@ -637,3 +637,51 @@ outside Git.
 | Air Lab health | `d52eea062923e2569e229f3a9a0f835e0b63b6fb6bcae144f1bd41ca93af61cf` |
 | Air Lab startup receipt | `af7bb55b2a8c3d6ad0e766174d1acf9d93e87e06dad656b5fddeb23dcf85e517` |
 | Build 142 signing preflight | `87b62fc294b64b056b2f933783b3ce1e16b3ff4d1de8ddb1f0caa69799f36159` |
+
+### Ratatan's installed Windows Steamworks boundary
+
+The selected wired iPad13,1 still reported Build 141 and the same Lab
+owner. The current health receipt matched one captured and completed
+Play for AppID 2949320, with `diagnostic_only=true` and
+`game_launched=false`. The original Steam launch record names
+`Ratatan/game.exe`. The initial read-only inventory looked for
+`Ratatan.exe`. The actual installation uses `game.exe` and
+`game_Data`; the follow-up inventory used those names and found the
+game's x86-64 Steamworks DLL in its Unity plugin directory.
+
+A bounded readback of the two installed files found that the x86-64
+`game.exe` directly imports UnityPlayer and KERNEL32. It does not
+directly import Steamworks. The game's shipped x86-64
+`steam_api64.dll` exports the Steamworks initialization and callback
+functions, including `SteamAPI_InitFlat`, `SteamAPI_RunCallbacks`
+and `SteamInternal_CreateInterface`. Its strings name
+`steamclient64.dll`. These are static observations. They do not show
+the DLL was loaded, which exports the game called, or whether an
+individual Steamworks failure would prevent it from opening.
+
+The next candidate needs to observe the actual game's SDK loading and
+callback path during the original Play in embedded Wine. Build 142's
+owned fixture can establish Wine execution and return while the Linux
+runtime is retained, independently of Steamworks. The existing
+Linux-side SDK readback establishes an AppID context and does not
+provide a Windows client implementation. Valve documents the running
+client and app context required for initialization. Its open-source
+adapter loads the native client library for the surrounding system and
+translates callbacks. The source has separate macOS and Linux library
+paths. It does not document an iPadOS Madeira endpoint for the live
+LinuxRunner client. [Steamworks SDK overview](https://partner.steamgames.com/doc/sdk/api)
+[Valve adapter source](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp)
+
+Source base `75b32b39b5a361096bd2e2fce132cf9cbb460aa9`, inspected
+with Xcode 27.2's `llvm-objdump -p`. No game file, save, app owner or
+cloud state was changed. The binary readbacks and raw receipts remain
+private. Physical qualifying cycles remain zero.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Fresh matching Lab health receipt | `10da4c180bc7e331cef7b07db4cf414e5b369dcf0cd617b21fecf204d4dc9590` |
+| Ratatan game.exe | `2cbd29c05180cb9ce866cfa2e98d0852f698e9dc72ed34f30a99be572d2386b4` |
+| Ratatan steam_api64.dll | `e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d` |
+| Launcher PE readback | `4a9e28c53c4110416cf2a8bf0759b598f3bdc6f6e6acfe91c7297ffc724655a3` |
+| SDK PE readback | `4b54a2ddf5da0dbd6f2b229ef82272003a329c143fe421abae5ab98a905a19e4` |
+| Scoped metadata summary | `cf88c274f6f3e6790a0055825fec8e89a3f706772db13b3a68ebcb036c8d38ad` |
