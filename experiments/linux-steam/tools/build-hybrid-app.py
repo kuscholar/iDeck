@@ -142,9 +142,12 @@ if play_probe_enabled:
 else:
     subprocess.run(resource_cmd,check=True)
 state_cmd=None
+x11_request = e.get('x11_state_request_enabled', False)
+assert not x11_request or (e.get('x11_window_state_enabled') and e.get('cli_input_controls_enabled'))
 if e.get('x11_window_state_enabled'):
+    mode = ['-DIDECK_X11_STATE_TRIGGER_CONTROL=1', '-DIDECK_X11_STATE_TRIGGER_WAIT_MS=14400000'] if x11_request else ['-DIDECK_X11_STATE_WATCH=1']
     state_cmd=resource_cmd[:resource_cmd.index(str(lab/'guest/compatibility.c'))]+[
-        '-DIDECK_X11_STATE_WATCH=1',str(lab/'guest/x11-window-state.c'),'-Wl,-e,_start','-o',str(compat/'x11-window-state')]
+        *mode,str(lab/'guest/x11-window-state.c'),'-Wl,-e,_start','-o',str(compat/'x11-window-state')]
     subprocess.run(state_cmd,check=True)
 owned_http_resources = {}
 if owned_http_enabled:
@@ -339,7 +342,7 @@ record={'scope':'Private isolated FULL source app + Linux frontend build inputs;
  'dirty_experiment_source_inputs':copied,'prepared_payloads':payload,'linux_input_evidence_sha256':hashof(linux/'evidence.json'),
  'Linux_entry_source_sha256':hashof(lab/'app/main.m'),'private_project_sha256':hashof(project),
  'read_only_dependency_root':str(deps),'Wine_FEX_sources_modified':False,'provisioning_installation_or_auth_action':False,
- 'compiled_payload_source_provenance_not_rebuilt_this_run':True,'compiled_rootfs_pin':root_pin,'scene_manifest':scene_manifest,'scene_contract_source_sha256':hashof(lab/'app/Info.plist'),'cold_madeira_setup_enabled':a.madeira_setup,'cold_setup_callback_scheme':cold_callback,'cold_setup_source_hashes':cold_sources,'wine_initial_join_observer_enabled':a.observe_wine_initial_join,'own_guest_resource_command':resource_cmd,'own_guest_resource_hashes':resource_hashes,'x11_window_state_enabled':e.get('x11_window_state_enabled',False),'own_state_resource_command':state_cmd,'binary_distribution_allowed':False,'build_command':cmd}
+ 'compiled_payload_source_provenance_not_rebuilt_this_run':True,'compiled_rootfs_pin':root_pin,'scene_manifest':scene_manifest,'scene_contract_source_sha256':hashof(lab/'app/Info.plist'),'cold_madeira_setup_enabled':a.madeira_setup,'cold_setup_callback_scheme':cold_callback,'cold_setup_source_hashes':cold_sources,'wine_initial_join_observer_enabled':a.observe_wine_initial_join,'own_guest_resource_command':resource_cmd,'own_guest_resource_hashes':resource_hashes,'x11_window_state_enabled':e.get('x11_window_state_enabled',False),'own_state_resource_command':state_cmd,'x11_state_request_enabled':x11_request,'binary_distribution_allowed':False,'build_command':cmd}
 if owned_http_enabled:
     owned_http_resources['bridging_header_sha256']=hashof(native/'Madeira-Bridging-Header.h')
 record.update(play_probe_enabled=play_probe_enabled,

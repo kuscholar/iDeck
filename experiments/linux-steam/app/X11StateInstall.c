@@ -56,3 +56,73 @@ int ideck_x11_state_install_prepared(void){
     if(!atomic_compare_exchange_strong_explicit(&prepared,&expected,3,memory_order_acq_rel,memory_order_acquire))return -22;
     int result=install();free(owned_bytes);owned_bytes=NULL;owned_size=0;return result;
 }
+
+#if IDECK_LAB_X11_STATE_REQUEST
+#include <errno.h>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <time.h>
+#include <unistd.h>
+
+static int request_directory(int tmp, char name[IDECK_X11_REQUEST_DIRECTORY_SIZE]) {
+    const char prefix[] = IDECK_X11_REQUEST_PREFIX;
+    const size_t length=IDECK_X11_REQUEST_DIRECTORY_SIZE;
+    int marker=openat(tmp,"ideck-display-ready",O_RDONLY|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC);
+    if(marker<0)return -errno;
+    struct stat st;
+    int error=0;
+    if(fstat(marker,&st))error=-errno;
+    else if(!S_ISREG(st.st_mode)||st.st_uid!=geteuid()||(st.st_mode&0077)||
+            (uint64_t)st.st_size!=length)error=-EINVAL;
+    else if(read(marker,name,length)!=(ssize_t)length||name[length-1]!='\n'||
+            memcmp(name,prefix,sizeof prefix-1))error=-EINVAL;
+    close(marker);
+    if(error)return error;
+    for(size_t i=sizeof prefix-1;i<length-1;i++){
+        unsigned char c=name[i];
+        if(!((c>='0'&&c<='9')||(c>='a'&&c<='z')||(c>='A'&&c<='Z')))return -EINVAL;
+    }
+    name[length-1]=0;
+    return 0;
+}
+
+int ideck_x11_state_request(const char *root, struct ideck_x11_request *receipt) {
+    if(!root||root[0]!='/'||!receipt)return -EINVAL;
+    *receipt=(struct ideck_x11_request){0};
+    const int flags=O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC;
+    int anchor=open(root,flags);
+    if(anchor<0)return -errno;
+    int data=openat(anchor,"data",flags);
+    int error=data<0?-errno:0;
+    close(anchor);
+    if(error)return error;
+    int tmp=openat(data,"tmp",flags);
+    error=tmp<0?-errno:0;
+    close(data);
+    if(error)return error;
+    struct ideck_x11_request request={0};
+    error=request_directory(tmp,request.directory);
+    int scope=-1;
+    if(!error){scope=openat(tmp,request.directory,flags);if(scope<0)error=-errno;}
+    close(tmp);
+    if(error)return error;
+    int stream=openat(scope,"sample.fifo",O_WRONLY|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC);
+    error=stream<0?-errno:0;
+    close(scope);
+    if(error)return error;
+    struct stat st;
+    struct timespec started;
+    if(fstat(stream,&st))error=-errno;
+    else if(!S_ISFIFO(st.st_mode)||st.st_uid!=geteuid()||(st.st_mode&0077))error=-EINVAL;
+    else if(fcntl(stream,F_SETNOSIGPIPE,1)<0||clock_gettime(CLOCK_MONOTONIC,&started))error=-errno;
+    else {
+        ssize_t sent=write(stream,"S",1);
+        if(sent!=1)error=sent<0?-errno:-EIO;
+    }
+    close(stream);
+    if(error)return error;
+    request.monotonic_ms=(uint64_t)started.tv_sec*1000+(uint64_t)started.tv_nsec/1000000;
+    *receipt=request;
+    return 0;
+}
+#endif

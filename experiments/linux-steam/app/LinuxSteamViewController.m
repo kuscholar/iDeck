@@ -21,6 +21,13 @@
 #if IDECK_LAB_X11_STATE
 #include "X11StateInstall.h"
 #endif
+#if IDECK_LAB_X11_STATE_REQUEST && (!IDECK_LAB_CLI_INPUT || !IDECK_LAB_RETAINED_FRONTEND || !IDECK_LAB_X11_STATE)
+#error A paired sample requires the retained X11 frontend and bounded refresh
+#endif
+#if IDECK_LAB_X11_STATE_REQUEST
+#include <errno.h>
+#include <time.h>
+#endif
 #if IDECK_LAB_X11_TRACE
 #import "X11TraceInstall.h"
 #endif
@@ -386,6 +393,18 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
             NSDictionary *initial=@{@"refresh_sequence":@(sequence),@"full_refresh_written":@(written),@"ui_verified":@NO,
                 @"updates_started_before":@(baseline.started),@"updates_decoded_before":@(baseline.decoded),
                 @"observation_complete":@NO};
+#if IDECK_LAB_X11_STATE_REQUEST
+            NSMutableDictionary *paired=[initial mutableCopy];
+            struct ideck_x11_request request;
+            int x11=written?ideck_x11_state_request(weakSelf.retainedRoot.fileSystemRepresentation,&request):-EAGAIN;
+            paired[@"x11_request_status"]=@(x11);
+            if(!x11){
+                paired[@"x11_request_mono_ms"]=@(request.monotonic_ms);
+                paired[@"x11_request_directory"]=@(request.directory);
+                paired[@"retained_wave"]=@(weakSelf.retainedNextWave);
+            }
+            initial=paired;
+#endif
             writeReceipt(initial);
             if(!written)return;
             dispatch_after(dispatch_time(DISPATCH_TIME_NOW,2*NSEC_PER_SEC),dispatch_get_main_queue(),^{
@@ -398,6 +417,11 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
                 fields[@"observed_after_ms"]=@((uint64_t)((NSProcessInfo.processInfo.systemUptime-sentAt)*1000));
                 fields[@"updates_started_after"]=@(later.started);
                 fields[@"updates_decoded_after"]=@(later.decoded);
+#if IDECK_LAB_X11_STATE_REQUEST
+                struct timespec observedAt;
+                if(!clock_gettime(CLOCK_MONOTONIC,&observedAt))
+                    fields[@"refresh_observed_mono_ms"]=@((uint64_t)observedAt.tv_sec*1000+(uint64_t)observedAt.tv_nsec/1000000);
+#endif
                 writeReceipt(fields);
             });
         });

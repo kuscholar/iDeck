@@ -1001,3 +1001,120 @@ the private test report. Raw Air logs and receipts stay private.
 | Air VNC and Xvfb log summary | `868c0f1fe00bd86108b55d78f6a01441bca65d0ab63550c3dc931fd93175fa66` |
 | USB RFB banner readback | `629f4d0cd8a00d51e4ce70b79f63b784e8886994e63c6247090a587e3a4a1fc1` |
 | Air health after the readback | `792fc6a72be41e4d042ba2b1981fcec394348e3d5017d6dd3ad03ad48d730af4` |
+
+### Pair an X11 source sample with one retained display refresh
+
+The selected Air 4 still reported the active Build 141 Lab owner and
+the same one completed diagnostic Ratatan Play, with no game start.
+The previously inspected listener and stalled screen therefore still
+needed a fresh source pixel sample during the existing refresh
+control. Build 141 was not stopped, upgraded or operated in this
+checkpoint.
+
+The paired X11 mode is an explicit Lab build option. Each retained
+wave arms one guest observer on a private FIFO in a unique guest
+temporary directory. The guest includes the validated directory
+basename in its existing display-ready file, published after the
+FIFO is created. The native refresh queues its bounded RFB request
+as before. Only after a successful local RFB request write does the
+same viewer ask the selected guest observer for an X11 snapshot.
+The request goes through the Lab root with no-follow opens, an
+owner-only regular readiness record and an owner-only FIFO. It
+sends one fixed byte, suppresses SIGPIPE on that descriptor and
+does not carry X11 commands, text, authentication or game input.
+
+The refresh receipt records the request status, retained wave,
+directory basename and monotonic request and final observation
+times. The guest output contains its X11 sample time and numeric
+pixel counts. Use the reported directory for the sample, verify
+its timestamp falls within the native bracket, and compare with
+the matching physical screenshot and RFB decoder counters.
+The three observations can then distinguish a dark X11 source
+from a failure downstream. An RFB write or a dark sample alone
+does not qualify Steam input or gameplay.
+
+The actual ARM64 LinuxRunner host control used the App's startup
+macro, native request writer and a real Xvfb/Xlib source. The first
+wave returned its white center and the next returned its black
+center using distinct directories. Both snapshots began within
+the measured 40 ms host brackets. Seven native path and FIFO
+admission cases passed, including no reader, invalid descriptor
+path and symlink rejection. The iOS ARM64 adapter compiled in
+both the clean experiment snapshot and the copy with existing
+uncommitted changes. Ordinary and periodic X11 ELF builds and
+the default shell output remained byte-identical.
+
+Private Build 144 linked and passed the final iPhoneOS package
+validation. Its packaged trigger observer's allocated ELF
+sections and addresses match the host-tested executable. The
+rootfs pin and all seven prior guest resources match Build 143.
+The added resource is the single X11 request observer. Build
+144 is a display and owned-runtime diagnostic candidate.
+The supported Windows Steamworks path from the original live
+Linux login and the real licensed game-and-return cycle are
+still unverified.
+
+Source base `756d9d8e9e212e9b8bedb74a018f7eaa7f2c4386`,
+LinuxRunner `d1419782da2e299fe22f1ddb85c70ae3d1e276b1`,
+Wine `9129e9684daaeae70da9435e7c6060e59392634e`, FEX
+`f59cab95659e8add0c88f0c76ec1cf483c536dbf`, Xcode 27.2.
+No game or save data was written. The qualifying physical count
+remains zero.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Scoped tracked source patch | `b045d0fd5775cd3617ad1a32fe1d7d871f6284c7b376bc3823eed065d9054e62` |
+| Scoped working-tree integration patch | `b6912c7c9e0d4f5f0f43298c28af7814effd766163a6a1a9fab98151ce812f58` |
+| Paired native request and real Xvfb report | `fc201392d4ec055469b3af4c71488d29b40e04d474bd1bf671ae5fd3241686a2` |
+| Seven native path/FIFO cases | `c125daba508672e6c6087285be5bf5cb7eca40ccae6a5d5fe03a3948af7d25ac` |
+| Combined snapshot iOS compile record | `1e5f7ec6870cefa3c8e16924625fd395064c794e7c01863b4f4bd0b50f074c77` |
+| Default one-shot X11 ELF | `577714b6b8c6dfd8d0fd3a5d1a49746c9684fba4e2fe5ca21b3f52541d87f3f0` |
+| Default periodic X11 ELF | `6ec6a7a761cf11f86dab682eec202d4854c153e955a3b7b804acddff31c9b1b5` |
+| Selected Air health | `9dab9c6d8a4fa87d6bbdb1f1f05040e822db538c5b56854d50d70d58ac57578f` |
+| Build 144 frontend archive | `cbd0c1be7c2648c9cd66bdde4778980d36a552352b33a57e267a6423b82c43ac` |
+| Build 144 prepared package record | `bc3e9467e564a2ea68730928518fe1a4b1bcbb3eff9377037235bc969e28b9e9` |
+| Build 144 final package validation | `b371e410994d9b7178e56a42ce7aee44cb2f7474905dd270fe24f1b5c183d15b` |
+| Build 144 unsigned executable | `20127a876c7c0d67233ca2b5fd2c65c2959419d866b370aa84ef1b5ea11b6a98` |
+| Packaged X11 request observer | `5698a971feb2be66468cd65cd1acaabe7e41f7bcc445243b172a8a98fabf61ed` |
+| Verified paired X11 allocated sections | `fd894d5af1071dd575957a272c454fbd4bc674e0f7d8aa2eb2fd487534d4b0f1` |
+
+#### Signed candidate and new physical white-frame observation
+
+Build 144 passed deep-strict verification in a disposable private
+copy, with the same verified unexpired Air-specific development
+profiles and leaf for the Lab and JIT Helper. The ARM64 linked code
+of each executable matched its unsigned input. The signed package
+retained the verified rootfs and guest resource hashes. It has
+not been installed.
+
+At the final admission check, Build 141 still had the same Lab
+owner, one diagnostic completion and no game launch. Over
+800.010 seconds it accumulated 1,461.277 seconds of process user
+CPU, and the native snapshot count rose from 987 to 991. The new
+physical screenshot showed an almost entirely white canvas with
+the same native diagnostic banner and no visible Library controls.
+
+Because the actual device surface had changed from black to white,
+one existing bounded RFB refresh was issued without pointer or key
+input. The matched Build 141 receipt advanced from sequence 1 to 2.
+It recorded a full refresh write, decoded updates 985 to 986,
+completed Metal commands 990 to 991, and 64 near-white pixels
+on both sides of that refresh. The display reported no Metal error
+and zero pending commands. This places the white pixels in a
+decoded frame already available to the viewer. It rules out
+permanent lack of decoded frames or a pending Metal command as
+the explanation for this observation. It cannot distinguish an X11
+source fault from capture or decoding before that sample. The old
+v3 guest root log has no matched reading for this event. The new
+paired Build 144 is ready to make that distinction during its
+future physical run.
+
+| Signed candidate and physical evidence | SHA-256 |
+| --- | --- |
+| Build 144 signed Lab executable | `b7f94c5999c33c1d019e9274aaab4a9a55788adc8b2eef4fb827b20ecadff1c0` |
+| Build 144 signed JIT Helper executable | `38fdf12058143a417cc0ca96ac53e3df6662de162fcff5efd75af6d26890abc0` |
+| Exact signing verification receipt | `e9d8c11f44398bfaf21512d0b852f74cadcb0c0e557c5eca004853538b8952c7` |
+| ARM64 linked code equality | `115dd6f10bd0492409a2a965d92d741e6293ee74655d7eb57c48dbf617746086` |
+| Final Build 141 owner health | `06f81b8f7b97e06bcdfaa489e2a01421a5db7fb82bc68aa86d509eba692c5bac` |
+| Physical white canvas screenshot | `dceab6596db3ba77c6508adfe336dffa5d0a905331693de5ae99e8bed64aedd0` |
+| New completed Build 141 refresh receipt | `3b0a680423013e3d57fd83cc0cbe5f2fdea5ac334a0d9dac6f29b63c09f07613` |

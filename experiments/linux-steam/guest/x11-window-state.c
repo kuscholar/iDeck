@@ -240,6 +240,30 @@ static int report(int status){
     unsigned done=0;while(done<used){long r=call(64,1,(long)(output+done),used-done,0,0,0);if(r==-4)continue;if(r<=0||(u64)r>used-done)return 91;done+=(unsigned)r;}
     return status?1:0;
 }
+#if IDECK_X11_STATE_TRIGGER_CONTROL
+#ifndef IDECK_X11_STATE_TRIGGER_WAIT_MS
+#define IDECK_X11_STATE_TRIGGER_WAIT_MS 120000
+#endif
+#if IDECK_X11_STATE_TRIGGER_WAIT_MS < 1 || IDECK_X11_STATE_TRIGGER_WAIT_MS > 14400000
+#error X11 request lifetime must be bounded to at most four hours
+#endif
+static int await_trigger(void){
+    long start=now_ms();if(start<0)return 1;
+    long deadline=start+IDECK_X11_STATE_TRIGGER_WAIT_MS;
+    for(;;){
+        long now=now_ms();if(now<0)return 1;
+        long left=deadline-now;if(left<=0)return 93;
+        struct {long sec,nsec;} timeout={left/1000,(left%1000)*1000000};
+        struct {int fd;short events,revents;} poll={3,1,0};
+        long ready=call(73,(long)&poll,1,(long)&timeout,0,0,0);
+        if(ready==-4)continue;
+        u8 command=0;
+        if(ready!=1||!(poll.revents&1)||call(63,3,(long)&command,1,0,0,0)!=1||command!='S')return 93;
+        return 0;
+    }
+}
+#endif
+
 static int monitor(void){
     int result=0;
 #if IDECK_X11_STATE_TRIGGER_CONTROL
@@ -247,11 +271,8 @@ static int monitor(void){
      * descriptors and accept one fixed byte before asking X11 for a frame. */
     u8 stat[128]; /* Linux AArch64 struct stat, st_mode at byte 16. */
     if(call(80,3,(long)stat,0,0,0,0)||((get32(stat+16)&0170000)!=0010000))return 92;
-    long start=now_ms();if(start<0)return 1;
-    state.deadline=start+120000;
-    u8 command=0;
-    if(transfer(3,&command,1,0)||command!='S')return 93;
-    result=report(snapshot());
+    result=await_trigger();
+    if(!result)result=report(snapshot());
 #elif IDECK_X11_STATE_WATCH
     /* One guest, <=120 records/2MiB at 30s intervals. Dedicated private stdout
      * survives native log cap. A failed snapshot stops; no retry or input. */

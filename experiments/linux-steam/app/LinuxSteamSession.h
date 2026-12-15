@@ -27,8 +27,22 @@
 #error Window state requires explicit frontend/native-log/compatibility-tool build opt-ins
 #endif
 #include "X11StateInstall.h"
-#define IDECK_X11_STATE_START IDECK_X11_STATE_FILE " > /tmp/ideck-x11-state-v4.jsonl 2> /tmp/ideck-x11-state-v4-error.log & qpid=$!; "
+#if IDECK_LAB_X11_STATE_REQUEST
+/* A unique guest directory binds the native refresh receipt to one observer.
+ * Publish readiness after the FIFO exists. Diagnostic failure leaves Steam
+ * startup available. Each observer emits at most one counts-only record. */
+#define IDECK_X11_STATE_PREPARE \
+    "xdir=$(mktemp -d /tmp/" IDECK_X11_REQUEST_PREFIX "XXXXXXXX) && " \
+    "mkfifo -m 600 \"$xdir/sample.fifo\" && { " \
+    IDECK_X11_STATE_FILE " 3<>\"$xdir/sample.fifo\" > \"$xdir/state.json\" 2> \"$xdir/error.log\" & qpid=$!; " \
+    "printf '%s\n' \"${xdir##*/}\" > \"$xdir/active\" && mv -Tf \"$xdir/active\" /tmp/ideck-display-ready; } || { echo ready > /tmp/ideck-display-ready; }; "
+#define IDECK_X11_STATE_START ""
 #else
+#define IDECK_X11_STATE_PREPARE ""
+#define IDECK_X11_STATE_START IDECK_X11_STATE_FILE " > /tmp/ideck-x11-state-v4.jsonl 2> /tmp/ideck-x11-state-v4-error.log & qpid=$!; "
+#endif
+#else
+#define IDECK_X11_STATE_PREPARE ""
 #define IDECK_X11_STATE_START ""
 #endif
 #if IDECK_LAB_STEAM_BIG_PICTURE
@@ -48,6 +62,11 @@
     "exec timeout -k 2 22 " IDECK_OWNED_HTTP_PROBE_FILE " /Steam/steamrtarm64/steamclient.so \"$1\" \"$2\" " \
     "3>/tmp/ideck-owned-http-v1.log >/dev/null 2>&1 ) & hpid=$!; fi; "
 #endif
+#if IDECK_LAB_X11_STATE_REQUEST
+#define IDECK_LAB_DISPLAY_READY IDECK_X11_STATE_PREPARE
+#else
+#define IDECK_LAB_DISPLAY_READY "echo ready > /tmp/ideck-display-ready; "
+#endif
 #define IDECK_LINUX_STEAM_ARGS_IMPL(TRACE_ENV, OWNED_INIT, OWNED_CLEANUP, OWNED_PROBE) \
     "/bin/sh\0-c\0" \
     "set -eu; umask 077; " \
@@ -61,7 +80,7 @@
     "x11vnc " IDECK_LAB_VNC_SHARING "-norc -display :99 -localhost -no6 -rfbport 5993 -passwdfile /tmp/ideck-vnc-password -forever -noshm -noxdamage -noxrecord -noscr -nosel -noclipboard > /tmp/ideck-x11vnc.log 2>&1 & vpid=$!; " \
     "n=0; until lsof -n -P -a -p \"$vpid\" -iTCP:5993 -sTCP:LISTEN -Fn > /tmp/ideck-display-listener; do " \
     "kill -0 \"$vpid\"; n=$((n+1)); test \"$n\" -lt 100; sleep .1; done; " \
-    "echo ready > /tmp/ideck-display-ready; " \
+    IDECK_LAB_DISPLAY_READY \
     IDECK_X11_STATE_START \
     IDECK_GUEST_STEAM_STACK_POLICY \
     "cd /Steam; export DISPLAY=:99 STEAM_RUNTIME=1; " \
