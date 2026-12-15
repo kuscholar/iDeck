@@ -86,7 +86,15 @@ private final class LabOwnedTitlePath {
                     root.deletingLastPathComponent().path else { throw POSIXError(.EPERM) }
             try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false,
                                                     attributes: [.posixPermissions: 0o700])
-            let status = ideck_lab_owned_title_prepare(root.path, template.path, executable.path)
+            var preparation = ideck_owned_title_preparation()
+            let status = ideck_lab_owned_title_prepare(root.path, template.path, executable.path, &preparation)
+            let receipt: [String: Any] = [
+                "schema": 1, "build": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
+                "pid": getpid(), "token": tokenString, "wave": wave, "status": status,
+                "stage": preparation.stage, "system_var_alias": preparation.system_var_alias == 1
+            ]
+            try JSONSerialization.data(withJSONObject: receipt, options: [.sortedKeys])
+                .write(to: root.appendingPathComponent("prefix-preparation.json"), options: [.withoutOverwriting])
             guard status == 0 else { finish("prefix_refused", status: status); return }
             DispatchQueue.main.async { self.requestJIT() }
         } catch {

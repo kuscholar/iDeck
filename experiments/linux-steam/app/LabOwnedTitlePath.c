@@ -43,19 +43,35 @@ static int put_owned_executable(int root, const char *source) {
 }
 
 int ideck_lab_owned_title_prepare(const char *control_root,
-                                 const char *template_archive, const char *owned_pe) {
-    if (!control_root || !template_archive || !owned_pe) return -EINVAL;
+                                 const char *template_archive, const char *owned_pe,
+                                 struct ideck_owned_title_preparation *result) {
+    if (!control_root || !template_archive || !owned_pe || !result) return -EINVAL;
+    *result = (struct ideck_owned_title_preparation){.stage = IDECK_OWNED_TITLE_CANONICALIZE};
     char canonical[PATH_MAX], stage_path[PATH_MAX];
     if (!realpath(control_root, canonical)) return -errno;
-    if (strcmp(canonical, control_root)) return -EPERM;
+    if (strcmp(canonical, control_root)) {
+        /* Foundation returns /var paths even after resolving symlinks on
+         * Darwin. Accept only that system alias and open the canonical path. */
+        static const char var_path[] = "/var/";
+        static const char private_path[] = "/private/var/";
+        if (strncmp(control_root, var_path, sizeof var_path - 1) ||
+            strncmp(canonical, private_path, sizeof private_path - 1) ||
+            strcmp(canonical + sizeof "/private" - 1, control_root)) return -EPERM;
+        result->system_var_alias = 1;
+    }
+    result->stage = IDECK_OWNED_TITLE_VALIDATE_ROOT;
     int n = snprintf(stage_path, sizeof stage_path, "%s/staged", canonical);
     if (n < 0 || (size_t)n >= sizeof stage_path) return -ENAMETOOLONG;
     int root = open(canonical, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
     if (root < 0) return -errno;
 
-    struct stat st;
+    struct stat st, supplied;
     int error = fstat(root, &st) ? -errno : 0;
+    if (!error && lstat(control_root, &supplied)) error = -errno;
+    if (!error && (!S_ISDIR(supplied.st_mode) || supplied.st_dev != st.st_dev ||
+                   supplied.st_ino != st.st_ino)) error = -ESTALE;
     if (!error && (st.st_uid != geteuid() || (st.st_mode & 077))) error = -EPERM;
+    if (!error) result->stage = IDECK_OWNED_TITLE_CREATE_LAYOUT;
     const char *dirs[] = {
         "library", "library/steamapps", "library/steamapps/common",
         "library/steamapps/common/Owned fixture", "library/steamapps/common/Owned fixture/bin",
@@ -68,7 +84,11 @@ int ideck_lab_owned_title_prepare(const char *control_root,
     const char marker[] = "ideck-owned-bind";
     if (!error) error = put_file(root, "library/steamapps/common/Owned fixture/data/readback-marker.txt",
                                 marker, sizeof marker - 1);
-    if (!error && madeira_extract_prefix_tgz(template_archive, stage_path)) error = -EIO;
+    if (!error) {
+        result->stage = IDECK_OWNED_TITLE_EXTRACT_TEMPLATE;
+        if (madeira_extract_prefix_tgz(template_archive, stage_path)) error = -EIO;
+    }
+    if (!error) result->stage = IDECK_OWNED_TITLE_BIND_PREFIX;
 
     int library = -1, prefix = -1;
     struct ideck_game_files *files = NULL;
@@ -96,5 +116,6 @@ int ideck_lab_owned_title_prepare(const char *control_root,
     ideck_game_files_close(files);
     if (library >= 0) close(library);
     close(root);
+    if (!error) result->stage = IDECK_OWNED_TITLE_PREPARED;
     return error;
 }

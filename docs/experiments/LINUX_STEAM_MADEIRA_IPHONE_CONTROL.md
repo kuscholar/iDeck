@@ -2382,3 +2382,87 @@ physical cycles remain zero of two.
 | Matched wave-one health | c089ebcf5c0ff66c3bd478cfa0f71d0d52801c8d5cc2ae14c8a11273e4327fd2 |
 | Owned path control prefix refusal | aa3c6943cc6a8815985a62d5c1e2729d489de6e6213df4005dbf8987ed6cfc1a |
 | Ratatan installation manifest before and after upgrade | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+
+#### Preserve the native scratch prefix across Darwin's /var alias
+
+The Build 150 test reached the private prefix preparation on Air and
+returned before JIT or Wine. The subsequent Linux frontend resumed its
+normal updater restart into retained wave 2. The physical Big Picture
+Home showed Ratatan in Recent Games without a credential prompt. Two
+scoped USB taps reached the viewer as four pointer writes. The first
+readback showed the cursor move. The requested menu selection had no
+confirmed response and a later frame showed the X cursor over black.
+The native owner, wave and guest were still running with zero Play
+submissions. A later read-only capture showed the rotating Steam Away
+artwork after the black frame, with no intervening input.
+
+The sanitized host replay tested the actual Darwin path spellings
+against the identical fixture and template. The previous code returned
+`-EPERM` for a private directory reached through `/var` while
+`realpath` supplied `/private/var`. The correction accepts only that
+system alias, opens the canonical path with no-follow, compares the
+supplied and opened directory inodes, and retains the private ownership
+and mode checks. It published the seeded mapped prefix and continued
+to reject an arbitrary directory alias. Build 151 records the precise
+preparation stage and alias use before it offers JIT. The Windows PE,
+Valve resources and existing Linux archive are the same as Build 150.
+
+Valve's documented existing-user method requires a valid Steam pipe.
+Valve's compatibility adapter obtains that client interface and its
+callback functions from a native Steam client library in the surrounding
+runtime. Neither the ownership observation on the Linux side nor the
+owned title path fixture supplies a supported Windows factory, pipe and
+callback route from embedded Madeira into that running client.
+[ISteamClient](https://partner.steamgames.com/doc/api/ISteamClient)
+[Valve compatibility adapter](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp)
+
+| Source, test and package evidence | SHA-256 |
+| --- | --- |
+| Old and corrected sandboxed Darwin path outcomes | d756e98db0f33658be53fda3ffa901eca45e9f985809c73e34b5318d13b60934 |
+| iPhoneOS ARM64 prefix preparation object | 585216ea70a35d0c91fac3b70c84a71a02e814fc2e5167747571a813c4d8116f |
+| Build 151 prepared source and dependency hashes | b7a7d5e0eb2c6b75ee5ed0d20d94ea804f2813dd1e66c5a5b18e404fc206c548 |
+| Build 151 unsigned package validation | dcf6dfd5e32041597d173095d4485864f341507650f4b58ac973e0cb28c26474 |
+| Build 150 wave-two health after scoped input | a7989f91487812e2aae74f10c3bc4019436399d82eae76747c897e982fcd0dbf |
+| Build 150 later Steam Away capture | abb03b256c9d09dc279cecba6b129bc19b584116d4182e777aebd30110de41dc |
+
+The existing development profiles and signing leaf were reverified for
+both bundles. The matching signed Build 151 was installed in place on
+the selected Air after the Build 150 path test became terminal and
+the physical Steam view was idle. The Ratatan installation manifest
+remained byte identical across the upgrade. CoreDevice and the Lab's
+own startup receipt agreed on Build 151 PID 45560.
+
+The physical Air prefix receipt reported stage 6, status 0 and
+`system_var_alias=true`. This confirms the system alias on the
+device, which reproduced the failure in the previous build. I pressed
+the Lab's Enable JIT test button once through USB on the confirmed Lab
+screen. The bundled x86-64 Windows fixture ran inside the embedded
+Madeira process, saw its expected Win32 module and working directory,
+read its relative marker, rejected access to the sibling title within
+its mapped library and wrote a fresh Win32-only marker. It exited zero.
+The matched native result qualified the initial Wine pthread and
+wineserver joins and reopened the Linux viewer's input in the same
+retained wave 1. The Steam updater continued in that process.
+
+The private fixture did not run Ratatan or exercise Steamworks.
+Licensed Ratatan execution, game rendering and input, and a return
+from that game to the same login remain unverified. There was no
+Ratatan cloud conflict to resolve in the fixture. Full qualifying
+cycles remain zero of two.
+
+| Signed and physical evidence | SHA-256 |
+| --- | --- |
+| Build 151 verified signature and profiles | 739fb472591d8ee5876d81ac0409f26b32b24c9089d7c0048e4d23fef72caec6 |
+| Build 151 linked ARM64 text across signing | 75d184e7fbcbad96afcc5c05ff78475454033e9f088c772239f281034040bbf5 |
+| Build 151 signed Lab executable | e8f98d652df73545969ac684f98e5ac47a4fbaf620834dfb5fb5e9374a16691b |
+| Build 151 signed JIT Helper executable | 0aa396722b46a3feb2cd54b49c7ea9c161cfb4f1fec56e3641b2c63a1944f080 |
+| Fresh Air idle and install admission | 1c19016a014e8b440dd651f07e826a88af7f12e530536d462b805e3bff839c68 |
+| CoreDevice Build 151 install | 80b2b8fdbd96984eac9cf1a83a2c894609ef4f1f7d58b21b84d35a3b44257386 |
+| CoreDevice Build 151 launch | 2543f271d04e10607693848777c9abe12e389114c967759d614c243e017fbdcc |
+| Identified Build 151 startup | f5bb1d12e77fe76750fc677a276d3de4f816d02b5e124886f2da848b31b1d2d9 |
+| Source-matched Build 151 retained wave 1 health | 81951a610e1cb6caa65d5bf3e571ac1a2a6118da0e27cac82c0edfa4b2cc2857 |
+| Physical pre-JIT prefix preparation | 154e8be1c0cf29b4d47ceee4f3499b76f0a199f801ff47268c06dd496ec91b84 |
+| Physical matched Windows terminal receipt | 4dab4e9bb1269151d34a7dd20423eb82adfde10f0aa51387ef4fd8293e7b8d1d |
+| Exact marker created by owned Windows fixture | bce1cfbe3b7c78ea7cca13f52220f329eb4e3d0d6330d3f17ce9e10d13f9d9b4 |
+| Physical same-attempt verification summary | 4d229108a7515bfc85d056cf54998fa36508a3d92dcd4b444a99b543364bc545 |
+| Ratatan manifest before and after upgrade | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |

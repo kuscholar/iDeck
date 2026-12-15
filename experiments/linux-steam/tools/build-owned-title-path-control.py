@@ -65,7 +65,7 @@ assert run('git', '-C', repo, 'remote', 'get-url', 'origin').decode().strip() ==
 previous = json.loads((base / 'prepare-evidence.json').read_bytes())
 assert sha(base / 'libideck_linux_frontend.a') == previous['new_frontend_archive_sha256']
 assert previous['new_frontend_archive_sha256'] == '46754028d60983451105130d76421d174c753e70c7ef5d4b9056a98834fab782'
-out = Path(tempfile.mkdtemp(prefix='build150-', dir=private))
+out = Path(tempfile.mkdtemp(prefix='build151-', dir=private))
 source = out / 'source'
 native = source / 'app/Madeira'
 print(out.name, flush=True)
@@ -161,7 +161,7 @@ for i, (name, typ) in enumerate([
     text = replace(text, anchor, anchor + f'\n\t\t\t\t{build},')
 project_file.write_text(text)
 (out / 'preparation.json').write_text(json.dumps({
-    'build': 150, 'source': pinned_source, 'scope': 'owned Windows path fixture only',
+    'build': 151, 'source': pinned_source, 'scope': 'owned Windows path fixture only',
     'inputs_sha256': generated, 'unchanged_build149_frontend_sha256': previous['new_frontend_archive_sha256'],
     'preparation_base_sha256': sha(base / 'prepare-evidence.json'), 'bundled_template_sha256': sha(native / 'prefix-template.tar.gz')
 }, indent=2) + '\n')
@@ -172,7 +172,7 @@ if args.prepare_only:
 with (out / 'xcode.private.log').open('wb') as log:
     status = subprocess.run(['xcodebuild', '-project', str(project), '-scheme', 'Madeira',
         '-configuration', 'Debug', '-destination', 'generic/platform=iOS', '-derivedDataPath', str(out/'xcode'),
-        'CODE_SIGNING_ALLOWED=NO', 'ENABLE_DEBUG_DYLIB=NO', 'CURRENT_PROJECT_VERSION=150',
+        'CODE_SIGNING_ALLOWED=NO', 'ENABLE_DEBUG_DYLIB=NO', 'CURRENT_PROJECT_VERSION=151',
         'MADEIRA_BUNDLE_IDENTIFIER=com.kuschqin.ideck.freshtest',
         'INFOPLIST_KEY_CFBundleDisplayName=iDeck Linux Lab', 'build'],
         env={**os.environ, 'LLVM_MINGW': str(compiler)}, stdout=log, stderr=subprocess.STDOUT, timeout=500).returncode
