@@ -518,3 +518,66 @@ files and image data remain private.
 | Physical frame before Back | `59c194dd7b80cc0df50e947ba018c247e5fa1b61044faa56b8b9a92a2bb3f119` |
 | Physical frame after Back | `661ddb4c2113a38aeed25c9de0b11df4a5e85ac1457a534b7199abf4ac81942f` |
 | Private decoded-frame comparison | `9ca80ef516019ab49b8dcf5c6de3ae5fe200fe844b4c8b3c6a763ffb1f8aba15` |
+
+## Keep the original Play's physical compatibility prefix through handoff
+
+The original Play already resolved an existing canonical compatibility
+directory when one was present. The adapter closed that descriptor
+immediately. The retained request later reopened the executable through
+its native library capability, but had no way to tell whether a different
+directory had taken the same prefix pathname in the interval.
+
+A pending shared-library request now retains the verified prefix
+directory descriptor when capture can open it. Revalidation uses the
+same original request and native library root and compares the device and
+inode of the directory still at its canonical pathname. A removed,
+replaced or symlinked prefix cannot pass that recheck. Ordinary writes
+inside the same directory remain valid. Native discard releases the
+descriptor. A capture without an existing prefix can still produce a
+diagnostic receipt and supplies no evidence of a local save.
+
+The actual ARM64 IPC controls passed for the physical Windows library,
+the older shared layout and capture disabled. Follow-up native controls
+kept bytes written into the original prefix, rejected removal,
+replacement and symlink substitution, and accepted a fresh capture of
+a new valid prefix. The combined fixture also passed with the existing
+uncommitted game-executable identity checks. The changed policy compiled
+for iOS arm64. The host controls inspected an owned PE fixture without
+executing it.
+
+Valve's Auto-Cloud documentation describes `WinAppDataLocalLow` as a
+Windows save root. Pinning the original directory does not establish
+how the live Linux Steam client resolves that root for this custom tool,
+or provide a Windows Steamworks endpoint for the signed-in Play.
+[Steam Auto-Cloud](https://partner.steamgames.com/doc/features/cloud#steam_auto-cloud)
+
+The selected iPad13,1 still had the Build 141 owner. During 140.002
+seconds the same process accumulated 194.272 seconds of user CPU. The
+original Ratatan request still reported one Play and no game start.
+Read-only CoreDevice listing returned zero entries in the shared
+Ratatan compatdata directory and each of three checked Lab LocalLow
+directories. There was no local save to select from those paths. No
+Play, upgrade, app termination or cloud write was issued.
+
+The signed Build 142 remains the owned fixture test when the existing
+Lab can be safely replaced. This checkpoint preserves the storage
+identity that a later in-app game path needs. No physical licensed
+game-and-return cycle has qualified.
+
+Source base was `e3e0f31e13431ca13ddafc9b1c6c3dca9fa3ef82` with
+LinuxRunner `d1419782da2e299fe22f1ddb85c70ae3d1e276b1`. Receipts,
+Windows fixture, and exact build logs remain private.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Scoped source patch | `e0a5c9adeac2c2fc2fb306d63bec33139f45f6e4f1f25374f2ed2731d78c88af` |
+| Physical Windows layout host control | `d1ee34298aa7ec921373d607b685447b7d855e648696c2f07d9a3874f15f6620` |
+| Legacy shared layout host control | `2b6f9979faca5ab9d4521175acd33208e33d16f0f3c38306cf6c772f3276e3f1` |
+| Capture-disabled host control | `83c71d60984921194ec5d1adc5e429aa79d286c9071f7b7863c6a1f531b29407` |
+| Combined game and prefix identity controls | `6caa2d2785f59fec8a088b8c7743b141834f71b66f82ba639f79cb646fb444a1` |
+| iOS arm64 policy object | `242d4d1974b93201166e3fe39e9717ceb0e82da7c02d4a223b329f0c13c4234d` |
+| Air save-directory inventory | `a82ea8537f2ad13932e0f22eaa443e13758fa046388d05f2b3dacbaeeb15afe4` |
+| Air exact Lab health | `474475bdc184bd5dbd57ed5d74f13aed5771827e74f24e987f0931daebfc89b2` |
+| Host staged libish.a | `dbe9c22a57e4ab266269a0a8d7d51ae19aa68b06568431122084c5a3b7c7c79b` |
+| Host staged libish_emu.a | `4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4` |
+| Host staged libfakefs.a | `298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368` |

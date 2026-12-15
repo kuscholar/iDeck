@@ -20,6 +20,52 @@ static void *inspect_concurrent(void *request){
  while(!atomic_load_explicit(&begin,memory_order_acquire))sched_yield();
  ideck_game_file_policy_inspect(request);return NULL;
 }
+
+static int check_compat_prefix(const char *root,const char *library,
+                               const struct ideck_launch_request *original){
+ char directory[4096],app[4096],prefix[4096],old[4096],save[4096];
+ if(snprintf(directory,sizeof directory,"%s/%s/steamapps/compatdata",root,library)>=(int)sizeof directory||
+    snprintf(app,sizeof app,"%s/%u",directory,original->appid)>=(int)sizeof app||
+    snprintf(prefix,sizeof prefix,"%s/pfx",app)>=(int)sizeof prefix||
+    snprintf(old,sizeof old,"%s/previous",app)>=(int)sizeof old||
+    snprintf(save,sizeof save,"%s/previous/save.fixture",app)>=(int)sizeof save)return 42;
+ if(mkdir(directory,0700)||mkdir(app,0700)||mkdir(prefix,0700))return 43;
+ struct ideck_launch_request request=*original;
+ if(snprintf(request.compatdata,sizeof request.compatdata,"/mnt/ideck/SteamLibrary/steamapps/compatdata/%u",
+             request.appid)>=(int)sizeof request.compatdata)return 44;
+ struct ideck_game_file_observation observation;
+ ideck_game_file_policy_inspect_with_receipt(&request,true,&observation);
+ uint64_t sequence=observation.pending_shared_sequence;
+ if(!sequence||observation.status||observation.compat_prefix_status||
+    ideck_game_file_policy_revalidate_pending_shared(sequence))return 45;
+
+ // Saving inside a captured directory may change its contents. Moving it
+ // away and installing a different directory at that pathname must fail.
+ char live_save[4096];
+ if(snprintf(live_save,sizeof live_save,"%s/save.fixture",prefix)>=(int)sizeof live_save)return 46;
+ int fd=open(live_save,O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC,0600);
+ if(fd<0||write(fd,"local",5)!=5||close(fd)||
+    ideck_game_file_policy_revalidate_pending_shared(sequence))return 47;
+ if(rename(prefix,old)||ideck_game_file_policy_revalidate_pending_shared(sequence)!=-ENOENT)return 48;
+ if(mkdir(prefix,0700)||ideck_game_file_policy_revalidate_pending_shared(sequence)!=-ESTALE)return 49;
+ if(rmdir(prefix)||symlink("previous",prefix)||
+    ideck_game_file_policy_revalidate_pending_shared(sequence)>=0)return 50;
+ if(unlink(prefix)||rename(old,prefix)||ideck_game_file_policy_revalidate_pending_shared(sequence)||
+    ideck_game_file_policy_discard(sequence))return 51;
+
+ // A fresh capture may use a new owned prefix. The old save survives
+ // under its original directory object throughout the control.
+ if(rename(prefix,old)||mkdir(prefix,0700))return 52;
+ ideck_game_file_policy_inspect_with_receipt(&request,true,&observation);
+ if(observation.pending_shared_sequence<=sequence||observation.status||
+    observation.compat_prefix_status||ideck_game_file_policy_revalidate_pending_shared(observation.pending_shared_sequence)||
+    ideck_game_file_policy_discard(observation.pending_shared_sequence))return 53;
+ char bytes[6]={0};
+ fd=open(save,O_RDONLY|O_NOFOLLOW|O_CLOEXEC);
+ if(fd<0||read(fd,bytes,5)!=5||close(fd)||strcmp(bytes,"local"))return 54;
+ puts("PASS captured prefix identity, ordinary save write, removed/replaced/symlink refusal, fresh capture and saved bytes");
+ return 0;
+}
 #endif
 static int check_default_routes(const char *root,struct ideck_launch_request *request){
  char path[4096];snprintf(path,sizeof path,"%s/data",root);int data=open(path,O_RDONLY|O_DIRECTORY|O_CLOEXEC);
@@ -111,6 +157,9 @@ int main(int argc,char **argv){
  if(ideck_game_file_policy_pending(&r,&seq)||seq!=7||
     ideck_game_file_policy_revalidate_pending_shared(seq)!=-EXDEV)return 36;
  if(ideck_game_file_policy_observation(&observation)||observation.pending_shared_sequence)return 39;
+ if(ideck_game_file_policy_discard(seq))return 55;
+ int prefix_result=check_compat_prefix(argv[1],library,&original);
+ if(prefix_result)return prefix_result;
  puts("PASS retained shared-play sequence survives later busy inspection and clears on discard; default library excluded");
  puts("PASS exact shared revalidation, missing/invalid file, restored file, retired capture and default-library refusal");
  printf("PASS actual ARM64 IPC -> separate native shared files -> one owned request; busy retains first; two concurrent native requests yield one slot; native discard permits next; response125; Windows game NOT executed\n");return 0;

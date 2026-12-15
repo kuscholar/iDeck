@@ -17,6 +17,7 @@ static uint64_t last_sdk_sequence;
 static struct ideck_launch_request pending;
 static uint64_t pending_sequence;
 static int pending_library=-1;
+static int pending_compat_prefix=-1;
 #if IDECK_LAB_CAPTURE_LAUNCH
 static uint64_t capture_reservation;
 #endif
@@ -63,12 +64,12 @@ void ideck_game_file_policy_inspect_with_receipt(const struct ideck_launch_reque
     if(!error)error=ideck_game_files_from_roots(descriptor,shared_descriptor,&owned,sizeof owned,&files);
     struct ideck_game_file_observation observation={.completed_sequence=sequence,.appid=owned.appid,
         .status=error,.library=-1,.compat_prefix_status=-EAGAIN};
+    int prefix=-1;
     if(!error){
         observation.machine=ideck_game_files_machine(files);
         observation.library=(int)ideck_game_files_library(files);
-        int prefix=ideck_game_files_open_compat_prefix(descriptor,shared_descriptor,&owned);
+        prefix=ideck_game_files_open_compat_prefix(descriptor,shared_descriptor,&owned);
         observation.compat_prefix_status=prefix<0?prefix:0;
-        if(prefix>=0)close(prefix);
     }
     ideck_game_files_close(files);if(descriptor>=0)close(descriptor);if(shared_descriptor>=0)close(shared_descriptor);
     pthread_mutex_lock(&lock);
@@ -80,6 +81,10 @@ void ideck_game_file_policy_inspect_with_receipt(const struct ideck_launch_reque
             pending=owned;
             pending_sequence=sequence;
             pending_library=observation.library;
+            if(pending_library==IDECK_LIBRARY_SHARED&&prefix>=0){
+                pending_compat_prefix=prefix;
+                prefix=-1;
+            }
         }
     }
 #endif
@@ -91,6 +96,7 @@ void ideck_game_file_policy_inspect_with_receipt(const struct ideck_launch_reque
     }
     if(sequence>last.completed_sequence){observation.submitted=last.submitted;last=observation;}
     pthread_mutex_unlock(&lock);
+    if(prefix>=0)close(prefix);
 }
 void ideck_game_file_policy_inspect(const struct ideck_launch_request *request) {
     ideck_game_file_policy_inspect_with_receipt(request,false,NULL);
@@ -125,7 +131,7 @@ int ideck_game_file_policy_pending(struct ideck_launch_request *out,uint64_t *se
 int ideck_game_file_policy_revalidate_pending_shared(uint64_t sequence) {
     if(!sequence)return -EINVAL;
     struct ideck_launch_request request;
-    int descriptor=-1;
+    int descriptor=-1,captured_prefix=-1;
     pthread_mutex_lock(&lock);
     int error=root<0?-ENODEV:native_owner!=getpid()?-EXDEV:sequence!=pending_sequence?-ESTALE:0;
     if(!error&&strncmp(pending.install,IDECK_LAUNCH_ROOT,sizeof IDECK_LAUNCH_ROOT-1))error=-EXDEV;
@@ -134,13 +140,28 @@ int ideck_game_file_policy_revalidate_pending_shared(uint64_t sequence) {
         request=pending;
         descriptor=copy_directory(shared);
         if(descriptor<0)error=descriptor;
+        else if(pending_compat_prefix>=0){
+            captured_prefix=copy_directory(pending_compat_prefix);
+            if(captured_prefix<0)error=captured_prefix;
+        }
     }
     pthread_mutex_unlock(&lock);
-    if(error)return error;
+    if(error){if(descriptor>=0)close(descriptor);return error;}
     struct ideck_game_files *files=NULL;
     error=ideck_game_files_from_roots(-1,descriptor,&request,sizeof request,&files);
     if(!error)error=ideck_game_files_unchanged(files);
     ideck_game_files_close(files);
+    if(!error&&captured_prefix>=0){
+        int observed=ideck_game_files_open_compat_prefix(-1,descriptor,&request);
+        if(observed<0)error=observed;
+        else {
+            struct stat expected, actual;
+            if(fstat(captured_prefix,&expected)||fstat(observed,&actual))error=-errno;
+            else if(expected.st_dev!=actual.st_dev||expected.st_ino!=actual.st_ino)error=-ESTALE;
+            close(observed);
+        }
+    }
+    if(captured_prefix>=0)close(captured_prefix);
     close(descriptor);
     pthread_mutex_lock(&lock);
     if(!error&&sequence!=pending_sequence)error=-ESTALE;
@@ -148,12 +169,17 @@ int ideck_game_file_policy_revalidate_pending_shared(uint64_t sequence) {
     return error;
 }
 int ideck_game_file_policy_discard(uint64_t sequence) {
+    int prefix=-1;
     pthread_mutex_lock(&lock);
     int result=native_owner!=getpid()?-EXDEV:!sequence||sequence!=pending_sequence?-ESTALE:0;
     if(!result){
         pending=(struct ideck_launch_request){0};
         pending_sequence=0;
         pending_library=-1;
+        prefix=pending_compat_prefix;
+        pending_compat_prefix=-1;
     }
-    pthread_mutex_unlock(&lock);return result;
+    pthread_mutex_unlock(&lock);
+    if(prefix>=0)close(prefix);
+    return result;
 }
