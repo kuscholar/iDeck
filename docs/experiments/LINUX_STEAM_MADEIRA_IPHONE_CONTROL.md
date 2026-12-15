@@ -1336,3 +1336,27 @@ the outer bundle still lacked CodeResources after the original
 pass on the isolated copy is running with the same normal signing
 path and a longer bounded wait. The unsigned package still verifies.
 No device installation was attempted.
+
+#### Build 146 signing retry and Air admission
+
+The bounded retry completed and both executables passed strict
+verification with the same Air-specific Lab and JIT Helper profiles
+and certificate. The unsigned and signed ARM64 linked text matched
+for each executable. The signed package retained the exact owned
+child and the seven other hashed compatibility resources. Build 146
+is a private candidate for the diagnostic.
+
+A fresh CoreDevice admission check on the exact wired Air found the
+same live Build 141 owner. Its health had advanced to sequence 1572.
+The original Ratatan Play remains one completed diagnostic attempt
+with no game launch and unchanged input counts. The old Lab stayed
+active. Build 146 was neither installed nor launched. Qualifying
+physical runs remain zero.
+
+| Signing and physical admission evidence | SHA-256 |
+| --- | --- |
+| Exact Build 146 signing receipt | 47fe410f4bbbf61479690bbe18e169109daaa668a55529acbdc8cca0e1352744 |
+| Build 146 signed Lab executable | a06f2328ee956d06cc442a17aa77a9ca06493a17b82afcb191cbed9942ac1b23 |
+| Build 146 signed JIT Helper executable | df6339c9d115dc3bd1b3985b6eed92660bfbffc6734356ea44c52d7fb6b5a3ac |
+| Linked ARM64 text verification | 7aae0144f771874035cf2c27c822f0966f3b25b23ecf5519bc7ee8893e41674e |
+| Fresh selected-Air health | 53e5a9e0f3fd2c0c2f7ef8d58bb16458bfd6316be062128f7845887366a98629 |
