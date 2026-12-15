@@ -16,6 +16,9 @@ typedef unsigned long u64;
 #define WIRE_LIMIT 65536U
 #define FOCUS_TREE_LIMIT 8U
 #define ROOT_SAMPLE_EDGE 8U
+#if IDECK_X11_STATE_TRIGGER_CONTROL && IDECK_X11_STATE_WATCH
+#error Select either the timed watcher or the one-shot trigger control
+#endif
 #ifdef IDECK_X11_STATE_CONTROL
 extern long ideck_x11_call(long,long,long,long,long,long,long);
 #define call ideck_x11_call
@@ -239,7 +242,17 @@ static int report(int status){
 }
 static int monitor(void){
     int result=0;
-#if IDECK_X11_STATE_WATCH
+#if IDECK_X11_STATE_TRIGGER_CONTROL
+    /* The isolated host supplies a private FIFO on descriptor 3. Reject other
+     * descriptors and accept one fixed byte before asking X11 for a frame. */
+    u8 stat[128]; /* Linux AArch64 struct stat, st_mode at byte 16. */
+    if(call(80,3,(long)stat,0,0,0,0)||((get32(stat+16)&0170000)!=0010000))return 92;
+    long start=now_ms();if(start<0)return 1;
+    state.deadline=start+120000;
+    u8 command=0;
+    if(transfer(3,&command,1,0)||command!='S')return 93;
+    result=report(snapshot());
+#elif IDECK_X11_STATE_WATCH
     /* One guest, <=120 records/2MiB at 30s intervals. Dedicated private stdout
      * survives native log cap. A failed snapshot stops; no retry or input. */
     for(unsigned sample=0;sample<120;sample++){

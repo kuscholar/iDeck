@@ -938,3 +938,66 @@ screenshots remain private.
 | Bracket-end health | `7361521d9ff9620dbf7619ac6aec487da4b9a06d4b98db83c615363bb91ccd56` |
 | X11 v3 artifact | `59310b2f55c3707d9c7a9b05b14a3b355fba75e330f90b6d1a6baaf026786dd9` |
 | X11 timestamp summary | `8bd16a21efc21c9acac7330b7cdd4f3d055c507bb92e24037ce0e449fdbd8c6c` |
+
+### Check the live RFB listener and trigger one X11 sample in a host control
+
+Build 141 still had the same foreground Lab owner and one completed
+Ratatan diagnostic Play. Its existing Xvfb log contains a local
+Unix-listener startup warning. X11 had previously returned 120 valid
+root samples and x11vnc had served the viewer, so that warning alone
+does not explain the later freeze. The retained x11vnc log records
+the loopback connection and no subsequent client disconnection or
+socket read/write error in the captured record.
+
+One USB read-only probe of the exact selected Air's pinned port 5993
+received `RFB 003.008`. It closed after reading the initial 12-byte
+banner, with zero RFB bytes sent. No authentication, ClientInit or
+input was sent. This establishes a responding RFB listener during the
+fault. It does not show that the existing RFB client receives changed
+pixels, that X11 is painting, or that Steam is interactive. CoreDevice
+afterward still reported Build 141, PID 41109, the original completed
+diagnostic attempt and identical input counts.
+
+The periodic X11 watch had ended before the frozen screen was read.
+A new explicit host control can arm one read-only X11 sample on a
+private FIFO inherited as descriptor 3. It checks the descriptor
+type, waits at most 120 seconds for one fixed trigger byte, and takes
+one bounded X11 snapshot. The existing one-shot and periodic ARM64
+executables rebuilt byte-for-byte identically when the new option
+was disabled. No packet from the FIFO is interpreted as an X11
+command, input event, path or argument.
+
+In a fresh private unauthenticated LinuxRunner root, real ARM64 Xvfb
+and Xlib supplied white and black root frames. Neither invocation
+emitted a sample before the native trigger. After a trigger, the
+white case reported 64 white pixels and the black case 64 black
+pixels. A regular file and a wrong trigger byte were refused, with
+no X11 receipt. The first sandboxed host trial could not bind the
+Xvfb sockets. The successful trial used a new clone and native
+Unix sockets. No live Lab files or devices were used for that
+software control.
+
+The next physical use of this control requires an explicit Lab
+build that arms the guest side and issues its trigger from the same
+bounded command that captures the RFB/Metal receipt. Build 141 stays
+active and was not upgraded. Ratatan execution, real input and a
+return to the same Linux login remain unverified. The qualifying
+physical count is zero.
+
+Source base `73beadea1933abcb620ed269f2542fae29d15b83`,
+LinuxRunner `d1419782da2e299fe22f1ddb85c70ae3d1e276b1`,
+Xcode 27.2. Exact host package, compiler and fixture hashes are in
+the private test report. Raw Air logs and receipts stay private.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Scoped trigger patch | `64f200ed48c928c414e093895cc04884341f6574b2b24ee5eac2c6ef050a0ce6` |
+| ARM64 LinuxRunner/Xvfb test report | `2a7e88f319f76c7af137287da136790b419b63857d05c535946fc3d2ee5aa334` |
+| Explicit trigger ELF | `03bfd86c85981f9166180c494e6944acbf8490f43dbec90374c93c19684aef13` |
+| Unchanged non-trigger one-shot ELF | `577714b6b8c6dfd8d0fd3a5d1a49746c9684fba4e2fe5ca21b3f52541d87f3f0` |
+| Unchanged timed watcher ELF | `6ec6a7a761cf11f86dab682eec202d4854c153e955a3b7b804acddff31c9b1b5` |
+| White triggered snapshot | `0cc6f07ab73582ac5f44b2f05604a050e4fed84dd40ce6e2909f5429bba7f1ae` |
+| Black triggered snapshot | `ce1618a36d0740f69af06cd535789fe0a8bac0c36136f55abf590cb288457c8b` |
+| Air VNC and Xvfb log summary | `868c0f1fe00bd86108b55d78f6a01441bca65d0ab63550c3dc931fd93175fa66` |
+| USB RFB banner readback | `629f4d0cd8a00d51e4ce70b79f63b784e8886994e63c6247090a587e3a4a1fc1` |
+| Air health after the readback | `792fc6a72be41e4d042ba2b1981fcec394348e3d5017d6dd3ad03ad48d730af4` |
