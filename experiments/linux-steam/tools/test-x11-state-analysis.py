@@ -185,6 +185,36 @@ assert paired['native_launch_artifacts_match'] and paired['guest_sample_in_refre
 assert paired['root_center']['near_white_pixels'] == 64 and paired['rfb_decoded_delta'] == 1
 assert not any(paired[key] for key in ('physical_input_verified','cause_proven','Steam_UI_qualified','game_return_qualified'))
 checks.append('paired-complete-frame')
+assert paired['root_center_comparison']['observation'] == 'unavailable'
+checks.append('paired-dispersed-legacy-counts-ineligible')
+baseline = dict(scheme=1, width=paired_frame['root_width'], height=paired_frame['root_height'],
+                generation=9, sampled_pixels=64, near_white_pixels=0, near_black_pixels=64)
+fresh = dict(baseline, generation=10, near_white_pixels=64, near_black_pixels=0)
+for label, first, second, decoded, expected in (
+    ('paired-center-agree', baseline, fresh, 13, 'counts_agree'),
+    ('paired-center-differ', baseline, dict(fresh, near_white_pixels=32), 13, 'counts_differ'),
+    ('paired-center-different-dimensions', baseline, dict(fresh, width=fresh['width']+1), 13, 'different_dimensions'),
+    ('paired-center-old-frame', baseline, dict(fresh, generation=9), 13, 'no_new_complete_frame'),
+    ('paired-center-no-new-decode', baseline, fresh, 12, 'no_new_complete_frame'),
+    ('paired-center-missing-frame', baseline, dict(fresh, sampled_pixels=0, near_white_pixels=0), 13, 'no_new_complete_frame'),
+    ('paired-center-invalid-color-count', baseline, dict(fresh, near_black_pixels=1), 13, None),
+    ('paired-center-legacy-scheme', baseline, dict(fresh, scheme=0), 13, None),
+    ('paired-center-missing-baseline', None, fresh, 13, None),
+    ('paired-center-regressed-generation', baseline, dict(fresh, generation=8), 13, None),
+):
+    change = dict(refresh, rfb_root_center_before=first, rfb_root_center_after=second, updates_decoded_after=decoded)
+    pair_files((paired_frame, startup, health, change))
+    if expected:
+        assert validate_pair()['root_center_comparison']['observation'] == expected, label
+    else:
+        try:
+            validate_pair()
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(label)
+    checks.append(label)
+pair_files(inputs)
 legacy = copy.deepcopy(paired_frame)
 legacy['root_center'].pop('near_black_pixels')
 assert compare('legacy-v3-center-count', b'', encoded(legacy))['latest_after']['root_center']['near_white_pixels'] == 64

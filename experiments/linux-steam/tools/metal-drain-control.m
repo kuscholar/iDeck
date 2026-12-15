@@ -4,6 +4,19 @@
 #include <stdio.h>
 static void check(BOOL value,const char *name) {if(!value){fprintf(stderr,"FAIL %s\n",name);exit(1);}}
 int main(void){@autoreleasepool{
+ NSMutableData *centerFrame=[NSMutableData dataWithLength:33*31*4];
+ uint8_t *centerBytes=centerFrame.mutableBytes;
+ // The centered patch starts at (12,11) in this odd-sized frame.
+ const uint8_t testColors[8]={9,10,11,244,245,246,255,0};
+ for (NSUInteger y=0;y<8;y++) for (NSUInteger x=0;x<8;x++){
+  uint8_t *p=centerBytes+4*((y+11)*33+x+12);
+  p[0]=p[1]=p[2]=testColors[x];p[3]=y*11;
+ }
+ LabRootCenterSample center=LabSampleRootCenter(centerFrame,33,31);
+ check(center.sampled==64&&center.nearWhite==24&&center.nearBlack==24,"matched RGB thresholds, contiguous center and ignored alpha");
+ check(LabSampleRootCenter(centerFrame,31,33).nearWhite!=24,"matched sample geometry");
+ check(LabSampleRootCenter(centerFrame,7,31).sampled==0&&LabSampleRootCenter(nil,33,31).sampled==0,"invalid center frame refusal");
+ puts("PASS contiguous 8x8 center and RGB brightness thresholds");
  id<MTLDevice> device=MTLCreateSystemDefaultDevice();
  if(!device){fprintf(stderr,"No physical Metal device; test unavailable\n");return 77;}
  id<MTLCommandQueue> queue=[device newCommandQueue];check(queue!=nil,"queue");

@@ -2,6 +2,10 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
 
+// Match the guest X11 GetImage center, with a fixed 8x8 window and RGB thresholds.
+typedef struct { NSUInteger sampled, nearWhite, nearBlack; } LabRootCenterSample;
+LabRootCenterSample LabSampleRootCenter(NSData *pixels, uint16_t width, uint16_t height);
+
 // Main-queue admission plus actual command-completion bodies. This does not
 // claim driver teardown, all GPU resources reclaimed or permission to run Wine.
 @interface LabMetalDrain : NSObject

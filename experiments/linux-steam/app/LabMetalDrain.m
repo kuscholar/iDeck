@@ -1,5 +1,23 @@
 // SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception
 #import "LabMetalDrain.h"
+LabRootCenterSample LabSampleRootCenter(NSData *pixels, uint16_t width, uint16_t height) {
+    LabRootCenterSample result = {0};
+    const NSUInteger edge = 8;
+    if (width < edge || height < edge || pixels.length != (NSUInteger)width * height * 4) return result;
+    const uint8_t *bytes = pixels.bytes;
+    NSUInteger left = (width - edge) / 2;
+    NSUInteger top = (height - edge) / 2;
+    for (NSUInteger y = top; y < top + edge; y++) {
+        for (NSUInteger x = left; x < left + edge; x++) {
+            const uint8_t *p = bytes + 4 * (y * width + x);
+            if (p[0] >= 245 && p[1] >= 245 && p[2] >= 245) result.nearWhite++;
+            if (p[0] <= 10 && p[1] <= 10 && p[2] <= 10) result.nearBlack++;
+        }
+    }
+    result.sampled = edge * edge;
+    return result;
+}
+
 @interface LabMetalDrain ()
 @property(nonatomic,readwrite) BOOL closed;
 @property(nonatomic,readwrite) NSUInteger pending;

@@ -1163,3 +1163,83 @@ existing Build 144 signed candidate and guest dependency pins.
 | Existing real Xvfb and Air artifact readback | `c433aa259ca6ab519af71fd0e25d95bcc520c798aeeb1ff5fb6e92b9ca4f347e` |
 | Current Build 141 health | `fe414047804e5dc62a82cd9a24385ebcf63de3362c8310b3301506803720680e` |
 | Matched Build 141 startup | `af7bb55b2a8c3d6ad0e766174d1acf9d93e87e06dad656b5fddeb23dcf85e517` |
+
+### 2026-12-15 — Match the X11 and decoded-frame pixel regions
+
+The selected Air 4 still reported Build 141 and the same live Lab
+owner. Its fresh health receipt advanced to sequence 1212 and
+recorded the original Ratatan Play, one diagnostic completion and
+no launch. No input, new Play, installation or save write occurred.
+
+Existing native white-frame counts and guest root-center counts use
+different coordinates and brightness thresholds. The native sampler
+uses 64 spaced points and white threshold 250. The X11 observer reads
+the contiguous central 8 by 8 region with white threshold 245 and
+black threshold 10. Numeric differences in those receipts can come
+from the sampled area and do not identify a capture or decoder fault.
+
+The paired native refresh now includes counts, dimensions and frame
+generation from the decoded framebuffer using the same central 8 by 8
+coordinates and thresholds as the guest GetImage. It retains only the
+aggregate counts. The existing artifact analyzer checks that decoding
+and the view's frame generation both advanced and that the guest and
+native dimensions match before comparing those counts. Older receipts
+still validate for identity and timing, with the matched-region
+comparison reported as unavailable. Counts are sampled in one bounded
+window and do not prove exact frame identity, causality or usable UI.
+
+The odd-sized mixed-color fixture exercised placement, alpha
+independence and both brightness boundaries. The clean and combined
+snapshots passed that fixture and real host Metal completion/drain
+controls under address and undefined-behavior sanitizers. The analyzer
+passed 62 controls, including four prior actual Xvfb receipts and
+rejection of malformed center records and withheld comparisons for
+stale frame generations or mismatched geometry. The first iOS compile selected older header search paths
+from the reused archive command. The retry used the Build 144 pinned
+header snapshot and compiled three ARM64 objects in both the clean
+and combined copies. This does not establish an Air frame comparison.
+
+Source base `8ff9b791f5bcd11ce576f956a916d4db0d671283`, Xcode 27.2
+Build 27B52, LinuxRunner `d1419782da2e299fe22f1ddb85c70ae3d1e276b1`.
+The native archive reuses the Build 144 Wine/FEX and guest package pins.
+The first admitted run needs one matched refresh, a physical screen
+and a current health receipt. If the screen goes white again, require
+same-region evidence and remaining frame activity before attributing
+it to the source or capture path. The original licensed game's real
+Steamworks client path and game-and-return qualification remain open.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Scoped checkpoint patch | `901ba24740fef10b0d632adf74e01fca2077e44cca49458c24caa428db7b1fd0` |
+| Scoped patch tested with existing working changes | `7d86f7cd414001c5cab94107d61d963256eb5764fd71f8c746cf8bfc69e12560` |
+| Clean native and Metal control output | `aedd930797e3af779a2aceb66fc8bf1c46ef5eaab9fcde2fa313b508c29302e6` |
+| Combined native and Metal control output | `dc78ae7f56f0804e021b5efd70d9c010304178a84d9407aa97818f6641c19f53` |
+| Parser control report | `440e6459d2de240239a11adb453127b254025bd23f52c41b4c3655a6d30a5862` |
+| Clean iOS ARM64 compile report | `1debffa3140fc540924a7e8b74747110d71ce54871cac59ff4f66a9b77589b52` |
+| Combined iOS ARM64 compile report | `4f0b3034997294d7b4ff47f29cb654cbef58af461784fea40eb12e8f221e73fc` |
+| Verified archive-member and dependency record | `fbd7496f59b4c720f5e952951d42e60d185ec63af9c970db6b3ece929afad447` |
+| Fresh selected-Air Build 141 health | `1f18e3e89f5dd565273901ef2d9964c55716ae42466899e0655b1c1a5a3fffdb` |
+
+Build 145 linked successfully. The rootfs pin and all eight hashed
+guest resources matched Build 144. The signed copy passed deep-strict
+verification with the same active Air-specific Lab and JIT Helper
+development profiles and certificate. The linked ARM64 text stayed
+identical across signing for each executable. The linked Lab includes
+the new sampler. Build 145 remains private and uninstalled.
+
+A fresh USB screen capture showed the white Lab canvas and the prior
+diagnostic-only Play banner. The matching live Build 141 health
+advanced to sequence 1277 with unchanged input and Play counts.
+There was no in-game rendering or input. Local and cloud saves were
+untouched and the qualifying physical run count remains zero.
+
+| Signed candidate and final physical evidence | SHA-256 |
+| --- | --- |
+| Final Build 145 package readback | `740bc09cc800042ecd4a0c1359dbe82fadd46301c8f4d49c3d915608ab98a777` |
+| Build 144/145 rootfs and resource parity | `a687649efee94f5b3a99fd42a3b786699dcf2f3f04bba2eab4dada7102f77d25` |
+| Build 145 signed Lab executable | `2548b71429b32a79d941f899cffc23be721bfedf3c1ca51a399b1d58954ccb1c` |
+| Build 145 signed JIT Helper executable | `0434d171092331e1481d9663095d4b5d58c66822c5677144d722adfa24d0ed2b` |
+| Exact signing receipt | `251d371ac824ac882a861a00ce54dcfc143a325d754773d614c0e67cec22fc88` |
+| Matching ARM64 code record | `d9f203be9a5df156f5d369c04b73905a4b952af8215d53ea680b78af5f16f515` |
+| Fresh physical screenshot | `ad2cbb566755193929681071130b3d99527eae5a733f174c711108fdc541ce07` |
+| Matching live health | `c9b556dcd5a1274c8f89b0f744aa37eb20a21127b7a76641166dd2d73abaaf04` |

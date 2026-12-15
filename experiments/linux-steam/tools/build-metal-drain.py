@@ -25,7 +25,14 @@ replace('        });\n    }];\n    [command commit];',
     NSAssert(tracked,@"Closed Metal admission must never commit");
     if(!tracked){_inFlight[slot]--;return;}
     [command commit];''')
-replace('- (void)clearFrame {','''- (void)ideckCloseMetalWithCompletion:(dispatch_block_t)completion {
+replace('- (void)clearFrame {','''- (NSDictionary *)ideckRootCenterObservation {
+    NSAssert(NSThread.isMainThread, @"Root center observation belongs to main");
+    LabRootCenterSample sample=LabSampleRootCenter(_pixels,_pixelWidth,_pixelHeight);
+    return @{@"scheme":@1,@"width":@(_pixelWidth),@"height":@(_pixelHeight),
+        @"generation":@(_generation),@"sampled_pixels":@(sample.sampled),
+        @"near_white_pixels":@(sample.nearWhite),@"near_black_pixels":@(sample.nearBlack)};
+}
+- (void)ideckCloseMetalWithCompletion:(dispatch_block_t)completion {
     [self clearFrame];
     [_ideckDrain closeWithCompletion:completion];
 }

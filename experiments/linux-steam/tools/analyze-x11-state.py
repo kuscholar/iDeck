@@ -216,6 +216,37 @@ def launch_identity(receipt, schema, log_field):
     return build, pid, log
 
 
+def rfb_root_center(value):
+    fields = {'scheme', 'width', 'height', 'generation', 'sampled_pixels', 'near_white_pixels', 'near_black_pixels'}
+    if type(value) is not dict or set(value) != fields:
+        raise ValueError('Invalid RFB root center record')
+    integer(value['scheme'], 1, 1, 'RFB center scheme')
+    integer(value['generation'], 0, MAX_CLOCK, 'RFB view generation')
+    integer(value['width'], 0, 65535, 'RFB frame width')
+    integer(value['height'], 0, 65535, 'RFB frame height')
+    root_center(dict(error=0, **{k: value[k] for k in ('sampled_pixels', 'near_white_pixels', 'near_black_pixels')}))
+    if value['sampled_pixels'] and (min(value['width'], value['height']) < 8 or not value['generation']):
+        raise ValueError('Invalid RFB center frame geometry or generation')
+    return value
+
+
+def compare_root_centers(refresh, sample, decoded_delta):
+    before = refresh.get('rfb_root_center_before')
+    after = refresh.get('rfb_root_center_after')
+    if before is None and after is None:
+        return {'observation': 'unavailable'}
+    before, after = rfb_root_center(before), rfb_root_center(after)
+    integer(after['generation'], before['generation'], MAX_CLOCK, 'RFB final frame generation')
+    if not decoded_delta or after['generation'] == before['generation'] or after['sampled_pixels'] != 64:
+        return {'observation': 'no_new_complete_frame'}
+    if (after['width'], after['height']) != (sample['root_width'], sample['root_height']):
+        return {'observation': 'different_dimensions'}
+    counts = ('near_white_pixels', 'near_black_pixels')
+    guest = sample['root_center']
+    return {'observation': 'counts_agree' if all(after[k] == guest[k] for k in counts) else 'counts_differ',
+            'rfb_center': {k: after[k] for k in counts}, 'width': after['width'], 'height': after['height']}
+
+
 def analyze_paired(state_path, refresh_path, startup_path, health_path):
     refresh, refresh_hash = read_native(refresh_path)
     startup, startup_hash = read_native(startup_path)
@@ -264,6 +295,7 @@ def analyze_paired(state_path, refresh_path, startup_path, health_path):
                 x11_request_mono_ms=sent, x11_sample_mono_ms=begin, refresh_observed_mono_ms=observed,
                 health_mono_ms=health_time, root_center=center,
                 rfb_started_delta=started_after-started_before, rfb_decoded_delta=decoded_after-decoded_before,
+                root_center_comparison=compare_root_centers(refresh,sample,decoded_after-decoded_before),
                 startup_sha256=startup_hash, health_sha256=health_hash, refresh_sha256=refresh_hash,
                 x11_sha256=hashlib.sha256(stream['raw']).hexdigest(),
                 physical_input_verified=False, cause_proven=False, Steam_UI_qualified=False, game_return_qualified=False)

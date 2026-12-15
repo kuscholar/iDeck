@@ -376,6 +376,9 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
     LRRFBClient *client=self.client;
     uint64_t sequence=self.cliDisplayRefreshSequence+1;
     IDECKRFBDecodeProgress baseline=[client ideckDecodeProgress];
+#if IDECK_LAB_X11_STATE_REQUEST && IDECK_LAB_METAL_DRAIN
+    NSDictionary *centerBefore=[self.display ideckRootCenterObservation];
+#endif
     __weak LRRFBClient *weakClient=client;
     __weak typeof(self) weakSelf=self;
     void (^writeReceipt)(NSDictionary *)=^(NSDictionary *fields){
@@ -395,6 +398,9 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
                 @"observation_complete":@NO};
 #if IDECK_LAB_X11_STATE_REQUEST
             NSMutableDictionary *paired=[initial mutableCopy];
+#if IDECK_LAB_METAL_DRAIN
+            paired[@"rfb_root_center_before"]=centerBefore;
+#endif
             struct ideck_x11_request request;
             int x11=written?ideck_x11_state_request(weakSelf.retainedRoot.fileSystemRepresentation,&request):-EAGAIN;
             paired[@"x11_request_status"]=@(x11);
@@ -418,6 +424,9 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
                 fields[@"updates_started_after"]=@(later.started);
                 fields[@"updates_decoded_after"]=@(later.decoded);
 #if IDECK_LAB_X11_STATE_REQUEST
+#if IDECK_LAB_METAL_DRAIN
+                fields[@"rfb_root_center_after"]=[weakSelf.display ideckRootCenterObservation];
+#endif
                 struct timespec observedAt;
                 if(!clock_gettime(CLOCK_MONOTONIC,&observedAt))
                     fields[@"refresh_observed_mono_ms"]=@((uint64_t)observedAt.tv_sec*1000+(uint64_t)observedAt.tv_nsec/1000000);
