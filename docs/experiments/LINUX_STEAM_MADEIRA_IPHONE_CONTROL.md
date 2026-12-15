@@ -395,3 +395,71 @@ Linux Steam client and the cause of the dark guest viewport remain open.
 | Signed Lab executable | `d333f89f54747836fe75d0675d59a70b408f68d3ced726790af016972c6c0ea1` |
 | Signed JIT Helper executable | `143c2dffb645a8265ba2bd9ab87fb91ffb589a336f2b6b5e94dfc57aaa691984` |
 | Bounded signer sample | `70bab7de048c7fa11a3f8d7d2f85c77b045da0d5a566cb8cb62612187afd7cd8` |
+
+## Locate the dark Steam viewport with a versioned X11 sample
+
+A fresh wired iPhone Control frame from the selected iPad Air 4 showed
+Build 141's dark Steam viewport and its Play diagnostic notice. The same
+CoreDevice owner still had one Ratatan submission and completion and
+`game_launched=false`. Across two same-owner health reads, 450.014 seconds
+elapsed and user CPU advanced by 688.412 seconds. No termination or upgrade
+was admitted while the old guest was still active. A final same-owner read
+730.010 seconds later showed another 1,072.245 seconds of user CPU and
+155 tracked guest entries.
+
+The guest's existing v3 X11 output had reached its 120-record limit.
+Its last 1280x800 sample preceded the latest health record by 1,711.407
+seconds and reported zero near-white pixels out of 64. That measurement
+cannot separate a near-black viewport from normal color and the sample
+is too old to correlate with the new frame. The earlier full refresh
+advanced native RFB and Metal counts, which established transport activity
+but did not resolve where the dark pixels originated.
+
+The v4 guest observer adds an RGB near-black count for the same 8x8
+`GetImage` reply. Each channel must be at most 10. It still captures only
+one bounded region per snapshot and writes only numeric counts. The
+versioned executable and output names keep the prior files intact. The
+observer remains off by default and its sampling limit is unchanged.
+
+The same ARM64 ELF executed against genuine LinuxRunner/Xvfb/Xlib host
+controls. Color produced 0/64 near black and 0/64 near white, white
+produced 64/64 near white, and a dark fixture produced 64/64 near black.
+The ASan/UBSan wire controls and six shell-gate cases passed. Fifty
+real fakefs installer checks passed, including preservation of existing
+v3 payload and staging bytes. A timed replay using the previously exercised
+fixture root initially hit a stale X11 bind and was rerun in a fresh
+private clone. The three timed samples were 30.011 and 30.011 seconds apart.
+The control sent SIGTERM only to its own watcher and reaped it.
+
+Local `main` still starts one Steam client from the iDeck launcher. Its
+Windows game-close helper waits for the game and then focuses the existing
+Steam window. The Linux display probe does not yet establish that
+Windows Steamworks calls reach the original live Linux Play. No app or
+save mutation occurred on Air, and qualification remains zero of two.
+
+The next live display discriminator needs v4 pixels captured within the
+same interval as the physical dark frame. Near black inside Xvfb would
+direct the follow-up toward the guest render path. Color inside Xvfb
+during the physical dark frame would direct it toward capture/decode or
+the native viewer. The signed Build 142 still provides the separate
+owned Wine runtime control when the normal admission gate opens.
+
+Source base was `256acf615ac866dc4c45081622814d3c3dcf91d9` with
+LinuxRunner `d1419782da2e299fe22f1ddb85c70ae3d1e276b1`.
+All raw receipts and frames are private.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Scoped source patch | `d19b7579bd951443a7f20aeaab9ad079da992bd4005a1fab2a8a94d146ecf1bc` |
+| Wire control evidence | `e342bc7fae15274913b0c4599e94f4b23e869496a0dc219a9de09a34a0e63484` |
+| ARM64 Linux ELF | `13762ecb19db71790890183b5ce59bf4df35ae44b695a25edf6328f146841e30` |
+| Shell gates | `92471aeafd62bd04a03cb04e69bae99652d68df7584e417e565b1cdb9cfc3c8b` |
+| Host real X11 evidence | `4eedb2688bc98e84ddb5205aeb431fe266e9fabaec6e91bac4e0da481e4b0535` |
+| Host installer evidence | `12b6a6fc30a86dda1c6252e3efd9e878db3b72024234825ff3974634ffb5bd00` |
+| ARM64 Linux timed ELF | `ea921afead94f97c6e458e49d32e0614aca463c53b4361fe21c7186999c41382` |
+| Host timed X11 evidence | `e37b218ee669864db9067011449a3ec4dbeadec4cf3f761da7937c2f8e64452d` |
+| Last Air v3 stream | `59310b2f55c3707d9c7a9b05b14a3b355fba75e330f90b6d1a6baaf026786dd9` |
+| Air paired frame | `002093978343ee9dd3b658eff30f5e5914fd7738469e430a9916708806b89fd4` |
+| Air owner health | `e6c19b7b51e4f02722ae7e50d66fb8d6c31a2341105e9dd854439a18cc5d0d8d` |
+| Final Air owner health | `64ee2dcd516a3c57383b18094aab045ad07877ddacb1a2e826d265622bcee455` |
+| Host pinned interpreter | `935ea1c9291bd8fe870b9a8da3183226d33e5b5c71da8b493978dbab579750a3` |

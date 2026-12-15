@@ -48,12 +48,12 @@ test ! -e /tmp/.X99-lock && test ! -S /tmp/.X11-unix/X99
 Xvfb :99 -screen 0 640x480x24 -nolisten tcp -extension MIT-SHM > /tmp/x11-state-server.log 2>&1 & xpid=$!
 cleanup(){ kill "$xpid" 2>/dev/null || :; wait "$xpid" 2>/dev/null || :; }; trap cleanup EXIT
 n=0; while ! test -S /tmp/.X11-unix/X99; do kill -0 "$xpid"; n=$((n+1)); test "$n" -lt 100; sleep .1; done
-timeout 90 /x11-state-fixture
+timeout 105 /x11-state-fixture
 '''
     with (out/'runtime.log').open('xb') as log:
         start=time.monotonic();process=subprocess.Popen([str(ish),'-f',str(root),'/bin/sh','-c',script],stdin=subprocess.DEVNULL,stdout=log,stderr=log)
         (out/'observer.json').write_text(json.dumps(dict(pid=process.pid,root=str(root),scope='Own isolated host X11 state control, no Steam/device'))+'\n')
-        try:status=process.wait(timeout=110)
+        try:status=process.wait(timeout=125)
         except subprocess.TimeoutExpired:
             (out/'result.json').write_text(json.dumps(dict(status='observer-timeout-state-unproven',pid=process.pid))+'\n');raise
     (out/'observer-result.json').write_text(json.dumps(dict(exit=status,elapsed_seconds=round(time.monotonic()-start,3)))+'\n')
@@ -67,24 +67,26 @@ timeout 90 /x11-state-fixture
         assert status==0,('Inspect private watch/root logs',status)
         stream=(out/'x11-state-watch.jsonl').read_bytes();records=[json.loads(line) for line in stream.splitlines()]
         ids=json.loads((out/'x11-state-ids.json').read_text());child=json.loads((out/'x11-state-watch-child.json').read_text())
-        assert len(records)==2 and child['fixture_stage']==0 and child['sigterm_result']==0 and child['reaped']==1 and child['wait_status']==15
+        assert len(records)==3 and child['fixture_stage']==0 and child['sigterm_result']==0 and child['reaped']==1 and child['wait_status']==15
         for i,d in enumerate(records):
             assert d['status']==0 and d['error']==0 and d['root']==ids['root'] and not d['atomic_snapshot'] and not d['Steam_UI_qualified']
             assert d['focus']==ids['a' if i==0 else 'b'] and d['children_total']==3
             windows={w['id']:w for w in d['windows_bottom_to_top_then_extra_focus']}
             assert windows[ids['a']]['map_state']==(2 if i==0 else 0) and windows[ids['b']]['map_state']==2 and windows[ids['c']]['map_state']==0
-        # Older archived watcher builds had no pixel sample. Keep their
-        # replay checks while validating both samples from current builds.
-        centers=[d.get('root_center') for d in records]
-        if any(center is not None for center in centers):
-            assert centers==[
-                {'sampled_pixels':64,'near_white_pixels':0,'error':0},
-                {'sampled_pixels':64,'near_white_pixels':64,'error':0},
-            ]
-        delta=records[1]['begin_mono_ms']-records[0]['begin_mono_ms'];assert delta>=30000
+        # Archived watchers may have no pixel sample, or no near-black field.
+        # The current watcher classifies all three surfaces from the same area.
+        for i, record in enumerate(records):
+            center=record.get('root_center')
+            if center is not None:
+                assert center['sampled_pixels']==64 and center['error']==0
+                assert center['near_white_pixels']==(64 if i==1 else 0)
+                if 'near_black_pixels' in center:
+                    assert center['near_black_pixels']==(64 if i==2 else 0)
+        intervals=[after['begin_mono_ms']-before['begin_mono_ms'] for before,after in zip(records,records[1:])]
+        assert all(delta>=30000 for delta in intervals)
         (out/'before.jsonl').write_bytes(stream[:stream.index(b'\n')+1]);(out/'after.jsonl').write_bytes(stream)
-        evidence=dict(scope='HOST real ARM64 LinuxRunner/Xvfb/Xlib with exact packaged watch ELF, two actual timed samples and own child SIGTERM/reap; NOT Air/Steam/game or full-runtime teardown',exit=status,samples=2,sample_delta_ms=delta,child=child,ids=ids,records=records,watch_ELF_sha256=hashlib.sha256(elf.read_bytes()).hexdigest(),fixture_ELF_sha256=hashlib.sha256((out/'fixture.elf').read_bytes()).hexdigest(),host_ish_sha256=hashlib.sha256(ish.read_bytes()).hexdigest(),elapsed_seconds=round(time.monotonic()-start,3))
-        (out/'evidence.json').write_text(json.dumps(evidence,indent=2)+'\n');print(json.dumps({k:evidence[k] for k in ('scope','exit','samples','sample_delta_ms','elapsed_seconds','child')}));raise SystemExit(0)
+        evidence=dict(scope='HOST real ARM64 LinuxRunner/Xvfb/Xlib with exact packaged watch ELF, actual timed samples and own child SIGTERM/reap; NOT Air/Steam/game or full-runtime teardown',exit=status,samples=len(records),sample_delta_ms=intervals[0],sample_intervals_ms=intervals,child=child,ids=ids,records=records,watch_ELF_sha256=hashlib.sha256(elf.read_bytes()).hexdigest(),fixture_ELF_sha256=hashlib.sha256((out/'fixture.elf').read_bytes()).hexdigest(),host_ish_sha256=hashlib.sha256(ish.read_bytes()).hexdigest(),elapsed_seconds=round(time.monotonic()-start,3))
+        (out/'evidence.json').write_text(json.dumps(evidence,indent=2)+'\n');print(json.dumps({k:evidence[k] for k in ('scope','exit','samples','sample_intervals_ms','elapsed_seconds','child')}));raise SystemExit(0)
     assert status==0,('Inspect private logs',status)
     ids=json.loads((root/'data/x11-state-ids.json').read_text());reports=[]
     for i in range(4):
@@ -92,7 +94,8 @@ timeout 90 /x11-state-fixture
         (out/('state-'+str(i)+'.json')).write_bytes(raw);d=json.loads(raw);reports.append(d)
         assert d['status']==0 and d['error']==0 and d['root']==ids['root'] and not d['atomic_snapshot'] and not d['Steam_UI_qualified']
         assert d['root_width']==640 and d['root_height']==480 and not d['root_attributes']['event_mask']&(1<<20)
-        assert d['root_center']=={'sampled_pixels':64,'near_white_pixels':64 if i else 0,'error':0}
+        assert d['root_center']=={'sampled_pixels':64,'near_white_pixels':64 if i in (1,2) else 0,
+                                 'near_black_pixels':64 if i==3 else 0,'error':0}
         windows={w['id']:w for w in d['windows_bottom_to_top_then_extra_focus']}
         assert d['children_total']==(2 if i==3 else 3) and d['focus']==ids['b' if i==1 else 'a']
         for name in ('a','c') if i==3 else ('a','b','c'):

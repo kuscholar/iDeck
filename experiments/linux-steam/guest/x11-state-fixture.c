@@ -55,6 +55,11 @@ static int watch_control(void *display,word a,word b){
         XClearWindow(display,XDefaultRootWindow(display));XSync(display,0);
         stage=wait_lines(2,45000);
     }
+    if(!stage){
+        XSetWindowBackground(display,XDefaultRootWindow(display),0x0a0a0a);
+        XClearWindow(display,XDefaultRootWindow(display));XSync(display,0);
+        stage=wait_lines(3,45000);
+    }
     /* This is OUR synthetic child, not an observer timeout or device process.
      * Test deliberate SIGTERM delivery/reaping. Never escalate to SIGKILL or
      * target a guessed/reused PID. WNOHANG bounds the wait on this exact child. */
@@ -97,7 +102,8 @@ int main(void){
     if((result=observe(1)))return result;
     XMapWindow(display,a);XSetInputFocus(display,a,1,0);XSync(display,0);
     if((result=observe(2)))return result;
-    XDestroyWindow(display,b);XSync(display,0);
+    XDestroyWindow(display,b);
+    XSetWindowBackground(display,root,0x0a0a0a);XClearWindow(display,root);XSync(display,0);
     if((result=observe(3)))return result;
 #endif
     char ids[256];int n=snprintf(ids,sizeof ids,"{\"root\":%lu,\"a\":%lu,\"b\":%lu,\"c\":%lu}\n",root,a,b,c);

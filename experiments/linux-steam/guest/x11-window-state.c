@@ -36,7 +36,7 @@ static struct {
     u32 root,focus,focus_root_child;
     unsigned width,height,children,recorded,focus_extra,revert,sequence,error,focus_tree_queries,focus_tree_error;
     u32 root_visual;
-    unsigned root_sampled,root_near_white,root_sample_error,root_sample_supported;
+    unsigned root_sampled,root_near_white,root_near_black,root_sample_error,root_sample_supported;
     struct window_state root_state,windows[WINDOW_LIMIT+1];
     long begin_ms,end_ms,deadline;
 } state;
@@ -155,6 +155,7 @@ static int sample_root(long fd){
     for(unsigned i=0;i<ROOT_SAMPLE_EDGE*ROOT_SAMPLE_EDGE;i++){
         u8 *pixel=reply+32+i*4;
         if(pixel[0]>=245&&pixel[1]>=245&&pixel[2]>=245)state.root_near_white++;
+        if(pixel[0]<=10&&pixel[1]<=10&&pixel[2]<=10)state.root_near_black++;
         pixel[0]=pixel[1]=pixel[2]=pixel[3]=0;
     }
     state.root_sampled=ROOT_SAMPLE_EDGE*ROOT_SAMPLE_EDGE;
@@ -226,7 +227,8 @@ static int report(int status){
     field("children_total",state.children);field("children_recorded",state.recorded);field("focus_extra",state.focus_extra);
     field("elapsed_ms",state.end_ms>=state.begin_ms?(u64)(state.end_ms-state.begin_ms):0);
     text(",\"root_center\":{\"sampled_pixels\":");number(state.root_sampled);
-    field("near_white_pixels",state.root_near_white);field("error",state.root_sample_error);text("}");
+    field("near_white_pixels",state.root_near_white);field("near_black_pixels",state.root_near_black);
+    field("error",state.root_sample_error);text("}");
     text(",\"atomic_snapshot\":false,\"Steam_UI_qualified\":false,\"root_attributes\":");window_json(&state.root_state);
     text(",\"windows_bottom_to_top_then_extra_focus\":[");
     for(unsigned i=0;i<state.recorded+state.focus_extra;i++){if(i)text(",");window_json(&state.windows[i]);}
