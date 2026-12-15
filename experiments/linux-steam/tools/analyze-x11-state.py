@@ -243,8 +243,15 @@ def compare_root_centers(refresh, sample, decoded_delta):
         return {'observation': 'different_dimensions'}
     counts = ('near_white_pixels', 'near_black_pixels')
     guest = sample['root_center']
+    after_counts = {k: after[k] for k in counts}
+    # A decoded update can repeat the old center counts. A cursor drawn by
+    # the VNC server can also change those counts independently of X11 GetImage.
+    before_comparable = (before['sampled_pixels'] == 64 and
+                         (before['width'], before['height']) == (after['width'], after['height']))
+    changed = any(before[k] != after_counts[k] for k in counts) if before_comparable else None
     return {'observation': 'counts_agree' if all(after[k] == guest[k] for k in counts) else 'counts_differ',
-            'rfb_center': {k: after[k] for k in counts}, 'width': after['width'], 'height': after['height']}
+            'rfb_center': after_counts, 'rfb_center_counts_changed': changed,
+            'width': after['width'], 'height': after['height']}
 
 
 def analyze_paired(state_path, refresh_path, startup_path, health_path):

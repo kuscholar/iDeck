@@ -214,6 +214,27 @@ for label, first, second, decoded, expected in (
         else:
             raise AssertionError(label)
     checks.append(label)
+for label, test_before, expected in (
+    ('paired-center-counts-unchanged', dict(fresh, generation=baseline['generation']), False),
+    ('paired-center-counts-changed', baseline, True),
+    ('paired-center-counts-no-comparable-baseline', dict(baseline, width=baseline['width']+1), None),
+):
+    change = dict(refresh, rfb_root_center_before=test_before, rfb_root_center_after=fresh,
+                  updates_decoded_after=13)
+    pair_files((paired_frame, startup, health, change))
+    observed = validate_pair()['root_center_comparison']
+    assert observed['observation'] == 'counts_agree', label
+    assert observed['rfb_center_counts_changed'] is expected, label
+    checks.append(label)
+
+different = dict(fresh, near_white_pixels=31, near_black_pixels=32)
+change = dict(refresh, rfb_root_center_before=dict(different, generation=baseline['generation']),
+              rfb_root_center_after=different, updates_decoded_after=13)
+pair_files((paired_frame, startup, health, change))
+observed = validate_pair()['root_center_comparison']
+assert observed['observation'] == 'counts_differ'
+assert observed['rfb_center_counts_changed'] is False
+checks.append('paired-center-difference-with-repeated-native-counts')
 pair_files(inputs)
 legacy = copy.deepcopy(paired_frame)
 legacy['root_center'].pop('near_black_pixels')

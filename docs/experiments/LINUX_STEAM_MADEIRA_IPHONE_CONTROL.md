@@ -1540,3 +1540,66 @@ the same usable Steam session. Qualified device cycles remain 0 of 2.
 | Private test manifest including working-tree check | bbb29ffa8f560aeae53119cb9adf2c36bd0fb0596a999527590ba0927fb0528c |
 | Fresh same-owner Build 141 Air health | 0779a7703986ab62c3b6564a36a392cef57f209a360d0c2a145ae615a874b48a |
 | Current Air foreground frame from iPhone Control | eab2da9e376a3f9c42a373a529a70592db9c732dcf0efa7dcff924602bdfb51c |
+
+#### Check cursor overlay and capture lag before interpreting a center mismatch
+
+Fresh CoreDevice receipts identified the same live Build 141 Lab owner on the
+wired Air 4. Health sequence 1731 reported 151 tracked guest entries, unchanged
+input counters and the one Ratatan diagnostic completion with no game launch.
+The signed Build 147 executable still matches its private strict-signing receipt.
+There was no new device input, install, Play, game start or save change.
+
+A stopped, unauthenticated LinuxRunner clone ran the exact packaged Build 147
+ARM64 X11 observer against real Xvfb, with x11vnc on loopback and the Lab's
+native RFB decoder, snapshot pool and center sampler. For the same fixed
+8 × 8 scene, X11 measured 27 near-white and 13 near-black pixels. With the
+cursor at the center, both decoded RFB samples measured 34 and 17. Moving only
+the fixture cursor to the upper-left restored 27 and 13 in both samples.
+After changing the source image, with the cursor still out of the sample area,
+X11 measured 13 and 27 while the first two decoded RFB samples still had the
+previous counts, 27 and 13. Their completed full refresh is an observed
+capture lag in this fixture. The exact component retaining those earlier
+pixels has not been isolated.
+
+The paired analyzer now also reports whether the RFB center counts changed
+after the request, using a comparable baseline when present. A new decoded
+update or view generation can still carry the earlier image. Matching center
+counts cover only the sampled region. The 62 parser checks passed, with a
+separate readback of all three actual X11 and RFB artifact pairs. These are
+host controls. They identify two ways to get a difference from a healthy
+display chain and do not explain the Air's mostly white display.
+
+Source base `79512283c8373623720f3ed2c61e1d204b015bcf`, LinuxRunner
+source pin `d1419782da2e299fe22f1ddb85c70ae3d1e276b1`. On the next
+admitted Build 147 session, keep the visible pointer clear of the sample,
+allow the scene to settle and record a matched X11 sample, completed native
+refresh, recent frame and physical screen. Do not assign a fault to the
+capture or decoder from one pair whose native counts repeat the baseline.
+Full one-login game-and-return cycles remain 0 of 2.
+
+In the additional delayed-refresh control, the changed scene with the cursor
+clear of the center started with RFB counts 27 white and
+13 black. After the bounded 1.9-second refresh delay on
+that connection, its decoded counts matched X11 at 13 white
+and 27 black. This is a fixture timing observation and
+does not impose a fixed recovery interval on the Air.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Same-owner Air 4 startup | af7bb55b2a8c3d6ad0e766174d1acf9d93e87e06dad656b5fddeb23dcf85e517 |
+| Same-owner Air 4 health sequence 1731 | d32881475006c3644bb4f60c871302f15f95a14a794c8020009c0dc2ec496966 |
+| Build 147 strict signing receipt | a5a5ea03d5083718cf5850d8e998305816be5b6c16c5cfa5c7ca968c2ea20c2e |
+| Exact packaged Build 147 X11 ELF | 5698a971feb2be66468cd65cd1acaabe7e41f7bcc445243b172a8a98fabf61ed |
+| Xvfb in the stopped guest clone | d7e34c84456cb0325bc663121ac9b39d990ecfdab0854d834d4bb56c72118810 |
+| x11vnc in the stopped guest clone | c02e72d9360580206ba69e562ed015f3633284e01188a754317e414d19c78bb2 |
+| Host LinuxRunner CLI | 935ea1c9291bd8fe870b9a8da3183226d33e5b5c71da8b493978dbab579750a3 |
+| Lab center sampler source | 99ac22f31e73604e9dc2bc6d59a982c38a1b7d4c17e4616d11a94f08f8f3e1ba |
+| ARM64 Xlib scene source | 16cac24999eea179e12a64b396369cecb14f582c337160cd3754bf1309ba6436 |
+| ARM64 Xlib scene executable | ba26aa97ccb2c9c5cfc7d124ade35985568ed2c5ed5d2022b914fd6d51102010 |
+| Sanitized native RFB control source | 3c1be24c1ca0012daea109366d68269ad2d139a2cf1a91949ed4a0d4d8056624 |
+| Sanitized native RFB fixture | c4167602d9a7c728fb82fb1f3725bb561b26032d04fa7cc56f9764adc7630dc3 |
+| Real capture results and raw receipt hashes | fc96f1fae4203356cdc007666523111d3dc97bf66e38324317ff50e7d9671682 |
+| Paired analyzer source | 181fdf592dcc02d4f41e08c4d7b8c45cb8bfeb2f565dff224a4ac04a64e71402 |
+| Parser control source | fcf1dd747ded8f6be98241c7f4ddb49b1daf23e4617e3fb10f27d015bdc48a65 |
+| 62 parser control results | 7e16466eba971a1434c53da7e549456ad1ec079dc8c96b5f11f7fea2bc62b144 |
+| Delayed-refresh host evidence | 04e439164c222b18041bc409e9f4b0d3f95e5b5a6831cd9312cacaf6289be357 |
