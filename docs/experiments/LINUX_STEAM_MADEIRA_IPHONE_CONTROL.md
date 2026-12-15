@@ -1837,3 +1837,94 @@ The current physical game-and-return evidence remains 0 of 2.
 | Signed Build 148 ARM64 JIT Helper executable | 43b59cb8bf14f76cb6587753d779fe980fcec512ae097c6a7e2f1645ea0b5f3d |
 | Linked ARM64 text comparison | 6c6f337accd983b2b0c815085cd2d2877debfcb347d5e8371e89a73029892c0a |
 | Signed Build 148 package verifier | ac91841a0c2ef3283da75c2492ce889f0bb70a1bf866ea5ccc19bb1d51a35834 |
+
+#### Upgrade the idle Air Lab in place and verify the retained Steam root
+
+The exact wired Air 4 was still foregrounded on Build 141 and the
+completed diagnostic Ratatan Play. The two device frames from 04:48 and
+05:41 EST had zero changed pixels below the system status overlay, which
+did change. The input counters were unchanged. Steam's content, cloud and
+shader logs had no writes for more than five hours. Native file policy
+still recorded one diagnostic completion and no game start. This
+identified the obsolete Lab as idle for the standing upgrade
+authorization. The matching old experimental owner was sent one TERM.
+CoreDevice confirmed that owner was gone before installing Build 147
+over the same Lab bundle. No uninstall was requested.
+
+CoreDevice reported Build 147 installed. The old startup pointer
+comparison stopped automatic launch because it had changed to a
+different Build 141 PID during installation. The cause of that
+intermediate process was not established. Both older per-process
+receipts remained in the same container, including the original
+Ratatan diagnostic state. The real shared-library Ratatan AppID
+2949320 install manifest was present. A fresh process list found
+neither old nor new owners, so the installed Build 147 was then
+launched once. Matching startup and health receipts identified
+Build 147 PID 43888.
+
+The real Valve updater displayed on the preserved root, downloaded and
+extracted the client update, and Build 147 advanced from guest wave 1
+to wave 2 in the same native process. The first post-update screen was
+black with a cursor while the Steam log reported installation
+verification. Updater and health evidence do not establish
+interactive Steam or game execution.
+
+The black startup screen cleared without a display refresh, native app
+restart, or additional sign-in. Big Picture Home populated with the
+previous library and the Ratatan tile. A scoped command-line USB session
+read the physical Air and delivered taps to the visible Steam controls.
+The menu rendered after a transient dark side pane. Selecting its
+Library row reached the actual Library tabs and the Installed list
+with Ratatan as the single installed game. Some intermediate frames
+showed dark placeholders while Steam loaded their content. The last
+matching readback kept the same native process and retained wave 2.
+These observations establish genuine Big Picture and Library response
+to physical-device input. They leave online authorization and the
+post-Play white-screen mechanism unclassified. The installed build's
+native policy reported diagnostic-only, zero submitted requests and
+no game launch. No Play was issued in this run.
+
+The useful next discriminator is whether the official alongside-Steam
+D-Bus service in the signed Build 148 candidate is owned by the retained
+Steam process tree on Air. A real Linux child control already returned
+37 in the host fixture. Require a matched service owner before attempting
+any game-side Steamworks or lifecycle inference. Keep the current
+interactive session available while preparing that read-only observer.
+
+No save conflict was acted upon. There is no verified licensed Windows
+game launch or same-login return. Neither of the two required full
+cycles qualifies. Build 148 is the private signed service-path candidate.
+
+Source base `e89c30a97a7c3baa67cc83f5a5146781c1228eec`; the signed test
+used the unchanged Build 147 artifact with LinuxRunner
+`d1419782da2e299fe22f1ddb85c70ae3d1e276b1`. The signed Lab ARM64
+executable SHA-256 was
+`59131cfd97c5faf907c0d65fc6282eebe9b31feabdddd53cef69d9069e4e23dc`.
+The signed helper SHA-256 was
+`e26292f648fcb071b3301896e1129528429a6fd387fa8bdec12d4db99fc0b764`.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Before retirement, physical Air health | cdd0c197057706c75775cca30bc7b4fb48ce74282a46cdda759408c931a7a738 |
+| Physical screenshot and idle classification | 3d61a7dd9bc93ba3372577b03db8eb3275ad1adab7df34d5bd95709b28b4af84 |
+| Exact two-frame pixel comparison | aa40c323fd8ac0025d030d99f8cd484fdadd9eb6b6499ba83b5396e39540fa2e |
+| CoreDevice positive term delivery | 0e1ba21265ff33ae71b766f51c7d92c125f5c31787ef4f57aea4dc533a370001 |
+| CoreDevice in-place install result | 471a06d052606db927b19456e94492741a7971a1f77a8a94cd1ed6a56fab0ee6 |
+| Existing signed Build 147 receipt | a5a5ea03d5083718cf5850d8e998305816be5b6c16c5cfa5c7ca968c2ea20c2e |
+| Validated preserved container and no matching owner | 7d31a9ded432684984a498093b12595d462175faf7258ca68e4d05ac3e354e77 |
+| Post-install Ratatan manifest | 3588b9d3aa8167420be26edcf6d0f16f8cc9c00b433ba4016581a2f1099096bd |
+| Exact Build 147 launch receipt | e09ca72d651693cabbec8af30911b751f5d63bf4b1b4e2c92fd149cd2e22cdda |
+| Build 147 matched startup | cd63e83e5499473dd41b0f56f9156cecd8aa64c9ac0d4ff990bbd45f63f4231a |
+| First Build 147 guest health | f95a1cf4247cbf5dbf8d008ed0743099e464f89db6cc30d0cab5615305e2b9f1 |
+| Build 147 updater screenshot | f1c3427ed97499f2f65df7fe4254e75b1d5060d40899d5f1f00c7dbcf21d8b04 |
+| First post-update black screen | b213016cc1c41b9fbc5fbc1a19c2a2cdf2cc25feea0f19387de059e44a892fb4 |
+| Owner-bounded Steam update readback 1 | e9e76a0e663afa603cba360f8cee81de8982744c6da8ff5c348c4e0df2b41acd |
+| Owner-bounded Steam update readback 2 | 26c7a7fd7e0dbbfa0f59b140a407a9e5b18de667a50b66db9a26c917b9fd096e |
+| Latest matched physical health | 71ea591d094faaff51ff089382fb254fad28d7d2f39615aab5388fd7c4c51644 |
+| post-verify.jpg | c5fe7aa88062f38b3a71d71d77daf8fc210dbed5045968637b22936e1a3054a0 |
+| after-init.jpg | 72fd3b5bcbbf2da96c8fa6de5899262a6464534feeca61e19cf03cbd98e77cc9 |
+| before-real-input.jpg | f22f04b53e6a9be7f69f46925301027f36d1cce73967a16e750bbec2d1f62e28 |
+| menu-labels.jpg | 970ad2f6b6357155c587d9a033b939356492011093dfe671efd0971079dd8c1f |
+| library-final.jpg | cb35facb4abf44208567be739cacaf682a6580480f74ba3694d9449e5c6c4e45 |
+| installed-tile.jpg | 618fa978d15c7bc735d6dc656b1ea70537f56034f20c2ee208519d1bc11efcfc |
+| ratatan-ready.jpg | c6ebaa2d83fc103af09a95889a4c78730db7d4fb91055cb0543c0d4af7c13237 |
