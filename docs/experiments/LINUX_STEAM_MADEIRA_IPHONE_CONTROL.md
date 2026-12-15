@@ -879,3 +879,62 @@ Raw logs, the owned SDK fixture and the build remain private.
 | Combined claimed native join and SDK lifetime receipt | `7e9b327692d76a29f339aba481e837d1ab99c60f33c42e37e566b2d939d16160` |
 | Default iOS ARM64 native bridge before and after | `a1c16f3fc3c6abb997bb772db0f04c74186ee62ceca9f282844ece85de7dadec` |
 | Current selected Air health | `bc220a430350ae35a5f21c121da9508e32ce3ef1fdf9e6c5a7bad6fa217ac336` |
+
+### Bracket the stalled Steam image on the selected Air
+
+The selected wired iPad13,1 still presented iDeck Linux Lab Build 141.
+The foreground showed the black Steam surface, the white left panel,
+a fixed lower-right loading mark, and the Lab status indicating that
+the original Play was diagnostic only. No visible Steam Library or
+Big Picture control could be selected. The disabled native Restart
+Steam button was visible. No touch was issued.
+
+iPhone Control captured one 1180 × 820 frame and three more in a
+bounded observation starting 90 seconds later. The three bracket
+JPEGs were byte-identical. Decoding the earlier frame and first
+bracket frame with macOS `sips` showed 504 changed pixels in the top
+32 rows, which included the clock, and zero changed pixels in the
+remaining 929,840 pixels. The lower-right loading region was also
+identical. The changing system overlay rules out replay of a cached
+whole-device screenshot across the two captures.
+
+The paired CoreDevice follow-up still matched PID 41109 and Build 141.
+Over a 720.008-second interval the owner accumulated 1,012.682 seconds
+of process user CPU and its health sequence advanced to 996. The
+frame pool remained at 987 calls, 986 releases and one live slot.
+It continued to report zero allocation failures and zero exhausted
+slots. This shows no new framebuffer snapshot in that interval despite
+the live guest, and gives no evidence of snapshot pool exhaustion.
+It does not distinguish Steam/X11 stopping updates from RFB failing
+to deliver changed pixels to the snapshot stage.
+
+The existing X11 v3 artifact contained 120 valid center samples.
+Its last 1280 × 800 sample was 6,171.465 seconds older than the
+current health record. That old sample measured no near-white pixels
+at the center and cannot be used as contemporaneous evidence of the
+black frame. The next physical discriminator remains a time-matched
+v4 X11 near-black sample, RFB and native receipt, and actual device
+frame. If the X11 source is also black, investigate guest rendering.
+If X11 shows visible content, investigate the capture and decode path.
+
+The original Play still recorded AppID 2949320, Linux SDK stage 7,
+one submission, one diagnostic completion and no game start. The
+session and saves were preserved. The signed Build 143 package
+verification remains available once the obsolete owner can be safely
+cleared. No complete game-and-return run qualified.
+
+Source base `9c18dd99d4d1f0713595708899fdab821b0768f4`, iPhone
+Control 0.5.1 and unchanged existing wired pairing. Receipts and
+screenshots remain private.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| iPhone Control executable | `614426ff51a6b2de8b56b64465160ce23d541bed0f7af3bed0f148bafa5dc196` |
+| Read-only three-frame capture script | `35a6bade8858648159fb4650731f55eb162d9ca27d9a4eb7035cd2f107779d70` |
+| Initial device screenshot | `d08b78e96d5266802c66c2291babfbb24c608a0ab60199d5585522f7d5308017` |
+| Each of three later screenshots | `6ce8b2f83a214f7aee12d79019be7089e5e40355f88075c3064c77a13287b354` |
+| Decoded region comparison | `457a1c421c33c82afa169d5726cb37aa7468e48751eae0fc0137fa53c4d1e316` |
+| Earlier health used for counter deltas | `bc220a430350ae35a5f21c121da9508e32ce3ef1fdf9e6c5a7bad6fa217ac336` |
+| Bracket-end health | `7361521d9ff9620dbf7619ac6aec487da4b9a06d4b98db83c615363bb91ccd56` |
+| X11 v3 artifact | `59310b2f55c3707d9c7a9b05b14a3b355fba75e330f90b6d1a6baaf026786dd9` |
+| X11 timestamp summary | `8bd16a21efc21c9acac7330b7cdd4f3d055c507bb92e24037ce0e449fdbd8c6c` |
