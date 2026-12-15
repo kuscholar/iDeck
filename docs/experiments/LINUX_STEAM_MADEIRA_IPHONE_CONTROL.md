@@ -1928,3 +1928,53 @@ The signed helper SHA-256 was
 | library-final.jpg | cb35facb4abf44208567be739cacaf682a6580480f74ba3694d9449e5c6c4e45 |
 | installed-tile.jpg | 618fa978d15c7bc735d6dc656b1ea70537f56034f20c2ee208519d1bc11efcfc |
 | ratatan-ready.jpg | c6ebaa2d83fc103af09a95889a4c78730db7d4fb91055cb0543c0d4af7c13237 |
+
+#### Check the Linux launcher owner in an isolated guest
+
+The observer takes the D-Bus unique owner and the guest PID reported by
+the bus. It checks the expected executable and compares the process
+ancestry to the supplied root. It samples the owner and the ancestry
+twice to reject an observed change. It reads the runtime socket and
+process metadata only. The D-Bus service's method reply does not confer
+Steam game ownership. [D-Bus method reference](https://dbus.freedesktop.org/doc/dbus-specification.html)
+
+The host fixture ran the exact official ARM64 service in a disposable
+copy of the stopped signed-out LinuxRunner root. The observer returned
+3 before the service started, accepted the service under its actual
+parent, and returned 6 for the same service with a different expected
+ancestor. The next observer revision distinguished the ordinary
+NameHasNoOwner response from an unreachable session bus.
+
+A signed-out official Steam host control reached installation
+verification and had no launcher owner within the first 60 samples.
+The ELF hash was unchanged. The second run sampled 140 times and
+returned 3.
+The longer run never observed the alongside-Steam owner during its bounded
+window. The Steam log advanced past verification and initialized logging. The filtered client log
+did not record the service startup marker.
+
+This leaves the selected Air's running Build 147 and data undisturbed.
+Build 148 remains uninstalled. No test here authenticates Ratatan
+through the active Linux Steam login or reaches Wine gameplay. Keep
+the Windows Steamworks initialization and callback boundary separate
+from Linux launcher provenance. There are still zero qualifying full
+physical cycles. Recheck that the candidate actually starts the pinned
+service on Air with a process-bound observer before using it as a launch
+prerequisite.
+
+Source base `d6ccd7022696a7f34c5d0514fbbcf13e9410a08f`, LinuxRunner
+`d1419782da2e299fe22f1ddb85c70ae3d1e276b1`.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Host LinuxRunner executable | 8c11ced5619daeaac8b797b600df12f940d7ea5cb9852987a9ba182c113d0460 |
+| Official ARM64 Steam ELF in the signed-out host root | 7faec98260d94ee3c8e801100f1e4af446f70042abafddd351aae7390e6fbc2d |
+| Official ARM64 launcher-service ELF in the host root | 5ac0d6b7ee54a44b91bb759ea13552caac97e084872969f3ab99b47dab307ba6 |
+| Initial read-only owner observer | c0509a25028325d94191e51feda9c0f33d7063c3fecf13ae8d29147ba58bc571 |
+| Revised observer with explicit D-Bus transport errors | d9ab94965ebd562f52f301bf61b374445c20d5b2affd653375fe7166ac4a30eb |
+| Three-way official service fixture | f48712422b635c1f63fc17d039dfe2cfddb516e82f58349ec8df523ed61b3da9 |
+| Fixture terminal evidence | f3936a2bf9f916045f1d2ab2a27f4171ef9a8c2e695c5c043c605761f3105584 |
+| 60-sample official Steam host control | 79b8b9a47cd932b9bd72f2d3d776f9df41a1dba362869e684b1eee6d3e88bf40 |
+| 60-sample official Steam host receipt | d0b7879ebaaef877434caeabf23181a39b58ec37f694e44dc5c7fe3cd1fc6131 |
+| Extended official Steam host control | a604ec3a073194dee9f1ce578aece468c7a545cdf5a3cbed2214c96b3d5ee844 |
+| Extended official Steam host receipt | c2c13c3de21415b304ebe256d14e6f3badc859180d29dc1d60648da0d52a0bb1 |
