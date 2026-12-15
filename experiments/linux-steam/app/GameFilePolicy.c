@@ -11,7 +11,7 @@
 static pthread_mutex_t lock=PTHREAD_MUTEX_INITIALIZER;
 static int root=-1,shared=-1;
 static pid_t native_owner;
-static struct ideck_game_file_observation last={.status=-EAGAIN,.library=-1};
+static struct ideck_game_file_observation last={.status=-EAGAIN,.library=-1,.compat_prefix_status=-EAGAIN};
 static struct ideck_play_sdk_receipt last_sdk;
 static uint64_t last_sdk_sequence;
 static struct ideck_launch_request pending;
@@ -44,7 +44,7 @@ void ideck_game_file_policy_inspect_with_receipt(const struct ideck_launch_reque
     (void)shared_capture_only;
 #endif
     if(!request){
-        if(receipt)*receipt=(struct ideck_game_file_observation){.status=-EINVAL,.library=-1};
+        if(receipt)*receipt=(struct ideck_game_file_observation){.status=-EINVAL,.library=-1,.compat_prefix_status=-EAGAIN};
         return;
     }
     struct ideck_launch_request owned=*request;
@@ -61,8 +61,15 @@ void ideck_game_file_policy_inspect_with_receipt(const struct ideck_launch_reque
     pthread_mutex_unlock(&lock);
     struct ideck_game_files *files=NULL;
     if(!error)error=ideck_game_files_from_roots(descriptor,shared_descriptor,&owned,sizeof owned,&files);
-    struct ideck_game_file_observation observation={.completed_sequence=sequence,.appid=owned.appid,.status=error,.library=-1};
-    if(!error){observation.machine=ideck_game_files_machine(files);observation.library=(int)ideck_game_files_library(files);}
+    struct ideck_game_file_observation observation={.completed_sequence=sequence,.appid=owned.appid,
+        .status=error,.library=-1,.compat_prefix_status=-EAGAIN};
+    if(!error){
+        observation.machine=ideck_game_files_machine(files);
+        observation.library=(int)ideck_game_files_library(files);
+        int prefix=ideck_game_files_open_compat_prefix(descriptor,shared_descriptor,&owned);
+        observation.compat_prefix_status=prefix<0?prefix:0;
+        if(prefix>=0)close(prefix);
+    }
     ideck_game_files_close(files);if(descriptor>=0)close(descriptor);if(shared_descriptor>=0)close(shared_descriptor);
     pthread_mutex_lock(&lock);
 #if IDECK_LAB_CAPTURE_LAUNCH

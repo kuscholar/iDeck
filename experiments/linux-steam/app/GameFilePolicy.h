@@ -27,6 +27,7 @@ struct ideck_game_file_observation {
     uint64_t sdk_sequence;
     uint32_t sdk_appid,sdk_stage;
     int32_t sdk_init_result;
+    int compat_prefix_status; /* Negative errno, or 0 for a verified open. */
 };
 /* Snapshot for this inspection only. submitted and completed_sequence identify
  * the same request. pending_shared_sequence is set only if this request

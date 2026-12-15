@@ -10,6 +10,7 @@ enum ideck_library_kind { IDECK_LIBRARY_DEFAULT, IDECK_LIBRARY_SHARED };
  */
 struct ideck_library_caps { int default_common,shared_common; };
 struct ideck_game_files;
+struct ideck_launch_request;
 /* Copies and validates the fixed IPC frame ONCE. Opens every component relative
  * to the selected capability, without following symlinks or changing cwd.
  * Initial experiment accepts singly linked regular .exe files with a supported
@@ -29,6 +30,13 @@ int ideck_game_files_from_data(int data_directory,const void *frame,size_t size,
  * -1 keeps the legacy from_data route. Neither descriptor proves ownership. */
 int ideck_game_files_from_roots(int data_directory,int shared_library_directory,
     const void *frame,size_t size,struct ideck_game_files **out);
+/* Returns an owned directory descriptor for an existing compatibility prefix.
+ * The captured Steam path must name the canonical compatdata directory in
+ * the selected library and match the AppID. No directory or file is created.
+ * A prefix descriptor does not establish game ownership or launch permission.
+ */
+int ideck_game_files_open_compat_prefix(int data_directory,int shared_library_directory,
+    const struct ideck_launch_request *request);
 void ideck_game_files_close(struct ideck_game_files *files);
 /* Borrowed, read-only handles; caller must not close them. They pin observed
  * objects, not future path lookups by Wine. Never execute a host shell/command.

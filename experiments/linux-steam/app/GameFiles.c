@@ -6,6 +6,7 @@
 #include <unistd.h>
 #include <errno.h>
 #include <limits.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
@@ -40,6 +41,36 @@ static int directory_below(int root,const char *relative) {
     }
     return current;
 }
+int ideck_game_files_open_compat_prefix(int data_directory,int shared_library_directory,
+    const struct ideck_launch_request *request) {
+    if (!request) return -EINVAL;
+    struct ideck_launch_request captured=*request;
+    if (ideck_launch_validate(&captured,sizeof captured)) return -EINVAL;
+    if (!captured.compatdata[0]) return -ENODATA;
+
+    const int is_default=!strncmp(captured.install,IDECK_LAUNCH_DEFAULT_ROOT,
+        sizeof IDECK_LAUNCH_DEFAULT_ROOT-1);
+    const char *library=is_default?"/Steam":"/mnt/ideck/SteamLibrary";
+    char expected[128];
+    int length=snprintf(expected,sizeof expected,"%s/steamapps/compatdata/%u",library,captured.appid);
+    if (length<0||(size_t)length>=sizeof expected) return -ENAMETOOLONG;
+    if (strcmp(expected,captured.compatdata)) return -EXDEV;
+
+    // The shared path is a realfs mount, not a pathname through fakefs.
+    int capability=is_default?data_directory:shared_library_directory;
+    if (capability<0) return -ENODEV;
+    char relative[136];
+    length=snprintf(relative,sizeof relative,"%s/pfx",expected+(is_default?1:strlen(library)+1));
+    if (length<0||(size_t)length>=sizeof relative) return -ENAMETOOLONG;
+    int prefix=directory_below(capability,relative);
+    if (prefix<0) return prefix;
+
+    // Reuse the native directory capability ownership check on the final node.
+    int owned=duplicate_directory(prefix);
+    close(prefix);
+    return owned;
+}
+
 static uint16_t le16(const unsigned char *p){return (uint16_t)p[0]|(uint16_t)p[1]<<8;}
 static uint32_t le32(const unsigned char *p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
 static int read_at(int descriptor,void *buffer,size_t size,off_t offset) {

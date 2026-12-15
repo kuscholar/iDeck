@@ -241,3 +241,53 @@ Play is still stage 7. The next runtime integration needs a real
 Windows Steamworks endpoint able to consume the original Linux Play
 without a second login. The save test also needs a valid Steam-facing
 prefix and a genuine local save before selecting a local upload.
+
+## Bind the original Steam Play to the game's compatibility prefix
+
+A fresh iPhone Control read on the selected Air 4 showed the same Build 141
+window in its idle-rendering fault. The original Lab PID and one Ratatan
+Play still matched the durable receipt. The scoped CEF log read found no
+matching new fatal renderer event in the latest bounded slice. No save
+choice appeared and the Lab was left running.
+
+The existing Play frame carries `STEAM_COMPAT_DATA_PATH`, but the file
+adapter previously validated only the executable and its working directory.
+The native adapter now opens the existing `pfx` directory through the same
+trusted library capability, for the exact AppID and canonical captured
+compatdata path. It requires the separate native root for the shared
+library, refuses cross-library paths and symbolic links, and never creates a
+directory or follows a fallback root. The open descriptor is a runtime
+input for future launch admission. During the current diagnostic Play it is
+closed after observation. The durable receipt records only the numeric
+`compat_prefix_status` with the existing attempt, independently of the
+game-file result. A missing prefix therefore remains distinct from a failed
+game-file validation. Neither can imply an upload or game execution.
+Valve's compatibility tool uses a `pfx` under the compatdata path, and its
+Auto-Cloud documentation identifies LocalLow as a Windows profile path.
+[Valve prefix convention](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/proton)
+[Steam Auto-Cloud](https://partner.steamgames.com/doc/features/cloud)
+
+Four sandboxed LinuxRunner replays drove real ARM64 ELF through the existing
+capture device while the native append log was capped. The durable status
+was 0 for the matching physical prefix, -2 for the absent directory,
+-20 for a symbolic link at the prefix, and -18 for a different AppID.
+The positive fixture's marker and the symbolic link were preserved.
+The guest tool returned diagnostic exit 125 in all four. Direct host
+ASan/UBSan checks also covered both library roots, capability absence,
+leading-zero AppID aliases and symbolic links above the prefix. Both
+changed prefix/policy translation units compiled for iOS arm64.
+
+This closes the native lookup gap. The existing Air Build 141 was left
+installed. No local or cloud save was uploaded, copied or overwritten.
+There is still no verified live Windows Steamworks dispatch bound to the
+original Linux Play. A subsequent physical run needs both that endpoint
+and a validated Wine prefix with the genuine local save before selecting
+an upload direction.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| prefix.patch | `1b5ff8f6860802ca5c9b150990e344498add6b62dd71f7b4e04d65b8452a9b61` |
+| prefix-control.c | `30b71d537f0a8e6b74f92cdb666d871426b8658d494169558bf36872e60dbfda` |
+| snapshot/evidence.json | `8e624f78a1b9d9ec877c611f6fb67987d65bc0bbeeb30d1238b4f99220aa2c06` |
+| ios-prefix.o | `58a1a909e24ac30e683a6d6a1d3f1d3b70aae06af5a5e5412a10cbdf3be72ff5` |
+| ios-prefix-policy.o | `048a6dd4ec305c74e2bbe5ef02ef661c8f3d38e7fc7f6d0bd55bca28a5097d37` |
