@@ -5249,3 +5249,25 @@ Windows client initialization and callback path separately.
 | working regression policy0 | 2b70df9b14aa8fa6cedfc75987e2b29287f2a41cb0cb96ee7a397ac9c57d0bde |
 | working regression output1 | b4633e6d4f66f79875a325cfae9e69808c15b9f3f7a753adb876a05486b07440 |
 | working regression policy1 | e840bbb80169aac0b838063b1f88b3ea7fbf94a6e260e679233d78b59c5381c2 |
+
+#### Build 174 retained health after the callback test
+
+A later read on the same physical Build 174 launch retained PID 57793
+and the matching startup hash. Health advanced from sequence 80 to
+116 and frame pool calls from 226 to 365. The frontend remained at
+wave 2 with no recorded exit or error. The Ratatan process log hash
+did not change. Input remained at 14 pointer jobs and zero failed jobs.
+These counters add a retention sample only. The last direct interaction
+was the return to Installed after the x64 callback fixture. Keep that
+owner intact for inspection. The host prefix changes in 3e25272
+are absent from this installed build. The next device trial needs
+exclusive title storage and a verified Windows-facing interface to
+the original Linux client, with no second login.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| now-startup.json | 35652e801cdfb32746dffe27becb4cfcdbd74328c381c5c2a3cf25b4c56cb4ab |
+| now-health.json | 6521f54464ec9b2f3017b1f8d8a7896c84711cee5b6212edab937a20865455e0 |
+| process.private | 62df8dd83e69758a5d32ebb24ee7834ed91ae8fadc70495af3b0776bd9ef7d35 |
+| kernel.private | 9851e3d2990c4118dcd84e47fcaa24aad39d9c975948d614216bbd681b405629 |
+| summary.json | 81f7f1781fa9f981a7f451f533f63db2f495c06fcfc19160ec5f2422211bfad4 |
