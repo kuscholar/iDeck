@@ -5271,3 +5271,103 @@ the original Linux client, with no second login.
 | process.private | 62df8dd83e69758a5d32ebb24ee7834ed91ae8fadc70495af3b0776bd9ef7d35 |
 | kernel.private | 9851e3d2990c4118dcd84e47fcaa24aad39d9c975948d614216bbd681b405629 |
 | summary.json | 81f7f1781fa9f981a7f451f533f63db2f495c06fcfc19160ec5f2422211bfad4 |
+
+#### Build 175 scoped writer exclusion and original Windows SDK admission
+
+Base 35fe40a4e482417118904757bcb29ad231712327. The wired Air still ran 174 with startup PID 57793,
+health sequence 249 and one previous diagnostic. The physical prefix
+directory was empty. The actual game and its x64 plugin were read from
+the shared library. Neither is bundled with the new Lab or changed.
+
+This build tests one question. Can the unmodified Windows SDK initialize
+during the original Linux Play when embedded Wine has the real title
+mapping and a newly seeded prefix? The ARM64 wrapper and genuine SDK are
+unchanged. Use IDECK_LAB_TITLE_STORAGE on SharedSteamLibrary and
+IDECK_LAB_PLAY_PREFIX on GameFilePolicy. Select the LabTitleClient
+C and Swift tests in place of the owned path test, with TitleClient.inc
+and the owned windows-client-check.c PE. In this isolated build the
+guest mount restricts modifications to the title and prefix from the
+first mount, including ancestor rename. It leaves Steam's manifest and
+other ordinary locations writable. This is scoped writer coordination,
+not a general sandbox. A nonblocking native lock on the fresh private
+prefix stays on the same inode through exclusive publication and
+until Lab process exit. The publisher refuses a pre-existing prefix.
+No untested prefix is silently reused. The guard also restricts guest
+Cloud writes to this prefix for this Lab run. No upload is inferred.
+
+Two temporary LinuxRunner mounts ran the same ARM64 guest control with
+the clean and working source. Read and unrelated create succeeded.
+Truncation, creation, deletion, directory creation, parent rename and
+title update returned read-only errors. Initial host linking omitted
+the native kernel logger. Adding that existing dependency resolved it.
+A separate sanitized host test using the signed-template input checked
+contention before and after publication, matching title inode,
+retirement, and refusal before the SDK observation. It consumed a
+synthetic event with a self-owned PE. Xcode warned that library objects
+target iOS 26 while the project links for 17. The selected Air runs
+27.2. Older OS compatibility is untested.
+
+The PE calls the installed Ratatan plugin through its absolute Wine
+path using the documented flat SDK initialization and checks pipe,
+user, AppID, login and subscription if initialization succeeds.
+It reports numeric stages only. It does not relaunch a second client,
+supply a ticket, modify a Valve DLL or start game.exe. The real title
+will still require a supported Windows client connection, rendering
+and input, and a normal exit to the same interactive Linux client.
+[Valve initialization](https://partner.steamgames.com/doc/sdk/api)
+and [SDK result codes](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamworks_sdk_163/steam_api.h).
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Earlier active Lab | 20468e45cf77fc4bbf58a1b8f8a0e0d49fba66175dd68950567af4ef96cf7ca8 |
+| Existing SDK | e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d |
+| Installed executable | 2cbd29c05180cb9ce866cfa2e98d0852f698e9dc72ed34f30a99be572d2386b4 |
+| Old manifest | c667e4864bdbc6905318fc5b152dab658431d601e1a55a62ba6758f27730f513 |
+| Old prefix listing | 0dab63d36b290df54648d43e90ad08840aa78d79e4921614c86d3833a89ab052 |
+| Preparation | 89de6fe2a130b7ef2257938421411ab87c359aaf3d5d3844f10c4874752a6002 |
+| Archive inputs | 81e597d88bb2d5531b8c6bee6ea1042fbd40f87c21d9dc68cfe2c83adfe67e8f |
+| Package | 4b3f534a9fac7e392790baf18d63d2ab818af73a371a73a753c10ba341f5913c |
+| Strict signature | cbf8107ff6ac9ba8cfb1fb5dca89ef86fada4f5e309e49e85af0891539ae3ab2 |
+| Linked code | a9b8d9cccde361e28a1cd2da0fd006e01e611c4eba35219d3d23ef45346b89cc |
+| Signed Lab | 3867ebfda93bdab0fada47fa7ce7a5313050cef4b3ca624ec5e94518d829f593 |
+| Signed JIT helper | 102ae197bb226d44ee3407a04cb9039c88c16b2fb58b1c1bfa1791aafda8f4b7 |
+| Frontend | 96814e22528594db8ed20e21194784a1d835d099a020fa8e59f9389ec284093e |
+| Wine | 4fa06fef8e6fed45926d39b8cf2f237164f615dd25ec06503f3dc641be083894 |
+| LinuxRunner | 69a620b9cbae7ecc167f560fa73684ee2caf632826d8c50f69791098e933fd14 |
+| Fakefs | f77a1f1869340622de096c9d126b365d8b489d1a2bf962ff37f262a07ae195a1 |
+| FEX | a3365a0d47f02efab8b31f4ae178e742769bcb827fd87c41c5db49de25ee590c |
+| Template | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| Guest SDK | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Wrapper | 548235bd29a91cd52a7b43c8f9046c3f960501695bffb3133896f5a454cac60c |
+| Windows caller | 8aa34cb41117cb802047784d4ef97478ef10f3b48eaa2fde148dd99e25e03efd |
+| Wine bridge | b0cab62ecf51076da696c7f680008cf2a178e79b921a54a8bd8cc5429fdb6d54 |
+| Binder | cf182e0e1a452c1bcdeea115aedd0791302bffad333e934830790b885eb7d7f9 |
+| Template extractor | 93f2b742a2f7dd65e45ae511eab6f1b01909bb05c684deff0fd2c6e29a6af5a0 |
+| Mounted source | fb2c74fc59876ab160fc71cbff301408acb2919824bde106cd6e3916bf661d18 |
+| Policy | 91a84073c326c86407ce2653eff540d7eee56141ac57d2734f571ce0a4daa081 |
+| File identity | e4a70a64800d2846215d2278189f9b6be8e315b9eb23fbdfd8c3557b643019cf |
+| Shared bridge | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| Host mount controller | fc3b5def16f9ad60ac57a6ca27b242af91d4bb768c1da62c8a9dae84b4573388 |
+| build.py | 54254d4f9c7a5b0e24fd74e6ddc11c63ee34acdc130e0bc6f664a18fba226c5b |
+| compile.py | 0141067ab1bad8a549dadc37a39975a5d87fa1b5991fff25146ef8679850117b |
+| storage.py | aef865868af9e6cfe7ada11355699428fe98e1bd4baef01a364cf20343ba0692 |
+| adapt.py | cf4da1e36e2735637aa22816a62188dae102ea281dd1970b52a95eda865d10ad |
+| TitleClient.inc | 34c84ff119c5901cf9bdb9452829462accc7ce419dc00135bf9bb5a8013ab424 |
+| TitleStorage.inc | 6e72e66c87a9c0d6fd4526fecb44e250593a6133817008bfbcea5d0eac42ba1e |
+| LabTitleClient.swift | 7900f9bb976451208bbd6825c59ff2f178aa59627a7ab20bab43336f64f55487 |
+| LabTitleClient.c | fbbaba678e60e200db2e118f94adc8df2b8c4531f6663b5aa878a365a2cc375b |
+| windows-client-check.c | 6bb3f062d9ff46ed32a936a479098538486c448bbbc8ee44da5f13bdef22a9e7 |
+| client-control.c | 09688b4dc8cf79a0e49a6f0fd605eb3f991081a003e5023180cb0557a12dbf33 |
+| guard.c | bdfe21bdee7c8fbdb14564284f77e81ae395e2c846151fc3a6a5dbca7ef3d6f6 |
+| testclient.py | 4555d601d546dbd2bcff88d4ffcd5d04bb9b3f7f6f61b600014d96c8c8fbf467 |
+| test.py | 9f8dad5a5cac6d80f05cd1c706004c837320196a99410eb04fe1c224b93b12f9 |
+| testclean.py | c9a34995e8fb07c9a50bb1382cca03cd64d9f07e55021a1d8a93b027d0f7327b |
+| clean-mount.c | 33efb72cd45161273ab2821f93255969a3981a81d1a826adc2163645e41951aa |
+| Clean mount probe | 61b704bbe2c3fd3f79f8f615fc218c572f4547e19d38290e47cc76f66fb3c61d |
+| Clean mount host | 30959e60c8d2f3bec9c39bbd7f42016d4f0a22dc002a499d0054e00386c106dc |
+| Clean mount result | d8e3e9bfe545f46e8f066f3e9866881b16e7b70a3fa16a1a8b65e877f9e3a0e0 |
+| Working mount probe | 61b704bbe2c3fd3f79f8f615fc218c572f4547e19d38290e47cc76f66fb3c61d |
+| Working mount host | cc7f491e5dce3f77b13385d63c98e902de154a9b9c75fc8d30ab4198b73e29d7 |
+| Working mount result | d8e3e9bfe545f46e8f066f3e9866881b16e7b70a3fa16a1a8b65e877f9e3a0e0 |
+| Publication host | ca797557c551753e1a9cce515b9eb35b20120db7a47b0fa156cb005993cfb56d |
+| Publication test.log | 61d8c0901d87433343677444393ea738f107d9165add094163b0c3c375e359ed |

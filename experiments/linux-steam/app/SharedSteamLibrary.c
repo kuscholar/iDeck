@@ -53,6 +53,12 @@ static int retire_empty_probe(void) {
     return 0;
 }
 #endif
+#if IDECK_LAB_TITLE_STORAGE
+#include "TitleStorage.inc"
+#define LAB_LIBRARY_FS (&title_fs)
+#else
+#define LAB_LIBRARY_FS (&realfs)
+#endif
 static int mounted;
 static int guest_directory(const char *path) {
     int e=generic_mkdirat(AT_PWD,path,0700);
@@ -106,6 +112,9 @@ int ideck_shared_steam_prepare(const char *root_directory) {
 }
 int ideck_shared_steam_mount(const char *root_directory) {
     if(mounted)return _EBUSY;
+#if IDECK_LAB_TITLE_STORAGE
+    pthread_once(&title_once,title_setup);
+#endif
     char source[4096];int error=native_directory(root_directory,source);if(error)return error;
     const char *dirs[]={"/mnt","/mnt/ideck",IDECK_SHARED_STEAM_GUEST};
     for(unsigned i=0;i<sizeof dirs/sizeof dirs[0];i++){int e=guest_directory(dirs[i]);if(e)return e;}
@@ -113,7 +122,10 @@ int ideck_shared_steam_mount(const char *root_directory) {
     error=retire_empty_probe();if(error)return error;
 #endif
     error=empty_mountpoint();if(error)return error; // Never hide existing files.
-    error=do_mount(&realfs,source,IDECK_SHARED_STEAM_GUEST,"",0);
+    error=do_mount(LAB_LIBRARY_FS,source,IDECK_SHARED_STEAM_GUEST,"",0);
     if(!error)mounted=1;
+#if IDECK_LAB_TITLE_STORAGE
+    if(!error)atomic_store(&title_mounted,1);
+#endif
     return error;
 }
