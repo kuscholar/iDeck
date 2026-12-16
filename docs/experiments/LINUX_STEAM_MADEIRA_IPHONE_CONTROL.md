@@ -4666,3 +4666,39 @@ of Wine address admission and the licensed Play interface.
 | Wine archive | 4fa06fef8e6fed45926d39b8cf2f237164f615dd25ec06503f3dc641be083894 |
 | Host regression | 4943a313187663a29e49d33bdb46da35dd57425a89b43a1c07ac4a6169ef0341 |
 | Host results | b97f61c91981eb2a1efc109590e06e393d637c101dca68dc640cbe980168b1a1 |
+
+#### Check a single read-only Play query on both sides of a host loopback
+
+The opt-in SDK diagnostic keeps the observed AppID in the original
+subscribed Play scope. The Linux owner can service one bounded query
+on the same thread before shutdown. It rechecks the live client and
+calls [ISteamUtils::GetAppID](https://partner.steamgames.com/doc/api/ISteamUtils#GetAppID).
+The 24-byte little-endian message carries a generation, sequence,
+operation and AppID. No client handles or account data cross the boundary.
+The Windows caller is an owned test object. No Valve or game DLL changed.
+
+Twelve host sanitizer cases covered matching and stale requests,
+replays, closed or changed client, missing exports, absent view and
+inactive scopes. Six paired controls rejected malformed replies and
+accepted the sole matching reply. The nine wrapper lifetime cases
+still passed. Both AArch64 Linux ELF and x64 Windows COFF objects
+compiled. All execution in these tests was native host loopback with
+fixture calls. Build 172 predates this work. No request crossed a
+device runtime boundary. This probe supplies no launch authorization.
+Next bind the channel's independent generation and sequence to the
+original descriptor and verify transport and teardown in an owned
+test before evaluating any game integration.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| guest/SteamPlaySDK.h | ce16ce38d3836b4eae4670eeb27ccacdde4ed5dd32c0a12f85a4d84365c80a06 |
+| guest/PlayQuery.h | 5d0eee5c529f94a15eefa83860fc6cd4ac95728315cc38d1b221dffed8d3a83b |
+| guest/steam-launch-sdk-observer.c | c2471776c0975305537231ec823d5244227dfa579b849729ee5c90516f91ee20 |
+| tests/play-query-control.c | 2e7e39e951bbdea94818819b2b8b5883fdd4c53e503aec2bbec69d36e5f7374b |
+| tests/owned-x64-query.c | f2c0e7f089cb5338ae5980a1ea9af7a0e0722d3b1b7f07a04a21be142cf45a4f |
+| tools/test-play-query.sh | f3773a00594fb1f3d7532e2440d59db8ccf99790520fe39aa4c44859000b7c91 |
+| results.txt | 38841da793f8fe7ff936abfd4f7ae7a5b8829f7812734adf53c01de8c944c38f |
+| lifetime/evidence.json | 1f10f91a4622f59aea58c7a995ed2974afb6b765e4a97596fcee016152a694bc |
+| windows-query.o | 7879c4f7ae1873461f433a13d5ca61651eab8a9a9af5a0f03b770dcde9b68c1d |
+| linux-query.o | 17f6c40d0059c1ab0a77c9cbbb930ed2bac122cd0e82cc38e77735bb919ef0f3 |
+| check | b384bd8604834c520bfcc503b0698de6253677810cba7b1efcbbd88037236693 |

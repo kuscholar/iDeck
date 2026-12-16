@@ -79,4 +79,38 @@ void ideck_play_sdk_begin(struct ideck_play_sdk_scope *scope,
     // authorization. Inconclusive and negative observations close here.
     if (receipt->stage != IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED)
         ideck_play_sdk_end(scope);
+#ifdef IDECK_COMPAT_PLAY_QUERY
+    else
+        scope->observed_appid = receipt->appid;
+#endif
 }
+
+#ifdef IDECK_COMPAT_PLAY_QUERY
+/* Caller is the same wrapper thread as begin/end. Consume at most one
+ * query, including refusal. The original Play always owns SDK shutdown. */
+bool ideck_play_sdk_query(struct ideck_play_sdk_scope *scope,
+                          uint64_t generation, uint64_t sequence,
+                          const void *bytes, size_t size, struct ideck_play_query *reply) {
+    struct ideck_play_query query;
+    if (!reply) return false;
+    *reply = (struct ideck_play_query){0};
+    if (!scope || !scope->library || !scope->shutdown || !scope->observed_appid)
+        return false;
+    const uint32_t expected = scope->observed_appid;
+    scope->observed_appid = 0;
+    if (!bytes || size != sizeof query) return false;
+    __builtin_memcpy(&query, bytes, sizeof query);
+    if (!ideck_play_query_matches(&query, generation, sequence, IDECK_QUERY_APP_ID, expected))
+        return false;
+    SteamRunning running = (SteamRunning)dlsym(scope->library, "SteamAPI_IsSteamRunning");
+    SteamUtilsAccessor utils = (SteamUtilsAccessor)dlsym(scope->library, "SteamAPI_SteamUtils_v011");
+    SteamUtilsAppID get_id = (SteamUtilsAppID)dlsym(scope->library, "SteamAPI_ISteamUtils_GetAppID");
+    if (!running || !utils || !get_id || !running()) return false;
+    void *view = utils();
+    if (!view) return false;
+    const uint32_t current = get_id(view);
+    if (current != expected) return false;
+    *reply = (struct ideck_play_query){generation, sequence, IDECK_REPLY_APP_ID, current};
+    return true;
+}
+#endif
