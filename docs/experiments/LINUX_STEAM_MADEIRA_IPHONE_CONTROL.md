@@ -4920,3 +4920,75 @@ rendering and reliable game return still require independent evidence.
 | stale host | 698e27f40c59cf94ca27180ae11e347d659ff1fe8287672ae68ab51d190ff682 |
 | unarmed result | 538aac4dd9d978f61915b2c0e00b4eac36f11176bccbb70719f8f4a9ef18d740 |
 | unarmed host | 69d8fbfafa5f8be404afb18cff8f97c5d944d215797feaebf4e1ef166a02e4c8 |
+
+#### Build 173 on Air verified a Windows x64 to Linux SDK AppID round trip
+
+Source checkpoint 3a8e68f2649013e20c89c150f39ff639be9388a4 with the
+preceding package's exact inputs. The identified idle 172 Lab was retired
+after a graceful signal did not end it. The signed Lab and helper were
+upgraded in place. Ratatan's manifest matched across installation.
+The selected Air started 173 under PID 57186. The installed guest
+wrapper and SDK matched their pins. Wired input navigated Big Picture
+Home, Library, Installed and Ratatan, armed the bundled x64 test and
+enabled JIT in the Lab. Prefix stage 6 succeeded with zero Play requests.
+
+One green Play tap produced one tracked waitforexitandrun at 04:34:29 UTC
+on Dec 16. Cloud showed Out of Sync. No conflict chooser was observed
+and no save was manually selected. Steam removed the tracked launch
+at 04:34:34 with tracked process exit codes -1 and 0. The marker and
+native test receipt are independent of those Steam log codes. The
+real SDK reached stage 9, matching subscription and AppID 2949320.
+The shared PE observation was 0x8664 with status 0. The separate
+compatibility prefix check remained -2. The Wine log recorded a 2 GiB
+reservation after larger attempts failed. The owned Windows test
+returned status 0 with query phase 7 and sequence 1. The first go-ios
+AFC read of the reply failed with error 1. CoreDevice copy from the
+same prefix retrieved both original 24-byte frames. Both matched the
+expected little-endian fields and the prior terminal receipt was
+identical. No second launch or permission change was needed.
+
+Wave 2 remained live. Taps switched to Game Info and back to Activity.
+Pointer jobs rose from 6 to 8 to 12 without a failure. Late health
+sequence 84 still showed one capture and one SDK observation.
+The test supplies an owned executable and reads GetAppID once.
+The game was never started. Its Windows API initialization, callback
+delivery, rendering and exit are unverified. Next discriminate whether
+an asynchronous call issued inside the original Linux SDK context
+can deliver a typed result to the waiting x64 caller without sending
+client handles or user data. No qualification or scheduler change.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Signed package | 69cce674f4b7749ff6fa024c0ac5ed5544e3c276980b475096a7d314ede0f974 |
+| Admission | 9607d005b37e4e6bc81cb23467c7c86f786812727988f2bb2166c2a13d2bdcbe |
+| Manifest before | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+| Manifest after | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+| Startup | b039c764a57e811d28532b3a67498caa1998892d2c1a9841d841298a19296dc5 |
+| Installed wrapper | 4ce69343f03d68f79cff52ddc3859d0ae2112fa6873d939630befdd9af8570b0 |
+| Installed SDK | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Armed health | 15a2360be65204deaccab95c5f9d907530c2c524a6a556d67499f1febd9afa60 |
+| Prefix | 806d828d4acec09dd802b306d46a6db636a5d3c17a9ad0076b3438a1a7df43a6 |
+| AFC error | 11e409a141d4f4ab72c1a78ab6dc179c69833c5129a5845e967c69d3cc4e30b7 |
+| Readback procedure | 7f8b19dbf358193c9a22fcea4aef8cc0672793841a0e7fc3a9305436becf0107 |
+| Post-input health | ffcd096942d8443f3a55a00a34804c17560768fe91cf6b4291ee2adad5c3e3e8 |
+| Steam process log | b39b6f7f83737a0f5457db267e17ed9a25a6a184fa76a6aa40652e905dfc94da |
+| Late kernel log | dec341ce2b7fb8fa38de5183770d5b838095a08ee5eba323bcc75615725166be |
+| Final observation | 6a622ecef364adf4943c8fd26a0a30b679c69c029c83b97203ea89991debca90 |
+| owned-terminal.json | 02a98dc5b2b2509a9627e6c1f2657c58bb7fef6c86d2355d99f1c1325fd4ad29 |
+| verified-marker.bin | bce1cfbe3b7c78ea7cca13f52220f329eb4e3d0d6330d3f17ce9e10d13f9d9b4 |
+| x64-query.bin | afca69c11979efc039e0beb054296ce48871c9a981ca2a90260c95f58a6b79e3 |
+| linux-reply.bin | 4ef4d317f88dc5ac3626c37c5fabe6d58c1b54c075164cb07acea3405d90c7ec |
+| readback.json | 42cafed9a209949ceca83289618c1a6870752348ed623b3a735d2f15238c8c9d |
+| owned-health.json | 6057cb183ce1215f8695423f8a960e6e875c4963b11cc0aa6beedcab42037f6f |
+| jit.private.log | 67d13d263ec393734ec86edc081134649d09ea3926cec4e49d7dc0a9428b1d65 |
+| Screen current | f67231457b06c9ffa9ec9c9efd679834d9f2e128a495e02bc94e6a1bb5ed9ab9 |
+| Screen menu3 | 2e9b31498d14415b00402f7e34bfec1ee659dea15d426fafecc04acad60106dc |
+| Screen grid2 | 08ca9add408e0dba39d07612c480fe6651aa0a1f6720a33ab4eb441157b58e0c |
+| Screen page | 1bc957cfb56a95afaf885b2c5db059dba3d9cf6974863a908fefe3fc2224d08c |
+| Screen prearm | fe44a4707bc4e0ca251255b4458697549f0847a984bec784f457ba9e8c5e4be1 |
+| Screen armed | 99a3b446f81f9cdfa128e93b8634e4a1e6986af01763ae886016a212ac07d107 |
+| Screen play | e785923215597eea52a66487a90db3aebedd9948f6576b7005d7518541cac43b |
+| Screen launch | 3c7ab066e938cf010d46bd922f490df0e5b553d65fb570a91133f0c9c3933392 |
+| Screen advisory | c3146fb6ecbb66ccc29786fd66c0d501bf27de833291854223a3a0ae5bc01065 |
+| Screen gameinfo | 68d13d5e552ba37633b39b680806bde116bc41d064f0f5e2230a981d8dc095c0 |
+| Screen activity | 07d48eeacc26ac791855b0d968fe3f2e963b6d73e2a92fab9b7f65c5f1ef129d |
