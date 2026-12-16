@@ -62,5 +62,14 @@ int ideck_game_file_policy_pending(struct ideck_launch_request *,uint64_t *seque
  * must still be the canonical one. An absent prefix stays unverified.
  * This supplies no exclusive lease or game/license proof. */
 int ideck_game_file_policy_revalidate_pending_shared(uint64_t sequence);
+#if IDECK_LAB_PLAY_PREFIX
+/* Requires exclusive storage ownership and a private, fully extracted
+ * staging tree. Reuse only the pinned prefix if it still maps the
+ * original title. On success the caller owns a duplicate descriptor.
+ * An observed SDK result never grants execution permission. */
+int ideck_game_file_policy_prepare_prefix(uint64_t sequence, uint32_t appid,
+                                         int staging_parent, const char *staging_name,
+                                         int *out_prefix);
+#endif
 int ideck_game_file_policy_discard(uint64_t sequence);
 #endif

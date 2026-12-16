@@ -24,6 +24,11 @@ static enum {
     SDK_WAITER_RETIRED,
 } pending_sdk_waiter;
 static struct ideck_play_sdk_receipt pending_sdk_receipt;
+#if IDECK_LAB_PLAY_PREFIX
+#include "TitlePrefixBinding.h"
+static struct ideck_game_files *pending_files;
+static int pending_prefix_status;
+#endif
 static int pending_compat_prefix=-1;
 #if IDECK_LAB_CAPTURE_LAUNCH
 static uint64_t capture_reservation;
@@ -78,7 +83,7 @@ void ideck_game_file_policy_inspect_with_receipt(const struct ideck_launch_reque
         prefix=ideck_game_files_open_compat_prefix(descriptor,shared_descriptor,&owned);
         observation.compat_prefix_status=prefix<0?prefix:0;
     }
-    ideck_game_files_close(files);if(descriptor>=0)close(descriptor);if(shared_descriptor>=0)close(shared_descriptor);
+    if(descriptor>=0)close(descriptor);if(shared_descriptor>=0)close(shared_descriptor);
     pthread_mutex_lock(&lock);
 #if IDECK_LAB_CAPTURE_LAUNCH
     if(capture_reservation==sequence){
@@ -88,6 +93,13 @@ void ideck_game_file_policy_inspect_with_receipt(const struct ideck_launch_reque
             pending=owned;
             pending_sequence=sequence;
             pending_library=observation.library;
+#if IDECK_LAB_PLAY_PREFIX
+            if (pending_library == IDECK_LIBRARY_SHARED) {
+                pending_files = files;
+                pending_prefix_status = observation.compat_prefix_status;
+                files = NULL;
+            }
+#endif
             if(pending_library==IDECK_LIBRARY_SHARED&&prefix>=0){
                 pending_compat_prefix=prefix;
                 prefix=-1;
@@ -103,6 +115,7 @@ void ideck_game_file_policy_inspect_with_receipt(const struct ideck_launch_reque
     }
     if(sequence>last.completed_sequence){observation.submitted=last.submitted;last=observation;}
     pthread_mutex_unlock(&lock);
+    ideck_game_files_close(files);
     if(prefix>=0)close(prefix);
 }
 void ideck_game_file_policy_inspect(const struct ideck_launch_request *request) {
@@ -229,7 +242,45 @@ int ideck_game_file_policy_revalidate_pending_shared(uint64_t sequence) {
     pthread_mutex_unlock(&lock);
     return error;
 }
+#if IDECK_LAB_PLAY_PREFIX
+/* This call only handles pre-extracted local storage. Serialize the short
+ * check and exclusive rename with receipt retirement and capture discard.
+ * The embedding must separately exclude game, guest and sync writers. */
+int ideck_game_file_policy_prepare_prefix(uint64_t sequence, uint32_t appid,
+                                         int staging_parent, const char *staging_name,
+                                         int *out_prefix) {
+    if (!sequence || !appid || !out_prefix || *out_prefix != -1) return -EINVAL;
+    pthread_mutex_lock(&lock);
+    int status = check_shared_sequence(sequence);
+    if (!status && (pending.appid != appid || pending.verb != 1 ||
+                    !pending_files || ideck_game_files_machine(pending_files) != 0x8664))
+        status = -EINVAL;
+    if (!status && pending_sdk_waiter != SDK_WAITER_REPORTED)
+        status = pending_sdk_waiter == SDK_WAITER_RETIRED ? -ECANCELED : -EAGAIN;
+    if (!status && (pending_sdk_receipt.magic != IDECK_PLAY_SDK_MAGIC ||
+                    pending_sdk_receipt.appid != appid || pending_sdk_receipt.init_result ||
+                    pending_sdk_receipt.stage != IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED))
+        status = -EACCES;
+    if (!status && pending_compat_prefix < 0) {
+        if (pending_prefix_status != -ENOENT) status = pending_prefix_status;
+        else status = ideck_title_prefix_publish(staging_parent, staging_name, shared,
+                                                  &pending, pending_files, &pending_compat_prefix);
+    } else if (!status) {
+        status = ideck_title_prefix_check(pending_compat_prefix, shared, &pending, pending_files);
+    }
+    if (!status) {
+        int prefix = copy_directory(pending_compat_prefix);
+        if (prefix < 0) status = prefix;
+        else *out_prefix = prefix;
+    }
+    pthread_mutex_unlock(&lock);
+    return status;
+}
+#endif
 int ideck_game_file_policy_discard(uint64_t sequence) {
+#if IDECK_LAB_PLAY_PREFIX
+    struct ideck_game_files *files = NULL;
+#endif
     int prefix=-1;
     pthread_mutex_lock(&lock);
     int result=native_owner!=getpid()?-EXDEV:!sequence||sequence!=pending_sequence?-ESTALE:0;
@@ -237,12 +288,20 @@ int ideck_game_file_policy_discard(uint64_t sequence) {
         pending=(struct ideck_launch_request){0};
         pending_sequence=0;
         pending_library=-1;
+#if IDECK_LAB_PLAY_PREFIX
+        files = pending_files;
+        pending_files = NULL;
+        pending_prefix_status = 0;
+#endif
         pending_sdk_waiter = SDK_WAITER_UNBOUND;
         pending_sdk_receipt = (struct ideck_play_sdk_receipt){0};
         prefix=pending_compat_prefix;
         pending_compat_prefix=-1;
     }
     pthread_mutex_unlock(&lock);
+#if IDECK_LAB_PLAY_PREFIX
+    ideck_game_files_close(files);
+#endif
     if(prefix>=0)close(prefix);
     return result;
 }

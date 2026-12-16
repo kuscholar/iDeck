@@ -5086,3 +5086,166 @@ terminal publication. The Windows game-facing client remains unproven.
 | unarmed control | 859c0bdf1f207e2b0c669aee0aaaa96d725e5324f2bf297f3683b87913cce038 |
 | unarmed SDK fixture | 51eabeb5278a92786afbe3152856288fb7e7696f81e4c81856eab51f26797451 |
 | unarmed log | 538aac4dd9d978f61915b2c0e00b4eac36f11176bccbb70719f8f4a9ef18d740 |
+
+#### Build 174 Air manual dispatch reached the x64 caller and Steam remained interactive
+
+Implementation 1e011a126f383c48735a838b29617ef2c7995eda with the prior
+package's pinned build inputs. The Lab and helper passed strict signing
+and matched their unsigned ARM64 code hashes. The idle 173 owner did
+not end on the first termination signal. After a new Away screen,
+two matching activity and input checks and identity verification, only
+the old Lab process was ended. CoreDevice installed 174 in place.
+The post-173 Ratatan manifest matched across upgrade. The selected Air
+started Lab PID 57793. At observer elapsed 198 seconds, health was at
+wave 2. Both installed guest resources matched the signed package.
+
+Wired input navigated Steam Big Picture Home, Library, Installed and
+Ratatan. One screenshot connection closed during native setup. Reading
+again showed the callback dialog, so the tap was not repeated. The
+Lab prepared its independent Windows fixture prefix through stage 6.
+JIT readiness and the arm receipt preceded Play with zero submissions.
+One tap produced one waitforexitandrun at 05:08:45 UTC on Dec 16 and
+one capture. Steam stopped tracking both processes at 05:08:50,
+logging exit codes -1 and 0. Cloud was Out of Sync. No save picker
+was seen, and no save was manually uploaded or replaced.
+
+On the same attempt the SDK reported subscription and matching AppID
+at stage 9. The validated PE was x86-64. The embedded Wine log recorded
+a 2 GiB reservation. CoreDevice returned both 24-byte frames with
+generation and sequence 1. The request carried 2949320 and the
+successful aggregate player reply carried 29. The pinned wrapper
+only emits that tag after the matching type 1107 call result. The
+host fixture's separate count was 37. The Windows marker matched and
+the native terminal reported owned_x64_callback_verified at phase 7
+and status 0. The same wave 2 stayed up. Following Game Info, the
+first Back scrolled up and the second returned to Installed showing
+Ratatan. Pointer counts rose 6 to 8 to 14 with no failed jobs. Health
+sequence 80 retained one Play, one SDK observation and no guest exit.
+
+These are two distinct communication experiments across 173 and 174.
+Neither executed game.exe. The 174 canonical prefix still returned
+-2, and a new physical listing showed an empty compatdata/2949320.
+The current publisher is called only for the isolated test layout.
+Next connect title-scoped prefix preparation to the original request
+under exclusive storage ownership. The unmodified Windows SDK still
+needs its client factory, pipe, user and actual callbacks linked to
+the original Linux Steam. A private aggregate query provides none
+of those Windows interfaces. No real game return has been verified.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Signed package | 3e0d0a1a035b3d6fe97ad96a9b75d8dfdd2ea81eafca8cbe46403041904eefa1 |
+| Admission | f90f2af7fc062f5322f0305cdda67530d4060ffb7b3feca7b7d1e06b153bbc0f |
+| Manifest before | 9ce75b5d6be692539b528874d288bfbff2462cd54894ac2cd557f8029a34c63d |
+| Manifest after | 9ce75b5d6be692539b528874d288bfbff2462cd54894ac2cd557f8029a34c63d |
+| Startup | 35652e801cdfb32746dffe27becb4cfcdbd74328c381c5c2a3cf25b4c56cb4ab |
+| Installed wrapper | 548235bd29a91cd52a7b43c8f9046c3f960501695bffb3133896f5a454cac60c |
+| Installed SDK | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Armed health | 98a77c5de4631002f73692b5e6b59f8ecc77bdce9f116a453353d749ce68adde |
+| Prefix | 5269432dce84b443fe0156173420ff6f2956b85495efd5560b8792c35ce72d06 |
+| Startup progression | 9caf6bc6e4882e4da1f3646d3fcd2b226b20ea97088507629c36d45f62a1cbb2 |
+| Compatibility directory | bbd5ccdfa1792e59ec97fe402d472b880e5273cac9976630c84612331a8bd302 |
+| Prefix health | 580689b05ddb115b19e33b8873415644bb3f5f1dc2f7973fd735e8bc9a27e352 |
+| Prefix summary | b467254bce9c23aa5634317f79f42a2c5af2d0b4ee1e1e16b67535e4a0e84aaa |
+| Readback procedure | 4abfbe9ff0196228c5a5225902a56de2a4880e6514dcc79073c630948089a041 |
+| Post-input health | 392eb8c9c817ddf206afc0c1a9cd1da44dc68b282fa8f7552c25893d285329d3 |
+| Steam process log | 62df8dd83e69758a5d32ebb24ee7834ed91ae8fadc70495af3b0776bd9ef7d35 |
+| Late kernel log | 5807831214603657535015340a088c5f89fdd3f3978e7c121c16968d0996c597 |
+| Final observation | ecb5f41cd5b99f1c2d1a2850e940be50f6536d951a4aa9780ca689c6fce8c957 |
+| owned-terminal.json | cef97db0e77f88caeffb86fb07194f9273f5aa42cb0380dd694eac1f69150e1b |
+| verified-marker.bin | bce1cfbe3b7c78ea7cca13f52220f329eb4e3d0d6330d3f17ce9e10d13f9d9b4 |
+| x64-query.bin | dbda3f3efdda24086312411073abeebffd8ccfab555e75e88154beedf0530ab9 |
+| linux-reply.bin | 83c6352ef485f710192041d149aabbf653dd644db68b4bb0a4d42d00fcb4e94b |
+| readback.json | d9f0ce92c006ebe79dbbb6d9388e180851b679f134918e7000917395c428a064 |
+| owned-health.json | 15a0259a3319bd932dd7ce2fceda729d4c7f4d58d21cabbb7311d0462a737ae9 |
+| jit.private.log | 4cebd6df1f3b0018c63cbc7bf0ad3d25f7dfc79729a9af41e3b113b10855a919 |
+| Screen 173-again | 9bd215d1b64d8153788229f6a9520fdfbdce1f1cd32665aa8b1870548380d5ce |
+| Screen front | 58f3a49cb56ed3c2e0d7e8f1b47b96920f3c5203e4abee5739aa47dd076ca458 |
+| Screen boots1 | 6ddcac37a90b0ca4c5bc8564d666d80e2ea4b47a34d8ee3c02685a4ebf0e0c95 |
+| Screen menuready | 7d86ab4a2fd320cc0f28112d491aadd1d38e6faa448ed085bd47e8599c26f43f |
+| Screen cover | 4ef9e818ab45c446ab14190857ea6163184e330bc93cbb9f2e8e4d6f95d654d2 |
+| Screen full0 | 5d60978725a4e66b81b3dc6541941efa850019ffbbc0f09b5b86527748f3a3d7 |
+| Screen prompt2 | dc492d3447119202cb0b73e004de659827fc86c06384b2a3d3ed3f49a70a403b |
+| Screen armed | 9c2e73843a437258d1406277c2c24e1a28dc38ca6cf9c1bd8c1e816622d2073f |
+| Screen play | 59659a43cc14341bc0bab00d54a8dda1a0bccd4de5c76c941a131e073ba98186 |
+| Screen launch | a1d2f32697c7b948b38fc7a3183452aef759bd58c86c4f6753ef48d93a3892c5 |
+| Screen post | f77bc1a1dbabd2257eec233cfcd1da0e3dfc8db0cfadf7aa5ed7ec09256eec9e |
+| Screen back | efedb259e51c0987a0d1c4cb0bb275b951ebec2e0fadabe2da53b15e38913d19 |
+| Screen gameinfo | dc234f3765266e10d5adfbad766ed676f5f75c38f098cac8e3d63f9bb70acce5 |
+| Screen library | e792cff954836708220c2b2c7248693bd4c69e3543f6313136197e744eec1aec |
+| Screen installed | ce1fa78763e7715b5bf095c67f3ba1f110e02c59e53810d68cee8590db30cf48 |
+
+#### Bind an original shared Play capture to a canonical prefix under exclusive storage ownership
+
+Base 1e011a126f383c48735a838b29617ef2c7995eda. The two physical
+-2 observations identify a missing pfx. The existing native binder
+only had a caller in the isolated owned test. An optional native
+IDECK_LAB_PLAY_PREFIX API now retains the actual shared title handles
+at capture and serializes the final prefix check and publication with
+SDK receipt retirement and discard. It requires a matching x64
+waitforexitandrun capture, sequence, AppID and matching subscription
+observation. It accepts an already extracted private template from
+the embedding. Publication uses the existing no-replace binder.
+Reopening verifies the pinned prefix, title, executable and working
+directory. The caller must still exclude external writers. This code
+does not start Wine or establish Windows SDK authorization.
+
+The clean branch and current working sources both passed the host
+sanitizer test with the exact 174 template and a self-owned PE under
+a synthetic request. The test covers missing or retired observations,
+unsubscribed context, mismatched sequence and AppID, competing prefix,
+removed executable, canonical publication, reuse and prefix substitution.
+The policy compiled for iOS arm64 in both configurations. The initial
+legacy concurrency test wrongly enabled single capture, so a pending
+slot prevented its 513-inspection assertion. Its normal capture-off
+recipe passed all 48 checks on each source set with the new prefix
+option both off and on. No Air data was changed in this control.
+The installed 174 app does not include this later code. Before device
+publication, establish exclusive access to the target prefix while
+the original Steam Play remains live. Check the unchanged game's
+Windows client initialization and callback path separately.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Template | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| Owned PE | 1870b9e491a2bb935470c35ccfa90404579824bf8ed6d874e939b0502f4b26fb |
+| Prefix test | 428e997f50ef46c7a45ea43cfa87e0cba546d13124d43bc83dd8b7bf5149a00a |
+| Host build | b3b0fbc5403dfe2d86e638aa0a513ff5cb766b96eca16c335c287f005f045856 |
+| Regression recipe | 783911fe399d49fc4091282654e7d4bd4dd4cbf8cc64827b194f4e5df6f09150 |
+| Incorrect mode trial | bed3ca60e909024773c65e6932e88c21ed52a82e990195f7823a8f0f082307cf |
+| clean TitlePrefixBinding.c | cf182e0e1a452c1bcdeea115aedd0791302bffad333e934830790b885eb7d7f9 |
+| clean GameFilePolicy.c | 3da9745da0e6b55d7f40085406b2b00ab27be50905fea2cf0c752d328163f72c |
+| clean LaunchProtocol.c | 7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b |
+| clean WindowsLaunchMap.c | 5e2895e3a0e2e85d78c547717110deee81268676ce626688d50701167c11699e |
+| clean GameFiles.c | aa70cc70fcee6572de93e8cd289d58c0ec6fa53f6d59fe948646c1b344c4ebef |
+| clean WindowsLaunchMap.h | 6fdc9264be177f8c68f091b2fe2b79a2abe545177e255e8fcc3e3f446b9f7cb4 |
+| clean GameFiles.h | 9d834338f2bb58a4e3fb8f98397ba17cadd231886b0968f0343e369a3bea9a0e |
+| clean TitlePrefixBinding.h | c3531e8aa47ba40ee4e82509d4d0cee028f23202f6639a360360d651f2a1267d |
+| clean LaunchProtocol.h | ef521fd8073150e7f5f1b48adcfef46cebcc946095a7c5808544ba2c1c90a601 |
+| clean GameFilePolicy.h | 388b09a7b06a445ba273eca1c555b429d45d1872486e30ed928f650873b1293d |
+| clean host | fcfbfbde67399d22172c265bb6768810ad4b0f61596fad02d7d41e1dfd5b2c65 |
+| clean host.result | 130cc32772e1d7a82ac01f3003b74006bcd4134b4f9d745a558ebb052837e70c |
+| clean GameFilePolicy.o | 328d1771321e79ef14c8fb637681ba79afc5da151037a437fd654259606591dd |
+| clean regression test.c | c3c0a42b1a6c4e063002fe193e75ecc3e0975fd299d9d6d78060768089854f46 |
+| clean regression output0 | b4633e6d4f66f79875a325cfae9e69808c15b9f3f7a753adb876a05486b07440 |
+| clean regression policy0 | 3d1deaa77a357f3a52394979cabeebfa2b91368c735e18225cec0d01ea3eb0dd |
+| clean regression output1 | b4633e6d4f66f79875a325cfae9e69808c15b9f3f7a753adb876a05486b07440 |
+| clean regression policy1 | c88c71fa1ac0176b29baf8d103db2e7761a2294e001ae943a01a74077b22f235 |
+| working TitlePrefixBinding.c | cf182e0e1a452c1bcdeea115aedd0791302bffad333e934830790b885eb7d7f9 |
+| working GameFilePolicy.c | 91a84073c326c86407ce2653eff540d7eee56141ac57d2734f571ce0a4daa081 |
+| working LaunchProtocol.c | 7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b |
+| working WindowsLaunchMap.c | 39bdbb8203d1f86d2b0692d5fe4bd0761d8401eb211ddb03a919c3e9c43910cf |
+| working GameFiles.c | e4a70a64800d2846215d2278189f9b6be8e315b9eb23fbdfd8c3557b643019cf |
+| working WindowsLaunchMap.h | f44c2f1c57a3ed5d731b866dad12847743ed1cc4591ad92a1367c038391dbb92 |
+| working GameFiles.h | ab2f9cae907ab01da0c6aa0056865a7976b09dd1fc9abb66e66701f1614f9756 |
+| working TitlePrefixBinding.h | c3531e8aa47ba40ee4e82509d4d0cee028f23202f6639a360360d651f2a1267d |
+| working LaunchProtocol.h | ef521fd8073150e7f5f1b48adcfef46cebcc946095a7c5808544ba2c1c90a601 |
+| working GameFilePolicy.h | 388b09a7b06a445ba273eca1c555b429d45d1872486e30ed928f650873b1293d |
+| working host | aef7cf3dbb03e84ff05e08fedac28ae5275b6c8fc6e147611378bf99fdb3e50e |
+| working host.result | 130cc32772e1d7a82ac01f3003b74006bcd4134b4f9d745a558ebb052837e70c |
+| working GameFilePolicy.o | bc3beae38e5484f25d51aaa579b78dbc4ee6e104f0b45305fa7d875f11dda0f9 |
+| working regression test.c | c3c0a42b1a6c4e063002fe193e75ecc3e0975fd299d9d6d78060768089854f46 |
+| working regression output0 | b4633e6d4f66f79875a325cfae9e69808c15b9f3f7a753adb876a05486b07440 |
+| working regression policy0 | 2b70df9b14aa8fa6cedfc75987e2b29287f2a41cb0cb96ee7a397ac9c57d0bde |
+| working regression output1 | b4633e6d4f66f79875a325cfae9e69808c15b9f3f7a753adb876a05486b07440 |
+| working regression policy1 | e840bbb80169aac0b838063b1f88b3ea7fbf94a6e260e679233d78b59c5381c2 |
