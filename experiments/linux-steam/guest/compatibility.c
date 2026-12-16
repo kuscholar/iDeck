@@ -95,6 +95,12 @@ static int parse_appid(const char *text, uint32_t *result) {
 #ifdef IDECK_COMPAT_STEAM_SDK_PROBE
 #include "SteamPlaySDK.h"
 #ifdef IDECK_COMPAT_AIR_PLAY_QUERY
+#ifdef IDECK_LAB_AIR_DISPATCH
+#include "PlayDispatch.inc"
+#define AIR_DISPATCH(s,q,r) dispatch_once(s,q,r)
+#else
+#define AIR_DISPATCH(s,q,r) ideck_play_sdk_query(s,1,1,q,sizeof *(q),r)
+#endif
 /* Keep the genuine SDK scope on its original thread for this one fixture. */
 static int wait_air_query(long fd, struct ideck_play_sdk_scope *sdk) {
     if (!sdk->observed_appid) return 0;
@@ -113,7 +119,7 @@ static int wait_air_query(long fd, struct ideck_play_sdk_scope *sdk) {
             if (rc && rc!=-4) return -1;
             continue;
         }
-        if (sent || count!=sizeof request || !ideck_play_sdk_query(sdk,1,1,&request,sizeof request,&reply) ||
+        if (sent || count!=sizeof request || !AIR_DISPATCH(sdk,&request,&reply) ||
             call(64,fd,(long)&reply,sizeof reply,0)!=sizeof reply) return -1;
         sent=1;
     }

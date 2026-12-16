@@ -4992,3 +4992,97 @@ client handles or user data. No qualification or scheduler change.
 | Screen advisory | c3146fb6ecbb66ccc29786fd66c0d501bf27de833291854223a3a0ae5bc01065 |
 | Screen gameinfo | 68d13d5e552ba37633b39b680806bde116bc41d064f0f5e2230a981d8dc095c0 |
 | Screen activity | 07d48eeacc26ac791855b0d968fe3f2e963b6d73e2a92fab9b7f65c5f1ef129d |
+
+#### Build 174 bounded manual dispatch and negative controls
+
+Base 8b890e532aca31b77d87367c128df08684604d02. Build 173 health advanced to sequence 138 with
+one Play, unchanged input and no frontend error. A comparison of
+the installed game manifest before and after the diagnostic found
+only LastPlayed changed to 04:34:34 UTC, the same second Steam removed
+the tracked processes. This is no evidence of gameplay or a save upload.
+CoreDevice listed zero entries in the selected title's shared
+compatdata/2949320 directory for this same Lab owner. The missing
+pfx explains the separate ENOENT on the canonical prefix. The
+owned control uses its own private test prefix. This observation
+does not establish what caused sync to fail.
+
+Build 174 uses a separate instrumented version of the owned x64 test.
+Compile the Linux wrapper and Lab bridge as in 173 with the additional
+IDECK_LAB_AIR_DISPATCH definition. Use tests/owned-x64-players.c
+for the x64 caller and tests/LabAirDispatch.swift for the Lab control.
+The existing one-message ABI now has distinct request, success and
+failure tags. The Linux thread rechecks the original SDK AppID before
+requesting [the aggregate player count](https://partner.steamgames.com/doc/api/ISteamUserStats#GetNumberOfCurrentPlayers).
+It pumps [manual dispatch](https://partner.steamgames.com/doc/sdk/api)
+for up to 300 frames over a 15 second polling budget with at most 32
+messages each, pairing each acquired message with one release. Only
+a completion for the original 64-bit call, correct callback 1107, size
+and successful result may send a count. Handles stay local. The
+[SDK definitions](https://github.com/ValveSoftware/Proton/tree/proton_11.0/lsteamclient/steamworks_sdk_163)
+were used as an ABI reference. No Proton runtime was installed.
+
+The private build recipe initially expected an earlier installer
+anchor. Correcting that anchor preserved exact 173 to 174 hash checks.
+The same ARM64 executable ran in four isolated sanitizer host controls.
+The controlled SDK returned an unrelated low-32-bit match first, then
+the actual completion. The caller accepted count 37 only on the valid
+path. A wrong callback type produced error 7. Stale and unarmed tests
+published no reply. All four shut down with wrapper result 125.
+These controls do not test a physical SDK callback or Ratatan itself.
+Next read both frames from one original Air Play and verify input after
+terminal publication. The Windows game-facing client remains unproven.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Build | 26bd110466b48f1f4d4266ab2c9346cdc54783331027f8066a20655dafb3aded |
+| Target preparation | 4c1466eadc41992b9f8a05161fa2f5bd1dae257ba97d073731a8df0130d95b57 |
+| Prep | 4c5fd08f776a15e03a0225cbe22bba8b58addb46ac313aa5de04fcd5d06f441e |
+| Package | 049fb585324940e7a688af89cb591ec2109ff3893fa366b86d3cd1c23b2a08ff |
+| Signature | 3e0d0a1a035b3d6fe97ad96a9b75d8dfdd2ea81eafca8cbe46403041904eefa1 |
+| Signed Lab | 4139d76df9cace5aa6570ff24bb3d5d95bb6b00ab1dd33ba0675f9bc114b5738 |
+| Helper | 5fd6aac4ca13a6f4c5406f453c15a254d7b7daa73dfb779b6b15ac6d450359c0 |
+| Frontend | 598e3d3086c5b9d504c2101f118a9dd5c96cfaf3b9d77e5838c7e2722380f004 |
+| LinuxRunner | 69a620b9cbae7ecc167f560fa73684ee2caf632826d8c50f69791098e933fd14 |
+| Fakefs | f77a1f1869340622de096c9d126b365d8b489d1a2bf962ff37f262a07ae195a1 |
+| Embedded Wine | 4fa06fef8e6fed45926d39b8cf2f237164f615dd25ec06503f3dc641be083894 |
+| Linux SDK | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Linux libc | 70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13 |
+| Swift caller | 9fd29de5649daed8cfd0d521c2338e56aeb58e056ed6ab8f339131e0f34cd464 |
+| LastPlayed | 9ce75b5d6be692539b528874d288bfbff2462cd54894ac2cd557f8029a34c63d |
+| Retained 173 | 286dff389d8d636035bf19b8a3c51d4ce8e48797646f4d38cc2d91df124ea66c |
+| Matched prefix health | 3fee3e03389c1f940fde74a9b1a8bd477cb22583c8bb0257ccf190b341c1a6f4 |
+| Compatibility listing | 1cdf1b91408b452eae429d844158482199bfcab33f627a3a72671af23618c8ba |
+| Prefix observation | 49ca129cbd0dda09e6f47783f4b8ab70c6c0cf8ea3ac402093560687a2cd6517 |
+| AirPlayQuery.inc | 933fce224696c2e6f8681759bfb34743ab6d31f79271253aa78f576037db2d12 |
+| GameFilePolicy.c | c9ba04165bdea7232603d8bbfc66256f17b1859d3a928d48156993bc9c3ddc50 |
+| GameFiles.c | e4a70a64800d2846215d2278189f9b6be8e315b9eb23fbdfd8c3557b643019cf |
+| LabBridge.c | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| ToolInstall.c | e595ebc3e64d1d64752c8e0d126a61589d817fe858aed49b7e5c6d8ff90a8347 |
+| compatibility.c | 867281142181928637e50ba77f60e11649f1f3fc4611f01224cf7d5b70fb809c |
+| steam-launch-sdk-observer.c | c2471776c0975305537231ec823d5244227dfa579b849729ee5c90516f91ee20 |
+| PlayQuery.h | 5d0eee5c529f94a15eefa83860fc6cd4ac95728315cc38d1b221dffed8d3a83b |
+| PlayDispatch.h | 51e7c5b7c7feae0e04bf75649b8e35bbd77f90b7c68507ed83d328c4ab9eb906 |
+| PlayDispatch.inc | 00df3d2648d96fa73090c5a737573a8675babe289e16874866762570babec40a |
+| SteamPlaySDK.h | ce16ce38d3836b4eae4670eeb27ccacdde4ed5dd32c0a12f85a4d84365c80a06 |
+| windows-title-prefix-readback.c | 541f3010ad351bf8295cd26a608f83ab8df1401eb209bd9f876c0649da455dad |
+| owned-x64-players.c | 5b02ba5b63a1057e31c239917cdc2892fb6d5e0726baf09d348d91c4785c70d0 |
+| owned-title-path.exe | 1870b9e491a2bb935470c35ccfa90404579824bf8ed6d874e939b0502f4b26fb |
+| ideck-madeira | 548235bd29a91cd52a7b43c8f9046c3f960501695bffb3133896f5a454cac60c |
+| host-controller.c | 163d763f38d7065a0ac29eda1a72b35d3af867624e5a16b817d4773a66ec4832 |
+| sdk-control.c | 0172cda06d5c562aa523f5b3589626eda7451ac205d5b8fa524bfdfc5f94c0ea |
+| control.py | 18a503584dfe4e665c5ce11c3efecc976353fde497defcb5ea13dbed29b2d68e |
+| check.py | 9410ebb2a11bb3c3c741e7d22108ab27d2a35fbf02182b5ca78bfbc0db222d30 |
+| match control | ba2f1a9a775d947dda732ed188f3991219c15b333fbd9715b8de5469e0966afd |
+| match SDK fixture | 51eabeb5278a92786afbe3152856288fb7e7696f81e4c81856eab51f26797451 |
+| match log | 955fad4021085b9e08e4884c73591cec87c87b0569b6c485a7ce4ac1b51cd1b5 |
+| match response | ea02c09677084b44e1828c65bb4cbb136f90aafbc8227f58e65efda46d79e92c |
+| wrong type control | fe0d4c8c4736c55f42fa300a6d61260cc71ced10f435ff536e035b70ccf4008b |
+| wrong type SDK fixture | 756e1674ccaca7130f58348e50ce3896371ca48fafe9dcef191a2d868711901f |
+| wrong type log | 838b7a180998550c8353da76bafaf78512e90c5f42145fc6f8ff42606fe9407c |
+| wrong type response | 6d186d982841edda7800bb50eda6e0f00bf648355287130b0018ab769234cf58 |
+| stale control | 047fb15e02df98b0d7361d2fbed68642c863a33981f54034159a843bfaff60c9 |
+| stale SDK fixture | 51eabeb5278a92786afbe3152856288fb7e7696f81e4c81856eab51f26797451 |
+| stale log | 5fc13a5c248fe7abcbcd638c14f796ca3427f4424f82339d6a1e560dc31d0589 |
+| unarmed control | 859c0bdf1f207e2b0c669aee0aaaa96d725e5324f2bf297f3683b87913cce038 |
+| unarmed SDK fixture | 51eabeb5278a92786afbe3152856288fb7e7696f81e4c81856eab51f26797451 |
+| unarmed log | 538aac4dd9d978f61915b2c0e00b4eac36f11176bccbb70719f8f4a9ef18d740 |

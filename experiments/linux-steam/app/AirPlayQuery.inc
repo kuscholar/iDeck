@@ -1,6 +1,14 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
 #include "AirPlayQuery.h"
 #include "PlayQuery.h"
+#ifdef IDECK_LAB_AIR_DISPATCH
+#include "PlayDispatch.h"
+#define AIR_QUERY_KIND IDECK_QUERY_PLAYERS
+#define AIR_REPLY_VALID(r) ideck_players_reply(r)
+#else
+#define AIR_QUERY_KIND IDECK_QUERY_APP_ID
+#define AIR_REPLY_VALID(r) ideck_play_query_matches(r,1,1,IDECK_REPLY_APP_ID,2949320)
+#endif
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -82,7 +90,7 @@ static ssize_t air_io(struct transaction *t, void *out, const void *in) {
         } else if (in && air.phase == AIR_READ) {
             struct ideck_play_query reply;
             memcpy(&reply, in, sizeof reply);
-            if (ideck_play_query_matches(&reply,1,1,IDECK_REPLY_APP_ID,2949320)) {
+            if (AIR_REPLY_VALID(&reply)) {
                 air.message = reply;
                 air.phase = AIR_ACK;
                 result = sizeof reply;
@@ -109,7 +117,7 @@ int ideck_air_exchange(const char *path) {
             if (fstat(fd,&st) || !S_ISREG(st.st_mode) || st.st_nlink!=1 ||
                 st.st_uid!=geteuid() || st.st_size!=sizeof frame ||
                 read(fd,&frame,sizeof frame)!=sizeof frame ||
-                !ideck_play_query_matches(&frame,1,1,IDECK_QUERY_APP_ID,2949320)) status=-3;
+                !ideck_play_query_matches(&frame,1,1,AIR_QUERY_KIND,2949320)) status=-3;
             else { air.message=frame; air.phase=AIR_SENT; }
             close(fd);
         } else if (errno!=ENOENT) status=-4;
