@@ -94,6 +94,33 @@ static int parse_appid(const char *text, uint32_t *result) {
 }
 #ifdef IDECK_COMPAT_STEAM_SDK_PROBE
 #include "SteamPlaySDK.h"
+#ifdef IDECK_COMPAT_HOST_PLAY_QUERY
+#if !defined(IDECK_COMPAT_PLAY_QUERY) || !defined(IDECK_COMPAT_TEST_WAIT)
+#error The diagnostic query needs a bounded SDK waiter
+#endif
+/* Scoped host control. A 24-byte read is distinct from the 16-byte
+ * terminal read. The native side verifies the claim and descriptor. */
+static int query_before_terminal(long fd, struct ideck_play_sdk_scope *sdk) {
+    const int64_t start = monotonic_ns();
+    if (start < 0 || !sdk->observed_appid) return -1;
+    for (unsigned n=0; n<80; ++n) {
+        struct ideck_play_query request, reply;
+        int64_t now = monotonic_ns();
+        if (now < start || now - start >= 400000000) return -1;
+        long rc = call(63,fd,(long)&request,sizeof request,0);
+        if (rc == -11 || rc == -4) {
+            const struct guest_timespec delay = {0,5000000};
+            if (call(101,(long)&delay,0,0,0)) return -1;
+            continue;
+        }
+        if (rc!=sizeof request ||
+            !ideck_play_sdk_query(sdk,request.generation,request.sequence,&request,sizeof request,&reply))
+            return -1;
+        return call(64,fd,(long)&reply,sizeof reply,0)==sizeof reply ? 0 : -1;
+    }
+    return -1;
+}
+#endif
 int main(int libc_argc, char **argv, char **vars) {
     unsigned long argc = (unsigned long)libc_argc;
 #else
@@ -142,7 +169,11 @@ int compatibility_main(unsigned long *stack) {
         ideck_play_sdk_end(&sdk);
 #endif
     struct ideck_launch_response response;
+#ifdef IDECK_COMPAT_HOST_PLAY_QUERY
+    int read_result = query_before_terminal(fd, &sdk) || read_response(fd, &response);
+#else
     int read_result = read_response(fd, &response);
+#endif
     call(57, fd, 0, 0, 0);
 #ifdef IDECK_COMPAT_STEAM_SDK_PROBE
     ideck_play_sdk_end(&sdk);

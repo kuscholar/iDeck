@@ -4702,3 +4702,149 @@ test before evaluating any game integration.
 | windows-query.o | 7879c4f7ae1873461f433a13d5ca61651eab8a9a9af5a0f03b770dcde9b68c1d |
 | linux-query.o | 17f6c40d0059c1ab0a77c9cbbb930ed2bac122cd0e82cc38e77735bb919ef0f3 |
 | check | b384bd8604834c520bfcc503b0698de6253677810cba7b1efcbbd88037236693 |
+
+#### Exercise the original descriptor under LinuxRunner on the host
+
+The macOS terminal control now carries one 24-byte diagnostic
+query over the original descriptor with a live SDK waiter. The
+native claim checks the launch sequence, generation, owner and
+subscription observation. The request is delivered only over its
+bound descriptor. Replies use an independent operation code and must
+match the active claim. Terminal reads remain 16 bytes.
+
+The LinuxRunner host executed the ARM64 ELF with a controlled SDK.
+An owned host caller exercised the x64 caller source. A stale claim,
+wrong sequence and duplicate delivery were rejected. The matched
+request returned before the terminal result and the wrapper exited
+zero. A second run without a claimant exited 126 under the bounded
+wait. Both traced one init and one shutdown. The compositor was absent
+in this fixture. A first build lacked the compositor fixture and the
+private log directory needed 0700. Both were corrected in the harness.
+The default freestanding wrapper compared byte-for-byte equal when
+compiled with matching source basenames.
+
+This path requires IDECK_LAB_HOST_PLAY_QUERY and the existing macOS
+terminal control, with IDECK_COMPAT_HOST_PLAY_QUERY and a test waiter
+in the ELF. It is absent from the installed Lab. No x64 instructions,
+Valve SDK, authorization, GPU rendering or game were tested in the two
+descriptor runs. Next connect an owned x64 caller in the embedded
+runtime with bounded failure before considering a live game.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Bridge | a2155709c7f387c6f7b3963bb3a258cda0bfd14d45fed67e77124a720a2e8ba6 |
+| Wrapper | 833d8187a904819222bb2ae42da7a6535889d7e79f2e34f2d8e0b45824e32a35 |
+| Default wrapper | 5005aec4a9ecd5c70d4f2c2a32a137740a56cb6facb49ba610e59489f1112bd9 |
+| Test recipe | 4c98b71436813c1bcd8a9b2c00c93949617b077998cac869fcfe83e50ffdf5a3 |
+| Default comparison | d632c150351806457652305e427e711ca43f72f45eb909462f71d6c659810970 |
+| Release inputs | 065e0170d1f5992adf05e9118b8f69cb119a0aad0f79f563a05eb34403b31b50 |
+| Release result | c386341f0bdae0e48acdb20d8351b1a8f184bebc8b388894f44ba1a3a3379736 |
+| Release ideck-madeira | a6ecb3ddeff52f1943f614f82f00f1f7f468a7d99fceef2d4ac1e6f8a4b0ac5a |
+| Release libsteam_api.so | 2775dae52f5720252c6ccebeb16b022a22781744ab144789d25d5dace048ea1a |
+| Release libish.a | d58170f0d0124d0f740ffb7c60ed802ac462d428d710c3a41e7fccd7b8d7d70c |
+| Release libish_emu.a | 4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4 |
+| Release libfakefs.a | 298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368 |
+| Release host | df4b7f8cbce1891936f75915bf44f9056eb3f40dc584a5a31432e0b0b7e2ab0b |
+| Release libc.so.6 | 70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13 |
+| Timeout inputs | fea57dc725c3713f1791a4b7fea3ea54c20aae377580707b2cf301a4cb702610 |
+| Timeout result | 9667f0e2b7300b24270863b9ee8cecc8c000312bb53f1df670e71b50612ae0f1 |
+| Timeout ideck-madeira | a6ecb3ddeff52f1943f614f82f00f1f7f468a7d99fceef2d4ac1e6f8a4b0ac5a |
+| Timeout libsteam_api.so | 2775dae52f5720252c6ccebeb16b022a22781744ab144789d25d5dace048ea1a |
+| Timeout libish.a | d58170f0d0124d0f740ffb7c60ed802ac462d428d710c3a41e7fccd7b8d7d70c |
+| Timeout libish_emu.a | 4ba32ea5751e5889271f9c399e553d74b05e630d9223a93d4ff94d9c376584a4 |
+| Timeout libfakefs.a | 298c320dcc988023629b04c713129afa9591393186e007965ccde7cc723f7368 |
+| Timeout host | 0a1f701530ab287faff7b70d7771be4fe9b18b2d926baf87746f7763dfc8dab7 |
+| Timeout libc.so.6 | 70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13 |
+
+#### Air Build 172 retains interactive Steam after an owned x64 exit
+
+The selected Air's replacement Build 170 shell displayed the
+missing argument message. Both live snapshots were idle with zero
+guest workers and requests. The existing Lab and helper identity
+matched. Build 172 upgraded in place with the same Ratatan manifest.
+Fresh health reached wave 2 at the 198-second sample. A full RFB
+refresh at the spinner increased decoded updates from 81 to 82.
+Its paired X11 center had 64 near-white samples, the viewer had 57.
+Immediate before and after physical frames matched. The Steam home
+page arrived later. This does not isolate the source of the lag.
+
+Wired taps opened Big Picture's menu and Installed Library with Ratatan.
+The separate Lab-owned Wine control ran once with Linux retained.
+Eight larger allocations failed. The on-demand 2 GiB fallback succeeded.
+The owned x64 executable returned zero and produced the exact Windows
+file marker. Linux stayed on wave 2. A physical All Games tap produced
+the selected 40-title grid with covers. Eight subsequent samples over
+231 seconds all showed the same owner and zero thread exits in the
+audit. After the earlier 338-second failure interval, a physical tap
+dismissed Steam Away. Further taps selected Installed and opened
+Ratatan with a green Play button. No new login was requested. The
+late health sample reached sequence 141 with
+14 local pointer jobs, zero failed jobs,
+zero Play submissions and no owner exits. The UI took tens of seconds
+to respond on some transitions. One successful control cannot show
+that the exact failed SQLite operation repeated or guarantee stability.
+
+Steam showed Unable to Sync with Retry Sync and Cancel. Six LocalLow
+resolution failures and six skipped downloads were recorded for
+Ratatan. The shared compatdata directory and three Lab LocalLow
+directories listed zero entries. Three additional probes failed to
+list and are inconclusive. No selectable local version was present.
+No upload, conflict choice or save overwrite was performed.
+[Valve Auto-Cloud](https://partner.steamgames.com/doc/features/cloud)
+maps this root under the Windows user profile. The upstream
+[tool verbs](https://github.com/ValveSoftware/Proton/blob/proton_11.0/proton#L2015-L2023)
+include path conversions. Whether this particular client requests
+them has not been established. Observe the verb category before
+implementing any mapping. Preserve the current guest and the real
+prefix. The installed handler still returns diagnostic 125.
+The immediate execution gap is the owned x64 caller and live Linux SDK
+exchange on the Air. Neither host descriptor controls nor the file
+marker demonstrate licensed execution. Full cycles remain 0 of 2.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Build inputs | 14c7576b0959b3cb78270d4d9bacdac383a1d94e43eddbcda6a5eafaf2b23000 |
+| Signed executable receipts | 9c172feb68e4e94e3dd68056feaa9da9aac25e504a82fc2e2e9ae253fbbd478f |
+| Lab | 5b91a00907319b93932882843e1b9ddf1538b9534c800be72faff172b8176ff9 |
+| Exact installation | 473089e08bdff37c9ae7c7c95b751afff1b1e65ffc2f6894affde9a9d7ea17c6 |
+| Ratatan manifest | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+| Upgrade | 986ea4625a84d4355b7628806d7b7a10357f55e0f0c13b41b2a4bf2ee8098040 |
+| Launch | 5809a2da29f1db48509e7df57abb3cb17760dec8150ccf2648a823f1edb8ff35 |
+| Native startup | 5e84760f26ad0194e0e5d2d22f765227d23b07d79dcb97b3ab2f57a2d1b2e3ab |
+| Wave readings | 151223cefd119c8e1fc71f7334ca74d7e22cd73877fa1f3d9a012c9f61267d7b |
+| RFB refresh | 1b871dfea23be0567cfe5aa7d1c490e7eed90f34d1a584dd55df69bb014ae431 |
+| X11 sample | 62e22d4e2e5932d654992b902bd8ed2b677e6f023e5acaf925444249c2d9fc87 |
+| Result | 8b02fa76f8074f31478dddbbcd0b03f649e10a18be3b02e2439a91802e63f9f5 |
+| Wine log | 1294ca4198545757d3e23c77ecbeca52c64a77bb1b3d2a99a19bae2516f3d5e9 |
+| Terminal | 8d9cff8773c4ad48833dcf2775b73d3200106eb347ccf23d1dcfbd5e80407f0a |
+| Windows marker | bce1cfbe3b7c78ea7cca13f52220f329eb4e3d0d6330d3f17ce9e10d13f9d9b4 |
+| Retention | a3373d9b2bf9fcf9693b11698022cd17146ee9c7fbeb86887dbae50ad1ed29a7 |
+| Late readback | 5bdf7b2258f0ebc8bd1e659a1ef4c33fab1a5eb0b8ebce73ba81b047d92ec457 |
+| ready2 | b34d916bbbf513693964875d021efa767ba0fbf42e22c13dda45cf33bdc9440e |
+| redrawn | b34d916bbbf513693964875d021efa767ba0fbf42e22c13dda45cf33bdc9440e |
+| redrawn2 | c29fb08e35fdfd63321356171afe759f2d2b61d5f103a618702e641e7c13e4f4 |
+| menu4 | b2bb1fffa75163aa2d78ed9aad823a6ce8b28c32d6e55adebb45d872495b64b1 |
+| library3 | abeea641bcef6cbb2926beb6dc8fc2665ddba9a09df00fb0e864fc4e9a2f23f3 |
+| owned | 43b7ad666d53ea5e8acc6ef28c535b53e53a4c1cb45466bd08a00941b893b32d |
+| wine-terminal | c21e0da970f69b227fe192ede62b66545c841e6df155ad2567413f133a5a6886 |
+| all4 | e804d9008129f5d62c8836493660e85c4d00a5e73be7e6167d5e7837bfb54247 |
+| late | 418208c0a1be7ac1171c9e0ff47238559035938825759c82ff677e812eca80f2 |
+| awake4 | bc056177f05886b2ab44b27282f92284e985203f17d1b53836e68425a670342d |
+| final-installed | 4c86e3801b5cd4544d9291785f3729d60ff409163f39669791b4d57487431e48 |
+| cancelled | c5295bd31a68bd49918093e37efc2bfa0177ae1b92c9060a84a4172ab249d663 |
+| Cloud log | 8a7609cf8ecec0489c901a806a279f22e187801620aa94ef03e7718323370301 |
+| Cloud dialog | 2ab15f267c24525cb998bbe0be9d47796c4a5e4d1ffcc6ac0b253f70f5928f72 |
+| Ratatan page | 4fa926eef1de94c8082cf2fe45f32951e31bc72edffee8cfabf8943e13a99f9f |
+
+#### Recheck the declared host interface
+
+The same two host descriptor controls passed after moving the declarations
+into the guarded host header. The matched ARM64 fixture returned zero
+and the no-claimant control returned 126. Neither test invoked the Air.
+
+| Recheck | SHA-256 |
+| --- | --- |
+| Host interface | fce5f8ffe0ea6e9c8a818fc1e774a97a678d1d2b4aa4de3907c76e166b7ba661 |
+| Release inputs | 1152369a5d3d13c1dcf899b74ac8fb23a6bb3179a49c9e9bb652bf69c06cc94d |
+| Timeout inputs | 4ed36d8cb76599b2d34982199e2e513edb4ac808533b54532bcbc58e98ad4aec |
+| Recheck driver | 89f8258e9ffc41211687183b75fb38524a5ecbe507b7b77991f5e9ffeab6e245 |

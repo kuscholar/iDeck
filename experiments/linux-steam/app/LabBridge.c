@@ -1,5 +1,11 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
 #include "LaunchProtocol.h"
+#if IDECK_LAB_HOST_PLAY_QUERY
+#if !IDECK_LAB_TERMINAL_CONTROL || !IDECK_LAB_NATIVE_LOG
+#error The query fixture requires the macOS terminal control with SDK receipts
+#endif
+#include "../guest/PlayQuery.h"
+#endif
 #if IDECK_LAB_OWNED_HTTP
 #include "LabOwnedHTTP.h"
 #endif
@@ -58,6 +64,10 @@ static struct {
     char report_token[37];
     unsigned result;
     bool complete, guest_closed, native_finished;
+#if IDECK_LAB_HOST_PLAY_QUERY
+    struct ideck_play_query query;
+    enum { QUERY_IDLE, QUERY_OFFERED, QUERY_IN_FLIGHT, QUERY_ANSWERED, QUERY_RETIRED } query_state;
+#endif
 } terminal;
 
 static void notify_bridge(struct fd *fd, unsigned events) {
@@ -81,6 +91,76 @@ static bool owner_matches_locked(const struct ideck_wine_report_identity *owner,
     return terminal.sequence == owner->capture_sequence && terminal.generation == generation &&
            !memcmp(terminal.report_token, owner->report_token, sizeof terminal.report_token);
 }
+
+#if IDECK_LAB_HOST_PLAY_QUERY
+/* Host exercise only. All state belongs to the one live terminal and is
+ * protected by terminal_lock. No arbitrary buffers or foreign callbacks. */
+static int check_query_owner(const struct ideck_wine_report_identity *identity, uint64_t generation) {
+    if (!generation || !owner_matches_locked(identity,generation) ||
+        !terminal.waiter || terminal.guest_closed || terminal.native_finished ||
+        terminal.complete) return -ESTALE;
+    return 0;
+}
+
+int ideck_query_offer(const struct ideck_wine_report_identity *identity,
+                      uint64_t generation, const struct ideck_play_query *query) {
+    if (!identity || !query) return -EINVAL;
+    pthread_mutex_lock(&terminal_lock);
+    int error = check_query_owner(identity, generation);
+    struct ideck_play_sdk_receipt receipt = {0};
+    if (!error) error = ideck_game_file_policy_read_sdk_waiter(terminal.sequence, &receipt);
+    if (!error && (receipt.stage != IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED ||
+                   receipt.init_result || !ideck_play_query_matches(query, generation,
+                   terminal.sequence, IDECK_QUERY_APP_ID, receipt.appid))) error = -EINVAL;
+    if (!error && terminal.query_state) error = -EALREADY;
+    if (!error) {
+        terminal.query = *query;
+        terminal.query_state = QUERY_OFFERED;
+    }
+    pthread_mutex_unlock(&terminal_lock);
+    return error;
+}
+
+int ideck_query_take(const struct ideck_wine_report_identity *identity,
+                     uint64_t generation, struct ideck_play_query *reply) {
+    if (!reply || !identity) return -EINVAL;
+    *reply = (struct ideck_play_query){0};
+    pthread_mutex_lock(&terminal_lock);
+    int error = check_query_owner(identity,generation);
+    if (!error && terminal.query_state != QUERY_ANSWERED) error = terminal.query_state == QUERY_RETIRED ? -EALREADY : -EAGAIN;
+    if (!error) {
+        *reply = terminal.query;
+        terminal.query_state = QUERY_RETIRED;
+    }
+    pthread_mutex_unlock(&terminal_lock);
+    return error;
+}
+
+static ssize_t query_transfer(struct fd *fd, void *out, const void *in) {
+    pthread_mutex_lock(&terminal_lock);
+    ssize_t result = _EINVAL;
+    if (terminal.waiter == fd && terminal.generation && !terminal.guest_closed &&
+        !terminal.complete && !terminal.native_finished) {
+        if (out && terminal.query_state == QUERY_OFFERED) {
+            memcpy(out,&terminal.query,sizeof terminal.query);
+            terminal.query_state = QUERY_IN_FLIGHT;
+            result = sizeof terminal.query;
+        } else if (in && terminal.query_state == QUERY_IN_FLIGHT) {
+            struct ideck_play_query reply;
+            memcpy(&reply,in,sizeof reply);
+            if (ideck_play_query_matches(&reply,terminal.generation,terminal.sequence,
+                                         IDECK_REPLY_APP_ID,terminal.query.appid)) {
+                terminal.query = reply;
+                terminal.query_state = QUERY_ANSWERED;
+                result = sizeof reply;
+            }
+        } else if (out && !terminal.query_state) result = _EAGAIN;
+    } else if (out && terminal.waiter == fd && !terminal.generation && !terminal.complete)
+        result = _EAGAIN;
+    pthread_mutex_unlock(&terminal_lock);
+    return result;
+}
+#endif
 
 uint64_t ideck_lab_terminal_control_sequence(void) {
     pthread_mutex_lock(&terminal_lock);
@@ -408,6 +488,10 @@ static ssize_t write_play_sdk(struct transaction *t, const void *bytes) {
 }
 #endif
 static ssize_t write_bridge(struct fd *fd, const void *bytes, size_t size) {
+#if IDECK_LAB_HOST_PLAY_QUERY
+    if (bytes && size == sizeof(struct ideck_play_query))
+        return query_transfer(fd, NULL,bytes);
+#endif
     struct transaction *t = fd->data;
 #if IDECK_LAB_LOG_PLAY_SDK
     if (bytes && size == sizeof(struct ideck_play_sdk_receipt)) return write_play_sdk(t, bytes);
@@ -465,6 +549,10 @@ static ssize_t write_bridge(struct fd *fd, const void *bytes, size_t size) {
     return (ssize_t)size;
 }
 static ssize_t read_bridge(struct fd *fd, void *bytes, size_t size) {
+#if IDECK_LAB_HOST_PLAY_QUERY
+    if (bytes && size == sizeof(struct ideck_play_query))
+        return query_transfer(fd, bytes,NULL);
+#endif
     struct transaction *t = fd->data;
     pthread_mutex_lock(&t->lock);
 #if IDECK_LAB_OWNED_HTTP

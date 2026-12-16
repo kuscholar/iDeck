@@ -25,4 +25,15 @@ int ideck_lab_terminal_control_abort_unstarted(uint64_t sequence, const char *to
  */
 int ideck_lab_terminal_control_complete_initial(uint64_t sequence, const char *token,
                                                uint64_t generation);
+
+#if IDECK_LAB_HOST_PLAY_QUERY
+struct ideck_wine_report_identity;
+struct ideck_play_query;
+/* One read-only exchange per claim. Both calls check the same live
+ * descriptor, report identity and generation before using the mailbox. */
+int ideck_query_offer(const struct ideck_wine_report_identity *, uint64_t generation,
+                      const struct ideck_play_query *query);
+int ideck_query_take(const struct ideck_wine_report_identity *, uint64_t generation,
+                     struct ideck_play_query *reply);
+#endif
 #endif
