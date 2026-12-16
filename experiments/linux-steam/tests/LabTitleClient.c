@@ -22,7 +22,7 @@ static int put_file(int root, const char *name, const void *bytes, size_t length
     return result;
 }
 
-static int put_owned_executable(int root, const char *source) {
+static int put_owned_executable(int root, const char *source, const char *target) {
     unsigned char image[8192];
     int file = open(source, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
     if (file < 0) return -errno;
@@ -33,7 +33,7 @@ static int put_owned_executable(int root, const char *source) {
     if (!result) {
         ssize_t n = pread(file, image, (size_t)st.st_size, 0);
         result = n < 0 ? -errno : n != st.st_size ? -EIO :
-                 put_file(root, "staged/drive_c/iDeckLab/client175.exe",
+                 put_file(root, target,
                           image, (size_t)n);
     }
     close(file);
@@ -77,7 +77,7 @@ int ideck_lab_owned_title_prepare(const char *control_root,
         if (madeira_extract_prefix_tgz(template_archive,stage_path)) error=-EIO;
     }
     if (!error && mkdirat(root,"staged/drive_c/iDeckLab",0700)) error=-errno;
-    if (!error) error=put_owned_executable(root,owned_pe);
+    if (!error) error=put_owned_executable(root,owned_pe,"staged/drive_c/iDeckLab/client175.exe");
     close(root);
     if (!error) result->stage=IDECK_OWNED_TITLE_PREPARED;
     return error;

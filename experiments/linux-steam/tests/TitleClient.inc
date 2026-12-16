@@ -13,7 +13,7 @@ static atomic_int sdk_prefix_fd = -1;
 
 /* Keep the lock on the exact directory from before publication until the
  * native Lab lifetime ends. There is no second Wine launch in this build. */
-int ideck_title_client_bind(const char *root_path,const char *canonical_path) {
+static int claim_prefix(const char *root_path,const char *canonical_path,int reuse) {
     if (!ideck_title_storage_active() || !ideck_air_live()) return -ECANCELED;
     struct ideck_launch_request request={0};
     uint64_t sequence=0;
@@ -27,15 +27,16 @@ int ideck_title_client_bind(const char *root_path,const char *canonical_path) {
     if (atomic_load(&sdk_prefix_fd)!=-1) return -EALREADY;
     int root=open(root_path,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
     if (root<0) return -errno;
-    int fd=openat(root,"staged",O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
+    int fd=openat(root,reuse ? "." : "staged",O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
     if (fd<0) {int err=-errno; close(root);return err;}
     int published=-1;
     if (flock(fd,LOCK_EX|LOCK_NB)) status=-errno;
     struct stat original, path, actual;
     if (!status && fstat(fd,&original)) status=-errno;
-    if (!status && (!lstat(canonical_path,&path) || errno!=ENOENT)) status=-EEXIST;
+    if (!status && !reuse && (!lstat(canonical_path,&path) || errno!=ENOENT)) status=-EEXIST;
     if (!status && !ideck_air_live()) status=-ECANCELED;
-    if (!status) status=ideck_game_file_policy_prepare_prefix(sequence,request.appid,root,"staged",&published);
+    if (!status) status=ideck_game_file_policy_prepare_prefix(sequence,request.appid,reuse ? -1 : root,
+                                                                  reuse ? NULL : "staged",&published);
     if (!status && (fstat(published,&actual) || lstat(canonical_path,&path))) status=-errno;
     if (!status && (original.st_dev!=actual.st_dev || original.st_ino!=actual.st_ino ||
                     original.st_dev!=path.st_dev || original.st_ino!=path.st_ino)) status=-ESTALE;
@@ -54,4 +55,41 @@ int ideck_title_client_ready(const char *canonical_path) {
         !fstat(fd,&held) && !lstat(canonical_path,&now) &&
         held.st_dev==now.st_dev && held.st_ino==now.st_ino &&
         !ideck_game_file_policy_revalidate_pending_shared(1);
+}
+
+int ideck_title_client_bind(const char *root_path,const char *canonical_path) {
+    return claim_prefix(root_path,canonical_path,0);
+}
+
+/* Reopen only the captured prefix. Never create, merge, reset or replace it.
+ * The policy checks the registry and title mapping before any write. */
+static int stage_client(int fd,const char *canonical_path,const char *source) {
+    int status=0;
+    int flags=O_RDONLY|O_NOFOLLOW|O_DIRECTORY|O_CLOEXEC;
+    int drive=openat(fd,"drive_c",flags);
+    if (drive<0) return -errno;
+    int lab=openat(drive,"iDeckLab",flags);
+    if (lab<0) status=-errno;
+    close(drive);
+    if (status) return status;
+    struct stat st;
+    if (fstat(lab,&st)) status=-errno;
+    else if (st.st_uid!=geteuid() || (st.st_mode&077)) status=-EPERM;
+    const char *outputs[]={"sdk176.bin","reason176.bin"};
+    for (size_t i=0; !status && i<2; ++i) {
+        if (!fstatat(lab,outputs[i],&st,AT_SYMLINK_NOFOLLOW)) status=-EEXIST;
+        else if (errno!=ENOENT) status=-errno;
+    }
+    if (!status && !ideck_title_client_ready(canonical_path)) status=-ESTALE;
+    if (!status) status=put_owned_executable(lab,source,"client176.exe");
+    close(lab);
+    return status;
+}
+
+int ideck_title_client_reopen(const char *canonical_path,const char *source) {
+    int status=claim_prefix(canonical_path,canonical_path,1);
+    if (status) return status;
+    status=stage_client(atomic_load(&sdk_prefix_fd),canonical_path,source);
+    if (status) close(atomic_exchange(&sdk_prefix_fd,-1));
+    return status;
 }

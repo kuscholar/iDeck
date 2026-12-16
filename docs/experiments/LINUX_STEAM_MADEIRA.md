@@ -2,20 +2,16 @@
 
 ## Current Air checkpoint, December 16
 
-The latest physical Lab is Build 174. Builds 173 and 174 each took
-one genuine Ratatan Play. An owned Windows x64 test in embedded Wine
-received the Linux Steam AppID and then, on the second build, a typed
-asynchronous SDK result. After the callback, Game Info and Back
-returned to the Installed grid. Neither test ran Ratatan. Full cycles
-remain at zero of two. The older build notes below are historical.
+Build 175 on the selected Air took one genuine Ratatan Play. The
+Linux SDK confirmed subscription, and embedded Wine opened the new
+exclusive title prefix. The owned x64 caller loaded the original
+game SDK. InitFlat returned GenericFail. Wine did not join and input
+remained held. The idle diagnostic was retired after verification.
+Full game cycles remain at zero of two.
 
-See [physical evidence and hashes](LINUX_STEAM_MADEIRA_IPHONE_CONTROL.md#build-174-air-manual-dispatch-reached-the-x64-caller-and-steam-remained-interactive).
-The post-174 title prefix policy only passed isolated host tests and
-iOS compilation. Before using it in the app, exclude competing guest
-and Cloud writes to the canonical prefix. The game's original Windows
-Steamworks DLL still needs a supported client connection to the same
-Linux Play. Preserve its real initialization and relaunch behavior.
-Do not repeat the aggregate test as a gameplay attempt.
+See [device evidence](LINUX_STEAM_MADEIRA_IPHONE_CONTROL.md#build-175-air-original-windows-sdk-returned-genericfail-in-the-retained-title-prefix).
+Next classify the client initialization error without persisting SDK
+messages. Check explicit DLL release and existing prefix reuse.
 
 
 Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big Picture Home on Air. Interactive idle recovery and the one-login game and return cycle are still unverified.

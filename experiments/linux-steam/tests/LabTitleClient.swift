@@ -21,7 +21,7 @@ private final class LabOwnedTitlePath {
     private let root: URL
     private let wave: UInt32
     private let templateHash = "7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f"
-    private let fixtureHash = "8aa34cb41117cb802047784d4ef97478ef10f3b48eaa2fde148dd99e25e03efd"
+    private let fixtureHash = "1d27d46d1000e5d4f30c1e15851caa269babb030b69ddc5dd628afa27613f8b8"
     @MainActor private var awaitingJIT = false
     @MainActor private var holdsInput = false
 
@@ -111,12 +111,13 @@ private final class LabOwnedTitlePath {
                     root.deletingLastPathComponent().path else { throw POSIXError(.EPERM) }
             try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false,
                                                     attributes: [.posixPermissions: 0o700])
-            var preparation = ideck_owned_title_preparation()
-            let status = ideck_lab_owned_title_prepare(root.path, template.path, executable.path, &preparation)
+            // No writes to the prefix before Play and SDK admission.
+            let prior = prefix.appendingPathComponent("drive_c/iDeckLab/client175.exe")
+            let status: Int32 = try fileHash(prior) == "8aa34cb41117cb802047784d4ef97478ef10f3b48eaa2fde148dd99e25e03efd" ? 0 : -1
             let receipt: [String: Any] = [
                 "schema": 1, "build": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
                 "pid": getpid(), "token": tokenString, "wave": wave, "status": status,
-                "stage": preparation.stage, "system_var_alias": preparation.system_var_alias == 1
+                "stage": 1, "prior_fixture_matched": status == 0
             ]
             try JSONSerialization.data(withJSONObject: receipt, options: [.sortedKeys])
                 .write(to: root.appendingPathComponent("prefix-preparation.json"), options: [.withoutOverwriting])
@@ -136,7 +137,7 @@ private final class LabOwnedTitlePath {
         }
         if jit_check_debugged(), StikJITHelper.ready { armQuery(); return }
         let alert = UIAlertController(title: "Ratatan Steamworks check",
-            message: "Enable JIT, then press Play once on Ratatan. Check the original Windows Steamworks DLL in a new game prefix. This test stops before gameplay.",
+            message: "Enable JIT, then press Play once on Ratatan. Check the original Windows Steamworks DLL in the existing locked game prefix. This test stops before gameplay.",
             preferredStyle: .alert)
         awaitingJIT = true
         alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in
@@ -205,9 +206,11 @@ private final class LabOwnedTitlePath {
             finish("title_or_storage_unconfirmed")
             return
         }
-        binding = ideck_title_client_bind(root.path, prefix.path)
+        guard let source = Bundle.main.url(forResource: "owned-title-path", withExtension: "exe"),
+              (try? fileHash(source)) == fixtureHash else { finish("fixture_mismatch"); return }
+        binding = ideck_title_client_reopen(prefix.path,source.path)
         guard binding == 0, ideck_title_client_ready(prefix.path) == 1,
-              (try? fileHash(prefix.appendingPathComponent("drive_c/iDeckLab/client175.exe"))) == fixtureHash else {
+              (try? fileHash(prefix.appendingPathComponent("drive_c/iDeckLab/client176.exe"))) == fixtureHash else {
             finish("prefix_binding_refused", status: binding)
             return
         }
@@ -224,7 +227,7 @@ private final class LabOwnedTitlePath {
               export("WINE_IOS_JIT_HOLE", StikJITHelper.poolHole),
               export("WINE_IOS_JIT_HOLE2", StikJITHelper.poolHole2),
               export("WINE_IOS_JIT_TAIL_REGION", StikJITHelper.poolLow.map { ($0.rx, $0.size) }),
-              setenv("MADEIRA_EXE", #"C:\iDeckLab\client175.exe"#, 1) == 0,
+              setenv("MADEIRA_EXE", #"C:\iDeckLab\client176.exe"#, 1) == 0,
               setenv("MADEIRA_WORKDIR", #"C:\iDeckLab"#, 1) == 0,
               setenv("MADEIRA_STEAM_APPID","2949320",1) == 0,
               setenv("MADEIRA_STEAM_APPPATH", #"C:\SteamLibrary\steamapps\common\Ratatan"#,1) == 0,
@@ -281,11 +284,14 @@ private final class LabOwnedTitlePath {
                     state.body_result_source == IDECK_WINE_BODY_LONGJMP.rawValue &&
                     state.server_join_state == IDECK_WINE_SERVER_JOINED.rawValue && state.server_join_error == 0 &&
                     state.server_main_outcome == IDECK_WINE_SERVER_MAIN_RETURNED_ZERO.rawValue
-                let marker = prefix.appendingPathComponent("drive_c/iDeckLab/sdk175.bin")
+                let marker = prefix.appendingPathComponent("drive_c/iDeckLab/sdk176.bin")
                 let report = try? Data(contentsOf: marker)
-                let valid = report?.count == 24 && report?.prefix(4) == Data([0x49,0x57,0x44,0x31])
+                let reason = try? Data(contentsOf: prefix.appendingPathComponent("drive_c/iDeckLab/reason176.bin"))
+                let valid = report?.count == 24 && report?.prefix(4) == Data([0x49,0x57,0x44,0x31]) &&
+                    report?.dropFirst(12).prefix(4).elementsEqual(withUnsafeBytes(of: state.body_exit_code.littleEndian) { Array($0) }) == true &&
+                    reason?.count == 12 && reason?.prefix(4) == Data([0x49,0x57,0x44,0x36])
                 if let report, valid {
-                    try? report.write(to: root.appendingPathComponent("sdk175.bin"), options: [.withoutOverwriting])
+                    try? report.write(to: root.appendingPathComponent("sdk176.bin"), options: [.withoutOverwriting])
                 }
                 let result = !joined ? "runtime_join_unverified" :
                     valid && ideck_air_live() == 1 ? "windows_sdk_result" : "windows_sdk_incomplete"

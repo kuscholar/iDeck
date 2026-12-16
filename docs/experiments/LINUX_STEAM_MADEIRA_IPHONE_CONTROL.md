@@ -5371,3 +5371,168 @@ and [SDK result codes](https://github.com/ValveSoftware/Proton/blob/proton_11.0/
 | Working mount result | d8e3e9bfe545f46e8f066f3e9866881b16e7b70a3fa16a1a8b65e877f9e3a0e0 |
 | Publication host | ca797557c551753e1a9cce515b9eb35b20120db7a47b0fa156cb005993cfb56d |
 | Publication test.log | 61d8c0901d87433343677444393ea738f107d9165add094163b0c3c375e359ed |
+
+#### Build 175 Air original Windows SDK returned GenericFail in the retained title prefix
+
+Source a6e4464af4142cb28db48849a168580fe3e817ae with the pinned
+working inputs recorded above. The first signal did not retire idle
+174. Rechecked the screen and receipts before ending only the old
+Lab PID. CoreDevice upgraded in place, preserving the Ratatan manifest.
+The selected wired Air started 175 under PID 58658. The guest reached
+wave 2 and both installed guest resources matched. Big Picture Home,
+Library, Installed and Ratatan were operated with wired input. The Lab
+preparation reached stage 6 before the only Play. Pointer jobs advanced
+from 6 to 8 without input errors. Cloud showed Out of Sync with no
+save chooser. No manual save transfer occurred.
+
+At 06:10:48 UTC on Dec 16 one waitforexitandrun reached the wrapper.
+The original Linux SDK reported stage 9, init 0 and matching subscription
+on sequence 1. The capture saw no pfx initially. The native lease and
+publication then returned 0 and the mount reported zero rejected writes.
+This demonstrates binding, without an observed live competing writer.
+A separate physical listing returned 1,647 entries, both registries, the
+title mapping and the expected diagnostic PE. The game executable and
+original SDK hashes were identical before and after. Only LastPlayed
+changed in the manifest.
+
+The 24-byte Windows receipt reached stage 4, loader error 0 and status
+41. The pinned caller verified SteamAppId, SteamGameId, executable and
+DLL locations and required exports. The game's unmodified InitFlat
+returned 1, GenericFail. This excludes a failure to load steam_api64.dll
+itself. It does not identify a client lookup failure or a license denial.
+The SDK text was cleared in memory. No user, pipe or AppID result was
+obtained on Windows. See [Valve result values](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamworks_sdk_163/steam_api.h#L54-L57).
+
+NtTerminateProcess recorded 0x29, then process detach started. Repeated
+guest profiles put all sampled running addresses in one bucket. The
+second private log had 233,984 CB_SUMMARY lines. Wine had no verified
+join within 90 seconds. The host recorded wine_terminal_unconfirmed and
+kept input held. Steam stopped tracking both processes at 06:12:19 UTC
+with codes -1 and 0. That removal and the visible Steam screen do not
+establish return. Health at sequence 85 still showed one capture, one
+Linux SDK observation and no guest exit. The idle screensaver, stable
+input, unchanged transaction log metadata and no game launch were
+confirmed before retiring this spinning diagnostic via SIGTERM. The
+Lab owner was then absent. No second sign-in, game or successful cycle.
+
+Next distinguish installer discovery, module load, pipe creation and user
+connection with a numeric category only. Check whether explicit release
+of the owned caller's DLL reference allows Wine to join. Reopen only
+the matching locked prefix, keeping prior files intact.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Linked inputs | 89de6fe2a130b7ef2257938421411ab87c359aaf3d5d3844f10c4874752a6002 |
+| Strict signatures | cbf8107ff6ac9ba8cfb1fb5dca89ef86fada4f5e309e49e85af0891539ae3ab2 |
+| Signed Lab | 3867ebfda93bdab0fada47fa7ce7a5313050cef4b3ca624ec5e94518d829f593 |
+| Signed helper | 102ae197bb226d44ee3407a04cb9039c88c16b2fb58b1c1bfa1791aafda8f4b7 |
+| Admission | 46a5a4b8be2c4697bfc5b4009f1bbd2d6d42f44871141b40362f3a0494ebc795 |
+| Install | a886009a2772e70e3e5c030ddd84c34c5f2597e3cf781fb9634760bc53fb98ad |
+| Manifest before | c667e4864bdbc6905318fc5b152dab658431d601e1a55a62ba6758f27730f513 |
+| Manifest after | c667e4864bdbc6905318fc5b152dab658431d601e1a55a62ba6758f27730f513 |
+| Startup | bc7d1f3f5e165f6bc5ad033f7784ed3fc0244ff8dffb36e67c40ef380bbb252c |
+| Progression | 07641e11fc561323e3414949863fe690ebd0166e055c92c50cbc267ff1eb11fb |
+| Wrapper | 548235bd29a91cd52a7b43c8f9046c3f960501695bffb3133896f5a454cac60c |
+| SDK | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Arm receipt | e4d2c0b2c418ea0c4503bcef2bb02a6c54a15eca4fc04b058b73902598e7c19d |
+| Prefix and game verification | 9abf3efdc92aba2dfc4d3f04981b245e4b9df257546e07c9f3dc6e0f8a8fe8d5 |
+| Game | 2cbd29c05180cb9ce866cfa2e98d0852f698e9dc72ed34f30a99be572d2386b4 |
+| Game SDK | e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d |
+| Prefix listing | 3a5441ca086cb50ed41b78254d3bbd0a78724b899872595fa46f15fca202ebf2 |
+| Updated manifest | 57610a800c17a27622b78887e6f43ea2840cd473a1f3292799706e0b653da142 |
+| Wine first | 8c8796715267c505bad0e2d995e16ef2d0a9ba4fd736cbafdf56f2698349744b |
+| Process tracking | 2238a97cdc425df73dd7fff65dd120d211693b325d0bf1506a96cc3c6374bda4 |
+| Health counts | c66bdadc8836e712a576872e7fc59abf4fb1415c7eb0547f3a84d6745718cc35 |
+| Native log | f2fe8099406da6c55d2dc7e784377ed0d3f2729cc40385d1a5b43c766d52f8c3 |
+| Read procedure | 21c5b12f07616349d464429d4882c5fa6a950bf6094295ca10992a5c15e7e941 |
+| Observer | 9fd19a36cdfec9b655c4f38b5f785176c91a6670551a31f21309300c062fefdc |
+| Terminal check | 689b640666c0768c3871cebd1768f05b8f89b61c4d3e031f2e9297a8fd4ca01b |
+| Termination | dc3eb909e9208e1663a4c3db2b1fb00e58361ec501e799ff467da5dc540e20b9 |
+| Post termination | 9c0e1c030673b42664d711cd1d9902914c4a5c895f92084f7627d3bfcc871297 |
+| sdk175.bin | 9151e55c2475021025fb67a3b629fd2cd5414f42727d3e5a2bde46e0a720cf5b |
+| client175.exe | 8aa34cb41117cb802047784d4ef97478ef10f3b48eaa2fde148dd99e25e03efd |
+| summary.json | 0f639f10321a1d89b69313c6445798934b76aa8e3bc52ab6eb612e9f0a79f207 |
+| owned-terminal.json | d235f39d7afa9e939d925adc0792724dedc944fa2fee5d299fe1b656d1c40e91 |
+| readback.json | b12c381eeb3cc59285cfae6102b702d8eea2b3eca3a36aa34a1016a181df4892 |
+| owned-health.json | 399355ddaa7fbb547e5182ef197dba7e357de94bb6c70635e38ce4dd74f43ae8 |
+| jit.private.log | 5a4b5997151057655a8f0bb2d49a0c629ece49c8238fb83d5abcabdbe14b7270 |
+| Screen b175-174-idle | 795922a1124ff8e865ff6e9b01ab42647983a2557ce245109749583ef852366d |
+| Screen b175-174-recheck | a5b0c05a03997adff8c788673acc4d541795696672af88a15f358986cf02a5be |
+| Screen b175-after | 6fa67b9e4c811e2581035e7c51cdabd8d2cf7da73d5d113443b6bebe8ca88608 |
+| Screen b175-armed | 996f346444d7fa732d3e516197e5cd654397b169e45f971f1ca13a2a741c67b5 |
+| Screen b175-front | 498846ad3cacc48dc95de14e481ad5758b46fe73b76e15478a703f1ed5b68a80 |
+| Screen b175-grid | 7535137b095e73b78534029304ff7340af0e26a384cc62880c5d7333c628ad19 |
+| Screen b175-home0 | a7f56aaf7bbca9292e444f442437bac7203ec326511839cb62ff115cda71a69a |
+| Screen b175-home1 | fa8f34ce3c69672efeafb1b9831bf2f0d7b43c29c693f6f85254e39a47a9b46f |
+| Screen b175-home2 | 92abca19992c421e08166edec684aa439d7f665b0be8c4d7ef6aeeefc53a4967 |
+| Screen b175-hung | 15b6eb6907c72dac6b041dce8791fc49e6db2babf03f9df60f45afedf1266668 |
+| Screen b175-menu | d0abd35bf5f9856d46334ac6e3ee18b28135921a7b254f5e87671828bcafc837 |
+| Screen b175-play | bd1ea6074a2fa0f9839492cb82707681c3a9271af86dc918e4baaffb78762038 |
+| Screen b175-prior | b56bc4e1c987cd4ccea16e91a65f46c4b93f663bf507059e96687762d77e7c57 |
+| Screen b175-prompt | 2378fa9a6b7a1d5d15b8789d44a30fb09b3ca50c96e16bd80467099688feff6d |
+| Screen b175-ratatan | 4c142e5873f72be0beaedcdd5af9e6648853d80099878764dd1d14e24f4f2c31 |
+
+#### Build 176 existing prefix lock and explicit SDK unload control
+
+Parent a6e4464af4142cb28db48849a168580fe3e817ae. Identical 26 frontend
+archive members (different archive hash), guest SDK and original Play lifetime as 175. Select the existing
+prefix entry ideck_title_client_reopen in the Lab bridging header.
+Check the former fixture, lock the directory, revalidate the captured
+inode, registries, mapping, SDK waiter and title files, then exclusively
+create a new owned caller. No template extraction or replacement of
+existing prefix files is permitted on this path.
+
+Build 174 reached the second NtTerminateProcess and exit_process.
+Build 175 reached the first call and the translator module's detach
+callbacks with no subsequent process exit in the captured interval.
+The hypothesis is that releasing the owned DLL reference before
+ExitProcess will permit normal shutdown. Classify the real SDK failure
+locally into a bounded numeric category before release, and append a
+release result after FreeLibrary returns. No SDK messages are retained.
+A first freestanding link required memset. Using SecureZeroMemory for
+the initial buffer resolved it. An initial host reuse test invoked the
+fresh publication function before checking the waiter. Directing that
+case to the existing prefix entry enabled all three invocations to pass
+under address and undefined behavior sanitizers. The earlier executable
+remained present and a conflicting lock and repeat write were rejected.
+The classifier passed five categories and malformed or absent inputs.
+An initial preparation referred to the prior storage scripts under the
+new staging directory. Corrected the hash sources before compilation.
+This is a signed diagnostic. It does not supply a Windows client adapter
+or execute the game. A successful join still requires an input check.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| App | 2b36cd3f91ff83e77d35adb831dfe59f79b8042ac88fec3ed9198fffe2e37747 |
+| JIT helper | 8684068d30b2f0b06f1dfee7679539d2827f96b389438d6f88ebc6320daf9375 |
+| Signature | ece1c01e87ee29cabe781cae6786419f1ca3e1558fc7a60b8357dea9075821dd |
+| Build manifest | 60d72c71bd232601ae005102464c44405ab32db96350fa06e55a1253e4c1f532 |
+| Input archive | a4328cf152ed942aac04967b9b61783fcf81e073404b55991ab0c2bce4f434ba |
+| Linked code | 736c0bdc9ec6eb9b0d1dae4d1b637c5a17d612a0e655420e01e0ecc8835e8eb4 |
+| Package | 554ec6d779e06555186e1c7cc45b4809b26eb747c765e2a6a60e6f48a7ce376b |
+| Wrapper | 548235bd29a91cd52a7b43c8f9046c3f960501695bffb3133896f5a454cac60c |
+| ARM64 SDK | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Archive | f948b260a960ed1c4bd815788b2a780d8e2cd6c6711f5bd7084b21322c8da864 |
+| Wine | 4fa06fef8e6fed45926d39b8cf2f237164f615dd25ec06503f3dc641be083894 |
+| Runtime | a3365a0d47f02efab8b31f4ae178e742769bcb827fd87c41c5db49de25ee590c |
+| Template | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| Policy | 91a84073c326c86407ce2653eff540d7eee56141ac57d2734f571ce0a4daa081 |
+| Mount | fb2c74fc59876ab160fc71cbff301408acb2919824bde106cd6e3916bf661d18 |
+| Prefix validator | cf182e0e1a452c1bcdeea115aedd0791302bffad333e934830790b885eb7d7f9 |
+| App header | 4a8d5d92df4b91a775427c91737181086f51ff4096172d883b1c0731edce2ea9 |
+| LinuxRunner | 69a620b9cbae7ecc167f560fa73684ee2caf632826d8c50f69791098e933fd14 |
+| Fakefs | f77a1f1869340622de096c9d126b365d8b489d1a2bf962ff37f262a07ae195a1 |
+| Host sanitizer | 5f7942c82c86d9962e6b59c29233d167a0ebdb11b99269f1fd4b0e8b0085bfeb |
+| Publication tests | 14d39a0dbd8a0843b1bbf0530f95cabe3519e3a49ae74c736faace512578f661 |
+| Classifier | 0a7e42bcd730c4ab4ed48e17018117f8c25a7f94d339ed177485c8122d052159 |
+| Classifier tests | 0eb52d99497167628d7077cac81eca072afe603deb02ece34f74085bbcd1d86b |
+| windows-client-check.c | 852d1bf41564fd24df4f914caed99ef93a90609c1f8842d7c13b4bfdac417a0f |
+| client-control.c | 36e0f33c10f3c0a6be991af17a9eb8eae08c5aee18f1ad7dc9a555e8744ac22e |
+| LabTitleClient.c | c1a29fef79ed8e5e719e1a7544f5868d0e2e9d533893b0e000b7e2a38c19990d |
+| LabTitleClient.swift | a4ad9dff01bd4f85231d6496f3b690d3a041a6f0e51384e810ba64d9951d355c |
+| TitleClient.inc | 0d92ba4cdea9c8950757e1c91df303adf63a6d14fdc1a0c141664af633b72fe5 |
+| testclient.py | b242f81aa6aa29ed0bb39e94b5d1a9aeaeba765aa90d9f070f231dbd8b5cd8aa |
+| build.py | e05e740a6a8c9676fa2de23565801d92528e0fe9d8bec84bdcca4e2ca8a7cbcc |
+| derive.py | a99652e750217d269a74502f7f54b32167d38677fcddeb73c4084a0bf02f08d0 |
+| check.py | 177d8dfedf3db3018665d6c2042d3847e492571979de0c4fc85faff72408eb59 |
+| owned-title-path.exe | 1d27d46d1000e5d4f30c1e15851caa269babb030b69ddc5dd628afa27613f8b8 |
