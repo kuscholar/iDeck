@@ -493,8 +493,8 @@ const WCHAR *ntdll_get_data_dir(void)
 /***********************************************************************
  *           set_process_name
  *
- * Change the process name in the ps output.
- */
+ * Darwin retains a borrowed pointer. Keep the host name when embedded
+ * Wine workers can exit and release their argv stacks before SQLite. */
 static void set_process_name( const char *name )
 {
     char *p;
@@ -504,7 +504,7 @@ static void set_process_name( const char *name )
 #endif
     if ((p = strrchr( name, '\\' ))) name = p + 1;
     if ((p = strrchr( name, '/' ))) name = p + 1;
-#ifdef HAVE_SETPROGNAME
+#if defined(HAVE_SETPROGNAME) && !(defined(WINE_IOS) && defined(IDECK_LAB_RETAINED_FRONTEND) && IDECK_LAB_RETAINED_FRONTEND)
     setprogname( name );
 #endif
 #ifdef HAVE_PRCTL

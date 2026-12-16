@@ -2521,3 +2521,2148 @@ The binary and ownership data were kept private. The export-check
 receipt SHA-256 is
 `21ba8c92239a17933711dc00fc5f2a28a80e527d355f2272d327d8f4a7406277`.
 [Valve compatibility adapter](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp)
+
+#### Separate Steam startup from Wine admission on the settled Air
+
+Build 152 kept the same native prefix, Windows fixture and Linux
+frontend resources. Its opt-in App control deferred the Wine test
+until the operator verified the real Steam Library. Existing Air
+profiles signed the Lab and helper. CoreDevice matched native PID
+46004 after an in-place upgrade, and the Ratatan installation manifest
+was byte-identical across the upgrade.
+
+Steam completed the updater and entered retained wave 2. Scoped USB
+touches opened Big Picture's Steam menu and the Installed Library.
+Ratatan was visible, and the user did not have to sign in again.
+The deferred control ran from that Library. Prefix preparation recorded
+stage 6 and the same Darwin system alias. The App's JIT log confirms
+that the genuine helper attached and CS_DEBUGGED was set. The stock
+allocator found that the requested 896 MiB pool needed to shrink to
+592 MiB. The RX allocation succeeded. The normal writable alias,
+the retry above the RX mapping and the kernel-placement retry did not
+find the required address range. XNU names return code 3
+`KERN_NO_SPACE`. Wine startup therefore remained refused at preflight.
+[Apple XNU return codes](https://raw.githubusercontent.com/apple-oss-distributions/xnu/main/osfmk/mach/kern_return.h)
+
+The exact build reopened the viewer's input in wave 2. The same Lab
+remained alive. After the Steam Away rotation, a scoped USB touch
+returned to the Installed Library. This validates live Steam input
+after refusal. The earlier Build 151 Wine receipt remains separate
+because its owned x86-64 test ran during the updater, with a working
+JIT pool, and the App later trapped in the fakefs path. Build 153 is
+the next address-layout discriminator. It uses the existing default
+128 MiB request for that small owned fixture and retains all stock
+checks. Preserving the original Play authorization through Windows
+Steamworks, actual game rendering and a complete game-and-return cycle
+remain outstanding.
+
+| Build 152 physical and code evidence | SHA-256 |
+| --- | --- |
+| Deferred test Swift source | 038cc1bacc62acb2f02b74b6e745c96a8e060db121dd1943d4f6763925016bf3 |
+| Preparation and dependency receipt | 72b6816a8e5871765866ec4c695190d3b04f0fcc4bbc0a1c203096c4d8fd7a31 |
+| Unsigned package validation | bf186f6d0e31cc81cfa0bcf21757ed4792c9e38b843ad079f1dd0a3f450bcef4 |
+| Strict signed Lab and helper validation | d2aa8c357ec6f068bd50ca955bb916717e7ab6d96376e6e7e2353cdecea6f2bc |
+| ARM64 linked-text comparison across signing | e5d1d2c0570474e9c98e0626d0a057180d3d3e7f0c1e6be472c3be2f9b787ea8 |
+| CoreDevice install | 15343b931b83dc4e1537fc03ea9dcbd597d2c43e5241d0ec5ba81055b65e7b02 |
+| CoreDevice launch | 69677c6eedd036c1ea500080e31d0bdd3a8822cbae6ea1c935c913393e1210fc |
+| Installed Library before the Windows request | 53f25e6723b5702ba0d2f4cd31a836ac248cfa27cdecd3fd9d805e381ddec57b |
+| Bound preparation and terminal summary | 0a799a1d41037a9b42fdf8876a87dad41a93739b87a6421d7d0b67f9c7ab49ba |
+| Exact JIT helper and alias failure log | f84aceb37cbc67cb6f640c1a955a59264555e1cde7dcd0fa4e2bb79a92853c4b |
+| Previous JIT log from the Build 151 owned execution | 1555021d5f14e2f0dbecb40d38e03012260445c25ceca67a9e7c7283eafa41ca |
+| Physical Library after waking the live viewer | 0a128d1177b50ceef0e168856626b2b466d471e621e6848ba4f94ed6a70ebddb |
+
+#### Build 153 — distinguish JIT mapping from emulator arena admission
+
+Build 153 made one change to the deferred owned Windows fixture. It
+requested the stock 128 MiB JIT pool instead of 896 MiB. It used the same
+Build 149 Linux frontend archive, signed prefix template, bundled owned
+Windows fixture, App identity and Air-authorized profiles. The in-place
+upgrade preserved the Ratatan manifest. Native startup and CoreDevice
+matched the same Build 153 PID `46333`. Physical USB input opened the
+real Big Picture menu and Installed Library with Ratatan before the
+Windows control. The existing Linux Steam login was still usable.
+
+The prefix guard accepted the Darwin system alias at stage 6. Both
+128 MiB JIT mappings succeeded. Wine then reached its independent FEX
+arena reservation. All nine native allocation candidates, including the
+2 GiB fallback, returned Mach `KERN_NO_SPACE`. Wine published no arena.
+FEX's subsequent selector also found no permitted band. Its first host
+allocation returned null and a write to low address `0x770` faulted.
+The subsequent exception dispatch and unwind hit the stack floor, and
+Wine exited `0xC00000FD`. This sequence rejects JIT alias failure and
+the stack size as explanations for the initial fault in this run. The
+Build 151 startup-window control had reserved and handed over a 4 GiB
+arena in a high band after mapping JIT. The cause of the earlier-to-later
+change in the task map remains unproven. Total free address bytes alone
+cannot establish that a contiguous interval is usable.
+
+The native receipt recorded both initial Wine thread and wineserver
+joins and restored the Steam input lease in retained wave 2. The owned
+Windows executable did not publish its marker. Scoped USB input woke
+Steam Away to the Installed Library in the same logged-in App. The All
+Games touch changed the Library grid to loading placeholders. This
+establishes a visible response and does not establish that every cover
+finished loading. This control made no licensed Play request and made
+no changes to local or cloud saves. Full licensed game cycles remain
+zero.
+
+The generic stock allocator's task-lifetime arena can be adopted by FEX
+at the existing Wine startup boundary. Its implementation assumes Wine
+VM initialization and does not provide an independent early generic Lab
+entry with a bounded hold and checked transfer. The existing early
+CEF64 holds are bound to the separate Windows Steam prefix. They cannot
+establish a hybrid layout or supply Steam authorization. The next runtime
+discriminator is an early generic contiguous hold that the unchanged
+Wine/FEX registration can actually adopt after Linux reaches the
+interactive Library. This needs matched physical timing, reservation
+ownership and a responsive return. Ratatan separately needs a supported
+Windows Steamclient interface to the authenticated Linux client after the
+original Play. The installed Linux client exports a Linux factory, and
+the pinned iOS Wine unix-call registry has no mapped adapter for that
+Windows factory, user/pipe and callbacks. The original Play subscription
+check cannot satisfy that interface on its own.
+
+| Build 153 physical and code evidence | SHA-256 |
+| --- | --- |
+| Swift source requesting the 128 MiB pool | c0ddd6b52af93403ffcb02c6059d6ea6bd7f593a9c8214be27bc83958381f265 |
+| Source and dependency preparation receipt | a30e2e9bb2d8c53e6d7ad01b650924693b3130b3690336caee1df8df4cdfecaa |
+| Retained Linux frontend archive | 46754028d60983451105130d76421d174c753e70c7ef5d4b9056a98834fab782 |
+| Wine prefix template | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| Owned Windows executable | 355b09fa86b6cd68af8e45e4eab280e3a6ad6adbefa88b204d426e49e73e2052 |
+| Unsigned package validation | a8761b9089b868b276c70e81057593d41782d2424997b36cae89a6e0fa0eed14 |
+| Strict signed application and helper validation | bbef4f4d2a9d465963ebf6de800e2f22bc577fcdb86e1d000aa54988e13fc528 |
+| Signed Lab executable | c5e3f2ccba9d133b25d081764ee679231686e52111a710b6e6bc6268a0dd7a25 |
+| Signed JIT Helper executable | c3baab9fa512610bcc66b692c5a9ee9c357086c7d10f3bf32891fafe32f57c05 |
+| CoreDevice install | 6174c5657abc8e4a5d2730031f48895dbafa54df832bdca4117f0622d95f1e1b |
+| CoreDevice launch | 03934abe86856c8d88694bb3317760c4af2616583e77e1c590452e232fa1d3d3 |
+| Matched native startup | 517d6031dd946e9ee02b5434cf9ec23bdaccfa46d3f7d14595bbded5ebee65df |
+| Ratatan manifest before and after install | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+| Preparation receipt on Air | e9cdc5a453a247fcfa5d0b8e2f03097d421254971f8fc19414c4f576d0f8c44c |
+| Terminal receipt on Air | 6850d603d85233db6d22b8110555755e2166042f0fdb7868ad18db815f167865 |
+| Matched native terminal health | b92861eb6e676d23839c9ef3727762a865929026d9fadce77ffb709ce237391f |
+| Parsed physical readback | da8b0123763d6ffcba88f42acadbf8034aeb460df11ec633bdd2489dfd80e8cd |
+| JIT, arena and termination log | d9c9c3e4888ef1ab99e172f7e283c28be4c11435c9018730fc86e3d86d758ccd |
+| Live Steam Library after waking | 9a002604c3851a2bf6f32f2510c5606925c118d27a4ac7250d8914db5117d93d |
+| Library grid response to USB input | 9a54f7caece08a953d4998dd39b942318c207dd523ce45a7977c28059e28a46a |
+
+A bounded CoreDevice follow-up retained PID `46333`, wave 2 and zero
+Play submissions across nine matched observations through 369 seconds.
+The final receipt showed an unreaped guest, ten forwarded pointer jobs
+and zero input failures. This exceeds the interval in which the earlier
+combined control trapped, for the observed Build 153 session only.
+Private evidence summary SHA-256
+`22d99166ef07b91d23948b47387cec915dc93ec2825b96527f122b0b23bbfb17`.
+
+#### Build 154 — hold the Wine arena before starting Linux
+
+An additional physical Build 153 frame shows the All Games grid populated
+with title covers after the earlier loading placeholders. The old Linux
+session was interactive. CoreDevice accepted an initial SIGTERM request,
+but the exact old Lab owner remained present. Before installing Build 154,
+scoped USB input selected Steam's own Exit Steam and confirmed the normal
+exit for this upgrade. The retained wave 2 logged exit status zero with
+ten reaped children and zero Play submissions. CoreDevice then ended only
+the remaining Lab shell. This maintenance exit served the upgrade.
+
+Build 154 adds one opt-in native 4 GiB address hold before launching
+Linux. The hold uses the pinned Wine allocator's existing Mach mapping
+permissions and its unchanged FEX registration and handover. The new
+Wine code verifies exact range, protection, task ceiling, configured
+arena cap and the known CoreAnimation range before it can register the
+hold during ordinary Wine startup. The Steam64 profile remains excluded.
+The original path still runs if the optional hold or adoption is refused.
+The in-place build retains the same signed device identity, Linux archive,
+owned executable, template and Steam resources. The shipped ARM64EC
+`xtajit64.dll` bytes match Build 153.
+
+The private build started from pinned Wine commit
+`9129e9684daaeae70da9435e7c6060e59392634e`. Current Xcode 27.2 (`27B52`)
+and the pinned build dependencies reproduced the original `virtual.o`
+ARM64 text exactly. Only that member and the regenerated symbol index
+differ in the rebuilt Wine archive. The app's startup hook is limited to
+the isolated debug Lab's explicit retained frontend, owned fixture and
+early arena arguments. This run does not test a packaged distribution or
+change existing game/authentication components.
+
+The exact Air acknowledged in-place install without changing the Ratatan
+manifest. After launch, PID `46871` published `status=0 bytes=4294967296`
+before Linux. The signed app and hold are verified on hardware. The
+initial retained wave was still preparing when the hold was read back.
+
+| Build 154 evidence | SHA-256 |
+| --- | --- |
+| Build 153 fully populated Library after Wine terminal | 566a2e4291c96ccd0d48796ae539f4293ee38e78a56251e774b3aeae4dadde90 |
+| Build 153 orderly exit, matched terminal health | 885625242cbb533ac9984a83dccbaf114e4aa9028ef6a560c98004a497fadf70 |
+| Early arena source patch | 1c3354eab98166d1a6b81bd190d1588768210d994be23ff192bf2094c703dda8 |
+| Original and rebuilt stock Wine ARM64 text | 2f713666475be28ff8d0ad198173d553e78d7f2844bc63937f6c92291ddef321 |
+| Patched Wine object | caff9ec3054e77d9ba7e44739c00de104db2d57f46c974950bd36c63857d4327 |
+| Patched Wine archive | 8033ea3178116b934426675c896c32bdcbd50a026d869358e077920959904545 |
+| Unchanged bundled `xtajit64.dll` | a3365a0d47f02efab8b31f4ae178e742769bcb827fd87c41c5db49de25ee590c |
+| Source and dependency preparation receipt | ba351953b22d34046cdc0df029736b6c147dfc21e56dca85893cf0210d70e925 |
+| Unsigned package validation | f3d91f5fd02d8f54a149a3d538fbd1b0f9bf6259502154cf053fb045924cbfc0 |
+| Strict signed package validation | 8a27ae55204d403906eb1f57df8d19d182b14e9a121e32011f497f000bd7624d |
+| Signed Lab | 890be7e3166dc3ce4091cdde35c68be015575329ad96244871a8f3216a1a2980 |
+| Signed JIT Helper | b7f181961d9b49cdf2d0f5b966a344ae35b6e4df317180bce79cdb7cec9b348d |
+| CoreDevice install | 0ce97d0d5b141a54bc13e9ba6e5aee838f898a4adcbe2ea21897cfcdb86a7d0b |
+| CoreDevice launch | 248eb802c77459ee4df1cd4c44064f210d20ea1ccc993d9e081a30fb5e71534b |
+| Matched native startup | 5abd48c63e7fb6ae53b2444432b80f40138f5356b71c5fe085cdd74206052b01 |
+| Native log with the early hold | 36b342a5b44c1bcc503140fbe38f41b41ad2f2790bdc0c1120d2eebaac1d1014 |
+
+#### Build 154 outcome — separate the CEF fault from the Lab abort
+
+The hold run reached retained wave 2 in `46871` and then returned to
+iPadOS Home. No input was sent and Wine never started. The screen reader
+stopped at its foreground guard. CoreDevice confirmed the matching Lab
+process had exited and reported `EXC_CRASH` / `SIGABRT` for Build 154.
+The full stack rules in a secondary abort from the diagnostic path.
+`runtime_report_guest_fault` called `fault_mapping`, whose optional
+`fault_symbol` read reopened a mapping identity. The reopen called
+`fakefs_open` and `path_get_inode`. The last native line was SQLite code
+7 (`SQLITE_NOMEM`) and `db_check_error` aborted the entire Lab. This
+was before Wine could attempt to adopt the early hold.
+
+The original guest fault was separate. A Steam webhelper subprocess
+returned Linux `-ENOMEM` from the file backend for a `220493720`-byte
+mapping. The next relevant fault record was a `steamwebhelper` `SIGABRT`.
+The recorded App physical footprint was about 422 MiB, with about
+2.39 GiB of memory headroom reported. These observations support investigating the file
+backing and contiguous address layout. They do not identify the exact
+failing internal allocator or prove all of the change came from the
+4 GiB hold. This run rejects treating early reservation alone as an
+admitted hybrid configuration.
+
+A same-package Linux-only control omitted the early arena and Windows
+fixture flags. It launched fresh PID `46962`, preserved the Ratatan
+manifest and reached retained wave 2. No early arena marker appeared.
+The next private Build 155 source candidate changes only LinuxRunner's
+fault reporter. It keeps guest signal handling, cached mapped path,
+file offset and raw fault metadata, and skips synchronous ELF file
+reopen for mapping-identity descriptors. The normal file and database
+operations still do their existing checks. Current Xcode reproduced the
+stock LinuxRunner ARM64 text byte-for-byte and compiled the guard against
+the same namespaced configuration. This targets containment of the
+secondary abort. It does not supply the original CEF mapping or the
+missing Steamworks bridge.
+
+| Build 154 failure and recovery evidence | SHA-256 |
+| --- | --- |
+| Bounded early-hold frontend observer | b05a0d8b19b5c2d7ad90c228fac8e2a7c8173fba00da2fdabf5d6552d2202eeb |
+| Exact Build 154 crash report | 9703e2d39c03df3993f4a58fbb25a4e077e6e4988b011db0838b6a279705891d |
+| Native guest fault and SQLite terminal log | 1ad46bb25d5658e3c21b4dfc60fb6842462ac4bc610ca51db2709b2d5be0a8b1 |
+| Linux-only restore startup | baa9bb7d482a0c25585ee7d822c6f65fca59f4a8556e8044408d4648b4678b2a |
+| Linux-only restore wave observer | 733c28b9f35a8e3568bb80cbe1278d0fec0583d517071dfb150b56ee2a704821 |
+| Original and rebuilt LinuxRunner ARM64 text | 53f62595a874d553233ed63923d87a70fdcf562a1b0152d92daf2d37668bf2e6 |
+| Compiled LinuxRunner guard object | 0fbb3cf096cc404b5661e7ce7b55978d016e70b9316c6747ebbf95085cee9aea |
+
+#### Build 155 — isolate fault reporting with the same early hold
+
+Build 155 leaves the 4 GiB experiment and 128 MiB JIT request intact and
+replaces only `kernel_calls.c.o` in the LinuxRunner archive. The
+fault-report guard skips synchronous reopen for cached mapping identities.
+The patch preserves the existing raw signal, path and file-offset
+reports for offline symbolization. The package reuses the same rootfs
+pin, all seven Linux resources, example executable, prefix and Air
+signing profiles. The Linux-only Build 154 recovery reached the user's Big
+Picture and responded to USB taps into Library and the Power menu. It
+exited normally for the upgrade, with zero Play submissions.
+
+The verified install initially presented an existing post-install Lab
+process `47261` with the old app receipt still on disk. The normal
+CoreDevice activation brought that same process forward and it published
+`route=missing_retained_argument`, wave zero, zero guest entries and zero
+Linux workers. The physical screen confirmed this was the no-runtime
+screen. Only that inert Lab shell was retired. A qualified CLI launch
+created PID `47308` and a matching Build 155 startup receipt. The Ratatan
+installation manifest before and after remained byte-identical.
+
+| Build 155 physical and code evidence | SHA-256 |
+| --- | --- |
+| Guard source patch | fe0447e62bdbf89bb37142d7689833ca45d1cf3c06bda08e3cc6b3a490a96cac |
+| Guard object | 0fbb3cf096cc404b5661e7ce7b55978d016e70b9316c6747ebbf95085cee9aea |
+| LinuxRunner archive with one changed object | 27b6531305b79089c478d8e9d070c604b81abb31a6b34bfa8123337db24af8c4 |
+| Preparation receipt | 6effc449e15c242734444cd766b8a163cb1fa3d447ffa0f73cf0e9a2999a0fdc |
+| Package validation | 72a73d0161693f38b6e5913cb79c309fc5ba4044370192d0cddcd7ab09c11226 |
+| Strict signature validation | 1acea338c845467996a6e603153f3090225375af497c616aedfbe865e74f2afb |
+| Signed Lab | a2490c9ebc034333030ec8cf5cb4fdee55b7def9b79fea5a583f97aea5cb769e |
+| Signed JIT Helper | 410b5f517c5ff4d3d0454daee4df410597d62281613446740526e039a5ba17b7 |
+| Old Build 154 ordinary restore's observed Library | 8fee63060dfb013827494b81c1ab851da519272642d6d1547d81c69828ec7d95 |
+| CoreDevice install | e9741b245c7c0df7b855ecd19780ce58efefb97be114fd7bf8d478922cdcfd94 |
+| No-runtime startup screen | 42bce7d8ce02b50b7a6868d718cb2abde67455c6e85d0eb92f30baaa3511ccf4 |
+| Launch with requested arguments | 6bec8bd31e56594080dd8d48ce0c49bc03dc8ca26fe2990e88fe134e2afeff07 |
+| Matched startup of PID 47308 | 2dd43a7b6ae7f7350efef03c1b7cbb4b54a1af71101ab0e5a0052c98e93bf485 |
+
+Build 155 again held 4294967296 bytes before Linux. After the updater,
+the same `220493720`-byte file mapping returned Linux `-ENOMEM`. Other
+file mappings also failed, and `steamwebhelper` raised guest signals.
+The fault reporter retained forty raw map lines with no SQLite terminal
+error in the matched log. The native Lab remained alive and showed its
+Steam-exited state. Its terminal receipt reports wave 2, phase 4, seven
+reaped children and guest wait status 35072. This verifies containment of
+the prior host abort under a repeated CEF failure. It does not establish
+a working 4 GiB coexistence layout. The Linux result occurred in the file
+backend and recorded native errno zero, so the precise failed allocator
+within that path remains open. The optional Wine path test was never
+selected in this hold run.
+
+After the terminal readback the harness retired only that test shell.
+The normal mode launched PID `47364` with the same signed package and
+unchanged Ratatan installation manifest. No save conflict was presented
+by these runs. The harness initiated no local or cloud save changes. A qualifying licensed
+Ratatan launch still needs the Windows game-facing Steamworks factory,
+user/pipe and callback boundary preserving its original Linux Steam Play.
+The documented Valve API requires an active client for those interfaces.
+[Valve Steamworks API overview](https://partner.steamgames.com/doc/sdk/api)
+
+| Build 155 exact run and recovery evidence | SHA-256 |
+| --- | --- |
+| Wave 2 startup observer | 7e87463de8ea13cf968e65b57273f37c06d8f04675e39e1d92751273162ac26d |
+| Repeated CEF failures and retained Lab log | ceaff19689f3efcddec0ae9b19fdccfe06b0afbd2ab46665dbdae773199f8125 |
+| Filtered fault report with surviving Lab owner | 6ba1a1456baf821886cac0076f252a9aba9208e0f07a02988a05d686ef875987 |
+| Terminal retained guest and surviving Lab | 2eadb4b4f170175536350afe73638c5a0b72a091ecd0de7dfacf42c7ee09fb1b |
+| Ordinary restore startup | 1ff3bbb5efcc5397bea58c4c9fe7ed03f447b40bbb5e3aebd73c16793acf1dc4 |
+| Ordinary restore's first native health receipt | 10b92cba9c66158f6af5d47a5c2f5b767da3a2670508aba5de3ce13176e638d3 |
+| Physical Lab error state after the original guest fault | cf43e94b45da02dbc443303890552e7e41d01d8929c6e82ad3975e5a7f90ca8c |
+| Ordinary restore and unchanged manifest readback | e5b0bfb13264eb9913486fe58b0132b9f396e4c0ee182b8724395fff2d23b179 |
+
+#### Build 155 ordinary mode readback
+
+PID `47364` reached Valve's genuine Big Picture homepage with the
+saved Linux Steam login. USB input opened the visible Steam menu and
+selected Library. The next verified scene showed the All Games,
+Installed, Non-Steam and Soundtracks tabs on the Library grid. Some
+covers were still loading. The matched health receipt had retained wave
+2 live, four pointer jobs, zero input failures and zero Play submissions
+at the first input readback. The live ordinary session was kept on the
+Air. This is recovery from the experiment, with zero qualified licensed
+Play/game/return cycles.
+
+The next allocation discriminator is to distinguish the host-private
+anonymous mapping for the segment that extends past EOF from the later
+guest page-table installation. The existing `native_errno=0` backend
+receipt identifies neither one. A larger generic file reserve would not
+answer the question. The currently linked 16 MiB fallback admits only
+bounded writable shared file-backed mappings, while the observed CEF
+request was private and read-only. Repeat the early-hold experiment only
+with a discriminator that can distinguish the failing allocation and
+preserves the ordinary recovery. The supported interface for live Linux
+Steam authorization into the Windows title remains a separate gate.
+
+| Build 155 ordinary UI readback | SHA-256 |
+| --- | --- |
+| Linux-only wave observer | 33578f56333e93624c36a58f4ae2c2d8f6b82b30cea5e1ecdbabcce43c10be0f |
+| Big Picture home with Ratatan in Recent Games | 1626d7cd84d58ad23ad967fe7cb179cab8bc568bfcde050b54308b2e8d95d398 |
+| USB input response in the Steam menu | 39ae702f1c6f35a31070dd50cd7a8426ed7d0518e364c7d3670870b17ad859cf |
+| USB selection of the real Library grid | 11c2717ff0fd2a776e8042290363c6b2b691d0155a9a7fe8852d028502eb686f |
+| Same live Lab health with RFB input forwarded | 7787523b4f756f9cdb94a84616955531811073d0ccf3a00d40be05d8896330d6 |
+
+#### Build 156 — localize private end-of-file mapping failure
+
+Build 155 ordinary mode still identified native PID 47364 and retained
+wave 2. The physical Installed Library displayed the Ratatan cover.
+The matched receipt showed six forwarded pointer events, zero input
+failures and zero Play submissions.
+
+The exact linked LinuxRunner fs_real.c.o came from the generated
+shared-file-reserve source over d1419782da2e299fe22f1ddb85c70ae3d1e276b1.
+The prior failure reported file_backend with native errno zero. Build 156
+adds failure-only receipts to realfs_mmap for private mappings extending
+beyond end of file. private_eof_host_backing records the saved host mmap
+errno. private_eof_guest_pte records a page-table installation failure
+after native backing existed. The existing host mapping, backing
+cleanup, error returns and LinuxRunner fault containment remain in use.
+
+An ASan and UBSan host control exercised the exact function with distinct
+injections at native backing and PTE installation. Each produced one
+stage-specific receipt and preserved errno. The native failure never
+called the page-table installer. The PTE failure ran backing cleanup.
+The success control preserved file bytes, zero-filled tail and caller
+ownership with no failure receipt. The stock ARM64 object reproduced the
+linked text exactly. Build 156 replaces one LinuxRunner archive member
+and retains all seven pinned app resources.
+
+| Build 156 code and comparison evidence | SHA-256 |
+| --- | --- |
+| Build 155 physical Installed Library | 35ec3ab43723d26f9c1881af8ade6800a8e4c75c5f45eabd79406ab7ef6a5626 |
+| Build 155 live health | a3c2c792214cb254166fec17df889e6a9b402995bdd400ef2ee8e622a7c9715a |
+| Stock generated realfs source | 29a4ae0ee26ae5499de57ff64b4e6f2fea0d808928dcf9d54c42e5e96f1656d9 |
+| Stage-specific receipt patch | 9ee62dbd9cb43b0b90f4f9a7a179dc6386d48b5f408f770291e99235f496f0d2 |
+| ASan and UBSan host control executable | 2a829685f385124522874c1580e53a248c39da9cc8261aa7b69dc69a3a8ff061 |
+| Stock linked and rebuilt ARM64 text | 4ca44e32aa833b9e24ce59bf694fa9af2658ad0f1e605378d572229e73f21b71 |
+| New ARM64 realfs object | 99d34627952a0d71d431a5f316d0b2ffd9567061b7dd464eb86c2497e72bb26c |
+| Single-object LinuxRunner archive | 823f5dfe5514627a906e629115d2da986d3aeb734c1e5fc18f7a7c1ec019fb8c |
+| Preparation receipt | 26fdd472cc9782a0b4b3ac13df507a11f63f470375687b4d08017c845a29e132 |
+| Package validation | 328dee2fc5cf95fec7eaa2c0ac7385d5e577aa837fcccaa4205a0011d2469ec5 |
+
+The Lab and helper passed exact-profile matching and deep-strict
+verification. Both linked ARM64 text hashes matched across signing.
+Build 155 exited through the physical Steam menu with guest wait
+status zero and ten reaped children. Only the terminal Lab shell
+was retired. The in-place install kept the Ratatan manifest SHA-256
+d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1.
+CoreDevice and the native receipt matched Build 156 PID 47797.
+
+| Exact Build 156 deployment evidence | SHA-256 |
+| --- | --- |
+| Strict CLI signature receipt | e5433cb3815455bea1e61a39ecc981c3c22c900fc693b0c5849f0d7e59f3d049 |
+| Signed Lab executable | f5000629b4431e5cbd04be8f3d6dac50c5cadcec1acdffea79d7be17703a0b2b |
+| Signed helper executable | 2275c883e3e6d7e050ab014dcb773693328cca8160f91e9df830e5c727117b8a |
+| ARM64 text comparison | 2262587779d482b78c10e038015ddb375a7fd9a63a7c7960cdd2408f58517459 |
+| Build 155 terminal health | 3c5a1c78ebfdfe93645d9a029be41176cb23d94acd033307d8581f4078b40c84 |
+| CoreDevice install | bf3afaec9ef10daa5fa94ff35a10486eac4c89e7d4af8fc7058045143555ca83 |
+| CoreDevice launch | ea4244ef0cbeb14e4678ce76c546515598ec7230f4d707472ed6c8238a119d21 |
+| Native startup | 94705a825b82de3ac27f11dae3fed1c22d5d78b6898260ee0bc45f3d41157f5e |
+
+The hold run again reserved 4294967296 bytes before Linux and reached wave 2.
+The physical screen showed Steam had exited unexpectedly while the Lab
+remained present. Its matched health showed six reaped children and
+guest wait status 35072. Across the exact terminal log, both new
+receipts, the original file_backend ENOMEM records and SQLite terminal
+errors had zero matches. The CEF network-service guest (tid 200) recorded
+wait status 9 about 5 ms after exec. The Steam guest (tid 117) then
+recorded status 9 one millisecond later. The app remained alive. This
+run therefore did not reproduce the earlier CEF mapping failure and
+does not identify which stage failed in Builds 154 and 155.
+
+The LinuxRunner interrupt handler has an INT_OOM path that terminates the
+affected guest process group with SIGKILL on translated-data allocation
+failure. A wait status of 9 alone cannot identify that path or its
+allocator. The next candidate adds a bounded numeric receipt at that
+handler, preserving the termination behavior. Its patched ARM64 object
+compiled against the reproduced Build 156 fault-reporter object. The
+initial compile used an unavailable macro. The corrected source uses
+the same cpu->pc field as the existing ARM64 diagnostics.
+
+After the confirmed terminal receipt, the test shell was retired and
+ordinary mode launched PID 47859. The candidate's own install and restore
+both read back the unchanged Ratatan manifest. No Play was submitted
+and no save conflict occurred.
+
+| Build 156 negative result and ordinary recovery | SHA-256 |
+| --- | --- |
+| Wave 2 observer | 16d220b1b005ed9e06edb5e6447c0a6a629ac9dba092a30ab52b40cf4f823285 |
+| Native terminal log with ordered guest exits | f50cb4596579edc4f5c21711a39e4948fc9e4d6988796e2cbeef820ab2ba0ac3 |
+| Filtered comparison with zero matching mapping errors | 97829c908973f2a726035c0d3c8462a87c30ad5aed89bf4ec855a28b38afe822 |
+| Observed terminal wave and surviving Lab health | f3a2de439bed818cfa0dab94ef80135bc1b9bee06050e86c788098a5c7a0f0a3 |
+| Next translated-data allocation receipt patch | ce4865bc4d31b863194ece0c5c3ea78ca3c868b7b9246b038e4c47d1484889ba |
+| Next compiled ARM64 receipt object | f02fbf01105beba06856005e5f6710140e698c2188fa5f1fbd0ffb64f8f0a002 |
+| Ordinary restored startup | 0358f60c51f1fdc72fcec2ec8cc7c37f7b4db00d33b522b61330edb89ce4eb90 |
+
+#### Build 156 ordinary restore and isolated next candidate
+
+The ordinary PID 47859 returned to the saved Linux Steam Big Picture
+account. Physical USB input opened the main menu and selected Library.
+The Installed grid showed Ratatan with its cover. The matched native
+receipt had retained wave 2, four pointer inputs and zero failed
+inputs or Play submissions. This accounts for the restored session
+after the experiment. Licensed Ratatan gameplay and normal return
+remain zero of two.
+
+Build 157 changes only the namespaced LinuxRunner kernel_calls.c.o
+member to log the numeric INT_OOM receipt before the existing guest
+termination. It retains both Build 156 private EOF stage receipts, the
+original guest signal semantics, and the same app resources. This
+candidate does not change the installed session. The quoted Build 156
+guest wait status proves the exit and cannot establish its sender or
+allocation cause. The Windows game-facing Steamworks interface to the
+original Linux Play remains unsupported by the tested Madeira runtime.
+
+| Live recovery and Build 157 preparation | SHA-256 |
+| --- | --- |
+| Ordinary wave observer | 2f6071d1d3b81eb37c669b8cb5a2d692a67d4848811626e2410ef57c747330ed |
+| Build 156 retained terminal error screen | dc20859e9cf30dd0cc68c4ff5a73322812ad8bc8f3afb0a866c8b70e62589872 |
+| Ordinary physical Big Picture home | 14fab67aaf35b995817653582e3cddbf3e0733b5116106139c566edc0caab010 |
+| Physical USB menu response | 6fa68c2ade6835d349cc1f17eaff773629c795ca64d8e6eaffde7f5509f813ee |
+| Physical Installed Library and Ratatan cover | 6e3639db878559b1a64dd98d58d5ef4cb742bb98521b21298e03c27517e893af |
+| Live ordinary health with forwarded USB input | 734b9b974b663c8903afa23b9e09a2366afaa51fdfb69e939641567efc32f236 |
+| Build 157 preparation | 6a81e828cc86cf2c06872ce009f6420fc7d178637eb8194579f6b81255033cdc |
+| Build 157 LinuxRunner archive | 177d912fc0ce18aa5e0a31d27f740dbfa814f2c61024f83e083926959745ff68 |
+| Build 157 package validation | 0daf0cc56a5f19e81caf1bc09fa1d5027b6243bed9b1420f1f627095bb61cdde |
+
+Build 157 signing was pending at the last checked process sample. The
+matching Lab and helper profiles and signing identity were confirmed.
+The single signer's main thread was in Security resource hashing and
+blocked in the kernel read call against its private copy on easystore.
+This sample does not give the underlying storage failure or a completed
+signature. No new device installation was attempted. Private filtered
+process sample SHA-256 is
+beaeadeb55d37261004343ad16aec15b29e889b4efaf7e5d735a4f4acc14e3d2.
+
+The existing signing process later completed successfully. Its independent
+deep-strict check passed, and both linked ARM64 text hashes matched
+across signing. This is an eligible diagnostic package. The installed
+Build 156 ordinary session remained in use, so Build 157 has no device
+receipt. Its next test can distinguish an observed INT_OOM termination
+from another status 9 exit if the failure reproduces.
+
+| Build 157 signing evidence | SHA-256 |
+| --- | --- |
+| Strict CLI signature receipt | 082817d13c2e2ba68923960eec7dfd35dcc30af2652018f352d66d586985cb1e |
+| Signed Lab executable | 112232dfc8fc7ceaa2b2455887e08e64c80be4ae859ba073746dfd63276a6725 |
+| Signed helper executable | fcf4b43fc85e108346a79a01c4e1bb02e937e0d17b5734bef668ba886554b82a |
+| Linked ARM64 text comparison | 38a6f0bb658eb5dffd7fd0458c2f6ed9fc67323d40b57c7eaf14bfde3fdeda55 |
+
+#### Build 156 idle black frame and Build 157's first install timeout on Air
+
+The same ordinary Build 156 PID 47859 was still on retained wave 2 in
+phase 2, with zero Play submissions. The physical foreground showed
+rotating Steam Away artwork. One HID tap advanced the pointer count
+from four to six without input errors and left a black Steam surface.
+A subsequent frame remained black. Native Lab controls were visible.
+
+The scoped USB observer's first two attempts ended before returning a
+frame. One MCP request timed out and one reply still showed device
+preparation. A longer bounded readiness window reached the unlocked
+selected Air and native screen service. A later run also observed an
+MCP status request before the daemon socket existed. The revised local
+observer waits for a real Unix socket before starting MCP and keeps
+the existing foreground Lab gate. The USB device remained paired.
+
+One display-only refresh reached the current X11 observer and advanced
+the RFB started and decoded counters by one. The current startup,
+health and native refresh matched the single guest sample. X11 sampled
+64 of 64 center points near black. The decoded RFB sample also reported
+64 of 64 near black, both before and after the refresh. The physical
+frame stayed black. This locates the sampled black content at or before
+the guest X11 surface. The refresh did not establish why Steam's window
+became black, and the one menu notification produced no forwarded key
+in the bounded health samples. The native append log was already capped.
+
+The first Build 157 admission matched the signed unchanged app and
+helper to the prior profiles. The obsolete Build 156 session showed
+no Play, cloud, content, or input activity across the idle checks.
+Its process exited following the scoped OS termination request. A
+normal Steam GUI exit was not observed in this case. CoreDevice's
+install command timed out after 180 seconds and was terminal. The
+result contained no signing, trust, or validation refusal and did not
+identify the timed-out stage. The subsequent wired query still showed
+Build 156 and the byte-identical Ratatan manifest. A fresh native
+start bound its new PID 48286 to wave 0 with zero Linux guest entries,
+no Play and no retained launch argument. The physical foreground
+status then showed SpringBoard. No input was sent in that state.
+
+Worktree head `8e452dd90d6bd4f46ef4f74c2754719635bf9bdb`, Build 157
+packaging source `5d346dd67e4604501d9674a444c265577c585a3f`, LinuxRunner
+`d1419782da2e299fe22f1ddb85c70ae3d1e276b1` and Wine
+`9129e9684daaeae70da9435e7c6060e59392634e`. The source artifact, signed
+bundle and dependency hashes are recorded above. No game ran and no
+save conflict occurred in this observation.
+
+| Bound Build 156 observations and first Build 157 admission | SHA-256 |
+| --- | --- |
+| Physical Steam Away artwork | 2bfcdaae9c4445b50505382a10e0cdc83b0a3436a009aba74f2eeb3c4d042082 |
+| Matching black frames after USB touch | 6e8b9cbabff23a45382d561feb583e1657b84650040e68ff38f27182c662848e |
+| Physical black frame after full refresh | a7d8a4c4b980295c886604c9bcb9802a2f8bc1820bec8cec649bcf01ac27c8b1 |
+| Matching decoded RFB refresh | aa25fa8a4f0df7975466627bd4c6afab749a9598d18aa2809d6e90dcf60ceee6 |
+| One paired X11 sample | 01020379be8d73f1cb5ca705c4a618cee81dcda10b1239bf5517134e5537e33b |
+| Paired analysis | c77142a81a51cb7dfed7d751fd97e2e6d51d646cf9eb9c7811fe81b51757562c |
+| Last health after fixed menu event | 17b6709c089c901ff7fd1df920c83567ad8e4db52b14bf8a8585b785343c1d03 |
+| Black screen at admission | b915b3475addd8bc8fafd1329e6e66091d5842f463cf5dc49d14704cb8b3267c |
+| Idle and manifest admission | 99dbdbbfe30dadbdabe29725ba023568006f67c23a0eb24ccd076ab980e83648 |
+| Last matched Build 156 idle health | ad26cbf4427164f061f25ef252909a7d563a8076915c45000106705ea9e8ec81 |
+| CoreDevice first install timeout | 31a39e05c74bbd2017df11afdb92a3b15971f0e28f14bd6df8ad708df1c8ea71 |
+| Post-timeout unchanged Ratatan manifest | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+| Post-timeout idle native startup | c1a9c541a481e8437de63bea208161b80f808775dcbec1f5484056fb7ae9056b |
+| Post-timeout wave-zero health | 765bd2b589fb1bb17649476b414136ff0037dbe6d3c1a43efd68c0fe7fa940e9 |
+| SpringBoard foreground status | dbdbda5544101eb722ef68d6b98f48c944e083b4fa28df2d826aeac5a1fc3190 |
+
+#### Build 157 on Air: two translation OOM exits, native private backing failures
+
+The one traced retry admitted only the new zero-guest Build 156 Lab
+owner on the Air with SpringBoard in front. CoreDevice reported a
+successful Build 157 install in 249.226 seconds with a 420-second
+bound. The first attempt's 180-second bound was shorter than this
+observed successful install. The verbose trace showed the tunnel
+acquired and then eventual success. A bounded sample of the awaiting
+CLI showed the Swift async main run loop waiting on a Mach port.
+The trace and sample do not localize the time within transfer,
+verification or device-side install coordination. The Ratatan
+manifest remained byte-identical after the in-place upgrade. The
+signed Lab/helper and package hashes are unchanged from the previous
+section's artifact receipt.
+
+The single early-arena invocation started Build 157 PID 48461. The
+native log recorded the 4,294,967,296-byte hold and wave 2. After
+network service tid 201 committed exec, six private EOF host backing
+calls failed with native errno 12. The first failure was for a host
+mapping of 220,495,872 bytes backing the 220,493,720-byte guest file
+request. The other five were 17,309,696-byte host requests. Each
+failure matched a file backend Linux ENOMEM. There were zero guest-PTE
+private EOF failures and zero SQLite terminal errors. This run
+therefore localizes the reproduced mmap failure to the anonymous host
+backing allocation, before guest PTE installation. It does not
+identify the host allocation limit or establish that any particular
+address-space measurement applies to a different build.
+
+The new receipt recorded `INT_OOM` for guest group 157 and for thread
+199 in Steam guest group 118. Both group leaders subsequently
+recorded status 9. This identifies LinuxRunner's allocation failure
+termination path for those two groups on Build 157. It does not
+prove that the `mmap` failures caused both translation failures or
+that Build 156's status 9 had the same source. The exact generated
+translator has separate exits for per-thread frame allocation and
+block compilation failure and a distinct single-step allocator path.
+The current receipt is at the common handler. The existing 16 MiB
+shared-file reserve is scoped to writable shared file mappings and
+cannot serve these 17–220 MB private EOF requests.
+
+The physical display stayed black with the diagnostic Wine test
+button visible. The native Lab retained state remained wave 2,
+phase 2 with two guest entries and zero Linux workers after the
+observed child exits. There was no top-level guest wait status yet.
+No Play, Wine path test or cloud conflict was submitted. The idle
+failed diagnostic shell was ended and the same installed Build 157
+was launched once with ordinary Linux arguments, PID 48547. The
+ordinary launch and unchanged Ratatan manifest were independently
+read back. The early 4 GiB hold has no evidence of viable coexistence
+and is not an acceptance candidate. The ordinary Linux path and the
+existing authorized Linux session remain the route to verify while
+the supported Windows Steamworks client boundary is addressed.
+
+| Build 157 retry, failed diagnostic, and ordinary start | SHA-256 |
+| --- | --- |
+| Scoped retry admission | 088cd076fc2db529db6f2b3346dbd5f07985e1347888bb67d777f0a6b663c10c |
+| Waiting CoreDevice command host sample | 7cdc70c99a296da87af1cf65f8f36d342c7e1fd93662f5f110acb9e570900ee3 |
+| CoreDevice successful install | 4b25e2c78507a5b652b2ea1ee75c11eb0972c99bc9a594c1362db982faa271ad |
+| CoreDevice verbose install trace | 62039f257c514d819e85035a25700d60ac315973e4a3c86128032dee3d86a5d2 |
+| Diagnostic launch startup | dc243b22e3418f14c42176da12a026d224aab89f5f61f5c835495e7174d3d859 |
+| Diagnostic wave observer | 4d6e0c40f632a827f9ae5fcdeb68f96ef5b4efb872f75e15b27e4bf0731d23e1 |
+| Native log with OOM and backing events | 2e9cf217c6c7e27a48c755cfffc5c48063f15507cb864afe72ef706a19e57883 |
+| Bound stage counts | e3e7f1a01a28a216da36869da9e0f876e778e6141c2e261fe221097386525479 |
+| Physical black Build 157 diagnostic screen | e2aab7b9b38c06c2bb5cbdeb2530eb3adabfc262964b146a351b4362f98ed6b2 |
+| Post-OOM retained health with no Play | 00b622f4f5a5b274dd8757b0897c5f1f130673ae0238ee21ce6b4de7d045ccb2 |
+| Ordinary restore receipt | d34348e63a0e8fb7305898c76c40cf2ce0010f53898618f109a2c88a5f4acfb7 |
+| Ordinary native startup | 9e59968c41286b4c3b61e3c8bca6fbc083c4513919796c197867b1d463b57837 |
+
+The ordinary Build 157 start reached wave 2 and returned to genuine
+Linux Steam with the existing saved account. Two physical HID touches
+opened Big Picture's menu and selected Library. The settled Installed
+view rendered the Ratatan cover. The matched live receipt recorded
+four pointer jobs and zero failed jobs or Play submissions. The native
+log had not hit its cap and contained zero early-hold markers, zero
+translation OOM markers, and zero host/private EOF or guest-PTE stage
+markers during this interval. Same signed bits with ordinary launch
+therefore produced a usable client over the observed window. It does
+not establish stable long-term sleep/wake, gameplay or return after
+Wine. The session was left running with the Installed Library visible.
+Licensed gameplay and same-account normal return remain zero of two.
+
+| Ordinary Build 157 physical recovery | SHA-256 |
+| --- | --- |
+| USB observer with bounded socket and readiness gates | a6db5f751b32eead3e915321b3d1d012a5fefca6ed5db30b12b1b6dc254b8d89 |
+| Ordinary wave observer | 23a3adc42b0f4e1bfd85dace566894849afeaf41a37ed51baaccdde6a85a13fd |
+| Physical Big Picture menu response | c86fc412f297819bd3209bc83491287dfdeff559eb38a2aa82ffc37814093e82 |
+| Physical settled Installed Library | 3ea34558e0ac3015a5fd1984538cbed76e9a8518aca27e2f3c8d103e2dc3803e |
+| Live post-touch ordinary health | 9d6ab1e68114dbc6c26810250f896519925dd823e1801d259be4cfa4485d611b |
+| Uncapped ordinary native log | cb2a8d467c6acf203a006b14929f8f4921ad65dfa410b1dbd2f2904b1fd57556 |
+
+#### The stock 2 GiB Wine fallback and Mach's split reservation entries
+
+The selected wired Air still had the ordinary Build 157 owner PID
+48547 on retained wave 2, phase 2. A first USB pull for the exact
+health filename failed and the subsequent read-only recheck recovered
+the matching file. Startup SHA-256 was
+`9e59968c41286b4c3b61e3c8bca6fbc083c4513919796c197867b1d463b57837`. The
+current health sequence 74 had four pointer jobs, no failed input and
+zero Play. No UI input or installation accompanied this readback.
+Another CoreDevice process explicitly targeted a different device and
+was left to its owner.
+
+The 4 GiB early hold now has a direct physical negative control in
+Build 157. Pinned Wine's allocator already lists a bounded 2 GiB
+fallback. That makes the smaller early hold a discriminating option
+for Linux coexistence on this hardware. It gives no account approval
+or evidence that Wine or Ratatan can use the interval. Valve's
+Windows client adapter initializes a Wine Unix call table, and its
+Unix side loads the platform Steam client and handles callback
+conversion. The existing Linux Steam account path and proprietary
+Steamworks game boundary remain required in this experiment.
+[Valve Wine-side adapter](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/steamclient_main.c)
+[Valve Unix-side adapter](https://raw.githubusercontent.com/ValveSoftware/Proton/proton_11.0/lsteamclient/unixlib.cpp)
+
+An initial two-literal size change reproduced the stock Wine object's
+ARM64 text before producing a private replacement object. The exact
+allocation and adoption functions were exercised as host code. The
+initial fixture lacked the system mapping header and treated an
+existing signed/unsigned warning as fatal. After correcting the
+fixture, both the sanitized and plain controls reserved successfully
+and rejected their own region at the old exact-size check. The plain
+Mach query returned the exact start and a 128 MiB first `PROT_NONE`
+entry, against the requested 2 GiB. The measurement reflects the macOS host. The unsigned Build 158 packaging was stopped
+with a scoped interrupt and termination after the host rejection. Its
+terminal build result was -15. No signed or installed Build 158 exists.
+
+Build 159 tags the early Mach mapping and checks the entire held
+interval in a bounded region walk before Wine can register it. Each
+entry must start exactly where the previous entry ended and match the
+app-specific tag, protection, maximum protection and inheritance.
+Unknown, external, incomplete, overlong or unexpectedly protected
+mappings are not adopted or deallocated by the failed check. Wine's
+existing capacity cap, task ceiling, LayerKit overlap, Steam64/CEF64
+layout exclusions and FEX-owned registration all remain in the
+admission path. Build 159 reuses the pinned FEX binary. The option remains
+limited to the isolated Lab's explicit owned control.
+
+The macOS fixture used real Mach mapping and enumeration with mocked
+registration and publication, and passed twelve sanitizer-backed
+checks. It refused wrong caps, the excluded Windows Steam layouts,
+probe mode, repeat allocation, overlap, registration refusal, gaps,
+changed protections, and a differently tagged region. Accepted bytes
+were exactly 2,147,483,648. The first packaging script trial refused
+its own accidentally substituted mount UUID before writing a build.
+The actual UUID was reverified and the literal corrected. The build
+then reproduced the exact original Build 157 Wine object text and
+replaced only `virtual.o`. The Linux archive stayed byte identical.
+
+Source base `5d346dd67e4604501d9674a444c265577c585a3f` over experiment
+head `8e452dd90d6bd4f46ef4f74c2754719635bf9bdb`. LinuxRunner
+`d1419782da2e299fe22f1ddb85c70ae3d1e276b1`, Wine
+`9129e9684daaeae70da9435e7c6060e59392634e`, FEX
+`f59cab95659e8add0c88f0c76ec1cf483c536dbf`, Xcode 27.2 (27B52).
+There was no save conflict and zero qualifying licensed cycles during
+these controls.
+
+| Scope and artifact | SHA-256 |
+| --- | --- |
+| Current Build 157 no-Play health | 4d130188211d5cd9fad6beec5ae6e8d5aeb4ba73df5b7c320d7414abf9c9ff40 |
+| Initial size-only patch | bdd3fb04e9d80fccc56aacc7709751ab42e51303b8edf2d4837cc24ad942d2de |
+| Plain host refusal after the 128 MiB first entry | 531e2ffd342e9cc220048c040e5913cf268c1f190bab4fbad23933e9b91ab2d8 |
+| Superseded host package terminal result | 8d0abb5e69ee1f5086dbbd8eb69b07ed78478a2931af454fc9d7c22563ac569b |
+| Tagged 2 GiB Build 159 source patch | 54b0deee0d6aa7ca8384e9472b8aeee3bd5941ee1356426ba5ed9ab5a3b29c96 |
+| Host sanitizer test source | 13ab832134ebd67de0cc5a8f2fbd9924e3f04775fc541fe5135ecfd3b0f39d68 |
+| Host sanitizer result | 0b3f4aa833416ef3f60b25b0fcc56fde92ec9c4b90a7a2d84f3def0ccd7bcbdf |
+| Reproduced Build 157 Wine object ARM64 text | 98b6a3b9260fe656fb34707291b2452c9ce5d153722eaa3b13fa25ff82e96494 |
+| Build 159 Wine object | 84a81e9323c3cb66db65873d5ea5797855399c6b50621eb81ac6b3edacc4389e |
+| Build 159 Wine archive | f575d86c35019d6a98b76a151c973b73a637339df23959cdbb4a6bdf6ade0322 |
+| Retained Linux archive | 177d912fc0ce18aa5e0a31d27f740dbfa814f2c61024f83e083926959745ff68 |
+| Build 159 preparation | 5260f0fe2929dcb3a37e454b5ac385b655e3578b348f941fc059180789e0fd49 |
+
+The private Build 159 Xcode package completed successfully. The first
+verification invocation supplied the hybrid build receipt where the
+verifier requires the original rootfs preparation evidence. The
+corrected invocation verified the prior record by its pinned SHA-256,
+then checked the actual final bundle using that record. This retained
+all seven Linux resources and the FEX module, prefix template and owned
+PE byte for byte. The existing signed Air app and helper profiles and
+signing leaf passed preflight. The single CLI signer entered its
+resource hash stage. A bounded sample was in a file read under
+Security's resource builder. The unsigned Lab input read successfully
+with SHA-256 `d030d100c5b8eea01d63dc7da83a173746e1b760c8710feeb44e8b479a4f463b`.
+This sample identifies a wait stage, without explaining its duration.
+During signing a fresh physical frame showed Build 157's existing
+Steam idle artwork. No input was sent. The candidate remains untested
+on Air until strict signing verification and fresh device admission.
+
+| Build 159 packaging and signing observation | SHA-256 |
+| --- | --- |
+| Successful private iOS build result | f161ea85c2a3a8ac2f901fcee4235eacb2f9c526983f6e0518d89efff7133286 |
+| Final unsigned package verification | 85ee2a4be1a1dbd6958752cb3d6a6864b9de077c9111bf2cabb17a09270d1caa |
+| Input rootfs/build evidence | 3fd53abbaa8f9a077afef3588825d3b7075b7cb0ff5c3f55eaf0111d5df85d6a |
+| Unchanged FEX `xtajit64.dll` | a3365a0d47f02efab8b31f4ae178e742769bcb827fd87c41c5db49de25ee590c |
+| Unchanged Wine prefix template | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| Unchanged owned Windows PE | 355b09fa86b6cd68af8e45e4eab280e3a6ad6adbefa88b204d426e49e73e2052 |
+| Pending signer host stack sample | d76bd4c85a168421072766a67ce9af46d30870a7b6ab8429c1a35eccf1ea9e02 |
+| Build 157 current physical idle frame | 3ceb3781498998bda63291a498dfb6ead80c4fb3ba2a1b922f99888ced7b579f |
+
+The first signature wrapper reached its 900-second deadline in the
+resource hash pass. The matching wrapper and `codesign` PIDs were
+absent at the following process check. Its partial copy contained no
+main CodeResources and no verified signature receipt. Private signing
+log SHA-256 is `006aa7b88f8393823f92cc024842fb5c430d621b785d4ebc4c51b2baa00a5a95`. The unsigned Xcode package was retained and
+held byte-for-byte by the preceding validation. One sequential retry
+uses the prior matching profiles with a separate ordinary-file copy
+and a longer bounded signing window. The timeout copy remains private.
+No install or Play was sent while waiting for the retry's actual receipt.
+
+The second signing attempt materialized the private payload with a
+normal recursive copy on easystore. The original app and expired
+clone were retained. The new copy passed strict signature checks with
+the existing exact Air profiles and leaf. Both ARM64 linked text
+hashes matched across signing. This resolves the signing gate for the
+candidate. The relative completion times do not establish an APFS
+fault in the earlier clone. A fresh USB frame showed the same Build
+157 Lab in the idle Steam artwork, with no input sent during capture.
+
+| Bound signature and new device admission frame | SHA-256 |
+| --- | --- |
+| Build 159 exact-profile signature receipt | cf1fa29c2ed6ef77926f30652c1ac6b3145e6c663d3d582100e72490eaf02a30 |
+| Build 159 signed Lab executable | 7b55853026547e3ca6f4dc61840a7a7df5be04ed443e5281bc21e8615193acd5 |
+| Build 159 signed JIT Helper executable | eeb9104cebbb8a086dfda5a5709149474cba7ed917b191a3a554f8aed344dd92 |
+| ARM64 linked code comparison | c01176b5f212d628b7b89e4351adceae674f3ce1ffc68afdee898ae81be226a2 |
+| Last physical Build 157 idle frame | 5f06f15c586fc51fbb06aaeedcb1cbbc7b66ab92e31b4e16b2f45d05689129cc |
+
+Fresh readback of Build 157 showed the idle screensaver and four
+unchanged pointer jobs. The exact owner and Steam activity metadata
+were rechecked twice before the one SIGTERM of PID 48547. No manual
+Steam exit occurred. The new signed Build 159 package installed in
+place in 32.026 seconds through CoreDevice. The Ratatan manifest
+remained byte-identical. CoreDevice and the native startup receipt
+matched Build 159 PID 49207. The startup wave recorded a successful
+2,147,483,648-byte hold before Linux. No adoption, Windows application
+execution, user input or game launch is inferred from that hold.
+
+| Build 159 initial physical evidence | SHA-256 |
+| --- | --- |
+| Old exact idle state and upgrade admission | 208faac05f1d9289b88750b13d30020d79c6188cc960af34edc484a7458216b2 |
+| CoreDevice in-place install | 34401212941beb1e8dc3b3ccd4d9bb50ceb4178240b244df6a75b39ed0993974 |
+| CoreDevice launch | 39de54eb3ba9e03798bee984c23be76b0a0bc44ea4b4d33ddbe327749d55a61e |
+| Fresh native startup | 9f280576b2bc992bad77d90e3f02248439b1421325bd40fe473a07a1f8ace53d |
+| First on-Air health | 0bf87c3c8493e6c6c8a9217a998d4892bd84dff74a2eed6793e573ac16f0af72 |
+| Native exact 2 GiB hold summary | a10b87b8b16973804021746fc720cfda55ae319d49e43d4a7ee0508a39c6717d |
+| Unchanged Ratatan installation manifest | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+
+The 2 GiB run reached retained wave 2 after 200 seconds. A matching
+early wave-two sample had no translation OOM or private EOF mapper
+failure. The later physical frame showed Steam's unexpected-exit
+message, and matched native health had phase 4, nine reaped children
+and guest wait status `35072`. The uncapped terminal log recorded
+12 anonymous host-backing failures, each 36,921,344 bytes with
+native errno 12, and zero private EOF guest-PTE failures. Three
+`GUEST_TRANSLATION_OOM` records covered guest groups 120 and 288;
+both leaders recorded status 9. The branch therefore still fails
+even at the stock 2 GiB fallback size on this Air. The consumer's
+registration/adoption check was never reached. Minting a smaller
+unvalidated hold would not establish a viable runtime path.
+
+No Wine fixture, Ratatan Play, or save conflict occurred. After
+matching the terminal frame and receipt, only the terminal diagnostic
+Lab shell was retired. Ordinary Linux mode started under the same
+installed Build 159 as PID 49303. The game manifest matched again.
+Further work needs a different Linux/Wine lifetime strategy that
+keeps the original authorized Steam context and a supported Windows
+Steamworks dispatch to it. Do not repeat either measured failing
+early hold as a qualifying device run.
+
+| Build 159 coexistence result and ordinary restart | SHA-256 |
+| --- | --- |
+| Early-hold wave observer | 298ba9d87f576b9daa9c442888fcf21e8d240ff40289ecdca5e3895a702fc892 |
+| Physical Steam unexpected-exit frame | ebaa63f707458d7b35b378fb34f6639b0e7a271f8ecdbc1327b8414c87477285 |
+| Matching terminal Build 159 native log | 5b6007b6f71311f39b3f4efe95b19d1ba5bdbc2c9058f82052fd7f325cd624ab |
+| Terminal allocator and lifecycle counts | dfca2d1841217721b73489ed06b233325ff573f32e1195a96fb0cda935269c21 |
+| Terminal matched health before restore | 67d355e005b1bccbec01ac73e4c5612c0c4f187ac4a217e9ed2efe3241cd8d8f |
+| Fresh ordinary mode receipt | 950462ba1f7f9d7180abbde9ce0db4ba56938f03fa9b408a6d4645a833d6f931 |
+| Ordinary mode startup | 2acd12237bbef04ede63a29f9e2de2d60eadde8dd98e450f84f893afb6469762 |
+
+Ordinary Build 159 PID 49303 reached wave 2 at 199 seconds. On the
+physical Air, two USB touches opened the real Big Picture menu and
+Installed Library. Ratatan rendered under the existing account without
+a login prompt. This launch's uncapped log reported zero early holds,
+zero translation OOM events and zero private EOF host or guest-PTE
+failures at readback. The matched health showed four pointer jobs,
+zero failed input and zero Play. The active Lab was left in this
+Library. The full licensed gameplay and return count remains 0 of 2.
+
+An independent read of the exact retained LinuxRunner source and the
+signed Build 159 symbol table found the existing translated-code cache
+pressure generation and idle, cap and pressure flush counters. The
+source wraps invalidation in its normal run-slice and jetsam-lock
+lifecycle and supports `ISH_CODE_CAP_MB` and `ISH_CODE_IDLE_FLUSH_S`.
+This gives a concrete next discriminator for reducing measurable Linux
+translation memory while keeping Steam alive. It gives no Wine address
+interval yet. Measure both translation memory and usable contiguous
+layout before attempting a late reserve, and keep the missing
+Windows Steamworks dispatch separately gated on the original Play.
+Neither knob was changed on Air in this run.
+
+| Ordinary Build 159 recovery and scoped next source | SHA-256 |
+| --- | --- |
+| Ordinary frontend lifecycle observer | 155cc74a29492114d096d8469072bccde1e7f5c58135ec849eb85100a53999d1 |
+| Physical Big Picture menu | f5cc58553b4e309e506bcdf811dfd398cafe219bf2cdf35f616bbf56eed90a6b |
+| Physical Installed Library | e64c24849333d53f5d306be8a8b761ac746cb55d82e8f8c8b84ec5ec94aad62f |
+| Matching live health after input | 700fe7d8c6564c03b3f2b0fdaed1b82c77ba3e73a0ba3470b6037ed2872c383e |
+| Matching uncapped ordinary native log | c953e7901abbb6cc338277bf59deb69285ec9fa304cbdf990609f1eb7f44d9d5 |
+| Exact translated-code memory policy source | 67e502f222b5839a886f97a25f9c9dea4d7fb0d2c2183a6dd9cc753a1fc9b79b |
+
+#### Measure retained translation cache reclamation and the late native address probe
+
+The prior run made concrete progress by installing Build 159 and
+rejecting its 2 GiB early hold on Air. A fresh readback found the same
+ordinary Build 159 PID 49303 at retained wave 2, phase 2, four
+forwarded pointer jobs and zero Play. Its current uncapped log had zero
+private EOF failures. The baseline retained 438 matched one-second
+native/guest memory samples. A naturally occurring code-cap flush
+coincided with 49,908,160 fewer translated bytes and 78,659,584 fewer
+footprint bytes, while total virtual bytes rose by 6,307,840. These
+traces give three distinct metrics and no causal or contiguous-range
+measurement. The baseline scope is the exact original login and an
+idle game attempt count.
+
+Build 160 adds one opt-in button in the isolated ordinary retained
+frontend. Admission requires the active same Lab, a ready viewer,
+wave 2, a clean backend and zero recorded Play/capture. The control
+reads task size and translated-block counters, attempts one transient
+2 GiB aligned `PROT_NONE` placement using Wine's stock low hint and
+immediately releases any successful placement. It requests one
+cache-pressure generation using LinuxRunner's existing run-slice
+invalidation, then samples again after four seconds only if the same
+retained viewer remains ready. It writes a process-bound summary with
+counts and status only. The probe leaves all Wine registration,
+configured cap, LayerKit overlap and Steamworks admission independent.
+A successful kernel probe can only establish that this temporary range
+was obtained and released, including whether it landed inside the
+requested band. A failed first release prevents the second probe.
+[Apple Mach VM interface](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_vm.defs)
+[Apple task VM counters](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task_info.h)
+
+The standalone first iOS compile refused `mach_vm.h`, which the iPhoneOS
+SDK excludes. The final code uses the SDK-declared `vm_map` and
+`vm_deallocate` with a 64-bit address, the same length, alignment and
+requested protections as the Wine fallback. Host ASan/UBSan checked
+range boundaries and obtained and released two real 2 GiB mappings.
+The host placement was outside the requested hint band and within
+the task ceiling. The final Objective-C source compiled for iPhoneOS
+ARM64. Its cache symbols exist in the signed Build 159 executable.
+The private Build 160 input keeps the exact LinuxRunner and Wine
+archives, FEX assets, rootfs and existing app profile policy.
+
+| Cache admission inputs and controls | SHA-256 |
+| --- | --- |
+| Fresh Air 4 Build 159 health | 9e2f49b896dc6e95d0cb0a2d84674b898947af1e17b3c08635eb9872b3c661ac |
+| Bounded uncapped native log from the same Air owner | e9c6268484780bc198a8d064923a89d3952c09fe1033e867301347829bf82bdb |
+| Joined historical cache and memory observations | f57e0b60f4d28e42297139a02394569a7947d8fdfe66168ba6876d36147749a7 |
+| Build 160 source patch | 2cfda09cb1b33fd68b683ae1871e956c0300c693ab71b24045d336b1b79b91b7 |
+| iOS ARM64 controlled compile | a7a934d560949b0fd714c1da4c94a7e825281ff9534d5c4b88eb05a1a2c7ab19 |
+| Sanitized host test source | 8c4b188930b02afdcc951cf018cf5151de317388570a7f2299d37ddb2b87afeb |
+| Sanitized host mapping result | 4689b25aa5f13eab0387d4230e5397dd759ba9a84226986cac5ac188bffb18b1 |
+
+#### Build 160 signing and scoped Air test
+
+Xcode finished the Build 160 package with exit code zero. The Lab and
+JIT Helper were signed on a disposable copy with the existing Air
+profiles and signer. Deep-strict verification and the linked ARM64
+text comparison passed. The package retained the exact Build 159 Wine
+and LinuxRunner archives, Linux resources, prefix template and FEX DLL.
+
+The first admission read stopped before termination because its script
+required zero tracked native Linux workers at the screensaver. The
+counter includes the Linux timer, profiling, TTY and forwarding classes.
+A later matched receipt from the same Build 159 owner had zero workers.
+The script now checks that the census is valid and unchanged across
+both observations, alongside unchanged input, Play, frontend and
+content/activity receipts. A fresh physical Steam Away frame caught
+the idle rotation. Both new observations matched the old Lab PID and
+startup hash. CoreDevice retired only that Lab PID.
+
+| Build 160 signed package and preceding readback | SHA-256 |
+| --- | --- |
+| Preparation and dependency receipt | a6285f5e1de7bb8b732becc86c594da2dbca8b9e544b27ec51c0e5cd81f4f64d |
+| LinuxRunner archive | 177d912fc0ce18aa5e0a31d27f740dbfa814f2c61024f83e083926959745ff68 |
+| Wine archive | f575d86c35019d6a98b76a151c973b73a637339df23959cdbb4a6bdf6ade0322 |
+| Unsigned package validation | 095206e7ab719d65e512d2591e72fe285e14c622d9d143debd7330860b6e9414 |
+| Signed Build 160 Lab | a59e9a0bb56e13b6392f8c3915cbb3984ed217fce5561ce5c67e627c2100b578 |
+| Signed Build 160 JIT Helper | e6069c186e413dd2ab03fa514ac97a8f468e4e5b318cd02eabfd29a4a84288ef |
+| Strict signing receipt | db542a9e7a553c3c3f967bc540150ada1236258d234f081ca90bcdf1e32b8b45 |
+| First physical health read, one tracked worker | 1c3cf2f97bdd748f43e08d87a94c748ebcec73d86be9be75dcc56cdd124e69f5 |
+| Subsequent physical health, zero tracked workers | ccba45ed08bbbb8bbedc0570f25b5f931778b3919cf8fe443c1c6ca211034f82 |
+| Exact idle Air admission | c6719fd356f72d106ca8892fb6c47c3840e5864ad1b144144344acc620945d58 |
+| CoreDevice in-place installation | 130a54cc8424ffcc5bac0dd10432eac0fc1db765736d901e3a862d86e01c53fb |
+| CoreDevice launch | 28a40422934984bae88467012076a0d7aac5a795c0533f522eaee0c74b6c8f85 |
+| Ratatan appmanifest before and after | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+| Exact Build 160 startup in PID 49832 | a05fbfcc365232554b4b2c52a455e40e9ad6c0e1ed32d42f4a3967c023b9794c |
+| Fresh matching Build 160 startup health | a980c67320d23edaf81bb4de2282cb7fd764e78e7ef22b96d2b31190ed59de73 |
+
+Wave 2 was recorded 198 seconds into the bounded observer. The
+physical Big Picture Home rendered Ratatan and restored the existing
+Steam login. Scoped USB touches opened the genuine Steam menu and
+Installed Library. One touch on the native diagnostic obtained both
+samples in the same process. The Installed Library still showed its
+Ratatan tile afterward, and a new touch visibly switched to All Games.
+Eight local pointer jobs and zero failed jobs matched the live wave.
+The capture after the final Installed touch still showed All Games.
+The evidence supports the visible Installed-to-All Games transition.
+
+The matching receipt reports 4.139 seconds between samples and one
+cache-pressure generation with seven guest cache flushes. Live
+translated bytes fell from 169,292,296 to 34,049,296 and task footprint
+fell from 1,991,006,320 to 1,677,875,312 bytes. Region count changed from
+36,846 to 36,836 and the reported task ceiling stayed at 487,478,788,096
+bytes. Both actual aligned `vm_map` calls returned `KERN_NO_SPACE`.
+This rejects cache reclamation alone as sufficient for the attempted
+late 2 GiB mapping in this live session. The return code can reflect
+size limits, the kernel's effective range or the absence of a fitting
+interval. The samples do not distinguish those causes. The next
+control enumerates bounded top-level holes, reads `RLIMIT_AS`, and
+compares a kernel-selected mapping with a non-overwriting fixed call
+inside a measured candidate. Keep the existing Wine admission checks.
+[Apple map search and size checks](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/vm/vm_map.c)
+
+No Play, Wine generation or cloud conflict occurred in this control.
+A separate gate remains the original live Linux account's Windows-side
+Steamworks factory and callbacks. Valve's adapter has distinct Linux
+ELF and Darwin library loaders. The tested Madeira runtime has no
+cross-runtime implementation of the required path. Full physical
+Ratatan and return cycles are still 0 of 2.
+[Valve Steam client adapter](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/unixlib.cpp)
+
+| Build 160 physical cache and input evidence | SHA-256 |
+| --- | --- |
+| Bounded frontend observer | 3180ec828f13c58ec4219428eb541daed1e27a15da3a58eba647b42005882221 |
+| Physical Steam menu | c6b47556dd887a04fa31753aa3caf81ab48aaf8ef2634bebf60c083a078cc42b |
+| Installed Library before measurement | 447a2ac6d149cc66dfd3c89030bf0bcd70f9348f66342b3a32f44c0c5440b0dc |
+| Installed Library after measurement | f892cf2f4ff135f44678af09380f92b5c8d2225617cbad13c2de0d9e946af95f |
+| All Games after the USB tab touch | 65229ec74a81003a73eb20f99b927215989ef8462ef55babb52581f98353bf46 |
+| Matching cache receipt | f21181ad6212a9c81230f9f1aa40bebd99ad39a5bb08c596ec82af1675b34fe2 |
+| Live health after interaction | 33601ca89c7be42003c520d3b42604dc557d4140000a382bdf35b20f1e46a3cb |
+| Bound device result summary | a1624dfea544b2cb77b667b92cf2a48437c9e445b5244382f184f0ba33d496ad |
+
+#### Distinguish visible address gaps from the kernel's selected range
+
+Build 161 replaces the cache-pressure experiment with a bounded map
+census in the retained Steam wave. The probe tallies aligned top-level
+holes at or above Wine's 8 GiB hint and separately within its low
+candidate band. It reads the task virtual size and host `RLIMIT_AS`.
+The walk skips entire submaps, checks monotonic progress, and stops at
+98,304 entries or its soft 1.5-second deadline. A visible hole can be
+outside the kernel's effective range. The experiment tries the stock
+size and placement hint first. On failure with a sufficient visible
+hole, it tries one exact mapping without overwrite and immediately
+releases any mapping it obtained. It rechecks the live, idle, same
+frontend before either mapping and records only counts and statuses.
+Wine registration, JIT, licensing and Steamworks dispatch remain
+outside this test. Apple's published XNU separates the address range
+search, allocation size checks and the explicit fixed-placement check.
+[Apple map placement implementation](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/vm/vm_map.c)
+
+The first host compile exposed a missing constant for protections. The
+maps now use Mach's declared `VM_PROT_NONE`. The sanitizer-backed host
+fixture walked 5,181 entries and 14 submaps, released a real 2 GiB
+kernel-selected range and a fixed range at the expected address, and
+preserved a sentinel in a deliberately occupied range when the fixed
+call was rejected. The same new Objective-C translation unit compiled
+for ARM64 iPhoneOS. The three compile warnings came from existing
+`UIScreen.mainScreen` uses in the base translation unit.
+
+| Build 161 implementation and host evidence | SHA-256 |
+| --- | --- |
+| Address-layout patch against Build 160 | 7ac360156bb562c585ef7125aed1285d3a420e5d382d432e6242ade1d9c9f38a |
+| Bounded map census and mapping control | aa1208b31ab36a722a2f6a0a9507718f8948ca412f39302938556d1afc13d3ba |
+| Process-bound native observer | 73d5473f409aa04dd3ed3d065180598e21bd8b9c600aa0c54259d5db7f389bf3 |
+| Host safety and real-map control source | 8d88783e4a2bb9d0f71fc0d0d25d8388044f9f33f4f9935b5d4870ec13678d67 |
+| Sanitizer-backed host observation | b6404f2360328e0be5469e8d5ff505ef0ecdbf72a4fde25e2abb045e9dcbef76 |
+| ARM64 iPhoneOS compile object | 365e7906f25a595d26ada23eb03ed735a97fb66dcc210e34d973b983c77409af |
+| Build 161 preparation and pinned dependencies | 4235d119e86010da6b77eef083b1fc3bbbf3b52b585221af297078da1cb9d357 |
+| Build 161 package validation | c689427ab025c4dfc9e5b585589951b8de5624f17cd152f7267ef60b55ac8f2d |
+| Signed Build 161 Lab executable | 610d305acb9916eb819a46039599c6441c70e4939ba778ab24909d47bc7a581b |
+| Signed Build 161 JIT Helper executable | 07f12ef8c7bc93cb98aeb5fb7a2087063414588394856c62d73154e4328f9a34 |
+| ARM64 linked text comparison across signing | d64b2e31e9eb50eee0a8b65351a8fc7ee5c130307f77e210e7606e4ddbcfa4bc |
+| Deep-strict signing on the exact Air profiles | d29fabf7fbfde028d2074199475c26b5455883b74893fdb38dfffb3b9ab8a622 |
+
+The exact Lab and helper profiles passed deep-strict signing, and the
+new ARM64 text matched its unsigned bundle in both components. A fresh
+physical Big Picture Away frame and two matching readbacks showed the
+finished Build 160 control idle with no new pointer input or Play. Only
+Lab PID 49832 was retired. Build 161 installed in place and preserved
+Ratatan's appmanifest. The new Lab PID 50147 matched CoreDevice and the
+fresh startup and health receipts.
+
+| Build 161 Air admission and startup | SHA-256 |
+| --- | --- |
+| Fresh idle Build 160 physical frame | c41fc822650c74d4763a59681cc22c8906254dc321bfb762f3efa6848407e31b |
+| Matched idle admission | e5b408c67fce6d47bc022ef8eaed01b42ca0d29e4c92095ea20b337367533e46 |
+| In-place CoreDevice install | 2a9e92e717989fc228fe33d9cac722f38749b561b604ac2434fc293874ea8087 |
+| Ratatan appmanifest before and after | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+| CoreDevice launch | 98207435873745ef3ffe28f710627b2dc93af83eb3b51ab448c10d9b7386142b |
+| Fresh native startup in PID 50147 | 65dfd0c4ff37eb7f10e55cdb30a1f0907426e04675672b69278b33c8d240d438 |
+| Matching initial native health | df8303888e378d3303c84cb6ec39a5a94f40fc1c2a14281cf3047725f4fa0ab6 |
+
+The bounded observer first recorded retained wave 2 at 237 seconds.
+Physical wired input opened the genuine Big Picture menu and Installed
+Library under the existing sign-in. One touch recorded the layout in
+that library. The saved frame showed Ratatan and a subsequent wired
+touch switched to All Games. The confirmed All Games frame came from
+a fresh read after the first USB control window closed. The matching
+health showed six pointer jobs, zero failed jobs and zero Play.
+
+The complete census reported 34,481 top-level entries, including 12
+submaps, and a largest aligned visible gap of 310,837,248 bytes
+(296.4375 MiB). In the stock 8-to-63 GiB candidate band it found zero
+visible gap bytes. The task ceiling was 487,478,788,096 bytes, and the
+reported virtual size was 482,721,103,872 bytes. `RLIMIT_AS` was
+unlimited. The kernel-selected aligned 2 GiB probe returned
+`KERN_NO_SPACE`. There was no visible fitting gap for the fixed probe,
+so it was skipped. This confirms that top-level fragmentation in the
+measured, retained process obstructs this late arena request. The
+census deliberately excludes submap interiors and says nothing about
+which mappings could be changed. Prior Build 117 measurements already
+showed restricted capacity before Linux. The next useful comparison is
+layout ownership by Mach mapping tag and protection, using process-
+bound samples before Linux and in the settled Steam wave. This can
+separate preexisting platform reservations from app-owned backing.
+Keep the current live Lab available while preparing that comparison.
+
+There was no Play or cloud conflict. The Windows Steamworks boundary
+still requires a real Windows consumer under the Linux session's
+original Play. No licensed game start or return qualifies, 0 of 2.
+
+| Build 161 physical layout and interaction | SHA-256 |
+| --- | --- |
+| Bounded frontend observer | e04705dafd82a846e411b203a3da4b957dbb65f990e5e06fcc5d28ddbdb5ba3a |
+| Physical Steam menu | 251f41eb703ef3e9e6de32552db4898fea9d51aa5ea81e65ba5d9be7bb7c746c |
+| Physical Ratatan Installed tile after measurement | a7eb7f50f743f4a46c68066fe78e98a34ea0b215a61bd159344b30205dda5987 |
+| Physical All Games after measurement and actual tab touch | 01164d3cc0e6b93de3c56566f573fd65a52913bdafacdf500319a7b67ef2bdac |
+| Process-bound address layout result | 87a13bdc25174aa16c322bc7613461667a5b98b2fa5f07f58f981fdde2887acc |
+| Matching live health after touch | a6453310a1b5a21e20f89c07ca5be1ea0bbbc5fec64d1475281a1a828bee9f1d |
+| Bound device result summary | 5a6a405d174bbd580bfa32949be5252871ea54ac293934bc23b0dabcedb47d36 |
+
+A subsequent USB readback matched the same Build 161 owner, startup,
+layout receipt and live guest. The earliest native log accounting
+preceded scene connection. It recorded 475,534,655,488 virtual bytes
+(442.88 GiB) in 96 regions, while footprint was 6,751,952 bytes.
+The later measured Library had 482,721,103,872 virtual bytes and
+34,481 top-level entries. The virtual byte delta was 7,186,448,384
+(6.69 GiB). The accounting instruments differ for early automatic
+region count and settled top-level census. The record establishes a
+large preexisting address reservation and later growth without yet
+attributing either to specific mappings. The scoped log contains
+730 resource samples. The native log SHA-256 is
+`47d16c76180f5877e118d8ce73c84d53018df1cab89602d10324fb08d4aa32bf`.
+The bound comparison SHA-256 is
+`e1a1ebea6a9d0f6b151c2e67289f60774506aa3eac82126bf9356dbbc0d1118c`.
+
+#### Attribute startup and live address occupancy by mapping tag
+
+Read-only checks of the same Build 161 signed App and its matching Air
+profile found the public increased-memory-limit capability present in
+both. The extended virtual addressing capability was absent from both.
+This describes the authorized package. Platform eligibility for an
+alternate capability was not tested.
+[Apple extended virtual addressing](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.kernel.extended-virtual-addressing)
+[Apple increased memory limit](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.kernel.increased-memory-limit)
+
+Build 162 samples the current Mach task before constructing the Linux
+frontend and again only when the native test button is tapped in its
+idle, interactive retained Steam wave. Both stages are bound to the
+same startup and do not map, unmap or touch any measured pages. They
+count top-level mapped bytes by public Mach tag, current protection
+and submap status. The receipt also tracks aggregate bytes in the
+low, middle and upper bands, plus the largest upper gap. It records no
+per-mapping addresses, contents or account details. A tag identifies a
+kernel reporting category and may still require attribution to an app
+allocation site. The host fixture passed clipping, tag-boundary and
+counter checks and observed a real bounded census of 5,226 entries
+across 19 submaps under AddressSanitizer and UndefinedBehaviorSanitizer.
+The ARM64 iPhoneOS unit compiled with only the preexisting UIKit
+screen warnings. A first launcher-generation assertion preceded any
+build invocation. The generator input was corrected before staging.
+
+| Build 162 source and controls | SHA-256 |
+| --- | --- |
+| Mapping ownership patch against Build 161 | c6741340a0ec11ff95af2103e9ac09343169707a7b18398931a8781915f69b11 |
+| Host clipping and real census control | 8a17acc903c16c6278a52d42cfaa04232620b9a31423a1f71735e90cad806d0d |
+| Sanitizer-backed host observation | 23e7e034e36ca5c97f175ae783975c9040954ca0a516153ed2d280bc19bb7d15 |
+| ARM64 iPhoneOS controlled compile object | c2273968cea930ccd7cb0823425de78c214a6b4fd813ef32d6ecd61014d1413e |
+| Build 162 preparation and dependency pins | b29cff82e65582ccf86bd72d4271f9c499567a1d6653eaa48731a12d0bb6ce80 |
+| Unsigned Build 162 package validation | c145b54308a89df4618424621f62f2b11e9b18f58d093ec22cc877d58ff8fadf |
+| Signed Build 162 Lab | de3f8713fa6f31c330ca54d7daaa622cd986804868133017bc7cbffd52d7d060 |
+| Signed Build 162 JIT Helper | e25ec326c6f2daabc03e13a7590396c192f4fb925949c4fd88d309120e1319fb |
+| ARM64 linked text before and after signing | 7be7c062ba978df8e77752480c4369fc055f2972a10174d28f6c1c1a610052e3 |
+| Strict signing and exact prior-profile receipt | fe6060102d34296e8d59d8af4b3f652e5093540faf455e32290ac41ba1f96c20 |
+
+The first device preflight read the real Ratatan manifest and stopped
+before signaling the Lab. A private admission script had mistakenly
+changed one digit of the expected hash during a build-number update.
+The fetched manifest and the previous byte-identical install receipts
+confirmed the original hash. The script was corrected at the source
+and the full idle and profile admission was rerun.
+
+Build 162 was installed in place after a fresh physical Away frame and
+two unchanged Build 161 idle readbacks. Only the old experimental Lab
+PID 50147 was retired. CoreDevice returned Build 162 PID 50553 with
+matching native startup and health. Ratatan's manifest digest remained
+byte-identical across the upgrade.
+
+| Build 162 physical admission and launch | SHA-256 |
+| --- | --- |
+| Physical Build 161 idle frame | 7d6ac49f53d7e5624966a14ca7e7c942ba681dfefffef0bacb282466f619755c |
+| Profile and idle admission receipt | 81de0e918cb4b81c4e18c9725ad98b5a023b940c12aa73e2ceef226ad47cc34d |
+| Ratatan appmanifest before and after | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+| CoreDevice install | b5b3193893c835ec5a762fd433a358af2b485dfb7cdfc4a499e659e7ac4e236f |
+| CoreDevice launch | ea5717959799b78df13aceef8bd18d3d252b6618e51c746f8bbac93d95283d42 |
+| Fresh Build 162 startup at PID 50553 | 3d490a169405d3713b9fdccba56b966d4b991040926cd8efc3fa0a0a7b732f46 |
+| Initial bound Build 162 health | a5529538e0ee56295d310d3ad01597a36dc3a0f69b4842e7724ac60f4e740402 |
+
+The bounded observer first recorded wave 2 at 239 seconds. In the
+existing signed-in session, wired input opened the real Big Picture
+menu and All Games. One tap saved the paired mapping snapshots; a
+subsequent tap changed the view to Installed with the Ratatan tile.
+Both censuses completed in the same Lab. Six pointer jobs, zero failed
+jobs, and zero recorded Play matched the continuing Steam wave.
+
+The 64–448 GiB band was occupied by exactly 412,316,860,416 bytes in
+both samples. A single 384 GiB no-access entry in the early sample
+has Mach tag 31 (`VM_MEMORY_GUARD`). The total early tag-31 occupancy
+was 413,390,602,240 bytes. Six tag-32 (`VM_MEMORY_SHARED_PMAP`)
+submaps totaled 60,465,086,464 bytes in the early view. The 448–454
+GiB interval began with all 6 GiB visibly free. With Steam's Library
+running it had 6,093,324,288 bytes mapped, leaving 349,126,656 visible
+free bytes in total and a largest gap of 279,756,800 bytes (266.797
+MiB). Thus even a complete coalescing of the existing free fragments
+within the upper interval would be insufficient for a live 2 GiB
+arena. It would take at least 1,798,356,992 fewer mapped bytes in that
+interval before contiguity, JIT aliases, registration or game headroom
+could be considered.
+
+The total growth was 7,250,575,360 bytes. Untagged mappings grew by
+6,174,261,248 bytes across 35,693 additional entries. Mach small
+malloc tag 2 grew by 901,775,360 bytes. The untagged class identifies
+where to instrument and gives no allocation owner by itself. The
+platform guard remains intact. The next discriminator is a bounded
+allocation-site accounting pass in the pinned LinuxRunner host
+backing paths. Compare live bytes for normal anonymous backing,
+private-file fallback, shared/file mappings and CoW before changing
+any allocator. Existing translated-code and Cow backing counters
+cover smaller components and cannot account for the untagged growth.
+
+The authentic Windows Steamworks boundary under the original Linux
+Play remains open. No game or save conflict was triggered, and the
+full licensed game plus return count remains 0 of 2. Build 162 was
+left running on the physical Air.
+
+| Build 162 physical result | SHA-256 |
+| --- | --- |
+| Bounded frontend observer | be8c648d63600c150bfbe545adee6b2f87681e794acb0f19f09ccf28513be082 |
+| Physical Big Picture menu | 9ad7110f481dbec39d1fedf0b23a1610773adfa042e64f28390650056f6e8c67 |
+| Genuine Library before measurement | 83afd576bc59fcf892fdfbbd806572e6ed83f51ca47849e3153780aef438d0ff |
+| Physical indication that the report was saved | 59597d855e1ec72ba9eed437c6180984fec4703d5dddd0202fd125454f8411e8 |
+| Physical Installed Library after touch, Ratatan visible | a277d78504bf4e3abb4ab373b34cca0c94d3094761cdd42fc0115c0677389eed |
+| Matched pre-Linux and live Steam tag receipt | e7bd17e2b40bdd4ee9e525b80a494b1c96da5e76121080fe1908e9424bc3b170 |
+| Matching live health after touch | c55cf789f0078758b2294cbb02847e9abc4e5cafdc0d513402a747df720e7c4f |
+| Bound device result summary | 161cffa950bf6d75449d578807a8a4708b35599603d5320e9e8ece2dd0fc8d66 |
+
+#### Attribute the live upper band to LinuxRunner host mapping call sites
+
+The exact LinuxRunner archive used by Builds 160–162 has five members
+that directly import host `mmap` and `munmap`. Build 163 redirects only
+those references to app-owned diagnostics for the Linux memory, real
+file, IPC, DRM and CoW objects. The five members retain their original
+ARM64 instruction bytes and the other 75 object members are byte-
+identical. Apple archive members add newline padding at the next
+eight-byte boundary. The first strict byte comparison rejected that
+padding; the rerun checks unchanged member bytes, exact changed object
+payloads and archive padding separately. Wine, FEX, game files and
+Linux payload resources retain their prior hashes.
+
+The observer is enabled only in the isolated Build 163 Lab's explicit
+control, before Linux starts. It forwards actual host system calls
+with the original flags and preserves return values and `errno`.
+Tracking is bounded to 98,304 intervals. It retains the origin of
+known ranges across fixed replacement and separately counts unknown
+fixed bytes and untracked successful releases. It records only aggregate
+counts and live bytes by site. While enabled, tracking serializes the
+observed native map calls to keep transitions consistent. It can change
+scheduling, so a change in outcome alone cannot establish a fix.
+The macOS control under AddressSanitizer and UndefinedBehaviorSanitizer
+completed actual partial unmaps, explicit replacement of its own
+mapping, error propagation and 4,096 concurrent mapping/unmapping
+pairs. The iPhoneOS build linked the five attribution entry points and
+the bounded receipt reader.
+
+| Build 163 preparation and controls | SHA-256 |
+| --- | --- |
+| Mapping attribution patch | 22439830f7a130f4f09a672fe3ab3364e24e8f3a292ff730189436e762469ec2 |
+| Final attribution source | ce08fb8e47eaaf16b1a00ae6ae4cd58ec84d5a7f469be571b658d4d4b71b0860 |
+| Sanitizer-backed host result | bcd7f8ac149b9e55418da96878909b84181586bf6a3ee5ca58f173c473e9e5b1 |
+| ARM64 archive verification with five call-site redirects | 448e4b78dfc729da11e16a45ff0a92b42f04a2710faac34092ba9da1131bf3b1 |
+| Instrumented Linux archive | 3379b7f2dae4c0a039f9714398a47ef8b13260d6d3808f83228c569307dcfdfa |
+| iPhoneOS preparation and exact pins | 280a1d975c58079411cf4205b106e47960bca14ff898fd7544662e79d12f3e71 |
+| Linked signed-candidate inputs and resource validation | 0d3b5c4911c577bbf87f09d2d22bf72e94f99f5f97ae1cb0adb66d1aa8568212 |
+| Signed Build 163 Lab executable | af379b4379191b594b50245746edb8d97644312a6647a51514289bad877bea03 |
+| Signed Build 163 JIT Helper executable | 5d214956c602c00e8fb545ff0bdd7b01a4df1fff0370ab04d48f2ae9f3d984fb |
+| ARM64 text comparison across signing | 9765326ffdc16f453f50996955503327e9ebb2903215e616db51e44300d27b9c |
+| Air-profile signing receipt | 43e5b49789b05b2fc5ca44caaeff6429cc52801e6eac26a7e3a8f9348cc7df33 |
+
+The fresh physical Away frame, exact installed owner, two unchanged
+idle readbacks and signature matched before the Build 163 in-place
+upgrade. Only the finished experimental Build 162 PID 50553 was
+retired. The Ratatan appmanifest digest stayed byte-identical. The
+new Build 163 started as PID 50947 with matching CoreDevice and native
+startup and health receipts.
+
+| Build 163 physical startup | SHA-256 |
+| --- | --- |
+| Fresh idle frame with the previous Lab | 99b61ed98247ce04ad7e19a1b6dc7f9cd39637fa1a5daa782380a4887a4d1a84 |
+| Exact idle and profile admission | f86940d6f6e3c43ab3ab565107b1aed64a73e95ff6dc7b4b087e487955af3e9f |
+| Ratatan manifest before and after | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+| CoreDevice installation | 68c78dece652eb8c188bcd4b68e8ecd3ef5d5e3a04ea7a4f86b2c24fd4b0af44 |
+| CoreDevice startup | c0c19b0c118ec1ba6cd77fb63361cda5f2ce723e692b813d0caf0013763f49ca |
+| Matching native startup for Build 163 PID 50947 | 034cb9f4b954866a1f3b4e21563362fc5a51c28ab78cf17c2e018ef0fc236af6 |
+| Matching initial health | 5da07d4d3914515d7afed6f75cf8470150b274419cba4abf31aad05004913e7c |
+
+Build 163 reported retained wave 2 at 198 seconds. The original Steam
+session restored the real Big Picture menu and Installed Ratatan tile
+through two wired touches. One native touch wrote the paired receipt.
+The next touch switched the live Library to All Games, whose grid was
+still loading in the immediate frame. Matching health had six pointer
+jobs, zero failed jobs and zero recorded Play.
+
+Both top-level censuses and the backing interval accounting completed
+and stayed valid. Before Linux all five counters were zero. In the
+settled Library, the five paths accounted for 5,117,493,248 of
+5,975,490,560 upper-band mapped bytes, about 85.6%. Successful unmaps
+had zero untracked-release bytes, and fixed replacements had zero
+uncovered bytes. The guest real-file path was largest at 3,216,326,656
+upper bytes and 3,727,163,392 live bytes across all bands. Guest memory
+accounted for 1,844,543,488 upper bytes and the CoW broker for
+56,623,104. DRM and IPC counts were zero. The mapping count ledger had
+34,731 live intervals. The largest upper hole was 342,278,144 bytes.
+The untouched 384 GiB guard was still present. Even a packed 2 GiB
+space in the upper band would require reducing mapped bytes by at
+least 1,680,523,264 before accounting for further Wine and game
+requirements.
+
+The exact archive proves `fs_real.c.o` as the largest measured source,
+including its native private-file EOF fallback. It does not yet split
+direct file maps from anonymous backing or count duplicate backed
+ranges. The next useful optimization candidate is deduplication of
+eligible private read-only file-backed intervals. First measure the
+eligible live overlap by real file identity, range and flags. Against
+that result, prove that later `mprotect`, private writes, fork, file
+identity changes, EOF, backing release and guest coherence preserve
+Linux semantics. No component mappings or platform guards can be
+released on the category result alone.
+
+The licensed Windows Steamworks path and game/return remain open.
+There was no Play, new game execution or cloud conflict. The active
+Steam Lab was left running. Qualifying full cycles remain 0 of 2.
+
+| Build 163 physical backing-site evidence | SHA-256 |
+| --- | --- |
+| Bounded frontend observer | 23233960ac405fd643517d6e3901b87f3e7af9198cfa9d39981355b85a06deb3 |
+| Genuine Big Picture menu after wire touch | 5e095cae1dc1608ecad4ff4ea7fbeb97a52cf69da41db41720da169552846787 |
+| Ratatan Installed Library before samples | 268e157bc61c062bde2348e97351d0d41c16561a667e6121e10c9436a1518cc5 |
+| Physical indication that the backing report was saved | d1e41fa7811212b23758a29bf38aa3a41f240047b526be2215f47e2f333519e6 |
+| Physical All Games selection after the sample | 7b77f1d1d01367f37576a77d8acea12aefa18038f28b89b866a5cdd73c5af37e |
+| Paired backing-site receipt | a13b71dafd84f2c4236ff423bc323f1d49d4bf0ed53efdef41b08f6bb85a6c0f |
+| Matching live health after touch | ebee13cdec2b1ca3aab95b9ce28033fc219aa756538cf44ccb47d0ccdb6f0062 |
+| Physical result summary | 3b729fae335d136ac270bf30e74a038e814b2061462115bde7c502883d9e1b38 |
+
+#### Bound the address-space value of equivalent private read-only file ranges
+
+Build 164 extends the same five-site observer. It distinguishes the
+real-file path's initial anonymous backing, direct private file maps
+and direct shared maps. For a successful direct private mapping, only
+an exact host-aligned, read-only regular-file interval within current
+EOF can enter the comparison. Groups match device/inode metadata,
+file size, write/change timestamps, offset and length. Partial release
+and fixed overlay invalidate the original equality candidate. Metadata
+and ranges stay in process; the receipt emits counts and aggregate byte
+estimates. The experiment neither aliases mappings nor introduces a new
+memory allocator. The duplicate-byte value is a sizing upper bound for
+this candidate, since a runtime fix would also need to preserve private
+writes, protections, file lifecycle and the placement of any survivor.
+
+The host sanitizer controls used an actual temporary file. Two equal
+read-only private slices were counted as one duplicate while their host
+addresses stayed distinct. Writable and shared maps, a differing file
+offset, a range crossing EOF, and a partial unmap did not inflate the
+duplicate count. The existing real map, errno and concurrent release
+controls also passed. The ARM64 observer archive and the packaged link
+retained the same five observed system call sites and unchanged Wine,
+FEX and Linux payload resources.
+
+| Build 164 implementation and host evidence | SHA-256 |
+| --- | --- |
+| File-overlap patch against Build 163 | 4944bdbf66f9b2c5306e9aef620d9bc24ff4bdabd0958af8e04bb18b602888b5 |
+| Observer C++ source | 3e3b27df6131e90f2e413f53cf543ae2faad342266d83aad7a7934d35102402b |
+| Real-file host control source | 134de544baba1f6c8517a9c2d16540b6be2568ca1afb52961b059fc9009b522b |
+| Sanitizer-backed host observation | b0232e18f2bea81abeb88b04c17eec56c23ee2e5c832522ace34ff4bafede17f |
+| Five-site ARM64 archive verification | 03018128589078362ba9d63724a988d441de87485210fa4dbe8fecd9098588e8 |
+| Checked Linux archive | 638284e7f956f9c903458e7a3295a9201bc483938b0fbb828dbae4abbe67bf06 |
+| Build 164 preparation and inputs | 5bfa063d4e5cd8f9a4d1357ada35035cefbfadd03f0da28a41d07f428ecc5776 |
+| Linked package validation | bf1063a729796fff2a9085b2d18ea8091fb5330d9b5af037ec9b7906a3533f7e |
+| Signed Build 164 Lab executable | 2da892dcf3e59a9f25eee5fea9ff905e2c1392ee769329ef9c81722872b85a9f |
+| Signed Build 164 JIT Helper executable | d372beea1931e2626871d9579fc21d7302761bcb6ee87f2c9f34b371815eec83 |
+| ARM64 linked text comparison across signing | 412b8af5f2cfb3738e911809a2f1456bdbc16c2e2a49f71d4b48f9a2eb9096f3 |
+| Strict signing receipt for the exact Air profiles | e2a68a412981213303f092cbac42fec20447a9ce3d3ddfa84c94bd0b19a3b499 |
+
+The exact Build 163 Lab was physically idle in Steam's Away rotation.
+Two matching idle and input readbacks preceded retirement of that
+experimental process alone. Build 164 installed in place and started
+as PID 51219. The Ratatan manifest was byte-identical across the
+upgrade, and the startup and health identifiers matched CoreDevice.
+
+| Build 164 installation and startup | SHA-256 |
+| --- | --- |
+| Fresh physical idle frame for Build 163 | c91dfbc2275c1fc820029b7a7668773d1ab166914f78756740824cca098b3ddc |
+| Exact idle admission | 1e42d3d1a9635d01d0202a85c8a1c50419f705a6ca47ed71d993b57e2b69e99b |
+| CoreDevice install | 10159cde79e4cb91ced9beb0b9f77cd847897aab540da00d1abd746858739a0c |
+| Ratatan manifest before and after | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+| CoreDevice launch | 80e9c55f5a375d82717a66183d6882312c5cb7796a8973d9c0dddaee83e60b38 |
+| Matching Build 164 startup for PID 51219 | 1bebca0e58dfdda8bf3b49ef758d7d65ff9c3db28a3d897862141cca1ded12bd |
+| Matching initial health | 9ab5310b4dde2014309e4038eb44acbba33ad7b9a4d3089c721835e46916ab1c |
+
+The retained wave-2 observation was first recorded at 237 seconds.
+The genuine Big Picture menu, All Games selection and eventual
+Installed Ratatan tile restored with the existing sign-in. Steam took
+longer than in the previous run to load menu labels and artwork. The
+first USB observer was closed after opening the menu; the second
+observed and controlled the same live Lab. An earlier in-progress
+Home frame displayed the placeholder Current Game heading, then
+resolved to Recent Games. No Play, running game or Cloud conflict was
+recorded. The diagnostic click completed and an actual click on
+Installed changed the Library tab and displayed Ratatan. Health read
+six forwarded pointer jobs and zero failures.
+
+The two process-bound snapshots completed and the interval and
+comparison ledgers were valid. The real-file path occupied
+3,332,800,512 bytes of the upper 448–454 GiB interval. Initial anonymous
+real-file grants accounted for 1,792,049,152, direct private maps for
+998,883,328 and direct shared maps for 541,868,032. Thirty-six
+conservatively equivalent-shape candidates covered 931,790,848 upper
+bytes in total. Four exact duplicate groups could theoretically save
+735,150,080 upper bytes (701.094 MiB) if implementation and placement
+allowed the best survivor in each group. That is an estimated upper
+bound for these exact equivalence classes. No aliases were shared.
+
+The actual upper band held 6,184,337,408 bytes. Its largest contiguous
+hole was 256,786,432 bytes (244.891 MiB). A packed 2 GiB free range
+would take at least 1,889,370,112 fewer mapped bytes before accounting
+for JIT, Wine registration or other use. Even the ideal exact-match
+reuse would leave at least 1,154,220,032 bytes to remove. Therefore
+exact private read-only reuse alone is ruled out as the 2 GiB fix in
+this live configuration. This result also puts the entire measured
+direct-private upper class below the size needed. The useful target is
+the larger initially anonymous file-backed route. First distinguish
+its fixed file overlays and actual copied/zero-filled tails. Do not
+assume its entire reserved size is a safely reclaimable tail. Preserve
+Linux visibility, file lifecycle and Wine preflight.
+
+Build 164 remains running. The licensed game and same-login return
+still qualify 0 of 2. The separate Windows Steamworks boundary is
+required even if the virtual-address constraint is fixed.
+
+| Build 164 physical file-overlap evidence | SHA-256 |
+| --- | --- |
+| Bounded frontend observer | 2ab781b00aeb3ec337ab5e71c2afb5151e03792f4c8dda5deba6dcb78037ef77 |
+| Genuine menu after physical touch | fc7ecc649f55672328699e8fc76905d4065a5eb3b0250e16f9cca97fa9dfca2c |
+| Selected All Games on the existing session | aee03d99679a10607130bfa349de49aa183457ac483bb326e76fef5ab501a9e3 |
+| Physical indication that the file-overlap report saved | 8473882d057a51c63e9b3ca2bf487f42d40f7372ae1f0be96c1208b0344ef353 |
+| Actual Installed tab after touch, Ratatan visible | 7d4a07fed530768084c1b7376cb4afee29065eb23f4c659254460b8ea78ec85d |
+| Matched physical file-overlap receipt | e0d861e1ee9c0e2b028822b3ec58f0b6ded6f9e6498f05c285ceafa3e4c913de |
+| Live health after interaction | 6e4727dc694bd8ff0cb21d926695bfeda3691dc1240002f726247f107c3a57c3 |
+| Bound physical result summary | 496b871c31f1b9f233dcf9f945ede9ebaeb682f041275dde202ea261787ba36b |
+
+#### Separate anonymous file reservations from their fixed file prefixes
+
+Build 165 measures the next actionable subdivision of the real-file
+route. It records the observed file-backed prefix when the real-file
+unit successfully overlays the start of one of its own anonymous
+reservations. It distinguishes the remaining mapped tail from initial
+anonymous ranges with no observed prefix. Changes or partial releases
+invalidate the original equality candidate. The estimate includes
+exact equivalent read-only backed prefixes across the direct and
+initially anonymous paths. It exports only aggregate counts. A tail
+can contain copied file bytes or zero storage, and this instrumentation
+does not determine which of its guest pages were accessed. The
+experiment leaves allocation, page protections and file visibility
+unchanged.
+
+The sanitizer-backed host control mapped an actual file into an owned
+anonymous prefix and verified its content and a zero tail. The
+separate direct mapping had a different address. Equivalent read-only
+prefixes qualified for comparison. A writable replacement and a
+partial release invalidated the earlier eligible ranges, without
+changing the real system call behavior. The revised signed-package
+inputs keep the verified dependency, Wine and game resource hashes.
+
+| Build 165 implementation and host evidence | SHA-256 |
+| --- | --- |
+| Prefix attribution patch against Build 164 | 0fe6fc3bb943fbe50e7f769ada9c0ec63c3cb9d54b1085a291a84f7e4b5f44b9 |
+| Exact C++ attribution observer | 3bb1b57203d78bc8a0a46ec78ff5e4d365a0d944555bf4dcb88484cc8bb63ce3 |
+| Host real-file overlay and lifetime control source | 4dd364954efb37350e2a095d0103708cc09cb414e292c57e250679b02aff99e1 |
+| Sanitizer-backed host observation | b4f5643eaf818548ca3162b02f4d5103a2881b9c43ef586b2eda621b5854625c |
+| ARM64 exact archive verification | 9f09ab3fb6db086b088de74481717844b3940c01d4557073c71a8d93f92d1df8 |
+| Opt-in Linux observer archive | 5bfad021029a4ae6db7b68d4dbda9d8e559563722c08551613029b988e8897ae |
+| Exact staged input receipt | c4f4cfbac56d8024605cdca6a25e9109e224675f1e9cefc723cd9d4a14ce86d6 |
+| Build 165 package validation | f18bcf282672bf82548b343a97e599ea97bd8eceb90840d964ec836dd4135476 |
+| Signed Build 165 Lab | 0bbe66565abe772799ecb44d0ccb18086254a8d27cb11b3b2117c94e2910b2f4 |
+| Signed Build 165 JIT Helper | 4af775a2030b58a62b7f84b9e6fe9b5f2a93c34fb3555a3c7c274469d070b43b |
+| ARM64 text comparison across signing | 8f4302ecf2fe700b679187c6f0f8385a62fa79d635a5057ff9ec9d220ec3d3a5 |
+| Deep-strict exact-Air signing receipt | ea4026bc17925fdec1f39d61a9eb4c74c9c47ebf4203c6768ab11a2b52bdb8ac |
+
+The selected Air was running the positively identified idle Build 164.
+The verified upgrade ended only that obsolete Lab and installed Build 165
+in place. Before and after installation the Ratatan manifest had the
+same digest. CoreDevice and the app agreed on native PID 51642. The
+recorded startup comparison crossed from updater wave 1 to retained
+wave 2 at 237 seconds. Its first screenshot over USB still showed a
+black guest frame with a cursor and spinner.
+
+| Build 165 exact-Air startup evidence | SHA-256 |
+| --- | --- |
+| Fresh idle and scoped upgrade admission | 506dda76a56b9e251e6bdb4b61b3d6dc23ee7ab078270f79b6f97cf6c04d08b0 |
+| In-place CoreDevice install | c708b05a82950568414ddcdd24a505b2a6e2afbc67e61e252bd00645b3080169 |
+| Matching CoreDevice launch | 6647ee6a4c0f7282c54a6e0621040f7e481d6b2268726575b2b55409cc08696c |
+| On-device startup | 8ef1cc173185e30469b5bd5fe3c68a4e762469b2e8041ef2eeefbe08898f3666 |
+| First on-device health | bfacfd15b156198ce66d89fa6beea94fe0a19a569bcf62a26134104917c41301 |
+| Ratatan installation manifest before and after | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+| Bounded retained-wave startup observation | a3113290ad20f792349fd8806d8d58a4e9dc9d7a46f5dddd8e485203a49b5bd2 |
+
+`iphone-control` used the existing paired USB endpoint. A physical
+Steam menu tap opened Big Picture's actual menu. The separate Library
+tap opened Installed and Ratatan's artwork painted without credential
+entry. One press of the Lab's diagnostic button saved a before/live
+report. A subsequent physical tap switched to All Games and the real
+library grid rendered. The matched health receipt recorded six pointer
+writes, zero failed input jobs and zero Play submissions in the same
+retained wave. The USB client closed while the Lab remained running.
+
+The completed live census recorded 6,108,381,184 mapped bytes in the
+448–454 GiB band and a largest gap of 99,106,816 bytes. The total
+initially anonymous file class had 1,817,886,720 bytes in that band.
+Of these, 1,763,655,680 bytes were verified fixed file prefixes,
+54,198,272 were tail and 32,768 had no retained observed prefix. The
+three categories sum to the entire class. This rules out reclaiming
+anonymous tails alone as the principal fix for the observed pressure.
+
+Across direct and overlaid initially read-only private file ranges,
+134 exact version/range groups give an ideal upper-band saving of
+2,113,159,168 bytes. Direct ranges alone account for 735,150,080 bytes.
+A packed 2 GiB arena requires at least 1,813,413,888 fewer bytes in this
+sample. The theoretical difference is 299,745,280 bytes. The estimate
+assumes an optimal surviving mapping for each file interval. The call
+site ledger records successful mappings and their initial protections,
+so it cannot assert current COW state or later guest mprotect behavior.
+No aliases were shared. Real placement, native JIT overhead and the
+meaningful game workload still have to be validated.
+
+The next runtime discriminator is whether shared read-only host
+backing can deliver the saving while preserving per-guest writable COW,
+real file visibility, independent mapping identity, private tails and
+final-release ownership. Ratatan's Windows Steamworks initialization
+and callbacks still need to work against the original Linux Play. No
+Ratatan child, cloud conflict or full game and return cycle occurred.
+
+| Build 165 physical navigation and allocation evidence | SHA-256 |
+| --- | --- |
+| Real Big Picture menu after wired touch | 20a280fe3aea89e7db5f6f32f8a97c68323d3c5564243a5e949658d748f128dd |
+| Installed Ratatan before the one diagnostic press | 050e363ffd7fe7844c74ecad596252d56cdbd289873928ba3732cce49da82039 |
+| Physical file-prefix report saved state | 31606d912202713e5ee137895daddc9682bb914b4d854c551f8de73e8349e87c |
+| Settled All Games grid rendered after wired touch | d1f7691f414f790d8a8cdbeff2b13ecd92eb753f7f52a37f6dde5166e3a86a40 |
+| Same-process physical health after input | 45c54b6f5e94e23ed442591ac4c207456d88c3ff33a97c14ca8a1fb8db814732 |
+| Raw private before/live file-prefix receipt | a872ef5a7c691bfe680899019545b6d43fc6a6b45eaf04e5b24838f9810a0a36 |
+| Matched physical host readback | 561e8d88782f5be19eb3e98e787534180bbd307b75528c612eb41cb5526645ee |
+
+#### Reuse real private file backing while retaining guest copy-on-write
+
+Build 166 stages an opt-in shared read-only native backing path from
+Build 165's measured exact file-range candidates. The pool keys the
+regular file version, host-aligned file offset and exact native span.
+Writable or shared mappings and unsupported ranges use the existing
+LinuxRunner path. Independent guest PTEs retain the usual private CoW
+flag. Guest mprotect can grant a write only to the guest mapping, while
+the common host range stays read-only until the existing guest write
+fault creates a private page. The copied or zero-filled EOF tail has
+its own allocation and file identity. A single PTE preflight covers
+both spans before the pair transfers ownership.
+
+The sanitizer-backed native fixture verified exact coalescing, ranges
+with distinct identities, version changes, private detach, release
+ownership and 4,096 concurrent borrow/release pairs. The first Linux
+control reused allocator injection switches from its baseline build
+recipe and could not link. After removing those test switches, the
+fixture's first visibility assertion assumed every concurrent
+MAP_SHARED write appeared in a MAP_PRIVATE view. The corrected
+fixture synchronizes the temporary file and compares against a real
+ordinary MAP_PRIVATE mapping under the same conditions.
+
+The corrected host integration calls the actual pinned LinuxRunner
+`sys_mmap64`, `sys_mprotect`, guest memory read/write, fork CoW, fd close,
+partial and final unmap. The direct range and two real EOF mappings
+share one native virtual range and keep separate tails. The test
+confirmed that writes affect only the guest CoW or private tail, that
+live file visibility matches macOS native MAP_PRIVATE behavior,
+and that the inherited last mapping releases the backing. The prefix
+and page table changes also compile in the actual ARM64 iOS context.
+This is the host memory path, without a Valve process or Windows game.
+
+Build 166 substitutes two LinuxRunner objects and adds one module.
+The other 78 base archive members, FEX, Wine archive, Valve-related
+resources, prefix template and owned PE match the prior verified
+inputs. Its explicit Lab launch argument enables pool reuse. The
+native diagnostic reuses the bounded real Mach 2 GiB reservation
+control with immediate release. It does not touch the Wine checks.
+
+| Build 166 staged and host evidence | SHA-256 |
+| --- | --- |
+| Exact checked staging and dependency record | da536522cd7f237346c041a7f4100b270bc7ca131528257de0c30dcb88a18c00 |
+| ARM64 iOS realfs and page-table compilation | 14eadcffb93c6ec2c0040f2edb2ec4122f4fecef23fdccf3bd5d3ed46479002e |
+| Actual LinuxRunner syscall and PTE control | 59fd0c86b56cdb2d53e10c8c3bfcc6a5416af25c1057197690a61e4e9412d8b5 |
+| Staged exact experiment archive | 69a620b9cbae7ecc167f560fa73684ee2caf632826d8c50f69791098e933fd14 |
+| Unchanged Wine archive | f575d86c35019d6a98b76a151c973b73a637339df23959cdbb4a6bdf6ade0322 |
+| Package validation | f7007b3bd223f1c7c06f67c680af781d2565d0e69d0fb1e34be534050a2cf2d3 |
+| Signed Build 166 Lab executable | 0605749ce5c2b15ce254b1b8851c001360879f22c4e6fa866c10aaf1d76d753d |
+| Signed Build 166 JIT Helper executable | 3dcdca74943c2a137a625ca77003cf0fd28d03227d38526857b81ef80f37f613 |
+| ARM64 code comparison across signing | dc1b29a2389e8cf20e6ba1b9fbcfb68921217116d26073da1a8552359fa354f4 |
+| Strict exact-Air signing | c1e9ddcc9ad4f344db56d75ab215b921c85c2369c455a78c83b7425d6812e95e |
+
+The Build 165 admission summary used stale labels for its old and new
+build fields. The selected device's installed-app snapshot, installed
+candidate executable, launch and startup receipts establish the
+164-to-165 transition. The private raw record was retained unchanged.
+The Build 166 admission script records 165-to-166 in those fields.
+
+A separate freestanding ARM64 ELF reached Linux syscalls and executed
+ordinary AArch64 guest stores through this same host LinuxRunner path.
+The ELF exercised private prefix and tail writes after mprotect, forked
+and wrote through the child alias, checked the parent's independent
+bytes after wait, closed the descriptor and released each mapping. The
+host matched an explicit terminal marker and unchanged source file.
+The last prefix reference released, leaving zero pool mappings. The
+receipt SHA-256 is `4c7c949bafc1c77a22f24e0d0764cc0e9ad217f8e2c57b526dc29ec6b5f5ed6e`.
+
+The selected Air's physical Steam Away frame and two matching live
+receipts established that the obsolete Build 165 Lab was idle. The
+verified in-place upgrade installed Build 166 with the same app identity,
+kept the game installation manifest byte-identical, and matched fresh
+Lab PID 52042 in CoreDevice and the native startup receipt.
+
+| Build 166 exact-Air install and launch | SHA-256 |
+| --- | --- |
+| Fresh Steam Away physical frame | 473afaa1ba73210fa00a4c5a45656a3ab5255ec8636e9c4d4a866e32fb87ab68 |
+| Scoped idle, activity and identity admission | 8c0a19dd6cca83d0b204e4f0475bdd18243ccc44668d96e396e9561aad9b3e29 |
+| Successful CoreDevice in-place install | e1b58ce27ddf04aab35a80684812e140a5525ed49f6a5762ab5c0e36c999d681 |
+| CoreDevice launch | 00e9f1653606729ef60f66575b216758c2be38d062890fdde3bbf3ec7896d7d6 |
+| Matching native startup | a016393b78ec299cb0d7e601a43784583dfccf08782ae46a05df6ff0a7df2244 |
+| Matching initial native health | 6c4aeafeaac508993b0713153e8fb9e4b7ce24f9e91c45e8e26a5df57b854533 |
+| Ratatan installation manifest before and after | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+
+The source baseline is experiment HEAD
+`8e452dd90d6bd4f46ef4f74c2754719635bf9bdb`, LinuxRunner
+`d1419782da2e299fe22f1ddb85c70ae3d1e276b1`, Wine
+`9129e9684daaeae70da9435e7c6060e59392634e` and FEX
+`f59cab95659e8add0c88f0c76ec1cf483c536dbf`. Xcode 27.2 (27B52) built
+this candidate. The matching PID 52042 completed the updater-to-retained
+wave transition at 237 seconds in the read-only observer. Its receipt
+SHA-256 is `ada145f140c8b961deefb2e7276b41039a2c009bcae39f2e8abfe97bcf66a5de`.
+
+On Air, physical wired touches opened Big Picture's menu and Library,
+switched from All Games to Installed, and showed Ratatan using the
+retained sign-in. One explicit native diagnostic press sampled the
+same live wave. The pool held 195 ranges (897,564,672 mapped bytes) with
+573 additional references and 2,206,384,128 bytes of live reuse.
+The completed census found a largest visible interval of 2,417,295,360
+bytes. Its measured low Wine band still had zero visible gap.
+The existing 2,147,483,648-byte `VM_FLAGS_ANYWHERE` request returned
+`KERN_SUCCESS` with a kernel-selected address and released successfully.
+The fixed fallback was unnecessary. This demonstrates the required
+capacity for the ordinary Mach request in this sample. Wine itself
+and its JIT aliases remain the subsequent test.
+
+A separate physical touch switched back to All Games after the
+allocation and release. The grid painted, and the matching readback
+recorded the same PID and retained wave, eight pointer jobs, zero
+failed jobs and zero Play requests. The current Lab stays running.
+No Windows game or cloud conflict occurred. The physical title and
+return requirement remains zero of two qualifying cycles.
+
+| Build 166 measured physical behavior | SHA-256 |
+| --- | --- |
+| Genuine Steam Big Picture menu | bc63290d5211a314b46301312812a8ef17ffb612fc560e137806928bf4530733 |
+| Installed and Ratatan before measuring | 08fa89c5a0428d4c00b3fb0d5629427a33bbd0495845b7b8df2924bd89b9240a |
+| On-device saved layout result | c110b35e191dbd33965c84becca6a657bc3d5372e57a200f8ef042abeb3a9f8f |
+| Genuine All Games grid after release | 5ade762c05bd538654e97f498e40f589abf9fc2fce552448f31981790f7985da |
+| Matching health after the post-probe input | e43902c09d4e7d6bdbb08c61d569f13b4c49c79e32db5df70cdcbfe5f6f3d8d9 |
+| Private exact native allocation receipt | 8ad96f7c1814294c06c01a97de3f00e507c82d73acb42c1e4d24bdf828dba563 |
+| Validated same-process readback | d03288297bd8aff104592a1015d8828c054095b728630fa36835e8220f4519fd |
+
+#### Attempt the embedded Wine control with shared backing and the live Library
+
+Build 167 uses the byte-identical Build 166 LinuxRunner archive and the
+existing Wine, FEX and JIT code. It permits the scoped private file
+backing control alongside the existing owned Windows path fixture,
+requiring retained wave 2 before the fixture will enter JIT or Wine.
+The mapping diagnostic is hidden in this dedicated run to keep a single
+in-flight action. The bundled PE and prefix template, compatibility
+resources, existing signing profiles and isolated bundle ID match.
+
+| Build 167 prepared and signed evidence | SHA-256 |
+| --- | --- |
+| Build 166 verified address-space comparison | d03288297bd8aff104592a1015d8828c054095b728630fa36835e8220f4519fd |
+| Build 167 staged inputs | f4c978c76500410433e5826a1248053e2d053da17a48ad3b4b1ee191bff4c1d7 |
+| Package verification | 6da3f633cabce48dd29c26e9351f970706a2593c69cc195f7fd19cfc9886be73 |
+| Signed Lab executable | a4380f9a8d9fb51b21adb6314f8aec20c36aa425bd803abda15050793f06ec5a |
+| Signed JIT Helper executable | f780b55a05b8974449a1c7719008ca9b9b0bbd1e57ed29b31c1506eaf0273367 |
+| ARM64 linked text across signing | 66147f07eeedead6eb94ef2be2ee774ba7797795a588342a8cf498dfbae142e1 |
+| Strict verification of exact existing profiles | c0f48b00453f92479881957c760dde3a2f70b09dc7975313aec2b151f3320830 |
+
+The exact Air Build 166 process was at Steam Away with no new input,
+Play or content activity. After matching the physical frame and both
+live samples, the scoped upgrade ended only that obsolete Lab.
+CoreDevice installed Build 167 in place. Native startup and CoreDevice
+matched PID 52372. Ratatan's installation manifest stayed byte-identical.
+
+| Build 167 exact-Air install and launch | SHA-256 |
+| --- | --- |
+| Fresh Steam Away frame | bc44fd752bea39c6882a4e0c67f43229d36449eb609c4da43cae857134dcdd78 |
+| Matched idle and upgrade admission | 7ad658d9fb63cc1c96842c94ffd2db0efc06989b7b0a3a67fdc00f08d1f14e62 |
+| CoreDevice in-place install | c56426c504f3ec5a20d423c71d082fa97acc44d9a667325c085456ad87caf2a6 |
+| CoreDevice launch | 4af0be14fe2e39cb056d0c90075b222544bae39574bbb47a519ab3feb167cd12 |
+| Matched native startup | 0b4057f95ae6f22d9d74232a3142837ab36490d7fe93f17355eba89fe5d1ef44 |
+| First matched native health | e9d587d9785a920a70fc855c0873bc1a03afb7265693a63fc6c13a1f2ef3401d |
+| Ratatan manifest before and after | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+
+The matched native and CoreDevice owner was PID 52372 throughout. The
+updater transitioned into retained wave 2 at 237 seconds. The original
+Steam account opened the Big Picture menu and the real All Games grid
+through wired input. The first bounded screenshot session expired
+before the native test press. The second session revalidated the
+same on-screen button and delivered one press. Its in-app owned test
+requested JIT via the existing signed helper. The diagnostic then ran
+from the ready Steam Library without changing the active account.
+
+The actual Wine log rejected 16, 8 and 4 GiB candidates with Mach code
+3 and reserved its pinned 2,147,483,648-byte fallback. The Windows PE
+verified the expected mapped module and working directory, checked the
+relative marker and isolated library, and wrote its exact unique
+Win32 receipt. The native terminal confirms a normal body exit with
+status zero, a matching initial Wine thread and wineserver join, and
+reopened Steam input. The before and after retained wave was 2. One
+physical tap after that terminal changed the original All Games grid
+to Installed, which rendered Ratatan. The last matching health sample
+recorded the same native owner, six pointer jobs, zero failed input and
+zero Steam Play submissions.
+
+This is real Wine/FEX execution and Steam responsiveness after a
+Windows fixture in the same process. The fixture does not use
+Steamworks, a visible game renderer or Ratatan files. The actual
+Ratatan Play still needs the genuine Linux-client-backed Windows
+Steamworks path and one matched per-game lifetime. No Cloud conflict
+appeared. The Lab remains running and full qualifying cycles remain
+0 of 2.
+
+| Build 167 physical Wine and Steam evidence | SHA-256 |
+| --- | --- |
+| Bounded wave transition readback | ea43381609a2143337ce697c83005cb045dd209b4413be56e5ab998ee0915601 |
+| Actual Big Picture menu after wired touch | 80d3fd5792df5c24d3a177779640aa2f0b4ad8efc0b2ce2f6b282c97f4a68928 |
+| Responsive library before the Wine fixture | 0c209e4a9ab6ee3994c6d454a96ac64ddc0565d0be94198f2a94a3840b94aa1b |
+| Owned diagnostic JIT action | db25373159ce05d7df1fe46c6ea51c2d29f5818a8b349410614010a215c536d7 |
+| Bound prefix preparation | 0b70f348a239737acc2ed3ecdec87ad8b3051309f4e83eb1e51383f10f6ff854 |
+| Matched normal Wine and wineserver terminal | 624bcc343e83af6d475f57e870350fbbe6bb2cb312901f7859e9a6cfa61dbf4e |
+| Fresh actual Win32 marker | bce1cfbe3b7c78ea7cca13f52220f329eb4e3d0d6330d3f17ce9e10d13f9d9b4 |
+| Actual Installed Ratatan after Wine exit and wired touch | c53b8504dda5699e624bb67779d9d4a4990a2e40aa8d23b1d85cecd11ca24334 |
+| Matching health after the post-exit library touch | 3e39d462d528bd6e89717d74977bed47c652e204ad34315037e193417a82819d |
+| Bound private Wine/native log | 016de8e916660c23996586f12bec5ea37cac0afffaa9b876e129161c0c7062f8 |
+| Validated physical summary | 9a05e1bc70d34fc1d26b420082c841c4b33697ead68510e08906c03e66a2c374 |
+
+#### Build 167 later terminates at the same fakefs lock as Build 151
+
+The signed Build 168 D3D11 candidate passed package verification with
+its own x86-64 PE and the existing iPhoneOS Wine, FEX, DXMT, rootfs and
+signing inputs. Before installation, the exact paired Air showed
+SpringBoard. CoreDevice no longer listed the tested Build 167 PID
+52372 and listed a different Build 167 PID 52685 at the same bundle
+executable. The Lab startup and health files still belonged to the
+old PID, with the latest health sequence 105. The unmatched process
+was preserved. Build 168 stayed signed and uninstalled.
+
+The exact old native process crash occurred at 15:19:45 EST, after the
+Wine fixture joined and after the physically verified return to
+Installed. The report matches the Lab bundle, Build 167 and PID 52372.
+`EXC_BREAKPOINT`/`SIGTRAP` occurred in `steamwebhel-288` at
+`_os_unfair_lock_corruption_abort`, via `db_begin_write`,
+`fakefs_inode_orphaned`, `inode_release`, `fd_close`, and guest
+`sys_close`. Two other Linux workers were in fakefs read waits on the
+same observed native lock and owner value. The first Build 151 failure
+had occurred in the corresponding fakefs read path. Apple's libplatform
+enters this abort from the wait path when the kernel reports
+`EOWNERDEAD`. This establishes the immediate abort mechanism. It leaves
+open which thread or path invalidated the recorded owner while it held
+that lock. [Apple libplatform lock wait](https://github.com/apple-oss-distributions/libplatform/blob/main/src/os/lock.c)
+
+The matched old native log was uncapped and had no recorded Linux
+forced-exit safety valve, guest translation OOM or SQLite error.
+The bounded crash query produced no matching Jetsam report.
+These negative results do not establish the upstream origin of the
+invalid owner. The address-layout fix and the owned Wine terminal
+remain valid for the earlier interval, while this later termination
+fails continued stability. Attribute fakefs transaction ownership
+and thread exit before using the graphics candidate on Air. Preserve
+live user tests and retain genuine authorization and game saves.
+
+| Bound late physical result and held candidate | SHA-256 |
+| --- | --- |
+| Exact Build 167 crash report | d02e21dfbe9fe0d60f3b6c3be43c905d8f89e7a8af3dbd1ed28855ed3b8fc132 |
+| Matched termination summary | c7d712f26994aeb47bdeddfda96eb889ce9fe531bb6c28f91ea967f1607e4867 |
+| Uncapped terminal native log | 15531d52e81e3e2484fad6a58959c876b888140b9cfa152e205597458173b4e9 |
+| Terminal log classifier receipt | 2272f207713ba1e44521fba2b2acd8637446e512f9b7352bc3ce5cefe07c7c71 |
+| Build 168 staged source and dependency record | 5553f46ed9d5ed20b1e614b80613943ea7057c02c45b41928265c22d2f4a2343 |
+| Build 168 private D3D11 fixture | 700c6250f8e6a3ae14b38270c3de1cb88a81ba15a6c3cd0c9c8fae7820bdd753 |
+| Build 168 AMD64 imports | bb6d92b383bbf707efd1ff6555f03026ca98aa93c9c1bde9dee9ddd95597d30d |
+| Build 168 verified package | df71de12443c0638933ca799ed3669e55a651780966f608330cc45fd28415b21 |
+| Signed Build 168 Lab executable | 2991e6bbfb0e60409ce5defb4f462dff324df038e896052e1169459165fc066a |
+| Signed Build 168 JIT Helper executable | 7a00debaf261a2626062b10ad64f6a46f56b3b948243997e33df721a1db1f098 |
+| ARM64 linked text across signing | dd78b1f3b820e805478674493220011a3f6215e28b09f5fe454ce3da52a089f6 |
+| Strict exact-Air signing result | 5b91371a2e720411529b6d67a2464d04530723137fd8398b41d971cee56662ec |
+
+#### Build 169 tracks fakefs mutex owners through host thread exit
+
+This candidate keeps the exact Build 167 private file backing, Wine,
+FEX, owned Windows fixture and launch checks. It enables an independent
+fakefs exit audit only with the retained Steam and owned Wine controls
+on the existing Lab bundle. The fakefs call sites track waiting,
+acquired and releasing around the existing SQLite transaction lock.
+Opt-in per-thread state emits a bounded process-private event when a
+normal pthread destructor observes an outstanding transaction. Its
+thread ID and borrowed Mach port name allow correlation to a subsequent
+crash report. The sink appends directly to an exclusive private file
+without acquiring the logger or SQLite lock. Abrupt thread termination
+that bypasses pthread destructors may produce no audit event.
+
+The host ASan/UBSan control used 4,096 actual SQLite fast-mutex
+acquire/release pairs under eight concurrent workers. It emitted no
+unmatched exit. A separate synthetic worker test emitted the correct
+waiting, owned, or releasing phase for each intentional exit. The
+host control did not induce a real database abort. The iOS compiler
+reproduced the linked fakefs baseline ARM64 text before replacing only
+the fake-db object and adding the audit helper. Other fakefs members,
+LinuxRunner, Wine, FEX and the owned PE remain the same.
+
+The candidate passed exact-profile CLI signature and executable text
+verification. A fresh read-only selected-Air check still found installed
+Build 167 process 52685 while the startup file belonged to terminated
+process 52372. Since the new process has no matching idle or terminal
+receipt, it was preserved. Build 169 and the previously signed graphics
+Build 168 remain private, uninstalled candidates. Full licensed game
+and return cycles are still 0 of 2, with no Cloud choice made.
+
+| Build 169 exact local evidence | SHA-256 |
+| --- | --- |
+| Sanitized host mutex/exit tracking control | e0bf28305d3827dcba05681275acd6c44d00c280bd6539221e9df1304f736a90 |
+| ARM64 fakefs baseline and replacement object evidence | 2d1e77f398787aa1f13b8954099fd86d7251179527e54b89f0dc2b60e8710869 |
+| Exact staged and dependency receipt | 004e9cb5fc2b32225d71cbad06cc76d21849c088a5671d328d491715a73f74b2 |
+| Build 169 verified package | 489978a6f1850b34be20a262178b4bd1d08dda183acd7e657bd83f5ff6e1dab2 |
+| Signed Lab executable | 99e1b66c9f49fb383fd7fcbadd60b46c4d9d41848d761a6522e1fce9d26c8f8e |
+| Signed JIT Helper executable | 792d7fc7c7909cc5114acc6b0fbf3c59c5532cd930fee756c52948dc309d9f01 |
+| ARM64 linked text across signing | b282fa1a71f4e92a84d91092d0d230829e41acbeba91e38cdc2816899b65d751 |
+| Strict exact-Air signing | fa48d6fb5b44f94e466b8c07d03b836be4321203a0c329e7ef79f1ac14ba685b |
+| Fresh unmatched replacement owner readback | e68dd52f64cbc2931380d0bb5d0f8f05641da42940c9020fd8355290bfe72647 |
+
+#### Activate the replacement owner and run the matched Build 169 audit
+
+The fresh read on the paired Air still saw Build 167 PID 52685 while
+the most recent app receipt belonged to crashed PID 52372. The
+wired frontend reported SpringBoard and the Air unlocked. A normal
+CoreDevice activation returned the same PID 52685. It published a
+new receipt and displayed the existing missing-retained-argument
+startup refusal. The matched receipt and native log showed no
+guest, Linux worker, frontend wave, game request or launched game.
+The observed old process was idle before the guest started.
+
+The authorized in-place upgrade retired only that old Lab. Build
+169 used the existing matched signing profiles and package. It
+retained the exact Ratatan manifest and published a native startup
+receipt with the scoped audit filename under new PID 52916.
+
+| Selected-Air admission and launch | SHA-256 |
+| --- | --- |
+| Ordinary foreground activation | 7307f0c4746b76eeb69e385187466f828fe6acccaf3156240ff730bfd388351e |
+| Exact idle startup receipt | f5eaa032df77d48d4549ba307052dd99a27ab9c97075a29de68adaa3557c2caf |
+| Physical pre-guest startup refusal | 666a33c9285b6342896f53bb55be19713e9652eef0124ddd1cef6b593c881882 |
+| Scoped idle and upgrade admission | f5544a43adce98d99f8a66c0c2ad9ce2cf0b94592168f36d1cf6671b959da4ad |
+| Build 169 installation | fa00f151d4972b7d2c2fe219b3b8e62f0906174ed3e62524ee1dcbd19a2e664f |
+| Build 169 launch | 2389404eb3b6928ee7eb07ce82796da0ee98d26e3f70bc35d5ca1c7a2daa71b7 |
+| Bound native audit startup | 2b04bc772096722cebe92a8f5336233588c2d1c81689ba7bb2593f5a0109d150 |
+| Initial matched health | a9b2bc864cf1e6676f49a571fe0cd213bf9000969e76820b0d681bdd04dfdbe5 |
+| Ratatan manifest before and after | d0355937df61e40466800edbc4ee39162027eed0dc320cb84f2161e39224a6b1 |
+
+#### A fakefs writer exits with the lock on Air 4
+
+Build 169 launched at 15:37:55 EST. The matching startup and wave
+samples reached wave 2. Wired touches opened the genuine Big Picture
+menu and the Library. Installed showed Ratatan. The app's separate
+owned x64 Wine fixture used the existing 2 GiB reservation, wrote the
+expected Win32 marker and returned status 0 with input resumed in
+wave 2. A subsequent touch switched Installed to All Games and the
+40-game Library rendered covers. The health receipt counted six
+pointer jobs and zero failures. The live test made zero Play requests
+and saw no Cloud conflict. No save choice or upload was issued.
+
+The intended 540-second observer retained only three samples through
+66 seconds. A later read recovered the independent audit file from
+the original startup receipt and the exact Build 169 PID 52916
+incident at 16:12:25 EST, about 34 minutes 30 seconds after launch.
+The last health sequence was 207 with the native log capped.
+The current process reported by CoreDevice was PID 53350, while
+the last published receipt still matched the crashed PID. The Air
+was on SpringBoard. A subsequent normal foreground activation returned that same
+replacement PID. Its newly matched screen, receipt and native log
+showed a missing argument before Linux startup.
+
+One pthread destructor reported an outstanding acquired fakefs
+write lock. Its thread ID was absent from the subsequent crash
+thread list. Darwin clears bit zero of the owner for contention.
+Restoring that bit in the recorded abort cause reproduces the writer
+port exactly. The reader in SteamService trapped in
+`db_begin_read` through `fakefs_readlink` with two other readers
+waiting. This identifies the writer exit as the immediate problem
+and explains why a reader can be the crashing thread. It leaves the
+writer's originating call and exit mechanism open. No matching
+Jetsam record appeared in the bounded query.
+[Apple lock implementation](https://github.com/apple-oss-distributions/libplatform/blob/main/src/os/lock.c#L534-L552)
+and [iSH fakefs transactions](https://github.com/ish-app/ish/blob/master/fs/fake-db.c).
+
+A macOS ASan/UBSan control used the same audit code with an isolated
+in-memory SQLite database per case. Cancel during an open write
+reproduced an owned exit. Deferring cancellation through commit or
+rollback left one or zero rows respectively and a new reader took
+the lock. Explicit pthread exit still abandoned ownership despite
+cancellation deferral. The abandoned cases ended in their own test
+processes without touching the dead lock again. Forcing unlock on
+another thread has undefined behavior. Check the original writer's
+call site and stack before choosing a fix. Cancellation protection
+must cover any enclosing lock scope as well. A deliberate thread
+exit needs to move past the normal transaction cleanup and release.
+[SQLite mutex contract](https://www.sqlite.org/c3ref/mutex_alloc.html)
+and [Darwin cancellation states](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/pthread_setcancelstate.3.html).
+
+#### One Play and the cross-runtime Steamworks boundary
+
+The earlier Build 149 Play reached Linux SDK stage 9 on AppID
+2949320 and found a missing shared prefix. The wrapper opens
+`/dev/ideck-madeira`, submits the real request, initializes the SDK
+in that context and closes it after reading the reply. The iOS
+handler in `LabBridge.c` still supplies diagnostic 125. Deferred
+terminal handling in this source is a host control. No Windows game
+is created by that reply. A real play path needs the original
+request held through the Windows process lifetime and a verified
+game-side connection to the running Linux client. The main branch
+uses a single running Steam client and verifies foreground return
+after the game. Its Windows window-focus helper cannot directly
+target the Linux X11 window.
+
+The closest public split-runtime example runs a glibc ARM64 helper
+beside Steam and uses per-method calls from a Wine-side proxy. The
+project reports gameplay with No More Room in Hell on Android.
+Its public PE build targets i686. Its SteamClient023 entry and
+default User, Apps and Utils handlers do not demonstrate the exact
+x64 Ratatan layouts. A fresh Air read matched the earlier DLL hash and confirmed the
+x64 image, Client017/023, User023, Apps009, Utils011 and all five
+manual-dispatch literals. Actual version requests
+require a runtime observation. The community projects establish
+design precedents only. Do not install an Android runtime or inject
+anything into Valve's client.
+[Termux bridge](https://github.com/moio9/steam-arm64-termux/tree/main/steam-bridge),
+[server](https://github.com/moio9/steam-arm64-termux/blob/main/steam-bridge/server.cpp#L129-L150),
+[PE build](https://github.com/moio9/steam-arm64-termux/blob/main/public-source/lsteamclient/build-bionic-lsteamclient.sh#L126),
+[macOS community discussion](https://www.reddit.com/r/macgaming/comments/1wns82a/introducing_not_proton_the_linux_steam_play/).
+
+An owned AArch64 ELF in a disposable host LinuxRunner root resolved
+all ten C exports required by the Termux server in the previously
+Air-sourced ARM64 steamclient.so. The absent library exited 3 and
+libc resolved zero, exit 4. No export was invoked, GUI started or
+account queried in this test. The upstream Unix adapter chooses a
+Darwin library on Apple and an ELF library on Linux. The practical
+experiment is to keep the original guest SDK scope and use the
+existing bounded Lab channel for one typed Windows x64 read-only
+round trip, then prove callback dispatch, ownership and release
+before any game qualification. Confirm wrong-attempt refusal and
+closed-client behavior. The published interfaces do not document
+this custom iOS transport. Avoid credential transfer and retain
+ordinary license checks and all distribution gates.
+[Valve Unix adapter](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/unixlib.cpp#L670-L730),
+[Valve client API](https://partner.steamgames.com/doc/api/ISteamClient),
+[Steamworks.NET callback dispatcher](https://github.com/rlabrecque/Steamworks.NET/blob/master/com.rlabrecque.steamworks.net/Runtime/CallbackDispatcher.cs).
+
+The private Build 170 probe records the write acquisition caller
+and attempts a bounded stack capture on owner exit only. Its host
+control captured both induced exit paths and passed 4,096 ordinary
+SQLite mutex pairs. The four cancellation controls above also passed
+with this probe. No transaction policy change was made. The physical
+game and return count remains 0 of 2.
+
+#### Build 170 physical admission on the selected Air
+
+The isolated candidate used the verified Air profiles. Both signed
+executables retained their linked ARM64 text. The normal foreground
+activation of Build 169 produced the missing-retained-argument route
+with no guest, worker or Play activity. Only idle PID 53350 was
+retired. The in-place upgrade preserved the exact Ratatan manifest,
+and the new startup receipt under PID 55322 selected the private
+owner stack audit. This instrumentation tests where a fakefs writer
+exits. Steam Play remains a capture-only route in this candidate.
+
+The Valve upstream tree contains the matching generated adapters
+for Client023 factory methods, User023 BLoggedOn, Apps009
+BIsSubscribed and Utils011 GetAppID. Those are candidates for
+checking typed layouts and validating a first minimal call chain.
+The game DLL's literals alone cannot show the calls it will make.
+[Client023](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/cppISteamClient_SteamClient023.cpp),
+[User023](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/cppISteamUser_SteamUser023.cpp),
+[Apps009](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/cppISteamApps_STEAMAPPS_INTERFACE_VERSION009.cpp)
+and [Utils011](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/cppISteamUtils_SteamUtils011.cpp).
+
+This pass keeps the Linux client live with no Windows start. The
+frontend reached wave 2. Wired touches on the Big Picture menu and
+Library produced the side menu and a long blurred transition. The
+same PID's health advanced from sequence 42 to 70, with four local
+pointer jobs, no failed jobs, zero Play submissions and an empty
+owner-exit audit at that sample. The guest clock on the transitional
+frame lagged the observed wall clock. One Lab full-frame refresh
+sent no additional Steam input. The receipt reported 159 to 160
+decoded updates in the 2,086 ms observation. The following physical
+frame showed All Games selected, 40 games, Installed 1, and loaded
+covers. A delayed guest update during that interval remains possible.
+This is a display recovery observation only. No long-run stability
+claim follows. On another stale transition compare the same native
+frame with an independently timed guest X11 observation before
+requesting the refresh. Preserve this live client and bind any new
+writer-exit evidence to the exact launch and incident image.
+
+| Physical run and controls | SHA-256 |
+| --- | --- |
+| Build 169 preparation | 004e9cb5fc2b32225d71cbad06cc76d21849c088a5671d328d491715a73f74b2 |
+| Signed package receipt | fa48d6fb5b44f94e466b8c07d03b836be4321203a0c329e7ef79f1ac14ba685b |
+| Frontend wave samples | 7707fb0bb25c328a133d78c17edf6b5a2c50064eeff10dc4afe8520e2f224062 |
+| Owned readback | 64a1388dc6320b654cea9bfc61091cf4648c4795b219ea82c6e57163efe3454a |
+| Prefix and Windows terminal | d5f27a0f9ff4f362742b5190bf3b21b6546f97f2cc54796a1f6005b681dd439f |
+| Win32 marker | bce1cfbe3b7c78ea7cca13f52220f329eb4e3d0d6330d3f17ce9e10d13f9d9b4 |
+| Partial watch | 14d5d75c470b6c9513522153bf005afba14b48a5926c90eabe34b1e1a042ed2b |
+| Final health | 422987fc8f4f09105c4561c94c15a22624e5ab7ae4e20e2f894544a09651222c |
+| Capped native log | 3692ea0913c7af5f1aa7e57257207c6e35389131c68ea120a35d6cfcc8c4986c |
+| Owner exit audit | 26ea64f6f1fdbc6d04a29f57a9fe97338c8b6192b90d50ebdcd3bdbdd55908ed |
+| Matched incident | 283acd69069c725b397f04fe971047d7ec3aea7a1ea781244e22f8dc8d677368 |
+| Terminal readback | a238bcaf03cc14dbfdd08f528c1006a4360e90aafc4d52413b70f1461c51519d |
+| Owner audit implementation | 10430a8146ce5df63f35bcd836c10831ec498068b7008342a19a7c786cb41709 |
+| Owner audit header | ae5b35b76d9a348effffa0f49a62fa2505c50c0d74c38b311421d7090d7496a4 |
+| Host cancellation control | a050125d0619c71d0e226b573f5add66c8ab047d198b3e33329bbd826e39c588 |
+| Host cancellation binary | e9ffffb943b2102c6576422755238dc263771e0ada953d3499cbf460a366c14f |
+| Host cancellation result | 1a18c2eb516210e6da37332609ce0c67033ad4f8e82d74e8a141b80049235beb |
+| Guest wrapper | 0888c954553815b6a069c397f45371a551479c9a7f44eed43087ddbe879405d4 |
+| Guest SDK observer | e82e34e4edecfc374921c7eedf1898a201a6474f060eb51f8e819ec44c275de8 |
+| Native handler | cb3fd3bec2fc73c9b1c4092806428bd22c58f81e473c1cd425133a2ebab9a290 |
+| Termux symbol comparison | e04ed0f0d5cafe58483b18529b6e9027b7e026cf0d514cb73e0c631f18ed579e |
+| Build 170 tracking source | ead1eed7e3f822cd227f5449223fa372db9ff51eb7999825a27d62cc5b6bfc4d |
+| Build 170 tracker header | 16dce11dc7b8c411fdd80f25a2b7e1cd09dcb6fa7e2e74fa5e5d21b76f053888 |
+| Build 170 exit sink | 1373532f23a2e9c6993801316edd9861fd66f71d012e67621d2f15a1e7b68383 |
+| Build 170 staged object receipt | 9901eed71863db9a4510305733221b969caa189d96406bb6421051ac0f096174 |
+| Build 170 host test | 28994cc9a5576034262f77a6768b9adfd9d88b51f8fdc5ae58f783616a5d381c |
+| Build 170 host test binary | 5a07ff2ebeefed87df7c708aa091074c0417f24ded82ad44fef858f90c412efc |
+| Build 170 host results | 79d3eacd0450e876719ccfade0588ae9e640c0dcf2e3ab5b22d830c2da60d336 |
+| Air frame footer | c174e48e34a34fddcf54d3975f953cfbf677a0e9057c814590f280c9962eec77 |
+| Air frame menu-ready | 3e648a6808a64f54932abfba3069a19f9c763ecdbb85db47a07daf862faf7379 |
+| Air frame library | 692f7b9750d7393f7e498a33fb701ffa46f743c11e7806cf8034e77d48c7e229 |
+| Air frame owned-prompt | 167c0a8b19fff9dfa1c4edd4b6478696c2f4b9f92dca5d4d785246ad05121aa1 |
+| Air frame resumed | 7c4e7f10969daae015b93ba874ac650f0cdcaad28b8d11f5f571b6ccb6e838f5 |
+| Air frame all-games-ready | 2f69baf6aac103ebf350bec97e680bbe074db18363b2d12065892c2a58d34f04 |
+| Build 170 preparation.json | f31b5300f8a33ea978aabc2af94b966d11d19f3c59fccb65860f5c33b336d41f |
+| Build 170 build-result.json | f161ea85c2a3a8ac2f901fcee4235eacb2f9c526983f6e0518d89efff7133286 |
+| Build 170 package-validation.json | 9c28da13fdb458e36a1afdf2b0ca2f290c4e657c66ad26a2d99a4222ab6029fb |
+| Build 170 signed-owned-control/receipt.json | be1e443a3f885add6eb32e9196c4ac3bc6938d6dd59280889a1a3ed6c188e6b3 |
+| Build 170 linked-text.private.json | 05abab7d6a59dbb927c650183596276c5b6931deb17ded642cad1d69121cdb5f |
+| Air 170 admission.json | aed998e8efb609076f2137747d7863f4c2e404d3c0dc834bd3f56996aec6c4f3 |
+| Air 170 before-startup.json | 66bd6dfcc938e07420a7dd1052c3bd3c334b4b7b2a9e7d803889e5968225995a |
+| Air 170 install-170.json | 71d01beb9d1139449ddfb4c9b60d5f844ae311d9c677c108bb63904c463a65de |
+| Air 170 launch-170.json | c4adf4e639664512dd3d1bec7fc91cee90ec91197e46c1629ba366b3d1c639ed |
+| Air 170 start-0-startup.json | 87213548f692015a7de8351d0fba4b5f3ad23102e7ba8f41975769dbc9b0ac9b |
+| Air 170 start-0-health.json | 0da869ddd1d05764f8441af9574586027bdb3de3c3fa1e3d88d5be05efa522e1 |
+| Foreground confirmation | 298766d6e50f758f53d99b99c899e3f26cb9bce9c43d78590f21a982f920bc96 |
+| Air 170 startup phases | d6f3317404396519fe347b015a528b251ffd073f69b12a9fefb31da0ccb410e8 |
+| Air 170 one full refresh | 64424ab26645afa6096c50c79af57d12b39b1fb189de2600d3cc0455668c6263 |
+| Air 170 actual Library frame | 37f936959003276631b7f4fde49d679baf77db820c884a03472be96212f045a8 |
+| Air 170 after two touches | 7bc3079cae5c6f82b064efa4e37c8129ec8b0c69d2313bd89c4e0abe1d063341 |
+| Air 170 pre-input check | f7d169b1d1a19b709b9228c447b0683b450b11e4666e590828a77c36dd6b11b6 |
+| Air frame b170-library-readback | 7d91ed54a0f547fe18b9bde328a0db6d61deb0b6ebc0d87c14960a4da662c571 |
+| Air frame b170-nav-ready | 0c88079bed254fd641f328ed2b51074c50b893265ddbf69d5b7e7bfd6ecbb564 |
+| Air frame b170-menu-late | 8e38ef8c7fc6c1ff6c48e901b23507841022353407b7c21fe79f9934e0fb2f30 |
+| Air frame b170-library-final | 4a328afe7b88012055c8894308d8804e53789d17ee6d8cf9a82617a0e91b56ad |
+| Air frame b170-cards-readback | 8408b055fba6142a474a9786bd9b463cb09d20bf9016ef9d227061ff7796decf |
+| Air frame b170-menu-footer | 491537313fa273096e322b0fc25406db0d396b6dd9df02f2b43d6c1f4b5bed55 |
+| Air frame b170-ready | 65b3aa0902c2bd5e8e62bc712ec4da110a4cf5ffb72b26ea6dddb6ba59c79d02 |
+| Air frame b170-home | 239dab5e166ad3c8fbcc8bf704d77fd988aa03b1877546bb9e966fd3d684c9ec |
+| Air frame b170-load | beb7654ef02b27a7877f105c0f0a70043359c8bc165a31696dc83efe7dbd054e |
+| Air frame b170-bpm | 3ca6d30db00d730933de14846cdd0d9893e8933a61ecb3ce8291eba1f091661e |
+| Air frame b170-menu | 68bfe00158c3503dbc6a224505ef6134bec1ec3612b6093ee250f9589ef30584 |
+| Air frame b170-library | 4a328afe7b88012055c8894308d8804e53789d17ee6d8cf9a82617a0e91b56ad |
+| Air frame b170-installed | df678f716eced29771ae25bd49508b3e74642c444b22e2700dc44e495f2fa1ae |
+| Air frame b170-home-final | b96d918f5c930b150d54e64a5351a272a3172c13709ff23478eb419b3f4f1294 |
+| Fresh Air Ratatan SDK static check | 6e3e220ad8dda9d256ce4c33e9eb7270997d0738fd83b02b34a6ce7d7d433f75 |
+| Ratatan x64 Steamworks DLL | e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d |
+
+#### Air 4 Build 170 late Wine reservation failure
+
+Build 170 retained the original Linux frontend on the selected Air
+for approximately 80 minutes before the single owned Wine attempt.
+One wired touch dismissed Steam Away and revealed All Games.
+The exact signed fixture passed prefix stage 6. All nine native Wine
+arena requests failed with Mach status 3, including the existing 2 GiB
+fallback. The terminal reported 0xc00000fd with input resumed.
+A subsequent physical tap on Installed painted Ratatan in the same
+Steam session. The bounded follow-up covered 198 seconds with
+zero unmatched thread exits. This interval cannot exclude a late lock
+failure. The earlier successful on-demand reservations on Builds 167
+and 169 therefore did not establish repeatable admission. The next
+control combines the existing tagged 2 GiB pre-reservation with
+Build 166 private file sharing, which Build 159 lacked. No Play or
+save conflict occurred. Licensed game and return remain 0 of 2.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Signed build | be1e443a3f885add6eb32e9196c4ac3bc6938d6dd59280889a1a3ed6c188e6b3 |
+| Preparation and dependencies | f31b5300f8a33ea978aabc2af94b966d11d19f3c59fccb65860f5c33b336d41f |
+| Linux-only readback | 701394f6319523a8f343c10ea412250485d38c5d7dfcd54c2ad9c6336256b530 |
+| Native receipt | 87213548f692015a7de8351d0fba4b5f3ad23102e7ba8f41975769dbc9b0ac9b |
+| Health after Wine | 5f5669cb14e967347c8fec5c21d1da24284e5b1fa251d6b2d6b22ce8baac759a |
+| Matched terminal | ff907aa0ed91c435bf2592b36601a68bc50af28523779db80d45aced20adb7c6 |
+| Wine log | c5e4d385517daf6f94c42b1855ff97d7a741b5598bc825b5c1050512ea38e0f5 |
+| Result | a06f0e1a5c1475a5afa18a8928e335b88a133b3172722176296a753c770b2310 |
+| Retention | e8c83290cc33fb020e6a221c385aaad0f06da821f88c1cb8c70e81371f7c2abb |
+| resume-wine | ceaa5eb3cb8f6d912dc994818764eae9bc060c6ce01f4cc9b49aa60731707087 |
+| awake | 9414e4ff26077b98579f5d3d429e762e1e8ba693f78893d8fbc8445d9e58076d |
+| owned-confirm | 6a27e5e17af01bcb3fa741d06eb62768d745bcd3b811c434895e8382af219e01 |
+| post-owned | 5f1c4c1fe5601581650e862a01a2f56181eede342af18cded7f49cb9ea2a9b5f |
+| owned-result | ceea79f75de1437301f59d7a2697ff5714e205cb806655faac3be83db2ea8ef8 |
+
+#### Identify the Build 170 writer exit and isolate process-name lifetime
+
+The Build 170 reader trapped after the 198 s watch ended. Its last
+health sequence was 525 with zero Play requests. The incident UUID
+matched the signed executable. The dead lock owner matched the one
+thread-exit event. The owner was doing fakefs_rename, path_rename,
+sqlite3_step when an invalid read occurred. The fault handler on a
+thread with no Wine TEB faulted again, then the repeat-fault breaker
+diverted that thread to abort_thread and pthread_exit. A subsequent
+fakefs_readlink reader detected the abandoned lock. Suppressing the
+reader or unlocking on another thread would leave an unfinished write.
+
+The first bad read was a seven-byte comparison against the first daemon
+name in the matching iPadOS SQLite image. The fault address was 0xc6d
+below the earlier Wine thread TSD base. Subtracting the 51-byte directory
+prefix gives a 16-byte-aligned address. WineProcessBridge supplies
+stack-local exe_path. The linked env.o calls setprogname on the basename.
+[Darwin retains the pointer](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/setprogname.3.html).
+The original argument address was not recorded at entry. Its identity
+is a strong inference. A Darwin worker control reproduced the borrowed
+pointer after join. It restored the original name before any SQL operation.
+
+Build 171 was signed and held back to isolate this finding. Build 172
+keeps Build 170 address timing and fakefs audit. Only env.o changed
+in the Wine archive. Set IDECK_LAB_RETAINED_FRONTEND=1 when compiling
+the experimental ntdll archive. The default ARM64 text still matches
+the linked baseline. The retained version removes the host rename,
+preserves the original pointer across join and passes a SQLite update.
+Next, run the same embedded x64 control and keep the original Steam
+owner responsive beyond the late failure interval. This is independent
+of Wine address admission and the licensed Play interface.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Incident | 1aa089fd48f18260a8a33130412ba3c5ba03662d46c2b286d5b1ecae102cd20a |
+| Matched writer exit | 4b290105c553b8babb73918b10d5fb55315d435c0b7fb97a6d5bd396f092a333 |
+| Writer decoder | 1f6cc10c12cf4d0f3ef217db46e4ff4fe18bb62a889e198631a50d4e3452271a |
+| Last health | a97cfcfaa60efe7e39ef8650b8b43581189d3ff2140efda4d20723e17d22ea65 |
+| Wine log after failure | 4a70c228e3a13ec7175c95ea3a15e0827b52bcc85ea1c496063f003a88347305 |
+| Native log | 5f0289f289fbd03dfc17b4f0d93c4cb56932362ccf908c8648687d0561200d8a |
+| Device support SQLite | 361037ef5d5b43eb97a15928beb804b09b9a45220f06aacc876aad10bc553c23 |
+| Original env source | bf419fd8bfcffc2fd5e3c187bb94761b0c101fbfdbd07ec35e9e42bbd9ed22f8 |
+| Wine launch | b0cab62ecf51076da696c7f680008cf2a178e79b921a54a8bd8cc5429fdb6d54 |
+| Signal handling | eda949b14df7a297c8ecc1bbd5b09edbed8e0c20af5cb9cce97693e8187f5929 |
+| Thread exit | 0b9c8762e7f849bf9cf189b1af0ff4752f76920651c6892cb9fc966abf59512c |
+| 171 signed only | 2512280612c4d035da3445ed20f8b5d38143e35711b6e1b688c8bd27f1c101cb |
+| 172 recipe | 56633865e287328d8fee816d2864d7a930c05a2c63a41e30de9c8282a1a68a70 |
+| 172 inputs | 14c7576b0959b3cb78270d4d9bacdac383a1d94e43eddbcda6a5eafaf2b23000 |
+| 172 package | 8fcef0d602b1d69fbec46c77cd565decec0fb6442f41f5bc1148779b511de966 |
+| 172 signed | 9c172feb68e4e94e3dd68056feaa9da9aac25e504a82fc2e2e9ae253fbbd478f |
+| 172 env source | 24678e99b39e78c273908c922e63269442d1c7e55616f9d7151268043574a2d9 |
+| Wine archive | 4fa06fef8e6fed45926d39b8cf2f237164f615dd25ec06503f3dc641be083894 |
+| Host regression | 4943a313187663a29e49d33bdb46da35dd57425a89b43a1c07ac4a6169ef0341 |
+| Host results | b97f61c91981eb2a1efc109590e06e393d637c101dca68dc640cbe980168b1a1 |

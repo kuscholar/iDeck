@@ -18,6 +18,10 @@ FAILED_FILES=""
 compile_one() {
     local src=$1
     local name=$2
+    local -a name_flags=()
+    if [[ "$name" == env && "${IDECK_LAB_RETAINED_FRONTEND:-0}" == 1 ]]; then
+        name_flags+=("-DIDECK_LAB_RETAINED_FRONTEND=1")
+    fi
     echo -n "  $name... "
 
     if xcrun -sdk iphoneos clang \
@@ -36,7 +40,7 @@ compile_one() {
         -DWINE_UNIX_LIB -DWINE_IOS=1 \
         -Dget_thread_context=ntdll_get_thread_context \
         -Dset_thread_context=ntdll_set_thread_context \
-        -c "$src" -o "$OBJ_DIR/$name.o" 2>"$OBJ_DIR/$name.err"; then
+        "${name_flags[@]}" -c "$src" -o "$OBJ_DIR/$name.o" 2>"$OBJ_DIR/$name.err"; then
         echo "OK"
         SUCCEEDED=$((SUCCEEDED + 1))
     else
