@@ -1,0 +1,71 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
+/* Host-only contract tests. No guest, network, Steam client or launch. */
+#include <assert.h>
+#include <stddef.h>
+#include <string.h>
+#include <stdio.h>
+#define IDECK_COMPAT_PLAY_QUERY 1
+#include "SteamPlaySDK.h"
+#define dlsym local_lookup
+#include "PlayClientViews.inc"
+
+static int failure, scope_key, utils_key, user_key, apps_key, consumed;
+static int32_t pipe_key(void) {return failure==3 ? 0 : 22;}
+static int32_t user_key_fn(void) {return 77;}
+static void *client(void) {return failure==2 ? NULL : &scope_key;}
+static void *utils(void *c,int32_t p,const char *version) {
+    assert(c==&scope_key && p==22 && !strcmp(version,"SteamUtils011"));
+    return failure==4 ? NULL : &utils_key;
+}
+static uint32_t observed(void *v) {assert(v==&utils_key); return failure==5 ? 1 : 2949320;}
+static void *apps(void *c,int32_t u,int32_t p,const char *version) {
+    assert(c==&scope_key && u==77 && p==22 && !strcmp(version,"STEAMAPPS_INTERFACE_VERSION009"));
+    return failure==6 ? NULL : &apps_key;
+}
+static bool entitled(void *v) {assert(v==&apps_key); return failure!=7;}
+static void *user(void *c,int32_t u,int32_t p,const char *version) {
+    assert(c==&scope_key && u==77 && p==22 && !strcmp(version,"SteamUser023"));
+    return failure==8 ? NULL : &user_key;
+}
+static bool logged_in(void *v) {assert(v==&user_key); return failure!=9;}
+void *local_lookup(void *sdk,const char *key) {
+    assert(sdk==&scope_key);
+#define CASE(k,f) if (!strcmp(key,k)) return (void *)(f)
+    CASE("SteamClient",client);
+    CASE("SteamAPI_GetHSteamPipe",pipe_key);
+    CASE("SteamAPI_GetHSteamUser",user_key_fn);
+    CASE("SteamAPI_ISteamClient_GetISteamUtils",utils);
+    CASE("SteamAPI_ISteamClient_GetISteamApps",apps);
+    CASE("SteamAPI_ISteamClient_GetISteamUser",user);
+    CASE("SteamAPI_ISteamUtils_GetAppID",observed);
+    CASE("SteamAPI_ISteamApps_BIsSubscribed",entitled);
+    if (failure!=1) {CASE("SteamAPI_ISteamUser_BLoggedOn",logged_in);}
+    return NULL;
+}
+bool ideck_play_sdk_query(struct ideck_play_sdk_scope *sdk,uint64_t gen,uint64_t seq,
+                          const void *frame,size_t size,struct ideck_play_query *reply) {
+    if (!sdk->observed_appid || size!=sizeof *reply ||
+        !ideck_play_query_matches(frame,gen,seq,IDECK_QUERY_APP_ID,sdk->observed_appid)) return false;
+    *reply=(struct ideck_play_query){gen,seq,IDECK_REPLY_APP_ID,sdk->observed_appid};
+    sdk->observed_appid=0;
+    ++consumed;
+    return true;
+}
+int main(void) {
+    for (failure=0;failure<=9;++failure) {
+        struct ideck_play_sdk_scope sdk={.library=&scope_key,.observed_appid=2949320};
+        struct ideck_play_query q={1,2,IDECK_QUERY_VIEWS,2949320},reply={0};
+        assert(!query_views(&sdk,&q,&reply));
+        q.sequence=1; ++q.appid;
+        assert(!query_views(&sdk,&q,&reply));
+        --q.appid;
+        assert(query_views(&sdk,&q,&reply) && ideck_views_reply(&reply));
+        assert(reply.kind==(failure ? IDECK_ERROR_VIEWS : IDECK_REPLY_VIEWS));
+        assert(reply.appid==(failure ? (uint32_t)failure : 2949320));
+        assert(!query_views(&sdk,&q,&reply));
+        ++reply.generation;
+        assert(!ideck_views_reply(&reply));
+    }
+    assert(consumed==10);
+    puts("PASS one live query, nine failure classifications, wrong sequence, wrong app, stale reply and replay refusal");
+}

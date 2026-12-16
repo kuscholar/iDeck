@@ -5536,3 +5536,204 @@ or execute the game. A successful join still requires an input check.
 | derive.py | a99652e750217d269a74502f7f54b32167d38677fcddeb73c4084a0bf02f08d0 |
 | check.py | 177d8dfedf3db3018665d6c2042d3847e492571979de0c4fc85faff72408eb59 |
 | owned-title-path.exe | 1d27d46d1000e5d4f30c1e15851caa269babb030b69ddc5dd628afa27613f8b8 |
+
+#### Build 176 Air locked prefix reuse and Windows client discovery failure
+
+Source 4f600bf4b04fbe37f13ec173a47f32570130aa9e and pinned inputs
+above. Admission initially refused an unexpected background Lab PID.
+Foreground activation without launch arguments showed the missing
+frontend flag. Its fresh startup matched PID 58995 and zero guest
+workers, input, Play or game activity. The first manifest comparison
+also stopped admission. LastPlayed alone had moved to 06:12:19 UTC
+when 175 stopped tracking. Revalidated against that exact final hash.
+Only the idle shell was retired. The in-place upgrade preserved both
+old diagnostic files and the game manifest. The wired Air started PID
+59170, wave 2 by observation 237 seconds. Both guest hashes matched.
+
+Real Big Picture Home, Library and Installed led to Ratatan without
+another login. The Lab checked the previous file and armed with JIT
+before Play. The only tap at (109,385) led to one waitforexitandrun
+at 06:37:15 UTC on December 16. The original guest SDK reached stage
+9 and the original prefix was present at capture. Reopen and binding
+returned 0. The subsequent listing had 1,665 entries, both registries,
+title mapping, new caller and SDK result. No Windows Steam client DLL
+or executable was present in that listing. Game and plugin hashes
+were unchanged. No Cloud chooser appeared. The only final manifest
+change was LastPlayed at 06:38:49 when Steam removed both tracked
+processes with codes -1 and 0.
+
+The original DLL returned InitFlat 1 again. Category 1 identifies
+failure to determine the Steam client installation directory. It is
+earlier than access to a Windows pipe or user. The release word was
+1, so FreeLibrary returned success. The DLL detach preceded the first
+NtTerminateProcess(0,41). Two exception records during that routine
+referenced the former SDK base. The log then reached translator TLS
+detach and 69,846 callback summary lines in this sample. No second
+termination call or exit_process was seen. Build 175 also stalled
+without explicit unload. This rejects a retained DLL reference as
+a sufficient explanation. A sampled hot guest address alone cannot
+identify the faulting source line. Do not change FEX or treat an
+early shutdown signal as a join.
+
+The 90-second receipt recorded wine_terminal_unconfirmed at query
+phase 3 with no input resume. The visible Activity page does not
+prove interactive return. Eight pointer jobs, one request, no game,
+unchanged transaction log metadata and terminal receipt were verified
+before ending only the idle diagnostic via SIGTERM. A stale 175
+reader had refused the version before sending any signal. Next ask
+the real Linux client for versioned interfaces on the existing SDK
+thread from the retained Wine prefix. This tests the Linux side of
+the interface gap without launching another Steam client.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Candidate inputs | 60d72c71bd232601ae005102464c44405ab32db96350fa06e55a1253e4c1f532 |
+| Signatures | ece1c01e87ee29cabe781cae6786419f1ca3e1558fc7a60b8357dea9075821dd |
+| Former shell | 81dc6e749f4963d9e9607c578d8000034f99cdfe59407a2d23da33a406b957aa |
+| Admission | a5262b0ae87c48434b0980b18182aef1ac62de19133f829429569679f6d0cf3d |
+| Waves | 6eeabff6944e6a3041318c5789a700ca0aca2eaa638af524ab5bb457dc33ec0f |
+| Installed SDK and wrapper | 704c2f02052a5c4c0b1633954f95a5e98e2f15cc6219821b5ac950c8dffe202e |
+| Arm check | cef5748482b8d475b22b658bb4ee633064650b39ec26f2f5f70cb05a28a8518b |
+| Before terminal | d4d91ae2bab59abd9596f8d344385e668e3a440e710ec42cbc176a5702a1dedb |
+| Wine observation | b848ca4a2cc647e3330689cc6252801f24de7682dd866f811e45f5ed7d7c90fa |
+| Native log | 9318ce79c36faf7131c69100138868cc9db0fce2134e6f9d3b6063cbcf4dcec4 |
+| Terminal | 0c9bcc774f056ef405bf78ec4a2416a4115ba148c31738031558e133f22a4ddd |
+| Last health | 8b05d82ae57c17e95e61a9d50cc41c3218368213cddce06c2681e3ef8df30906 |
+| Last observation | d21c2c7516e8004a5bd1a0861fc199fded8b2073fec6bb56961e458765239f1b |
+| Process tracking | 2dc4cea1baa19e5de2006e74d9f19ac8b5b097184e94b83207bd2694024061bb |
+| Last live health | 8d8e4f0f235c6a14d6fb502eb1c8c29367eadd61474b9948e97bf0b10a86b458 |
+| Post Play | ad62db04e731859b2a514780b76b002c6947919edc34ad72b23b0defabab48e9 |
+| Post Play manifest | 1553b040a9b7abe7446bdc701420867a18fd50ce91f22115115848b12834c24f |
+| Final manifest | b2b3ded60b1b47ad48541cca260e9f892086873e09fe4097cfb6ac4642e3e899 |
+| Prefix listing | f23c168a59f6524bf7f60b15047ef6765324cdb26a85c29cbcb86d5638230e97 |
+| Game | 2cbd29c05180cb9ce866cfa2e98d0852f698e9dc72ed34f30a99be572d2386b4 |
+| SDK | e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d |
+| Terminal sample | 3d11010115da19385ddfdbe0f231a11b0f5ea0a615692742862dedbbfc4312c3 |
+| Retirement | 778c7e91027395b37f39d2e7e6e0cdc55340cacbabf1c70f8b974d5fe5f0e382 |
+| Owner check | 9a36a8628d6a2a66ce8b9a529a085969f6dd146a127e3a5d3b80c4cec802e8cf |
+| Comparison | 21aec2d347395be6dd4bc0ddd84e5f5eec9c37507f56a89e26a0810a47854dd0 |
+| Comparator | 9623a517153b75d67daa1597240f4d14ebae20071c2630d67cf1a2ff44aea2d6 |
+| SDK reader | dcc7d17c47f9934edbf5383b3434d1291d2af0b8602e413f9333c55f0878f40e |
+| ratatan-before.acf | 8d864f8c6b37b039ae6415ce249ca6b52e51872de79134b59bf9d78e8aaae92c |
+| ratatan-after.acf | 8d864f8c6b37b039ae6415ce249ca6b52e51872de79134b59bf9d78e8aaae92c |
+| start-0-startup.json | 0188692181ae588e65bab3473cf8c518130ff012da1e21b7000251c6a78a7826 |
+| install-176.json | b86d50e85a94b5e9ca47e711243a9d97203ea2b5b1c06ef4b734cf3f267f0e30 |
+| beforeclient175.exe | 8aa34cb41117cb802047784d4ef97478ef10f3b48eaa2fde148dd99e25e03efd |
+| afterclient175.exe | 8aa34cb41117cb802047784d4ef97478ef10f3b48eaa2fde148dd99e25e03efd |
+| beforesdk175.bin | 9151e55c2475021025fb67a3b629fd2cd5414f42727d3e5a2bde46e0a720cf5b |
+| aftersdk175.bin | 9151e55c2475021025fb67a3b629fd2cd5414f42727d3e5a2bde46e0a720cf5b |
+| sdk176.bin | 9151e55c2475021025fb67a3b629fd2cd5414f42727d3e5a2bde46e0a720cf5b |
+| reason176.bin | e014b873eeeb48ae5bb5f624428dfcd5ab2db262c94bb9b9db1c82f5db7de54f |
+| client176.exe | 1d27d46d1000e5d4f30c1e15851caa269babb030b69ddc5dd628afa27613f8b8 |
+| summary.json | 5610bb7c476e033437015ce4172ed56f24c1fa4ebb6571d5cb4d83a612990574 |
+| Screen b176-armed | 54f8abdb1ccb3629332f115d648e868831bda046c226f21c5c773312abb07895 |
+| Screen b176-foreground | 666a33c9285b6342896f53bb55be19713e9652eef0124ddd1cef6b593c881882 |
+| Screen b176-front | 988bcc002bc81ce7af677234ed0d91e23ecbf7d535b245d60fb515164ed4cfef |
+| Screen b176-grid | e8f87dfc493518e07b25d89e06f4460a3025392df87894b2da08b83746ad17c2 |
+| Screen b176-home0 | 8f2747fa44f872fdd8e47edf58015ad834a95c219a3c526a40cafdb61fd80b6d |
+| Screen b176-home1 | 0af1b1898d1cb4817554c0b632bae1111c08d449168775215544d57b56f396c7 |
+| Screen b176-hung | bf72125747967200d602efe7a4d96fb2e2b56dae9e95efe0324c8d099ad28d6f |
+| Screen b176-menu | f75b6cffb6bc3f365a700e35400475336b78215378fca894fd0b5b0d70bf891f |
+| Screen b176-menu2 | 88de2867c906b735a0907048837b5a327cc59d678042fd1a34f0ad17323d6df4 |
+| Screen b176-play | 922195ef6a77ee05a931ea102d9b6bc70e0b7999815dc470eeec3b54d28b519f |
+| Screen b176-prompt | 6cf64c1089e13cc0c3cd1aa8d7b10f873da179d5c4388fea6ffae807bc6bac88 |
+| Screen b176-ratatan | e7b36acf104a8c8da3062a2bcbc1d01d37182ce3904927a5c06ebbbc7dce5043 |
+
+#### Build 177 versioned client views and physical admission
+
+Base 4f600bf4b04fbe37f13ec173a47f32570130aa9e with pinned working
+inputs. IDECK_LAB_CLIENT_VIEWS selects a dedicated one-shot operation
+in the ARM64 wrapper and native transport. The existing SDK waiter,
+matching subscription and Play owner remain required. An owned x64 PE
+asks for client availability on this request only. The original Linux
+SDK thread borrows SteamClient, GetHSteamPipe and GetHSteamUser and
+checks SteamUtils011, STEAMAPPS_INTERFACE_VERSION009 and SteamUser023.
+The Linux result contains only the matched AppID or an error category.
+No pipe, user, credential or account data crosses into Wine. The
+guest retains shutdown responsibility. The SDK export and interface
+names are present in the pinned Linux redistributable.
+[Valve ISteamClient](https://partner.steamgames.com/doc/api/ISteamClient)
+and [the SDK flat declarations](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamworks_sdk_163/steam_api_flat.h#L15-L31)
+describe the underlying calls. This custom transport is experimental.
+
+The Windows caller has no client exports and does not load the game
+or its SDK. The [upstream Windows factory](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamclient_main.c#L362-L369)
+uses a [native library loader](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/unixlib.cpp#L680-L705)
+which selects a Darwin dylib on Apple or a Linux ELF on ARM64 Linux.
+This Lab has its real ARM64 client in a Linux guest. The guest's
+address space and Unix loader are not directly available to that
+Darwin loader. The control tests a prerequisite for a Windows adapter.
+It cannot establish that a game can use that adapter.
+
+A private preparation script initially shadowed its compilation recipe.
+Recovered the original recipe before compiling both modified objects.
+Address and undefined behavior sanitizer tests checked success and
+nine failures, refused wrong sequence, wrong AppID, replay and stale
+reply. A separate lease control covered contention, reopening and
+no overwrite. These tests do not measure device login. Prior uncommitted
+working files remain outside the scoped checkpoint.
+
+Strict signed app and helper, retained ARM64 code and the Air-specific
+profiles passed. A background 176 PID was activated without terminating
+it. Its no-guest screen and matching startup under PID 59465, zero
+workers, input and submissions verified an idle shell. Only that PID
+was retired. CoreDevice upgraded in place. The Ratatan manifest and
+five existing diagnostic files matched across the update. Fresh startup
+was PID 59593. Check installed resources before one original Play.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Preparation | 5db19ec3561657ed936023e19145d9c48d7a1880304e499e0c20d496081b11db |
+| Inputs | 6ea2291245e8c7db537afafcfece39520a0d4b04392479d1523d13d7342d913e |
+| Link record | e261a134394bd7036144af9f27e81386e1b5ef3c6285286f36f0b2555dde4f64 |
+| Package | 8a690e693f8989728ea66f5b47220ca298f8c5cb593ed5832f8a2eb88ceb53ba |
+| Strict signature | 28650a548088e9a9f14fa1e1c1efd4ec05dcedde42ee4e450bdef3e7f7e8b127 |
+| Signed Lab | 6461cb899f2e9b0620f283c2e8ae2897943fb073e02e02b667111ae73be20f53 |
+| JIT Helper | fbf0060ad1cf9b9d2448d5a845e109d60a09206b9cbd93f25412dd3151ed70bf |
+| Wine | 4fa06fef8e6fed45926d39b8cf2f237164f615dd25ec06503f3dc641be083894 |
+| LinuxRunner | 69a620b9cbae7ecc167f560fa73684ee2caf632826d8c50f69791098e933fd14 |
+| Fakefs | f77a1f1869340622de096c9d126b365d8b489d1a2bf962ff37f262a07ae195a1 |
+| Runtime | a3365a0d47f02efab8b31f4ae178e742769bcb827fd87c41c5db49de25ee590c |
+| Shared library | fb2c74fc59876ab160fc71cbff301408acb2919824bde106cd6e3916bf661d18 |
+| Template | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| Activation | 5ecc3ac86fe3f9ed8bc5b515a3142736d06e998fce3d8d977e235c3c2da608ef |
+| Idle screen | 76fb1b1c860eb2b795191bab4208e8b3c2cb925f24b8047f085871473a1f9d73 |
+| Admission | a55305b8f31109b4b744e4a7acc0ba0cdc82d233c1a12b14bd6323d634e13f63 |
+| Wrapper | f0c350e420b021b08253dfd15959effec3a580997510062a15fa08e299438ddf |
+| Guest SDK | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Frontend | 0107c324fd2d4a0658c10d8b7b828633f4cecb93ab2f9b21cc91ba0071c17a5b |
+| Policy | 91a84073c326c86407ce2653eff540d7eee56141ac57d2734f571ce0a4daa081 |
+| Client control | 77b2971b672733ed0c33eb690594bf81f8f04ff0bd0ba6e12e3e9a682daa2af9 |
+| Test binary | 8033dba5eb170b47d85561770ee2046aa1f38f658573cf215520b1882e08acd8 |
+| Lease tests | 6a598f7073df4e231ffe60287fba34d380f5a42aeab0ec35c94bca3430c47519 |
+| Lease binary | bae203d0cd6baadb60c10661e2b992a48767e51b7455b8ef36ef3ff5c58d84a1 |
+| owned-title-path.exe | 49b14bf84d1309369371155514152c7d90b94ed25660d532fc4fe6df028d0ad1 |
+| app/LabBridge.c | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| app/AirPlayQuery.inc | d73fdf1c0a8514874b67b45cc8a5703e79dbc7f63cb45065922231c7cd699004 |
+| app/ToolInstall.c | 93afaf099175568d971347c22c630fe9a294eda73634a3bbd2fa2af0dd7b323b |
+| guest/PlayClientViews.h | 7315494c157aca477cf3e0c85e71389d517a441c8d0d1b0d0219568fec19e1d2 |
+| guest/PlayClientViews.inc | 88bcdc0a1f758e0001eae1f18aaa49077855e2899c8f6fa1cb07ea3621f0fc28 |
+| guest/compatibility.c | 0b21e10bc6bf506fe8bb18a689db383e379f7fad7e2294faf5e48dd459292a5a |
+| guest/steam-launch-sdk-observer.c | c2471776c0975305537231ec823d5244227dfa579b849729ee5c90516f91ee20 |
+| guest/windows-client-views.c | 97560d1a14f9ce0bebf60d5f9721c728a9406567ecb3ee75a78cabca89841523 |
+| TitleClient.inc | 09b1baefdf4ce0b07424ea4d72eea81d26b6d339a5f66f82309c5107f190a05f |
+| LabTitleClient.c | c1a29fef79ed8e5e719e1a7544f5868d0e2e9d533893b0e000b7e2a38c19990d |
+| LabTitleClient.swift | f0366d7f412f1a1c60a958653699bf55ef31f2f761c41d6408215db698040a80 |
+| client-control.c | 5b466808f11ac5040d8654806baab0688bc7991851ece60c9f63661594957e6b |
+| client-views-control.c | cabb4f1c3b7cb0e460d3f0cbac93516589825f4733a74dbde77355c4ec970fb7 |
+| build.py | ff590306c492d41a2c26f327df4bbbe3f6b2a25d1c83a642b887c69ab7be023f |
+| gen.py | 57c56d0efaf1a6bc7523a06fd40fbbff569d56ccfbbcf405d8dcd0c6e52187ff |
+| assemble.py | f746bd31e06ee4d799ddcc0025d118aa95f053969ac64bf254a498d5257c321f |
+| preflight.py | db5ea8083d0ec4f3aad1f8ae1ada75be846f05113660f8a1f93184c4df0f72ac |
+| verify-hybrid-package.py | 4f579fcf0be6bf90281780d2bc869645cc1b9af378177e2263592fdb69a5f925 |
+| pins.diff | 077e69c89f231ee1cffd16e096a2cfe15e903d675fb68c94f95d9b0e782b7ebe |
+| ratatan-before.acf | b2b3ded60b1b47ad48541cca260e9f892086873e09fe4097cfb6ac4642e3e899 |
+| ratatan-after.acf | b2b3ded60b1b47ad48541cca260e9f892086873e09fe4097cfb6ac4642e3e899 |
+| install-177.json | 7a4b6f9ab044d3ce110ff8762da78843d44e0d7946c21ceeca37b747ec6d3e2f |
+| start-0-startup.json | c008275ac7b1e832fabe610f6dbf67025cb8cf458a193224d0afa0095dca647a |
+| start-0-health.json | 11a2d95e8bc151a3d2f9689dc30d8e03e543f8a3dd0cd599a262b3359e92fd4c |
+| Before and after sdk175.bin | 9151e55c2475021025fb67a3b629fd2cd5414f42727d3e5a2bde46e0a720cf5b |
+| Before and after client175.exe | 8aa34cb41117cb802047784d4ef97478ef10f3b48eaa2fde148dd99e25e03efd |
+| Before and after sdk176.bin | 9151e55c2475021025fb67a3b629fd2cd5414f42727d3e5a2bde46e0a720cf5b |
+| Before and after reason176.bin | e014b873eeeb48ae5bb5f624428dfcd5ab2db262c94bb9b9db1c82f5db7de54f |
+| Before and after client176.exe | 1d27d46d1000e5d4f30c1e15851caa269babb030b69ddc5dd628afa27613f8b8 |

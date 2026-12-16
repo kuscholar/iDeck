@@ -46,10 +46,10 @@ int main(int argc,char **argv){
     assert(other>=0 && !flock(other,LOCK_EX|LOCK_NB));
     assert(ideck_title_client_reopen(PREFIX,argv[3])==-EWOULDBLOCK);
     close(other);
-    int seen=!access(PREFIX "/drive_c/iDeckLab/client176.exe",F_OK);
+    int seen=!access(PREFIX "/drive_c/iDeckLab/client177.exe",F_OK);
     assert(ideck_title_client_reopen(PREFIX,argv[3])==(seen ? -EEXIST : 0));
     assert(!access(PREFIX "/drive_c/iDeckLab/client175.exe",R_OK));
-    assert(!access(PREFIX "/drive_c/iDeckLab/client176.exe",R_OK));
+    assert(!access(PREFIX "/drive_c/iDeckLab/client177.exe",R_OK));
     assert(ideck_title_client_ready(PREFIX)==!seen);
     close(root);
     puts(seen ? "PASS no overwrite" : "PASS reopen and lock");

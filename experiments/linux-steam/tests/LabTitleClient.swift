@@ -10,7 +10,7 @@ func ideckLabOfferOwnedTitlePath(_ viewer: UnsafeRawPointer) {
     MainActor.assumeIsolated { LabOwnedTitlePath.offer(in: controller) }
 }
 
-/// Check the unmodified installed Windows SDK during the single original Play.
+/// Query the guest Linux client interfaces from the owned x64 caller during the single original Play.
 private final class LabOwnedTitlePath {
     private static let flag = "linux-steam-owned-title-path-control"
     private static let sequence: UInt64 = 1
@@ -21,7 +21,7 @@ private final class LabOwnedTitlePath {
     private let root: URL
     private let wave: UInt32
     private let templateHash = "7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f"
-    private let fixtureHash = "1d27d46d1000e5d4f30c1e15851caa269babb030b69ddc5dd628afa27613f8b8"
+    private let fixtureHash = "49b14bf84d1309369371155514152c7d90b94ed25660d532fc4fe6df028d0ad1"
     @MainActor private var awaitingJIT = false
     @MainActor private var holdsInput = false
 
@@ -54,7 +54,7 @@ private final class LabOwnedTitlePath {
         // The operator verifies the real interactive Library before using
         // this diagnostic control. The updater alone can present RFB frames.
         let button = UIButton(configuration: .borderedProminent())
-        button.setTitle("Arm Windows SDK check", for: .normal)
+        button.setTitle("Arm client interface check", for: .normal)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addAction(UIAction { [weak viewer, weak button] _ in
             guard let viewer, let button, !attempted,
@@ -137,7 +137,7 @@ private final class LabOwnedTitlePath {
         }
         if jit_check_debugged(), StikJITHelper.ready { armQuery(); return }
         let alert = UIAlertController(title: "Ratatan Steamworks check",
-            message: "Enable JIT, then press Play once on Ratatan. Check the original Windows Steamworks DLL in the existing locked game prefix. This test stops before gameplay.",
+            message: "Enable JIT, then press Play once on Ratatan. Check the current Linux client interfaces from Wine in the existing locked prefix. This test stops before gameplay.",
             preferredStyle: .alert)
         awaitingJIT = true
         alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in
@@ -210,7 +210,7 @@ private final class LabOwnedTitlePath {
               (try? fileHash(source)) == fixtureHash else { finish("fixture_mismatch"); return }
         binding = ideck_title_client_reopen(prefix.path,source.path)
         guard binding == 0, ideck_title_client_ready(prefix.path) == 1,
-              (try? fileHash(prefix.appendingPathComponent("drive_c/iDeckLab/client176.exe"))) == fixtureHash else {
+              (try? fileHash(prefix.appendingPathComponent("drive_c/iDeckLab/client177.exe"))) == fixtureHash else {
             finish("prefix_binding_refused", status: binding)
             return
         }
@@ -227,7 +227,7 @@ private final class LabOwnedTitlePath {
               export("WINE_IOS_JIT_HOLE", StikJITHelper.poolHole),
               export("WINE_IOS_JIT_HOLE2", StikJITHelper.poolHole2),
               export("WINE_IOS_JIT_TAIL_REGION", StikJITHelper.poolLow.map { ($0.rx, $0.size) }),
-              setenv("MADEIRA_EXE", #"C:\iDeckLab\client176.exe"#, 1) == 0,
+              setenv("MADEIRA_EXE", #"C:\iDeckLab\client177.exe"#, 1) == 0,
               setenv("MADEIRA_WORKDIR", #"C:\iDeckLab"#, 1) == 0,
               setenv("MADEIRA_STEAM_APPID","2949320",1) == 0,
               setenv("MADEIRA_STEAM_APPPATH", #"C:\SteamLibrary\steamapps\common\Ratatan"#,1) == 0,
@@ -270,9 +270,12 @@ private final class LabOwnedTitlePath {
     }
 
     private func observe() {
+        let dataPath = prefix.appendingPathComponent("drive_c/iDeckLab").path
+        var exchange: Int32 = 0
         let deadline = DispatchTime.now() + .seconds(90)
         var state = ideck_wine_initial_snapshot()
         while DispatchTime.now() < deadline {
+            if exchange == 0 { exchange = ideck_air_exchange(dataPath) }
             guard ideck_lab_wine_initial_snapshot(&state) == 0 else { break }
             if state.phase == IDECK_WINE_INITIAL_JOINED.rawValue {
                 let owner = withUnsafeBytes(of: state.report.report_token) { bytes in
@@ -284,17 +287,9 @@ private final class LabOwnedTitlePath {
                     state.body_result_source == IDECK_WINE_BODY_LONGJMP.rawValue &&
                     state.server_join_state == IDECK_WINE_SERVER_JOINED.rawValue && state.server_join_error == 0 &&
                     state.server_main_outcome == IDECK_WINE_SERVER_MAIN_RETURNED_ZERO.rawValue
-                let marker = prefix.appendingPathComponent("drive_c/iDeckLab/sdk176.bin")
-                let report = try? Data(contentsOf: marker)
-                let reason = try? Data(contentsOf: prefix.appendingPathComponent("drive_c/iDeckLab/reason176.bin"))
-                let valid = report?.count == 24 && report?.prefix(4) == Data([0x49,0x57,0x44,0x31]) &&
-                    report?.dropFirst(12).prefix(4).elementsEqual(withUnsafeBytes(of: state.body_exit_code.littleEndian) { Array($0) }) == true &&
-                    reason?.count == 12 && reason?.prefix(4) == Data([0x49,0x57,0x44,0x36])
-                if let report, valid {
-                    try? report.write(to: root.appendingPathComponent("sdk176.bin"), options: [.withoutOverwriting])
-                }
                 let result = !joined ? "runtime_join_unverified" :
-                    valid && ideck_air_live() == 1 ? "windows_sdk_result" : "windows_sdk_incomplete"
+                    exchange == 1 && state.body_exit_code == 0 && ideck_air_live() == 1 ?
+                    "owned_client_views_received" : "owned_client_views_incomplete"
                 finish(result, status: Int32(bitPattern: state.body_exit_code), safeToResume: joined)
                 return
             }
@@ -314,7 +309,7 @@ private final class LabOwnedTitlePath {
             let resumed = self.holdsInput && safeToResume && self.live &&
                 IDECKLabResumeSteamInput(self.viewer, self.token)
             var receipt: [String: Any] = [
-                "scope": "windows_sdk_init", "prefix_bind": self.binding,
+                "scope": "owned_client_views", "prefix_bind": self.binding,
                 "guest_write_refusals": ideck_title_storage_refusals(), "query_phase": queryPhase, "sequence": 1, "schema": 1, "pid": getpid(),
                 "build": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
                 "result": result, "token": self.tokenString, "wave_before": self.wave,

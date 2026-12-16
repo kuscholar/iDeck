@@ -95,7 +95,10 @@ static int parse_appid(const char *text, uint32_t *result) {
 #ifdef IDECK_COMPAT_STEAM_SDK_PROBE
 #include "SteamPlaySDK.h"
 #ifdef IDECK_COMPAT_AIR_PLAY_QUERY
-#ifdef IDECK_LAB_AIR_DISPATCH
+#if IDECK_LAB_CLIENT_VIEWS
+#include "PlayClientViews.inc"
+#define AIR_DISPATCH(s,q,r) query_views(s,q,r)
+#elif defined(IDECK_LAB_AIR_DISPATCH)
 #include "PlayDispatch.inc"
 #define AIR_DISPATCH(s,q,r) dispatch_once(s,q,r)
 #else

@@ -1,7 +1,11 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
 #include "AirPlayQuery.h"
 #include "PlayQuery.h"
-#ifdef IDECK_LAB_AIR_DISPATCH
+#if IDECK_LAB_CLIENT_VIEWS
+#include "PlayClientViews.h"
+#define AIR_QUERY_KIND IDECK_QUERY_VIEWS
+#define AIR_REPLY_VALID(r) ideck_views_reply(r)
+#elif defined(IDECK_LAB_AIR_DISPATCH)
 #include "PlayDispatch.h"
 #define AIR_QUERY_KIND IDECK_QUERY_PLAYERS
 #define AIR_REPLY_VALID(r) ideck_players_reply(r)

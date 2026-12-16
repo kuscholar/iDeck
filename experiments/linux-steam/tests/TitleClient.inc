@@ -75,13 +75,13 @@ static int stage_client(int fd,const char *canonical_path,const char *source) {
     struct stat st;
     if (fstat(lab,&st)) status=-errno;
     else if (st.st_uid!=geteuid() || (st.st_mode&077)) status=-EPERM;
-    const char *outputs[]={"sdk176.bin","reason176.bin"};
-    for (size_t i=0; !status && i<2; ++i) {
+    const char *outputs[]={"x64-query.tmp","x64-query.bin","linux-reply.tmp","linux-reply.bin"};
+    for (size_t i=0; !status && i<sizeof outputs/sizeof outputs[0]; ++i) {
         if (!fstatat(lab,outputs[i],&st,AT_SYMLINK_NOFOLLOW)) status=-EEXIST;
         else if (errno!=ENOENT) status=-errno;
     }
     if (!status && !ideck_title_client_ready(canonical_path)) status=-ESTALE;
-    if (!status) status=put_owned_executable(lab,source,"client176.exe");
+    if (!status) status=put_owned_executable(lab,source,"client177.exe");
     close(lab);
     return status;
 }
