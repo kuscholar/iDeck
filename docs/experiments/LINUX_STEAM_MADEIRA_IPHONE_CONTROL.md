@@ -5737,3 +5737,146 @@ was PID 59593. Check installed resources before one original Play.
 | Before and after sdk176.bin | 9151e55c2475021025fb67a3b629fd2cd5414f42727d3e5a2bde46e0a720cf5b |
 | Before and after reason176.bin | e014b873eeeb48ae5bb5f624428dfcd5ab2db262c94bb9b9db1c82f5db7de54f |
 | Before and after client176.exe | 1d27d46d1000e5d4f30c1e15851caa269babb030b69ddc5dd628afa27613f8b8 |
+
+#### Build 177 Air returned the Linux client result to Wine and faulted during detach
+
+Source 066d770ea48f5199b5ef80caeb62ca3991d3debf with the recorded
+working inputs. The selected Air retained PID 59593 and wave 2 from
+the sample at 198 seconds through post-input health sequence 109.
+The installed guest wrapper and SDK hashes matched the new build.
+Big Picture took tens of seconds to finish some Library transitions
+before Wine started. Installed showed Ratatan. After JIT readiness,
+arming verified the existing prefix with zero submissions and six
+pointer jobs. One tap at (110,386) produced a single original
+waitforexitandrun at 07:01:27 UTC. The initial health snapshot lagged
+the native capture. The matched later record confirmed one request,
+stage 9, Linux InitFlat 0, title prefix status and binding both 0.
+
+CoreDevice returned the expected diagnostic PE and two 24-byte frames.
+Both used generation 1 and sequence 1. Tag 0x33515149 requested the
+views and 0x33525149 carried AppID 2949320. The pinned Linux path only
+returns that tag after the existing SDK pipe and user, versioned
+utils, apps and user views, matching AppID, subscription and online
+checks succeed. This is a single experiment in the real prefix. It is
+not a Windows client factory. The game DLL was checked by hash only.
+
+The first NtTerminateProcess requested status 0. During process detach
+the log reached translator TLS callbacks, then recorded a read at 0xf0
+in ntdll at RVA 0x5635c. A further 1,646 access exceptions at translator
+RVA 0x1015d4 accompanied a stack overflow in ntdll at 0x6898c. Wine's
+captured exit was 1. The terminal result remained owned_client_views_incomplete
+at phase 7. The joined host and server allowed input release. Steam
+stopped tracking at 07:01:32 with codes -1 and 0. The Wine failure
+must not be replaced with either Steam status or the intended PE exit.
+
+The transition showed Steam launch artwork and Cloud Checking, then
+Out of Sync. No save chooser appeared. Game Info responded, the first
+Back scrolled up and the next returned to Installed without a further
+login or Play. Pointer jobs advanced 6 to 8 to 14 without a failed job.
+The final listing contained 1,684 entries. The game and original SDK
+were unchanged, and only LastPlayed changed in the manifest. No game
+process, gameplay, normal game exit or qualifying return was verified.
+Keep this Steam session intact. The fixed output names reject replay.
+The next diagnostic must use fresh exclusive per-attempt outputs.
+
+A later receipt at sequence 135 showed frame pool calls advancing
+from 248 to 305, the same Steam process log hash, one Play and 14
+pointer jobs. The live owner remained in place. There was no further
+input or additional gameplay check in that interval.
+
+The pre-existing FLS trace library did not match the deployed code.
+Rebuilt an unstripped ARM64EC Wine ntdll separately at pinned commit
+9129e9684daaeae70da9435e7c6060e59392634e. Configuration warned of
+missing GnuTLS. Only the PE target was built for symbols and nothing
+from it was installed. Full text hashes differ. A 96-byte window
+around each Wine location matches uniquely at the same RVA. Wider
+512-byte windows do not. These local matches support attribution of
+the initial read to arm64x_check_call and the later overflow to the
+RtlWakeAddressAll path. The actual first instruction reads through
+x11, which contained 0xf0, also the reported fault address. The
+origin of that invalid call target remains open. This evidence
+does not justify attributing the first fault to the later stack
+overflow, changing FEX, disabling a check or reclassifying the exit.
+
+The primary remaining gap is an actual Wine-facing client factory
+with object lifetime, callbacks and release backed by the guest
+in the original Play, including the game's own SteamAPI initialization.
+The deployed prefix has no such module. The current one-shot operation
+does not implement this ABI and consumes its sole request. The next
+independent runtime test should isolate the producer of the invalid
+target during detach with a bounded Wine-side caller log, keeping
+the title, prefix and JIT configuration fixed. Compare against a
+fresh reserved diagnostic directory and require the final termination
+and Wine status to agree. Preserve the original DLL, client checks
+and profile. Do not replay these fixed file names or request a new
+Dock sign-in.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Package pins | 5db19ec3561657ed936023e19145d9c48d7a1880304e499e0c20d496081b11db |
+| Signed receipt | 28650a548088e9a9f14fa1e1c1efd4ec05dcedde42ee4e450bdef3e7f7e8b127 |
+| Startup | c008275ac7b1e832fabe610f6dbf67025cb8cf458a193224d0afa0095dca647a |
+| Waves | 19f383d07f061535fac1fa41b3426d1499fc5041e6bfba35a2f091e8ec778fac |
+| Precheck | e42c5676c4def879eb46c298afba00624d438b465a753d43ab3c10709f333ed7 |
+| Installed wrapper | f0c350e420b021b08253dfd15959effec3a580997510062a15fa08e299438ddf |
+| Installed SDK | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Arm check | e7941c782154eac058bd6c4558a0cc41b1cfdee7da99e3d9146c532146a1b770 |
+| First observation | 271662eb4d5d926b34fefc07641a6d797d61fb3ab5f27014c1af95e4dd1b25a5 |
+| Process tracking | 785f5c8b01b51e31941a43ec40ad002f525d9ab44329746fb75503da731976d8 |
+| Final observation | 5cc2b872993dd5ca1709790acacbd9ed8cf3b9b3b875bad23ff454732fae979e |
+| Final health | 7b98b10cd9e653ac782b5ab4162648e4df27cbf71cb166ca2151581e6bb0c767 |
+| Final native log | a6da0fe7899a5f86cc223de59e760bc86fa46c9491e0f409bf6deb5c070ee2f5 |
+| Verification | 55ed7c6032df7367e7d2676f24ec34d0b0ff169e201485671a86e62c4bc6fd0e |
+| Prefix listing | 6cbe4d6ee56e9a3fff924c61dc525c51a3174f7c3cc8ef10de2c99b0b8dc5ebb |
+| Final manifest | af2a757dc0d637efcb9d6adbebcb3c29308600fdcf4ed548c799c09f80784aa7 |
+| Game | 2cbd29c05180cb9ce866cfa2e98d0852f698e9dc72ed34f30a99be572d2386b4 |
+| Game SDK | e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d |
+| Windows ntdll | 596ba0e4853e56ed61e006a20651edfb86cf49162bb0ac9bedc91d5873d43ada |
+| Reader | 76f93a0c16b22990ebab144476afcf9c47d6d54c5aab5bf33373118b53843b35 |
+| Checker | fd247ca1a77e6f6667ef991bb944bae142e29291f93581bb0c0731415dbe0399 |
+| client177.exe | 49b14bf84d1309369371155514152c7d90b94ed25660d532fc4fe6df028d0ad1 |
+| x64-query.bin | 01d017852a3bd553155896522b0a3ed8f0c9b87868dc56bce2cef61c0c8a5cff |
+| linux-reply.bin | 129e82c79428ef593fabdcdb41a0a6bb89dc3be527f7c96d4388dbf47b7ddab8 |
+| owned-terminal.json | c8189baae341ba38429caf54d133f4fdb7e2360bd0265c45b16ed9f3dffd58db |
+| owned-health.json | a055bd477e419a2305c881bad565ec69947ea282a78e4d799571b7124fb68012 |
+| readback.json | 5a181386b68ce6f841b8b5d5cd55548dff311b968e1ad5de78e0f07c58546f7c |
+| jit.private.log | 9126ff4968d4744c7d3fd0c75efcc377334d5e85432c35f0efb9432d3a582f46 |
+| Screen b177-after | bb8ae453d2f1699e8d119f6061c2582538313742d4d0f7de6e3b1a71badab75f |
+| Screen b177-armed | 3e42a363b76ed8745a667f2cfeba7595a9d0581b427c399d6308bd7948a64a0c |
+| Screen b177-back | e01d375719bf36e36324b4c67734c4fc11181bd855805ec640c6f2c889c85a4e |
+| Screen b177-back2 | 6c066c29b89d4b8f9a38b2da6f9e2001b38859b85b8124095db7a1a8821150c1 |
+| Screen b177-bpm | d8f78234c94a13691954ac1e92395e6fca47c543a630447265288880f9af45d6 |
+| Screen b177-detail | 13faa12bb251cd045c696d51d0ff3877b0f932ddccd3b1c5bb9ba66ace6b66aa |
+| Screen b177-front | 026e58a62639e5fba425e101b695e515bcf03bd387755982a724919f06d49bd8 |
+| Screen b177-gameinfo | ab51dfaedfb0a3dbffe15a0e797d1eeb8a0141d7868e363d823263456b718675 |
+| Screen b177-gameinfo2 | 23ebcb83800db47bcb2cd99fa240e3abb49e99088c249270654fad2d99897e61 |
+| Screen b177-grid | 4f61a3452e4540567427ea3e936838d936f5db4326518d8d5ff88e417832704b |
+| Screen b177-grid2 | e3a2a5e642b95b8b3c4c26ce37de3bd21bb6a32e9346bf87e1209658512f5dfd |
+| Screen b177-home | bb0c639700b8ebf51238135d5361fcca9b0edb4cf139112d495208d2ebeb87c8 |
+| Screen b177-home2 | d8f78234c94a13691954ac1e92395e6fca47c543a630447265288880f9af45d6 |
+| Screen b177-installed | 7a729713121e0a90eb520d99fb0faf11c4becafef133836f9226d37f28e1ef53 |
+| Screen b177-loaded | 6dc0828e2f378421d98582986ae4f1169575c1502dbb46413aa7827fb3d0326d |
+| Screen b177-menu-final | 2a1452a4ef7413874fb8cb4f861300b518c51064aee8442b838fbdb637dc69f1 |
+| Screen b177-menu-full | 14fcd8be516fcac7425337665d208ea5dac8fb16f8b97c853c49c188b597b908 |
+| Screen b177-menu-ready | d418b8a8b50b786ef7b261e3c9f53eb272af8f1851ff99fdbdd6c91c6b41b381 |
+| Screen b177-menu | 80cdd269ddd90ec23636c3e5cca18901d977069442ad01392e05d34515dcbcc1 |
+| Screen b177-play | 21f5dbc45e805bc34382c7cbe59d05900a52767df79d1311c59a1e5973917a96 |
+| Screen b177-prompt | 95b9caa7b6e00574f60193301b27aee52a93d675104993c0f9970f54610758d9 |
+| Screen b177-ratatan | e7e47eef74d06214c850f4e42567831cff4e42e20ab3d31560b3323c46173c88 |
+| Screen b177-ready | 92a525a4f76f1d6679f22dbaae6b0ac1390b3ea2779db7fc4a481f9447f39a4d |
+| Screen b177-return | abe325d6b407d19ea7fe4620782a6fb9361dd3d271c1a894dff9149db94422ed |
+| Screen b177-title | c4263cf9694dbe7d73cc170b9b1371d03051f22368ba7115f6c103a346b95687 |
+| Later health | 2def19065adaecac2882d1fec32d87947f3ac9d4f8c3ae9d95e4cad04b88b9bd |
+| Later observation | 10fb665f7048b593937048b362d7fed103daded78aa66b5a64d921662d93255c |
+| Isolated symbol build | 1af9b214d5cc24bf06266fc86f3538e5cadf5e3e409db66ebdfa97e620d65357 |
+| Wine configure | dde88d3d1f739b506a16d816c85085bcfddccb727e4e550faaab85ab43712c26 |
+| Wine loader | 2c37e04bab1974bbd712158170ce0279e2cbe1d03b1e8387bc1d27b7cfc857ea |
+| EC call dispatch | 7278b590b38a67b429cbbcfd4bef26df1de389ec2c3f9bb155575700ffb4e218 |
+| Wine sync | 4f9d310a0a2beded4ddfa14d532b3d2131126ef0e012014af29b694ee5fe9abb |
+| ARM64EC compiler | c9b86311ade81d53235c93fafabdf98328d094de344ea9a9038e0dab6695ee9f |
+| Source map tool | 873db504a0ecdf83c4afa4602747ed4b635342f5a39d71ac9b8a01fd179fdec2 |
+| Reference PE | 645cd1b76bde8367b40e79379c9eee56283dbbe18e137390b2101e78cfaaf401 |
+| Comparison code | 3a575d86c153a6e8aa931c03472c8d76f1c0f7c150b6fd18054258fdbab7ef3b |
+| Trace verifier | 13dd8cb074050b78b1a1eaa54b94ae5a2cc5f66139cc7a4fd071ab0d21ea95b5 |
+| Comparison results | 315a7a39e4781d4c245e1232d4aa906987cc60b49180c20576fce7129e44dfa7 |
+| FLS reference | fa5fdf72cdc15b1944bc9bb6a8ca9cbab901240f22d424765ed24d7f795a5c4b |
