@@ -7,7 +7,7 @@ static long call(long n, long a, long b, long c, long d) {
     __asm__ volatile("svc #0" : "+r"(x0) : "r"(x1), "r"(x2), "r"(x3), "r"(x8) : "memory", "cc");
     return x0;
 }
-#ifdef IDECK_COMPAT_TEST_WAIT
+#if defined(IDECK_COMPAT_TEST_WAIT) || defined(IDECK_COMPAT_AIR_PLAY_QUERY)
 // Only the host lifecycle control uses a short deadline. The installed tool
 // still fails closed when the bridge has no terminal response ready.
 struct guest_timespec { int64_t seconds, nanoseconds; };
@@ -94,6 +94,32 @@ static int parse_appid(const char *text, uint32_t *result) {
 }
 #ifdef IDECK_COMPAT_STEAM_SDK_PROBE
 #include "SteamPlaySDK.h"
+#ifdef IDECK_COMPAT_AIR_PLAY_QUERY
+/* Keep the genuine SDK scope on its original thread for this one fixture. */
+static int wait_air_query(long fd, struct ideck_play_sdk_scope *sdk) {
+    if (!sdk->observed_appid) return 0;
+    int64_t start = monotonic_ns();
+    if (start<0) return -1;
+    int sent=0;
+    for (unsigned i=0;i<3000;i++) {
+        struct ideck_play_query request, reply;
+        int64_t now=monotonic_ns();
+        if (now<start || now-start >= 120000000000LL) return -1;
+        long count=call(63,fd,(long)&request,sizeof request,0);
+        if (!count) return 0;
+        if (count == -11 || count == -4) {
+            const struct guest_timespec delay={0,50000000};
+            long rc=call(101,(long)&delay,0,0,0);
+            if (rc && rc!=-4) return -1;
+            continue;
+        }
+        if (sent || count!=sizeof request || !ideck_play_sdk_query(sdk,1,1,&request,sizeof request,&reply) ||
+            call(64,fd,(long)&reply,sizeof reply,0)!=sizeof reply) return -1;
+        sent=1;
+    }
+    return -1;
+}
+#endif
 #ifdef IDECK_COMPAT_HOST_PLAY_QUERY
 #if !defined(IDECK_COMPAT_PLAY_QUERY) || !defined(IDECK_COMPAT_TEST_WAIT)
 #error The diagnostic query needs a bounded SDK waiter
@@ -171,6 +197,8 @@ int compatibility_main(unsigned long *stack) {
     struct ideck_launch_response response;
 #ifdef IDECK_COMPAT_HOST_PLAY_QUERY
     int read_result = query_before_terminal(fd, &sdk) || read_response(fd, &response);
+#elif defined(IDECK_COMPAT_AIR_PLAY_QUERY)
+    int read_result = wait_air_query(fd, &sdk) || read_response(fd, &response);
 #else
     int read_result = read_response(fd, &response);
 #endif

@@ -459,6 +459,9 @@ static int open_bridge(int major, int minor, struct fd *fd) {
     return 0;
 }
 #if IDECK_LAB_LOG_PLAY_SDK
+#if IDECK_LAB_AIR_PLAY_QUERY
+#include "AirPlayQuery.inc"
+#endif
 static ssize_t write_play_sdk(struct transaction *t, const void *bytes) {
     struct ideck_play_sdk_receipt receipt;
     memcpy(&receipt, bytes, sizeof receipt);
@@ -476,6 +479,9 @@ static ssize_t write_play_sdk(struct transaction *t, const void *bytes) {
         !t->sdk_reported && !t->offset) {
         t->sdk_reported = true;
         ideck_game_file_policy_note_sdk(t->inspected_sequence, &receipt);
+#if IDECK_LAB_AIR_PLAY_QUERY
+        air_bind(t,&receipt);
+#endif
         char line[144];
         snprintf(line, sizeof line,
                  "IDECK_PLAY_SDK_OBSERVATION_V1 submitted=%llu appid=%u stage=%u init_result=%d",
@@ -493,6 +499,9 @@ static ssize_t write_bridge(struct fd *fd, const void *bytes, size_t size) {
         return query_transfer(fd, NULL,bytes);
 #endif
     struct transaction *t = fd->data;
+#if IDECK_LAB_AIR_PLAY_QUERY
+    if (bytes && size == sizeof(struct ideck_play_query)) return air_io(t,NULL,bytes);
+#endif
 #if IDECK_LAB_LOG_PLAY_SDK
     if (bytes && size == sizeof(struct ideck_play_sdk_receipt)) return write_play_sdk(t, bytes);
 #endif
@@ -554,6 +563,9 @@ static ssize_t read_bridge(struct fd *fd, void *bytes, size_t size) {
         return query_transfer(fd, bytes,NULL);
 #endif
     struct transaction *t = fd->data;
+#if IDECK_LAB_AIR_PLAY_QUERY
+    if (bytes && size == sizeof(struct ideck_play_query)) return air_io(t,bytes,NULL);
+#endif
     pthread_mutex_lock(&t->lock);
 #if IDECK_LAB_OWNED_HTTP
     if (t->owned_http) { pthread_mutex_unlock(&t->lock); return _EBADF; }
@@ -579,6 +591,9 @@ static ssize_t read_bridge(struct fd *fd, void *bytes, size_t size) {
 }
 static int close_bridge(struct fd *fd) {
     struct transaction *t = fd->data;
+#if IDECK_LAB_AIR_PLAY_QUERY
+    air_retire(t);
+#endif
 #if IDECK_LAB_OWNED_HTTP
     if (t->owned_http) close_owned_http();
 #endif

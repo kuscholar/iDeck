@@ -4848,3 +4848,75 @@ and the no-claimant control returned 126. Neither test invoked the Air.
 | Release inputs | 1152369a5d3d13c1dcf899b74ac8fb23a6bb3179a49c9e9bb652bf69c06cc94d |
 | Timeout inputs | 4ed36d8cb76599b2d34982199e2e513edb4ac808533b54532bcbc58e98ad4aec |
 | Recheck driver | 89f8258e9ffc41211687183b75fb38524a5ecbe507b7b77991f5e9ffeab6e245 |
+
+#### Build 173 single Play query admission and host controls
+
+Base 0f3695ad5a5fc4825070851780f3edaaacfb5f8b. The installed 172 owner was idle on the Steam Away
+screen with no Play and no abandoned transaction. The next single test
+keeps the original ARM64 SDK scope open for a bounded x64 AppID query.
+The Linux wrapper uses its existing descriptor. Only the first shared
+x64 Ratatan capture with matching Linux client AppID, successful SDK
+initialization and subscription observation can bind the armed test.
+The native Lab keeps the Wine preflight, its own signed fixture and
+one fresh private prefix. Only fixed 24-byte frames cross this channel.
+No SDK handle, account data or game file is transported. The guest
+wait ends on close, native completion or a 120-second limit.
+
+The macOS LinuxRunner harness ran the same wrapper with a controlled
+SDK and synthetic host fixture ID. Its native caller exercised a good
+exchange, wrong sequence and unarmed path. The controlled SDK recorded
+one init and shutdown per case. All wrappers returned diagnostic 125.
+An independent sanitizer test checked close and foreign descriptor
+refusal. A stale test variable initially failed the warnings-as-errors
+build and was removed. The checks do not execute a Windows game.
+
+For this experiment only, select tests/LabAirPlayQuery.swift in place
+of LabOwnedTitlePath.swift and import AirPlayQuery.h. Compile the
+bridge with IDECK_LAB_AIR_PLAY_QUERY, the owned PE with
+IDECK_OWNED_APP_QUERY and the linked owned-x64-query.c, and the ARM64
+wrapper with IDECK_COMPAT_STEAM_SDK_PROBE, IDECK_COMPAT_PLAY_QUERY
+and IDECK_COMPAT_AIR_PLAY_QUERY. Preserve all pinned dependencies.
+A successful response would establish a read of
+[the current process AppID](https://partner.steamgames.com/doc/api/ISteamUtils#GetAppID)
+by the retained Linux SDK. Windows game authorization, callbacks,
+rendering and reliable game return still require independent evidence.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Build recipe | ce5e23a71a159616e9f6cb2a4e5544148da508097533e8f0132e78f21701884d |
+| Target recipes | d8834bee59406cb865d36d4b8ea89c813a2b389d97a051452c61605fa81c01d8 |
+| Preparation | 9ffd422a136a2aae26e37d0b446372b62dddc5bfb4aa5d226b7d05364fa8a38f |
+| Package | 16ce16af436fa44d70cb5fa238df9e26d1a5d9518219c7071c68c0be8d0d2fcf |
+| Signed receipts | 69cce674f4b7749ff6fa024c0ac5ed5544e3c276980b475096a7d314ede0f974 |
+| Signed Lab | e439faf374f33d32168b3ed077b6e38c8c285013f1ccb9538ac56a955b55a62d |
+| Signed helper | 23ca3af158eebb20f7c331bdcbd604f58279dbf1efcbfdddd11bb8947258b196 |
+| Frontend | 09655393bc98fd1b9ac56c242e8ff4ef7aa4d6f775020dd0d87276839d78fce8 |
+| LinuxRunner core | 69a620b9cbae7ecc167f560fa73684ee2caf632826d8c50f69791098e933fd14 |
+| Fakefs | f77a1f1869340622de096c9d126b365d8b489d1a2bf962ff37f262a07ae195a1 |
+| Embedded Wine | 4fa06fef8e6fed45926d39b8cf2f237164f615dd25ec06503f3dc641be083894 |
+| x64 test | c5fea8208e15180c56dc6997abb8f462a7001de8e8983ba5e8977fc4eb686550 |
+| ARM64 wrapper | 4ce69343f03d68f79cff52ddc3859d0ae2112fa6873d939630befdd9af8570b0 |
+| SDK | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Guest libc | 70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13 |
+| Probe controller | e9591d794b6443cf582624b095c822512dfbdfe703783a5ab224f4d7153c2839 |
+| Independent close | a59a1ba7da3e6ff2d3063122bdb3922a51399d6c3143fc70bf57a5efff14d864 |
+| Close binary | 0c8593f357dc2615946101af33a12e2f857a80fc531ac9866157d0901d6d9224 |
+| AirPlayQuery.inc | ff41507a6a45659b4694065120fe8dbf1d9e7773ff82e7c93c15a639ccdbf905 |
+| AirPlayQuery.h | 72dad332d79aadaf680c7d2e58a726740ec79bccfade00e837fe11c28f084199 |
+| GameFilePolicy.c | c9ba04165bdea7232603d8bbfc66256f17b1859d3a928d48156993bc9c3ddc50 |
+| GameFiles.c | e4a70a64800d2846215d2278189f9b6be8e315b9eb23fbdfd8c3557b643019cf |
+| LabBridge.c | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| ToolInstall.c | 4afbfc18818bc471897d637d9a4d207b274bb38d6850bc9f3ecac1a2c1f80edf |
+| compatibility.c | cf5e659bc97cd282f246e07d57ce9220a0c2df376ab207138a13d6501506f49d |
+| steam-launch-sdk-observer.c | c2471776c0975305537231ec823d5244227dfa579b849729ee5c90516f91ee20 |
+| PlayQuery.h | 5d0eee5c529f94a15eefa83860fc6cd4ac95728315cc38d1b221dffed8d3a83b |
+| SteamPlaySDK.h | ce16ce38d3836b4eae4670eeb27ccacdde4ed5dd32c0a12f85a4d84365c80a06 |
+| windows-title-prefix-readback.c | 541f3010ad351bf8295cd26a608f83ab8df1401eb209bd9f876c0649da455dad |
+| Windows caller | f2c0e7f089cb5338ae5980a1ea9af7a0e0722d3b1b7f07a04a21be142cf45a4f |
+| Native control | 18de22bfdda297eab6b6cec0c6c2effefc999a15fa8e8b9867c4ba8f6071f7d6 |
+| match result | 955fad4021085b9e08e4884c73591cec87c87b0569b6c485a7ce4ac1b51cd1b5 |
+| match host | 2da857879f3b04ebcacaa12896b65e7407442ccd814203d86751b239895b5576 |
+| stale result | 5fc13a5c248fe7abcbcd638c14f796ca3427f4424f82339d6a1e560dc31d0589 |
+| stale host | 698e27f40c59cf94ca27180ae11e347d659ff1fe8287672ae68ab51d190ff682 |
+| unarmed result | 538aac4dd9d978f61915b2c0e00b4eac36f11176bccbb70719f8f4a9ef18d740 |
+| unarmed host | 69d8fbfafa5f8be404afb18cff8f97c5d944d215797feaebf4e1ef166a02e4c8 |

@@ -1,0 +1,130 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
+#include "AirPlayQuery.h"
+#include "PlayQuery.h"
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <errno.h>
+
+enum air_phase { AIR_IDLE, AIR_ARMED, AIR_BOUND, AIR_CLAIMED, AIR_SENT,
+                 AIR_READ, AIR_ACK, AIR_DELIVERED, AIR_DONE, AIR_CLOSED };
+static struct {
+    pthread_mutex_t lock;
+    enum air_phase phase;
+    struct transaction *owner;
+    struct ideck_play_query message;
+} air = { .lock = PTHREAD_MUTEX_INITIALIZER };
+
+int ideck_air_arm(void) {
+    pthread_mutex_lock(&air.lock);
+    int ok = air.phase == AIR_IDLE;
+    if (ok) air.phase = AIR_ARMED;
+    pthread_mutex_unlock(&air.lock);
+    return ok;
+}
+
+static void air_bind(struct transaction *t, const struct ideck_play_sdk_receipt *r) {
+    if (r->appid != 2949320 || r->stage != IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED ||
+        r->init_result || t->sdk_waiter_sequence != 1 || t->inspected_sequence != 1) return;
+    struct ideck_play_sdk_receipt seen = {0};
+    if (ideck_game_file_policy_read_sdk_waiter(1, &seen) || memcmp(&seen,r,sizeof seen)) return;
+    struct ideck_game_file_observation observation;
+    if (ideck_game_file_policy_observation(&observation) || observation.status ||
+        observation.completed_sequence!=1 || observation.submitted!=1 ||
+        observation.machine!=0x8664 || observation.appid!=2949320) return;
+    pthread_mutex_lock(&air.lock);
+    if (air.phase == AIR_ARMED) {
+        air.owner = t;
+        air.phase = AIR_BOUND;
+    }
+    pthread_mutex_unlock(&air.lock);
+}
+
+int ideck_air_claim(void) {
+    pthread_mutex_lock(&air.lock);
+    int status = air.phase == AIR_BOUND ? 1 : air.phase == AIR_ARMED ? 0 : -1;
+    if (status == 1) air.phase = AIR_CLAIMED;
+    pthread_mutex_unlock(&air.lock);
+    return status;
+}
+
+int ideck_air_live(void) {
+    pthread_mutex_lock(&air.lock);
+    int live = air.owner && air.phase >= AIR_CLAIMED && air.phase < AIR_DONE;
+    pthread_mutex_unlock(&air.lock);
+    return live;
+}
+
+unsigned ideck_air_finish(void) {
+    pthread_mutex_lock(&air.lock);
+    unsigned prior = air.phase;
+    if (air.phase < AIR_DONE) air.phase = AIR_DONE;
+    pthread_mutex_unlock(&air.lock);
+    return prior;
+}
+
+static void air_retire(struct transaction *t) {
+    pthread_mutex_lock(&air.lock);
+    if (air.owner == t) { air.owner = NULL; air.phase = AIR_CLOSED; }
+    pthread_mutex_unlock(&air.lock);
+}
+
+/* Only accessed by the original descriptor. A 24-byte operation is never
+ * interpreted as a terminal response. After ACK the guest waits for DONE. */
+static ssize_t air_io(struct transaction *t, void *out, const void *in) {
+    ssize_t result = _EINVAL;
+    pthread_mutex_lock(&air.lock);
+    if (t == air.owner && air.phase < AIR_DONE) {
+        if (out && air.phase == AIR_SENT) {
+            memcpy(out, &air.message, sizeof air.message);
+            air.phase = AIR_READ;
+            result = sizeof air.message;
+        } else if (in && air.phase == AIR_READ) {
+            struct ideck_play_query reply;
+            memcpy(&reply, in, sizeof reply);
+            if (ideck_play_query_matches(&reply,1,1,IDECK_REPLY_APP_ID,2949320)) {
+                air.message = reply;
+                air.phase = AIR_ACK;
+                result = sizeof reply;
+            }
+        } else if (out) result = _EAGAIN;
+    } else if (out) result = 0;
+    pthread_mutex_unlock(&air.lock);
+    return result;
+}
+
+/* Only the native caller knows this fresh owned prefix. No game paths,
+ * save data or client credentials are accepted as transport. */
+int ideck_air_exchange(const char *path) {
+    if (!path || !ideck_air_live()) return -1;
+    int dir = open(path,O_DIRECTORY|O_RDONLY|O_NOFOLLOW|O_CLOEXEC);
+    if (dir<0) return -2;
+    int status=0;
+    struct ideck_play_query frame;
+    pthread_mutex_lock(&air.lock);
+    if (air.phase == AIR_CLAIMED) {
+        int fd=openat(dir,"x64-query.bin",O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC);
+        if (fd >= 0) {
+            struct stat st;
+            if (fstat(fd,&st) || !S_ISREG(st.st_mode) || st.st_nlink!=1 ||
+                st.st_uid!=geteuid() || st.st_size!=sizeof frame ||
+                read(fd,&frame,sizeof frame)!=sizeof frame ||
+                !ideck_play_query_matches(&frame,1,1,IDECK_QUERY_APP_ID,2949320)) status=-3;
+            else { air.message=frame; air.phase=AIR_SENT; }
+            close(fd);
+        } else if (errno!=ENOENT) status=-4;
+    } else if (air.phase == AIR_ACK) {
+        int fd=openat(dir,"linux-reply.tmp",O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC,0600);
+        if (fd<0) status=-5;
+        else {
+            ssize_t n=write(fd,&air.message,sizeof air.message);
+            if (close(fd) || n!=sizeof air.message ||
+                linkat(dir,"linux-reply.tmp",dir,"linux-reply.bin",0)) status=-6;
+            else { air.phase=AIR_DELIVERED; status=1; }
+        }
+    } else if (air.phase == AIR_DELIVERED) status=1;
+    else if (air.phase >= AIR_DONE) status=-7;
+    pthread_mutex_unlock(&air.lock);
+    close(dir);
+    return status;
+}
