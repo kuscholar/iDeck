@@ -2,17 +2,16 @@
 
 ## Current Air checkpoint, December 17
 
-Build 179 on the selected Air resolved the resident Linux factory,
-six other exports and SteamClient023 on one genuine Ratatan Play.
-The SDK's bare SteamClient export and direct factory returned
-different objects. Wine delivered the intended diagnostic exit 54
-without a detach fault. Back returned to Installed on wave 2.
-No game.exe ran. Zero of two full game cycles qualify.
+Build 180 on the selected Air retained interactive Linux Steam
+after one Ratatan Play and successful prefix binding. All nine
+on-demand Wine reservations failed. Wine stopped at 0xc00000fd
+before the x64 request, so the new SDK accessor remains untested.
+The diagnostic wrapper returned 125. Zero of two game cycles qualify.
 
-See [device evidence](LINUX_STEAM_MADEIRA_IPHONE_CONTROL.md#build-179-air-observed-different-client-objects-in-one-play).
-Compare the versioned SDK accessor to the same native factory.
-The Windows game-facing adapter and callbacks remain open.
-Preserve the live frontend and fresh exclusive files per attempt.
+See [device evidence](LINUX_STEAM_MADEIRA_IPHONE_CONTROL.md#build-180-air-exhausted-wine-arena-candidates-before-the-query).
+Isolate early reservation with private file sharing and confirm
+actual adoption before interpreting the client check. Preserve
+the live session and use fresh exclusive files per attempt.
 
 
 Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big Picture Home on Air. Interactive idle recovery and the one-login game and return cycle are still unverified.

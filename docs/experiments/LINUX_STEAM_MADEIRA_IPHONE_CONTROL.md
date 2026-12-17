@@ -6376,3 +6376,81 @@ and live wrapper before a single Play. No game result is implied.
 | Device launch-180.json | abb371ac9adb16c071fe34245fbbbcf4054a271f1b991f6c73f77de77099336a |
 | Device start-0-startup.json | 5c6b4bc39d66d02b85dccf8b06d6fb88734e138f4d622a30671c232c61e183de |
 | Device start-0-health.json | 1bf2d4c322f1bc200d54bf0ecc5525f057b728b58f8737736d719c03db7e2926 |
+
+#### Build 180 Air exhausted Wine arena candidates before the query
+
+On the exact wired Air, PID 69872 reached wave 2 at the 198 s
+sample. The in-container SDK and wrapper matched the signed 180
+resources. Big Picture, menu, Installed (1 of 40), Ratatan,
+Enable JIT and the armed receipt matched. A single Play tap at
+110,386 produced one waitforexitandrun from 06:29:13 to 06:29:20
+UTC. Stage 9, AppID 2949320, prefix bind 0 and zero guest write
+refusals matched the same attempt.
+
+All nine on-demand Wine reservations failed with Mach status 3,
+including the 2 GiB low fallback. The matched log explicitly recorded
+NO ARENA RESERVED, then the native stack overflow and termination
+0xc00000fd before any Windows query. The phase 3 terminal matched.
+The two missing file pulls alone were inconclusive. The 1738-entry
+listing showed only client.exe in this fresh directory, with the two
+prior complete exchanges retained. Neither the versioned accessor
+nor the factory identity test was reached. This is not a category 14
+repeat or evidence against the versioned accessor. Build 170 had a
+similar reservation failure after a much longer session. This early
+failure rules out a long idle interval as a prerequisite.
+
+Linux recorded wrapper PID 401 wait status 32000. Steam stopped
+tracking PIDs 401 and 398. The title page remained visible and Back
+returned to Installed with 10 pointer jobs and no failures. Wave 2
+was still responsive at sequence 63. No second login, game, Steam
+exit or save choice. Cloud showed out of sync. Game.exe and the
+original SDK hashes were unchanged. Only LastPlayed changed in the
+manifest. Zero qualifying cycles.
+
+Next isolate reservation timing with the existing 2 GiB Wine hold,
+retaining the later shared private file backing and original SDK
+query. Require actual adoption by Wine, no guest backing failures,
+real Steam interaction and a fresh request. A pre-Linux hold alone
+did not sustain Steam on the older 159 build.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Package manifest | 48762d4a27d12925f4a63e2b478c4d86963c748906ba69b2533d52701397ecc3 |
+| Inputs | 596f1f72ff78dec5b5820bacc1e15b45e01012a6449b3db310c9376be73f4347 |
+| Early wave | c6a71f2089c0625f4ab5a64bfd800b9c224eab6a69c659a46b7151f8b59977f5 |
+| Armed | 75ff50d9657ab9eacd6cdefe72c3d4332f623491ea5323bbe3d5ea27d76a2fb2 |
+| Bridge | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| Compatibility | 0b21e10bc6bf506fe8bb18a689db383e379f7fad7e2294faf5e48dd459292a5a |
+| Views | ec666e071a06b455e64c0cb4d47dd20e918f2937c6b71060fb5ba65ca5399604 |
+| Factory | 195738206a513c665143b360bf25743b3002c2bba46e345a37594b1cbe427127 |
+| Live summary.json | d719a05a02f38e663283db162bdf4ae7d4f81378d5e0f70372446932bcb40cc9 |
+| Live wrapper.private | ab20d6f9978502b27f047434869ce56b43e65f0fb1bcbba769924b12540034d4 |
+| Live sdk.private | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Diagnostic readback.json | dd91581451b7f063de483e0f6911e93964d233c06a7cea86d239d54f3132db1d |
+| Diagnostic owned-terminal.json | 30faa26f04e9113dd565c3363ca76de9da5264926ac129ed95180ec4fd472e3a |
+| Diagnostic owned-health.json | c8db980492437fba2f9e3ac79452cb2c7a30ddeedca82302bb62659206a81b46 |
+| Diagnostic owned-startup.json | 5c6b4bc39d66d02b85dccf8b06d6fb88734e138f4d622a30671c232c61e183de |
+| Diagnostic owned-native.private.log | cdd605639ddeeb398076292cd78cd2574bedb992ec4502ecbf0733b7101bb70e |
+| Diagnostic jit.private.log | b34a3106e96dd6791b15f8ee56fb88a786ff3d91a4e9616178298bd1243804c6 |
+| Diagnostic client.exe | bbac359cd7fd8b57c346c18f4afb4c451a98557c856abc417896ad49d52b805f |
+| Diagnostic x64-query.bin-copy.json | 0a795f26af6b85560b3ab4ff08b8dd8e14b36537ca0bf2d847d7764fb95bdd47 |
+| Diagnostic linux-reply.bin-copy.json | d9e2a204b93168901dccd7e33720c54efbeabc80b84ec3bcf22413f895562451 |
+| Return summary.json | cebdd4486f6ffac1dd1f89da4d07a8288650703195ca4ffb4205957c19cc8146 |
+| Return now-health.json | c7251f111365287c2cb6e1c364a064b65cd81f41b1e567a374d065cf2b15cdc2 |
+| Return process.private | 8ecca0a84e6da513d942d30fc4f71e1fe73b1e85696bbc9e20c8c44733b81285 |
+| Return kernel.private | d4cf442ca9cbe918954f8c53246ba2baa29cff8e10b2113b3a543c71063277f7 |
+| After verification.json | 4a9f000c3de387ad225261709de0a6bd10f1c831907c95b7877e452e3a19e948 |
+| After compat.json | ad5f1b65c2779881efe37122e013e0d50050a261639816bc78033836b2709bf7 |
+| After manifest.private | 630d631782b776e36ecc0ad80860f64eedd691388b2e4934af4933ed268e9a79 |
+| After exe.private | 2cbd29c05180cb9ce866cfa2e98d0852f698e9dc72ed34f30a99be572d2386b4 |
+| After sdk.private | e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d |
+| Screen b180-armed | 633c98edead44368b7e56e016d94004f392c4cc8d84c69b388d3809555effb64 |
+| Screen b180-idle | c04c54828c4395063eb46722e9ed1c0305eded354f4d146d837072a6bafe62dc |
+| Screen b180-library-return | 0a4dcf1ab899958c184d0038571adb2d5ff3202eca9fb98c7e5589727e10c7b2 |
+| Screen b180-library | 4acf797e3cc91c66d3fea1339e0488d3b05753a5a3fd49795d3237c1b244134d |
+| Screen b180-main | 1b0c66e5b38c74f5b7f76c3304b365ef2401b7390fc83e1eb427ebe0ffbf5717 |
+| Screen b180-menu | 1b088c87397aff9430de4e7531c86b0aae33cb5e5e20e35beca573f9e351511b |
+| Screen b180-play | 57837b7e1f0e584fdab95c4f340cf57ca8b467b9d4e266a2bb35ea9bad91a57d |
+| Screen b180-prompt | ea8fc042f52c725bd3c9b53f248098c249e05b669224b4058ec8e02b46faad22 |
+| Screen b180-return | 2f4a80f575c63ddac44a3e1974bfd4f152f3927fb8d38d85d7cc7bc8620584bf |
+| Screen b180-title | 8f8192a95fbe94f68349a6c8213ca3725f2c36e98a6acca3f2a044a3b9f470a1 |
