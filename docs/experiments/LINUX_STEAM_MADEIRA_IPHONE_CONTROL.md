@@ -6454,3 +6454,73 @@ did not sustain Steam on the older 159 build.
 | Screen b180-prompt | ea8fc042f52c725bd3c9b53f248098c249e05b669224b4058ec8e02b46faad22 |
 | Screen b180-return | 2f4a80f575c63ddac44a3e1974bfd4f152f3927fb8d38d85d7cc7bc8620584bf |
 | Screen b180-title | 8f8192a95fbe94f68349a6c8213ca3725f2c36e98a6acca3f2a044a3b9f470a1 |
+
+#### Build 181 combines the stock Wine hold and file sharing
+
+Baseline e72334e9af5bc8f4cba541768b51f47df2d3c461 and the previous package's exact guest,
+owned x64 caller, game prefix template, FEX, Wine and SDK.
+The prior 180 had nine failed on-demand Wine reservations before
+the caller sent any request. The older 159 early reservation option
+excludes the subsequent private file backing optimization. Instead,
+reuse the separately staged 171 shared hold entry point after
+recordBeforeLinuxMappings. Its optional linux-steam-shared-hold-control
+requires active file backing, the isolated Lab, retained frontend,
+fakefs audit, owned title control and idle guest. It calls the same
+2 GiB reservation function. A failed admission ends the experiment
+before the guest starts. The original early flag is absent.
+
+The staged entry point matched the prior tagged source exactly.
+Its reproducibility check rejected overwriting and a different input.
+The 26 frontend archive members all matched 180 individually. The
+whole archive hashes differ. The stripped Linux wrapper and owned
+Windows caller were byte-identical. Checked signed Lab, helper and
+matching profiles on the selected wired Air. Verified prior terminal,
+idle screen, input and activity before retiring the obsolete Lab.
+The in-place upgrade preserved the manifest and prior caller bytes.
+Matched 181 startup PID 70280. Require a hold receipt, retained Steam
+with input, actual Wine adoption and separate proof of the request.
+Installation alone demonstrates none of these.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Previous terminal | 30faa26f04e9113dd565c3363ca76de9da5264926ac129ed95180ec4fd472e3a |
+| Baseline log | b34a3106e96dd6791b15f8ee56fb88a786ff3d91a4e9616178298bd1243804c6 |
+| Admission frame | 2100ad7f3f9e947a2eb88299dd480b6e50532be53fc29be81c4911eedb51bd58 |
+| Staging control | 9023c7bdd9327cf3486251dc2dff4126d0f73c64f0214c165b37ab729e53c8e8 |
+| Staging test | c353a193249ca8da08b8804d2807a9ebd75dcf50665fd970b7cfe99f4b325a19 |
+| Archive parity | 74c0b9f37860c0e8372354ad558625323d3c7a5d947e916e15744ab179b42b3c |
+| Lab | fe5d97fbe3e5c3e39c4cec530c922219eb08e93583326601a42728c617a61210 |
+| Helper | 15f10853aee44f0b3374ab4e2729a57de959352a64d8dc6e96b67a045713aa51 |
+| Signing | 37f0750c2dd07050216d50abd525775951884a369431acb760f3d5c461f7d5a4 |
+| Build script | d56c8feed846c6fff5ca45ae1cc811199cfc6faef970018a958258b4465d4424 |
+| Input script | d7930971699bbbd18d46b37ab2d563245c239fea39b862758309647558050f08 |
+| Old frontend | a96079e8c16251ef1461005db573065107d06978ca17815533bf59fbd6fa36de |
+| LinuxRunner | 69a620b9cbae7ecc167f560fa73684ee2caf632826d8c50f69791098e933fd14 |
+| Fakefs | f77a1f1869340622de096c9d126b365d8b489d1a2bf962ff37f262a07ae195a1 |
+| arm64ec-windows/xtajit64.dll | a3365a0d47f02efab8b31f4ae178e742769bcb827fd87c41c5db49de25ee590c |
+| arm64ec-windows/ntdll.dll | db85a43627162de1bc17d35cf3a4bb6a56af90e05afe37a368efa2350ce12410 |
+| LabCompatibility/libsteam_api.so | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| LabCompatibility/ideck-madeira | ab20d6f9978502b27f047434869ce56b43e65f0fb1bcbba769924b12540034d4 |
+| owned-title-path.exe | bbac359cd7fd8b57c346c18f4afb4c451a98557c856abc417896ad49d52b805f |
+| prefix-template.tar.gz | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| HybridLinuxMain.m | ed6e66d047e33a498c0717d5f9ba3a1bdcb76e8b741040c4ee740ec4338b53ff |
+| LabMappingOwnership.inc | cd639088112b1d63f2048ac49e59f29a7124a4a5802c74f8942dc0d54c313c15 |
+| LabOwnedTitlePath.swift | 5ea1d75488e749bba053644c5027e52136d2156e0074e3f824f704d624ae4dd1 |
+| libntdll_unix.a | 4fa06fef8e6fed45926d39b8cf2f237164f615dd25ec06503f3dc641be083894 |
+| TitlePrefixBinding.c | cf182e0e1a452c1bcdeea115aedd0791302bffad333e934830790b885eb7d7f9 |
+| preparation.json | 8c3e411532ca7a51b4b20b16b41704040bf21634bc374a1cb7c35885f618cf16 |
+| prepare-evidence.json | d3a440366db56cd483ffa655a5a4069c933b7da1e3afa67b0d5e2e33eb89f74a |
+| build-result.json | f161ea85c2a3a8ac2f901fcee4235eacb2f9c526983f6e0518d89efff7133286 |
+| package-validation.json | 3d404322be44a2af6d9b1f83ff8f4fa12a2843c9d86d97d2d1df8c0dedc0f15f |
+| linked-text.private.json | fd5319bd228bcd3199573848bfc9be455f911ecdd43087688f889e654c679513 |
+| libideck_linux_frontend.a | 331f537281db72753962fc365d83ef85518403d9ff62a7b6f60bacbf776069e1 |
+| last-terminal.json | 30faa26f04e9113dd565c3363ca76de9da5264926ac129ed95180ec4fd472e3a |
+| last-health.json | 76a6f1201e86228650219234c91114d11c2e5bed89f760b51d750fbed533cd7f |
+| ratatan-before.acf | 630d631782b776e36ecc0ad80860f64eedd691388b2e4934af4933ed268e9a79 |
+| ratatan-after.acf | 630d631782b776e36ecc0ad80860f64eedd691388b2e4934af4933ed268e9a79 |
+| beforeclient.exe | bbac359cd7fd8b57c346c18f4afb4c451a98557c856abc417896ad49d52b805f |
+| afterclient.exe | bbac359cd7fd8b57c346c18f4afb4c451a98557c856abc417896ad49d52b805f |
+| install-181.json | 3945299a23ac16969271173aae2e6db603ce9439006bd938f170166e67e5f954 |
+| start-0-startup.json | 2bbf42457ffa0a56cd6133d28b577df7ce96cc7b031eb133066bda93e1d8a08f |
+| start-0-health.json | c63842f61c84fb04955365104a604345343ff54a36177c0106b5266052ba6b53 |
+| launch-181.json | 24ef403c88c7e8ebcd9bff47899445f0b0f847fecc353d7d599b625761e180d3 |
