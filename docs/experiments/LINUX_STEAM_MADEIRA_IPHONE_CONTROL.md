@@ -6192,3 +6192,93 @@ only. Verify the installed wrapper before one fresh Ratatan Play.
 | Device launch-179.json | 6f5bcdb90225cb1ce65bf724ba5f32b3427ec1135f05c6a2bb239aefcd00d2f8 |
 | Device start-0-startup.json | 9ff70e328cf410746e7445e1a94e0eef5e540059db401c41ab75cf880494bee5 |
 | Device start-0-health.json | 8076b9427f9fae19719012354870022de4257d9550a3cf083cdee39ff15812e8 |
+
+#### Build 179 Air observed different client objects in one Play
+
+On the selected Air, Build 179 PID 69534 entered wave 2 at observer
+second 198. Both installed wrapper and SDK hashes matched the signed
+resources. The initial black frame progressed to the Steam logo and
+then Big Picture. Wired iphone-control opened Library (40 games),
+Installed (1) and Ratatan without any login prompt. Armed the resident
+factory check and enabled JIT. At zero prior Play submissions the
+matching receipt showed six pointer jobs. One tap at 110,386 produced
+Starting launch. Cloud was out of sync with no save selection prompt.
+
+The only waitforexitandrun at 06:12:23 UTC December 17 completed at
+06:12:28. In that Play the SDK reached stage 9 and the existing prefix
+bound with status 0 and no refused writes. The owned PE submitted
+0x34515149 for 2949320 and received 0x34455149 category 14 with
+matching generation and sequence 1. Therefore the prior live SDK checks,
+resident-only loader lookup, six additional exports and non-null
+SteamClient023 with factory code zero all passed. The direct factory
+object differed from the object returned by the SDK's exported
+SteamClient function. This branch never tried SteamClient017.
+No evidence identifies a second account or failed license.
+
+The caller intentionally exited 40 + 14. Wine joined at 54 with five
+provider detach frees, no access violation and no stack overflow.
+The wrapper still returned diagnostic 125 (guest PID 395 wait status
+32000). The frontend resumed on wave 2, title page visible. One Back
+input returned to Installed. Ten pointer jobs and no failures at
+sequence 64. The 1736-entry prefix listing includes two complete
+attempt directories including the prior run. The game and original
+Windows SDK hashes are unchanged. Only LastPlayed changed in the
+manifest. No game.exe ran and no game cycle qualifies.
+
+The [SDK inline accessor](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamworks_sdk_163/isteamclient.h#L134-L139)
+uses SteamInternal_CreateInterface with the version string. Build 179
+resolved the bare name with dlsym. These are different call sites.
+Pointer equality across them is unproven. Compare the explicitly
+versioned SDK path and the native factory on the same pipe and user,
+with no game admission based on identity. Preserve the live frontend.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Package manifest | 6c4c6f8260cda0b64ae3895ed01fbf7e6e795734ad0cd053fe59f34c55dffad9 |
+| Inputs | 8ddad9c48eb1532b33f8e76d3fa0cbec45823520a4cb9ebff362b53e1127f0ce |
+| Early wave | ac9a534bebd64f9cbf12513b2d9bda2126fd146057a01e6fb026d51df2245495 |
+| Armed | 48cebe67bf4271507481a6c79c46f2d9cd50eb96da3343720cdfe858abf6ab96 |
+| Bridge | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| Compatibility | 0b21e10bc6bf506fe8bb18a689db383e379f7fad7e2294faf5e48dd459292a5a |
+| Views | 4045d866b3a16c6b83303186a4703707e34496ebb937d3c2b5eb3733ab0b23c7 |
+| Factory | 195738206a513c665143b360bf25743b3002c2bba46e345a37594b1cbe427127 |
+| Live summary.json | 85e22b0bb8aa0458fe6ba326b8e04b03856c9e3f25063d5b548f0d308b539cfc |
+| Live wrapper.private | 242074e40e30528e42109dad1affb863ab9da99ad429de7159f440bb38f3bc0e |
+| Live sdk.private | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Diagnostic readback.json | df95a793bac2de5a32a5e68356e4f776df74682457af4fbb974e576e959613c0 |
+| Diagnostic owned-terminal.json | a0b8eae81cf8091a2748b567199aa14223ced50ced3eaaf063266c449db903d0 |
+| Diagnostic owned-health.json | c812ec0520ae8e99137d5b49476280016c3f746ab7b202a380dbf5a4a398a310 |
+| Diagnostic owned-startup.json | 9ff70e328cf410746e7445e1a94e0eef5e540059db401c41ab75cf880494bee5 |
+| Diagnostic owned-native.private.log | 4508b15c5483da9faa1993decb9f204b8882cec1fb46d4217e06b0d9acc94873 |
+| Diagnostic jit.private.log | db95d71f6812b50e0614a7cc10a166ded99c25d88d30a5cd04ae8b5fea231f5c |
+| Diagnostic client.exe | bbac359cd7fd8b57c346c18f4afb4c451a98557c856abc417896ad49d52b805f |
+| Diagnostic x64-query.bin | 397fca39f6496e9732bcdf32ea4a0ed9a92f3210b17e6ba78d882684102a81af |
+| Diagnostic linux-reply.bin | 805fe3d3775ce7df634300a76ea4f0d7af11e787b482cadefff0611b38f0299e |
+| Return summary.json | f330c6a4ca186b68a5e554ecaae2a8fe4e7c3a3cd2dc5a1e4291713a20db6364 |
+| Return now-health.json | 09ba22be06853304449f984cdc48878e83a09179cd4595c63df0b52bfcbc19f6 |
+| Return process.private | bc6b3b305810b4d0ee55aa267aaa54a56218dd0410df76effeaa84f1b5560656 |
+| Return kernel.private | a41705635ce263611c9940d9b3ee744238fce523a02530449ec122c6cce2c7d2 |
+| After verification.json | d702bf9ab180868604c01482e277cf8f274f574843af6c2afaff0d5664d2b965 |
+| After compat.json | 8ac3e14bddf465c3a4e70a0234ed6816dd7417f0b49bdd756a2a26f2091ad982 |
+| After manifest.private | 57fe80b0255d068a504fca81c6546666e1f0f4405f054ac19519df05e0589b85 |
+| After exe.private | 2cbd29c05180cb9ce866cfa2e98d0852f698e9dc72ed34f30a99be572d2386b4 |
+| After sdk.private | e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d |
+| Screen b179-after | f75f5d89c0593ecb13ff341731f52a1663e1dfa314bfa5505a29207def4ce512 |
+| Screen b179-all | 36c4d615db2aec6c0f3477533a1d048d3f4d2d72f2bc29807dff612fe175a416 |
+| Screen b179-armed | 0438ef76af30696868a16157bb0cb906ade13c795f4252f604906365bc937b70 |
+| Screen b179-first | dd6628dc6e93aa1ee034bf587bd5cf64e41a3d4f56d375858ffdae8d299aeaa4 |
+| Screen b179-home | a061130ad4febe9d19fd820bbfa93fe9f8743bc26df081290393101a95e05839 |
+| Screen b179-idle | bc3d68005e14b81a63ab2ad6b11e2b308f338f6cb97528dffad45a533507cc9a |
+| Screen b179-installed | 4d6a0319ffbb8439bf7baf4e465b1766daadb60bf12db4b5bc80514a8f0ce5e0 |
+| Screen b179-library-home | 7f3f3643cfed4882395e1f2862ce6d3e1222650969fbb45c4c7416eb529f8b06 |
+| Screen b179-library-return | 4c67561896e755f9f3dc3e0245510a0278a65695defa332b59decd8051e389a8 |
+| Screen b179-main | 3e51f4a0f287471063a2be6c90cbff5f5895f54b0ebdb875b9910767b6272a76 |
+| Screen b179-menu-ready | 044b6580c125bff52d74ed3f445261245e7e56aaca25ecef3f1224a86bec0b1a |
+| Screen b179-menu | 0215e42d4d87a2cafce0a4fc6b701c0e9bf9c989d63d0597a179c0348a3ecd36 |
+| Screen b179-next | b7e832f644f27adec1fa2569142cb895f841b2272d3716cfa86a65476860ea04 |
+| Screen b179-play | df331e7245835ac8e682f04d5fa652a84316a4d1d35574d920cc17e6972317bf |
+| Screen b179-prior | 83f95dda541cb12ce958e478657e38455992a158b00d9262eac938fd583eded5 |
+| Screen b179-prompt | f55433374a1a9bbfbeb2697cfce8b533b9ed62e0316a2890d0c4475f4f421112 |
+| Screen b179-return | 6cd0eed2aa13a2e0a59545f8cf379b19c779bab880b8fe0b0327c520789c9e3a |
+| Screen b179-title | 84ac53e383e156a5349abc2613c73942f2c8d583c3c236c9dad69ba45cd68b0a |
+| Screen b179-wait | 9d3c6aa5a968ba7f56f23e99399243ca97ca5807cb3cfaf78d1d52e061764c10 |
