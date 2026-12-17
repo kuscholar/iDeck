@@ -1,20 +1,19 @@
 # Linux Steam + Madeira on iPad: experiment log
 
-## Current Air checkpoint, December 16
+## Current Air checkpoint, December 17
 
-Build 177 is installed on the selected Air. One real Ratatan Play
-reopened the locked prefix. The owned x64 caller received the checked
-Linux Steam client views result. Wine failed during teardown with
-status 1 despite an intended exit of 0. Game Info and two Back inputs
-returned to Installed in the retained session. No game.exe ran.
-Full cycles remain at zero of two.
+Build 178 is installed on the selected Air. One Ratatan Play bound
+the exclusive prefix and completed the owned x64 client query.
+Wine exited with status 0 after five provider detach frees. Game Info
+and Back returned to Installed in the same responsive Linux frontend.
+The wrapper returned diagnostic 125. No game.exe ran. Zero of two
+full cycles qualify.
 
-See [device evidence](LINUX_STEAM_MADEIRA_IPHONE_CONTROL.md#build-177-air-returned-the-linux-client-result-to-wine-and-faulted-during-detach).
-Build 176 identified a missing client install directory in the game's
-original Windows SDK. The 177 query is a diagnostic. A supported
-Windows-facing factory and callback path for the live guest remains
-open. Independently trace the invalid call target in Wine detach.
-Preserve the active Lab and use fresh exclusive files on a new attempt.
+See [device evidence](LINUX_STEAM_MADEIRA_IPHONE_CONTROL.md#build-178-air-joined-wine-cleanly-and-returned-to-installed).
+Build 176 found the original Windows SDK could not locate its client.
+Verify the supported Windows client factory and callback lifetime
+against the live Linux guest before attempting the actual game.
+Preserve the live session and use fresh exclusive files per attempt.
 
 
 Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big Picture Home on Air. Interactive idle recovery and the one-login game and return cycle are still unverified.

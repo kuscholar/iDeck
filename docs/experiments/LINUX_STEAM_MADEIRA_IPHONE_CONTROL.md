@@ -5971,3 +5971,110 @@ input and no translator exception. No Windows game factory is bundled.
 | LabTitleClient.c | c1a29fef79ed8e5e719e1a7544f5868d0e2e9d533893b0e000b7e2a38c19990d |
 | preflight.py | f9b926e1567e049619e5f3a3cc9809ec98d6e9659d55bf0dc21778387038d040 |
 | fresh.py | a6cb7b99860d4f9df906c7035a8f2f2d496bb3cc543c7332d3b8d21313bbdfc0 |
+
+#### Build 178 Air joined Wine cleanly and returned to Installed
+
+On December 17 the selected wired iPad13,1 on 27.2 received the
+package recorded above (db84a7fe5acf4e6fc03557223a8879ff5b9fbe25,
+including the separately hashed working inputs). After rechecking
+the signed Lab and helper, screen and idle receipts, retired only Lab
+177 PID 60531. The in-place install preserved the manifest and eight
+prior control files byte for byte. Startup, terminal and follow-up
+matched Lab 178 PID 68920. The installed guest wrapper and SDK
+matched the signed resources.
+
+Wired iphone-control reached Big Picture, Library, Installed and Ratatan.
+Armed the owned control, enabled JIT and tapped Play once (110,386).
+No second login, manual Steam exit or save conflict choice occurred.
+Steam showed Starting and returned to the title. The pre-existing
+physical prefix bound exclusively with status 0 and no guest write
+refusal. One new attempt directory had a complete request and reply.
+The x64 control received the matching sequence 1, AppID 2949320
+reply after Linux SDK stage 9 and the live Utils, Apps and User checks.
+
+Wine used the 2 GiB fallback. The requested exit of 0 bracketed five
+provider detach frees between the two process termination calls.
+The Wine host joined with status 0. Neither 0xc0000005 nor 0xc00000fd
+was seen. This supports the shutdown re-entry hypothesis on one sample.
+The PE was rebuilt, so this is not an instruction-by-instruction isolation.
+
+Steam recorded one waitforexitandrun at 05:44:03 UTC. At 05:44:08
+it stopped tracking guest PIDs 402 (-1) and 399 (0), then removed
+the AppID. Linux recorded PID 402 exiting with wait status 32000
+(125 shifted by 8). That matches the explicit diagnostic response
+in LabBridge.c. Steam's -1 does not identify the Wine exit status.
+The reason for Steam's own -1 label is unresolved. No game ran.
+
+Game Info and two Back touches returned to Installed. Pointer jobs
+advanced 6 to 8 to 14 with no failures. Samples 72 and 88 retained
+wave 2, the same startup and a single Play. The title executable
+and original Windows SDK were unchanged. Only LastPlayed changed in
+the manifest. No save choice was made.
+
+The Windows caller was the owned diagnostic. Neither the game's
+original Windows SDK nor game.exe executed in this attempt. Zero
+qualifying game cycles. The next test must distinguish a supported
+Windows client factory with live guest pipe, callbacks and release
+from the narrow checked query. Preserve this Linux session. Do not
+turn the diagnostic 125 into a game success.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Package manifest | ab09d41c5470ae976a8ff278a610e9b840c588202d9030130fdf30d275c5afe5 |
+| Inputs | 4d1a787a1f48c69af32937b4ae9d602066eaeef89c8d2688cd864ccf916e014c |
+| Activated idle shell | 6cc0eac5739e6ac5bfbb2552a236d049758c9946b43f8e836526f91d258e32ca |
+| Early wave | 165f5e727901331ef042ad3738a815ad07e7c99ff6833bafa94777c638766f7b |
+| Armed | 9c085066c383fd8c151e4e450f856984748001e0a2e167a07af8f5370fc21e91 |
+| Bridge | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| Compatibility | 0b21e10bc6bf506fe8bb18a689db383e379f7fad7e2294faf5e48dd459292a5a |
+| Views | 88bcdc0a1f758e0001eae1f18aaa49077855e2899c8f6fa1cb07ea3621f0fc28 |
+| Wine host library | 4fa06fef8e6fed45926d39b8cf2f237164f615dd25ec06503f3dc641be083894 |
+| Retained sdk175.bin | 9151e55c2475021025fb67a3b629fd2cd5414f42727d3e5a2bde46e0a720cf5b |
+| Retained client175.exe | 8aa34cb41117cb802047784d4ef97478ef10f3b48eaa2fde148dd99e25e03efd |
+| Retained sdk176.bin | 9151e55c2475021025fb67a3b629fd2cd5414f42727d3e5a2bde46e0a720cf5b |
+| Retained reason176.bin | e014b873eeeb48ae5bb5f624428dfcd5ab2db262c94bb9b9db1c82f5db7de54f |
+| Retained client176.exe | 1d27d46d1000e5d4f30c1e15851caa269babb030b69ddc5dd628afa27613f8b8 |
+| Retained client177.exe | 49b14bf84d1309369371155514152c7d90b94ed25660d532fc4fe6df028d0ad1 |
+| Retained x64-query.bin | 01d017852a3bd553155896522b0a3ed8f0c9b87868dc56bce2cef61c0c8a5cff |
+| Retained linux-reply.bin | 129e82c79428ef593fabdcdb41a0a6bb89dc3be527f7c96d4388dbf47b7ddab8 |
+| Install ratatan-before.acf | af2a757dc0d637efcb9d6adbebcb3c29308600fdcf4ed548c799c09f80784aa7 |
+| Install ratatan-after.acf | af2a757dc0d637efcb9d6adbebcb3c29308600fdcf4ed548c799c09f80784aa7 |
+| Install install-178.json | 3464ed78e931701780c5824e0e191c7b3ccd8939350c1a58ab57c821349d3783 |
+| Install launch-178.json | 27431dea23ba7a9f1497d3a414afb5551f91d4ce7a712210698bffc72b344bbe |
+| Install start-0-health.json | 3f6c484b2e25a71e5629a156842ed7d236474bab29f693cc9012dd04aaaef54e |
+| Install start-0-startup.json | 74340561dfc6e785c86aab329e120975b95453e469fc8daa7e02a1ee2a4b0658 |
+| Live summary.json | 180ec3ec5c995cc0a3bb9125210e03a13443d1be4050e1b1759af0a5c6aaa3ec |
+| Live wrapper.private | f0c350e420b021b08253dfd15959effec3a580997510062a15fa08e299438ddf |
+| Live sdk.private | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Diagnostic readback.json | 0ef7e5d7de3d431d0b1a467f63e442c384f3d30ddf971e7e965484671b31cf2f |
+| Diagnostic owned-terminal.json | 5b16be638d9ac499e337f33702b972e0b4c3a18a4e69d755bbb6a3f10ab7854a |
+| Diagnostic owned-health.json | 0c850c00a840014c69ac320b7f5bf9c8585b7eee520e5b5b9b4a1743e83dc347 |
+| Diagnostic owned-startup.json | 74340561dfc6e785c86aab329e120975b95453e469fc8daa7e02a1ee2a4b0658 |
+| Diagnostic owned-native.private.log | d8240d77206dec43e05c4f6084c510c65485e1b5057d278edfa77cc8099960c0 |
+| Diagnostic jit.private.log | 3be874e996103f516edd4693369d9dfcc75993f56759250aab60177e5b66e3a8 |
+| Diagnostic client.exe | 49b14bf84d1309369371155514152c7d90b94ed25660d532fc4fe6df028d0ad1 |
+| Diagnostic x64-query.bin | 01d017852a3bd553155896522b0a3ed8f0c9b87868dc56bce2cef61c0c8a5cff |
+| Diagnostic linux-reply.bin | 129e82c79428ef593fabdcdb41a0a6bb89dc3be527f7c96d4388dbf47b7ddab8 |
+| Return summary.json | f6a898045866ac8c477f72d68beed862153a5e7ee1a15f5c035cce779969ee5e |
+| Return now-health.json | 9b8520a401b5fe29d4fecacd2629086016c3a6bde1c997a31df63a682b534b02 |
+| Return process.private | 75861c43618f2e9aa78e3656410e6d9ce429d61b33d22f9d7db7288e500f50a1 |
+| Return kernel.private | 2d27f6029ec531f3f9cbfad9d2b14f2185e5e7bb4d2e597852f309dc2a7d0585 |
+| Retained summary.json | 9e774cb200236e6f4e6a1e4f60121832abcb7fe6ab24f3dc3dd1e65c763e7d43 |
+| Retained now-health.json | 1ab50bb5ba1f523cdf9d9b6a2578f43d002b91f3794282eabca9e061804ca228 |
+| After verification.json | 8a3ea5a0e71c8350a3dff8084409c17e4fcf4611fa6a7b91ae7991cb8c197323 |
+| After compat.json | b1d024373e919f0fec738c99e4b7dce1195180483f1144b1b00634eac4f9c180 |
+| After manifest.private | fbfe1b87a8542d0f9cde4e62bc60011c7503956de2c3aa85fcfe1966b6f604f0 |
+| After exe.private | 2cbd29c05180cb9ce866cfa2e98d0852f698e9dc72ed34f30a99be572d2386b4 |
+| After sdk.private | e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d |
+| Screen b178-armed | a6b004f791517796279c1dde7cd6341248ba7795b2207b23345fc8f498de5af2 |
+| Screen b178-back | 0be736bb1f3a359179d979eee5b5dcf3d719ebfd517125b306eb51d207ce1421 |
+| Screen b178-foreground | 666a33c9285b6342896f53bb55be19713e9652eef0124ddd1cef6b593c881882 |
+| Screen b178-info | 16d3db57f2685e3ffbe1565907089f5736b4fca0393710e6a617fa7763740b73 |
+| Screen b178-initial | 844a75caf053c8594b0baf19cdddd468bebbd4429d053e135f430a8f62fddeb0 |
+| Screen b178-installed | c00e5435c4070b010636271116f70fbc1a4904a1f5d0ce13c3d622ed41995e7b |
+| Screen b178-library | a18d7d2546965234fd57848c97eb52f564cbc46e019cd7ef13a23927e0d2a2dc |
+| Screen b178-menu | 7ee6981cafefc46b424f9018213a8b715fe45f5c69dd2fb6dc5a6422bf26633f |
+| Screen b178-play | ca281ec7039a58463053847caa9d9688ea3bf1189a21c49dd07ad3d9c8d7bed2 |
+| Screen b178-prompt | 605dd34e86c015e37bd4d9a11cd4242c8ece6ad23ad71b2f45faac4898ae04db |
+| Screen b178-return | 0974b4b77cd365fa7101738b5a5da6476eceba9e05afb65dc52df9b6e6d045df |
+| Screen b178-title | 5731128027d14f8bf51a730b19fd365e57cb106ef7b939b257d182a23e209c34 |
