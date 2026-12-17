@@ -9,7 +9,13 @@ extern void *dlsym(void *, const char *);
 /* Borrow the original wrapper's initialized Steamworks interfaces on the
  * SDK thread. SteamAPI_Shutdown owns release of its existing pipe and user. */
 static unsigned client_views(void *sdk,uint32_t expected) {
+#ifdef IDECK_LAB_LOADED_FACTORY
+    /* The SDK's inline SteamClient accessor requests the named version.
+     * A bare symbol of the same name need not implement that accessor. */
+    void *(*client)(const char *)=dlsym(sdk,"SteamInternal_CreateInterface");
+#else
     void *(*client)(void)=dlsym(sdk,"SteamClient");
+#endif
     int32_t (*pipe_id)(void)=dlsym(sdk,"SteamAPI_GetHSteamPipe");
     int32_t (*user_id)(void)=dlsym(sdk,"SteamAPI_GetHSteamUser");
     typedef void *(*user_view)(void *,int32_t,int32_t,const char *);
@@ -21,7 +27,11 @@ static unsigned client_views(void *sdk,uint32_t expected) {
     uint32_t (*app_id)(void *)=dlsym(sdk,"SteamAPI_ISteamUtils_GetAppID");
     if (!client || !pipe_id || !user_id || !user || !apps || !utils ||
         !online || !subscribed || !app_id) return 1;
+#ifdef IDECK_LAB_LOADED_FACTORY
+    void *c=client("SteamClient023");
+#else
     void *c=client();
+#endif
     if (!c) return 2;
     int32_t p=pipe_id(), u=user_id();
     if (p<=0 || u<=0) return 3;

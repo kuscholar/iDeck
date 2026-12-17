@@ -16,7 +16,14 @@
 static int failure, scope_key, utils_key, user_key, apps_key, consumed;
 static int32_t pipe_key(void) {return failure==3 ? 0 : 22;}
 static int32_t user_key_fn(void) {return 77;}
+#ifdef IDECK_LAB_LOADED_FACTORY
+static void *client(const char *version_name) {
+    assert(!strcmp(version_name,"SteamClient023"));
+    return failure==2 ? NULL : &scope_key;
+}
+#else
 static void *client(void) {return failure==2 ? NULL : &scope_key;}
+#endif
 static void *utils(void *c,int32_t p,const char *version) {
     assert(c==&scope_key && p==22 && !strcmp(version,"SteamUtils011"));
     return failure==4 ? NULL : &utils_key;
@@ -66,7 +73,12 @@ void *local_lookup(void *sdk,const char *key) {
 #endif
     assert(sdk==&scope_key);
 #define CASE(k,f) if (!strcmp(key,k)) return (void *)(f)
+#ifdef IDECK_LAB_LOADED_FACTORY
+    assert(strcmp(key,"SteamClient"));
+    if (failure!=1) {CASE("SteamInternal_CreateInterface",client);}
+#else
     CASE("SteamClient",client);
+#endif
     CASE("SteamAPI_GetHSteamPipe",pipe_key);
     CASE("SteamAPI_GetHSteamUser",user_key_fn);
     CASE("SteamAPI_ISteamClient_GetISteamUtils",utils);

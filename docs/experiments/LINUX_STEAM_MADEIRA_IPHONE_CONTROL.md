@@ -6282,3 +6282,97 @@ with no game admission based on identity. Preserve the live frontend.
 | Screen b179-return | 6cd0eed2aa13a2e0a59545f8cf379b19c779bab880b8fe0b0327c520789c9e3a |
 | Screen b179-title | 84ac53e383e156a5349abc2613c73942f2c8d583c3c236c9dad69ba45cd68b0a |
 | Screen b179-wait | 9d3c6aa5a968ba7f56f23e99399243ca97ca5807cb3cfaf78d1d52e061764c10 |
+
+#### Build 180 explicitly requests the SDK client version
+
+Baseline 244e58e73dd7b1fefcb5f3b386e31b319e13491e plus private
+inputs below. The previous guest resolved the unversioned SteamClient
+export. For the opt-in factory test only, use the explicit SDK version
+request following [Valve's accessor](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamworks_sdk_163/isteamclient.h#L134-L139)
+and [its declaration](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamworks_sdk_163/steam_api_internal.h#L19).
+The raw factory equality and client code checks remain unchanged.
+Keep the same current SDK pipe and user, online, subscription and
+AppID checks and all six export checks. Both factory versions must
+resolve before a positive diagnostic. This does not implement a
+game-facing Windows client.
+
+Both host sanitizer builds passed for the legacy and versioned paths.
+The versioned test rejects use of the unversioned export. The first
+upgrade harness read the candidate from a not-yet-staged directory.
+UBSan stopped at a null test buffer. Switched to the actual compiled
+input and checked its size before the negative hash test. All seven
+fresh fakefs checks passed, including 179 to 180 and recognizing
+the new 7384-byte executable inside the 8192-byte limit. The Windows
+diagnostic, SDK, ntdll, FEX and prefix template are byte-identical.
+
+Checked the selected Air, signed app, helper and profiles. Matched
+the prior terminal and checked idle foreground, input and log activity
+before retiring the obsolete Lab. The in-place install preserved the
+manifest and three prior attempt files. Require a matching startup
+and live wrapper before a single Play. No game result is implied.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Host arm64 library | 4fa06fef8e6fed45926d39b8cf2f237164f615dd25ec06503f3dc641be083894 |
+| App executable | 7aca747fe28f958c50651efa09580b6dc7ae748872ead9fbcf8128bbb803d646 |
+| JIT Helper | 7982342e7e69445f608fe177e5a30fc11053637447beb100f86d2b3b86608459 |
+| LinuxRunner | 69a620b9cbae7ecc167f560fa73684ee2caf632826d8c50f69791098e933fd14 |
+| Fakefs | f77a1f1869340622de096c9d126b365d8b489d1a2bf962ff37f262a07ae195a1 |
+| Linux libc | 70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13 |
+| Previous wrapper | 242074e40e30528e42109dad1affb863ab9da99ad429de7159f440bb38f3bc0e |
+| Signed receipt | 48762d4a27d12925f4a63e2b478c4d86963c748906ba69b2533d52701397ecc3 |
+| Pre-upgrade frame | c04c54828c4395063eb46722e9ed1c0305eded354f4d146d837072a6bafe62dc |
+| First harness error | 77bffb0829b65df033d17db053ac5627e37cdbcd1ca97aa86ac9927ab8ed4e2d |
+| Signed arm64ec-windows/xtajit64.dll | a3365a0d47f02efab8b31f4ae178e742769bcb827fd87c41c5db49de25ee590c |
+| Signed arm64ec-windows/ntdll.dll | db85a43627162de1bc17d35cf3a4bb6a56af90e05afe37a368efa2350ce12410 |
+| Signed LabCompatibility/libsteam_api.so | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Signed prefix-template.tar.gz | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| Signed LabCompatibility/ideck-madeira | ab20d6f9978502b27f047434869ce56b43e65f0fb1bcbba769924b12540034d4 |
+| Signed owned-title-path.exe | bbac359cd7fd8b57c346c18f4afb4c451a98557c856abc417896ad49d52b805f |
+| Input LabTitleClient.swift | 5ea1d75488e749bba053644c5027e52136d2156e0074e3f824f704d624ae4dd1 |
+| Input LabTitleClient.c | c1a29fef79ed8e5e719e1a7544f5868d0e2e9d533893b0e000b7e2a38c19990d |
+| Input TitleClient.inc | ddcf25fd2e88e21a1522d049801540d89f57f9bd823a6f28ea62c788b2ac8828 |
+| Input client-views-control.c | 556c20510059d11d2894953c6115f90cd1b6e6c5aa758c78370e6feebfe3f5d8 |
+| Input compile.py | 0686851d629be319768c1f86501c402d961df87342d25b2fe5c51ec98cc263aa |
+| Input stage.py | 0fabe0eb6f2aca525a708d63af54861bf41fee8dcb9c21df468a5669768842c0 |
+| Input build.py | 7276e2af7924b506299e3d688a936b6ed140124ca2d3e109cb4d69afc215b576 |
+| Input setup.py | 8af70e634b879b9f720252223b5b53e6a135363077acb9f9f3f70ed327236aed |
+| Input testpin.py | bdf505017aa92b0a2264d0a890b7503326b556a16d43fba770653ce822445ba8 |
+| Input app/LabBridge.c | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| Input app/AirPlayQuery.inc | d73fdf1c0a8514874b67b45cc8a5703e79dbc7f63cb45065922231c7cd699004 |
+| Input app/ToolInstall.c | db4d3a568da91086c2c961d5a1d9deb3cd140aeebba3da9b1de85068076e68d4 |
+| Input app/GameFilePolicy.c | 91a84073c326c86407ce2653eff540d7eee56141ac57d2734f571ce0a4daa081 |
+| Input app/SharedSteamLibrary.c | fb2c74fc59876ab160fc71cbff301408acb2919824bde106cd6e3916bf661d18 |
+| Input guest/compatibility.c | 0b21e10bc6bf506fe8bb18a689db383e379f7fad7e2294faf5e48dd459292a5a |
+| Input guest/PlayClientViews.inc | ec666e071a06b455e64c0cb4d47dd20e918f2937c6b71060fb5ba65ca5399604 |
+| Input guest/PlayClientViews.h | 11976d7baf9f3cc72a9206683cec922b675268579ef752494dce5a8393f068f6 |
+| Input guest/LoadedClientFactory.inc | 195738206a513c665143b360bf25743b3002c2bba46e345a37594b1cbe427127 |
+| Input guest/steam-launch-sdk-observer.c | c2471776c0975305537231ec823d5244227dfa579b849729ee5c90516f91ee20 |
+| Input guest/windows-client-views.c | 97560d1a14f9ce0bebf60d5f9721c728a9406567ecb3ee75a78cabca89841523 |
+| Build preparation.json | 7ddd430ee6b39b7035079c6487e8cc71ed7c086b13f8eeb0f6bbd5c9a409ed7e |
+| Build prepare-evidence.json | 596f1f72ff78dec5b5820bacc1e15b45e01012a6449b3db310c9376be73f4347 |
+| Build build-result.json | f161ea85c2a3a8ac2f901fcee4235eacb2f9c526983f6e0518d89efff7133286 |
+| Build package-validation.json | 198f924df3087843e78632eb892c22ed6beeec9fd702086d43c8501a0aa65e53 |
+| Build linked-text.private.json | f4ddcb8cdc5c42a6b5f4d72fcb8e00c4eaa12ff2c4733425a4c9a1d463d901cc |
+| Build libideck_linux_frontend.a | a96079e8c16251ef1461005db573065107d06978ca17815533bf59fbd6fa36de |
+| Host test0 | f5cc8a68d687699e89b70500c9df94654d79433c46bf219184b850faf9ae7775 |
+| Host test0.log | 9517fc2dfc565e9d64a4fe58b1580a798c2cf591ca7d1f9b5efc6fdf01183fcb |
+| Host test1 | ec80d668d58e8af9d273723acd3b6a91032b67b132d1ba7970e1829095b646a0 |
+| Host test1.log | a998765196eff3976703d817b4b0fbab91020a74caf2a01fda2ceeecca72addc |
+| VFS test.c | e263cb69c97c8c58d58e2b638aec9b79e4965f90d8b52d11fe8087be6ecb6ba0 |
+| VFS 1/ToolInstall.c | db4d3a568da91086c2c961d5a1d9deb3cd140aeebba3da9b1de85068076e68d4 |
+| VFS 1/test | 57864f7fa9268a7ad148f0d8f2f9bd0e9c566c88185ef35ceed7472a53a211f2 |
+| VFS 1/result | 7ad6dec474150d01672bbca7b90ced95d4e3e4eec2c7d80afcd3910a937eebbb |
+| Device check-health.json | a914575a49d5e19e99ebca48203e1c320ad965242df3bf66d4ae818fe36ded36 |
+| Device last-health.json | dd9d7c6dfea343cfc0b591c4849cbcb669ec3cc0a016812e9e81c94886c6a7d4 |
+| Device last-terminal.json | a0b8eae81cf8091a2748b567199aa14223ced50ced3eaaf063266c449db903d0 |
+| Device ratatan-before.acf | 57fe80b0255d068a504fca81c6546666e1f0f4405f054ac19519df05e0589b85 |
+| Device ratatan-after.acf | 57fe80b0255d068a504fca81c6546666e1f0f4405f054ac19519df05e0589b85 |
+| Device afterclient.exe | bbac359cd7fd8b57c346c18f4afb4c451a98557c856abc417896ad49d52b805f |
+| Device afterx64-query.bin | 397fca39f6496e9732bcdf32ea4a0ed9a92f3210b17e6ba78d882684102a81af |
+| Device afterlinux-reply.bin | 805fe3d3775ce7df634300a76ea4f0d7af11e787b482cadefff0611b38f0299e |
+| Device retire.json | f960e59a2642625609d1cc780cc744b2f37941771a0b4637a55f3da61ce0c98e |
+| Device install-180.json | 66a534ec158a148ac7c4a0cf188a8b4fd8ff374906ae63fc5dbef8ea8fd9ddc4 |
+| Device launch-180.json | abb371ac9adb16c071fe34245fbbbcf4054a271f1b991f6c73f77de77099336a |
+| Device start-0-startup.json | 5c6b4bc39d66d02b85dccf8b06d6fb88734e138f4d622a30671c232c61e183de |
+| Device start-0-health.json | 1bf2d4c322f1bc200d54bf0ecc5525f057b728b58f8737736d719c03db7e2926 |
