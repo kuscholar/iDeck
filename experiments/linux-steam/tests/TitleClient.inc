@@ -63,7 +63,7 @@ int ideck_title_client_bind(const char *root_path,const char *canonical_path) {
 
 /* Reopen only the captured prefix. Never create, merge, reset or replace it.
  * The policy checks the registry and title mapping before any write. */
-static int stage_client(int fd,const char *canonical_path,const char *source) {
+static int stage_client(int fd,const char *canonical_path,const char *source,const char *attempt) {
     int status=0;
     int flags=O_RDONLY|O_NOFOLLOW|O_DIRECTORY|O_CLOEXEC;
     int drive=openat(fd,"drive_c",flags);
@@ -75,21 +75,34 @@ static int stage_client(int fd,const char *canonical_path,const char *source) {
     struct stat st;
     if (fstat(lab,&st)) status=-errno;
     else if (st.st_uid!=geteuid() || (st.st_mode&077)) status=-EPERM;
-    const char *outputs[]={"x64-query.tmp","x64-query.bin","linux-reply.tmp","linux-reply.bin"};
-    for (size_t i=0; !status && i<sizeof outputs/sizeof outputs[0]; ++i) {
-        if (!fstatat(lab,outputs[i],&st,AT_SYMLINK_NOFOLLOW)) status=-EEXIST;
-        else if (errno!=ENOENT) status=-errno;
-    }
     if (!status && !ideck_title_client_ready(canonical_path)) status=-ESTALE;
-    if (!status) status=put_owned_executable(lab,source,"client177.exe");
+    /* Each attempt owns a new directory, even if a prior launch failed.
+     * Never consume a message or executable left by an earlier Play. */
+    if (!status && mkdirat(lab,attempt,0700)) status=-errno;
+    if (!status) {
+        int dir=openat(lab,attempt,flags);
+        if (dir<0) status=-errno;
+        else {
+            if (fstat(dir,&st)) status=-errno;
+            else if (st.st_uid!=geteuid() || (st.st_mode&077)) status=-EPERM;
+            if (!status) status=put_owned_executable(dir,source,"client.exe");
+            close(dir);
+        }
+    }
     close(lab);
     return status;
 }
 
-int ideck_title_client_reopen(const char *canonical_path,const char *source) {
+int ideck_title_client_reopen(const char *canonical_path,const char *source,const char *attempt) {
+    if (!attempt || strlen(attempt)!=36) return -EINVAL;
+    for (int i=0;i<36;i++) {
+        if (i==8 || i==13 || i==18 || i==23) {
+            if (attempt[i]!='-') return -EINVAL;
+        } else if (!strchr("0123456789abcdef",attempt[i])) return -EINVAL;
+    }
     int status=claim_prefix(canonical_path,canonical_path,1);
     if (status) return status;
-    status=stage_client(atomic_load(&sdk_prefix_fd),canonical_path,source);
+    status=stage_client(atomic_load(&sdk_prefix_fd),canonical_path,source,attempt);
     if (status) close(atomic_exchange(&sdk_prefix_fd,-1));
     return status;
 }

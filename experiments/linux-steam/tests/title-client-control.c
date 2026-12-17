@@ -17,7 +17,8 @@ static int active,live;
 int ideck_title_storage_active(void){return active;}
 int ideck_air_live(void){return live;}
 extern int ideck_title_client_bind(const char *, const char *);
-extern int ideck_title_client_reopen(const char *,const char *);
+extern int ideck_title_client_reopen(const char *,const char *,const char *);
+#define ATTEMPT "12345678-1234-4567-89ab-0123456789ab"
 extern int ideck_title_client_ready(const char *);
 static const struct ideck_launch_request request={
  .magic=IDECK_LAUNCH_MAGIC,.version=IDECK_LAUNCH_VERSION,.appid=2949320,.verb=1,.argc=1,
@@ -38,18 +39,21 @@ int main(int argc,char **argv){
  live=1;
  assert(ideck_title_client_bind(".",PREFIX)==-ECANCELED);
  active=1;
- assert((existing ? ideck_title_client_reopen(PREFIX,argv[3]) : ideck_title_client_bind(".",PREFIX))==-EAGAIN);
+ assert((existing ? ideck_title_client_reopen(PREFIX,argv[3],ATTEMPT) : ideck_title_client_bind(".",PREFIX))==-EAGAIN);
  struct ideck_play_sdk_receipt r={IDECK_PLAY_SDK_MAGIC,2949320,IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED,0};
  ideck_game_file_policy_note_sdk(1,&r);
  if (existing) {
     int other=open(PREFIX,O_RDONLY|O_DIRECTORY);
     assert(other>=0 && !flock(other,LOCK_EX|LOCK_NB));
-    assert(ideck_title_client_reopen(PREFIX,argv[3])==-EWOULDBLOCK);
+    assert(ideck_title_client_reopen(PREFIX,argv[3],ATTEMPT)==-EWOULDBLOCK);
     close(other);
-    int seen=!access(PREFIX "/drive_c/iDeckLab/client177.exe",F_OK);
-    assert(ideck_title_client_reopen(PREFIX,argv[3])==(seen ? -EEXIST : 0));
+    assert(ideck_title_client_reopen(PREFIX,argv[3],NULL)==-EINVAL);
+    assert(ideck_title_client_reopen(PREFIX,argv[3],"../old")==-EINVAL);
+    assert(ideck_title_client_reopen(PREFIX,argv[3],"12345678/1234-4567-89ab-0123456789ab")==-EINVAL);
+    int seen=!access(PREFIX "/drive_c/iDeckLab/" ATTEMPT "/client.exe",F_OK);
+    assert(ideck_title_client_reopen(PREFIX,argv[3],ATTEMPT)==(seen ? -EEXIST : 0));
     assert(!access(PREFIX "/drive_c/iDeckLab/client175.exe",R_OK));
-    assert(!access(PREFIX "/drive_c/iDeckLab/client177.exe",R_OK));
+    assert(!access(PREFIX "/drive_c/iDeckLab/" ATTEMPT "/client.exe",R_OK));
     assert(ideck_title_client_ready(PREFIX)==!seen);
     close(root);
     puts(seen ? "PASS no overwrite" : "PASS reopen and lock");

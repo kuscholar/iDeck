@@ -5880,3 +5880,94 @@ Dock sign-in.
 | Trace verifier | 13dd8cb074050b78b1a1eaa54b94ae5a2cc5f66139cc7a4fd071ab0d21ea95b5 |
 | Comparison results | 315a7a39e4781d4c245e1232d4aa906987cc60b49180c20576fce7129e44dfa7 |
 | FLS reference | fa5fdf72cdc15b1944bc9bb6a8ca9cbab901240f22d424765ed24d7f795a5c4b |
+
+#### Build 178 staged Wine translation provider detach control
+
+Baseline 7b4bf999eeae3ecc464d7e5b178f021b8ae8a2f7 with the working inputs
+below. The selected Air had an idle 177 shell PID 60531 with zero
+guest activity or Play. It no longer had yesterday's PID 59593.
+The manifest matched the prior end sample. No active test was replaced.
+
+The first detach fault in the 177 log has a return address in the
+signed translator image at RVA 0x11dbe0. The function covering the
+preceding instruction is InvalidationTracker::InvalidateAlignedInterval.
+The subsequent repeated exceptions at RVA 0x1015d4 map to
+ResetToConsistentStateImpl. These are results from the actual bundled
+symbol table. They separate the first problem from the secondary
+exception handling loop. They do not prove the source of the bad target.
+The test hypothesis is reentry through a local VirtualFree notification
+during destruction of the translation provider.
+
+The Lab uses two staged Wine PE sources from revision
+9129e9684daaeae70da9435e7c6060e59392634e. The stage tool checks both
+input and output hashes and refuses existing destinations. Compile the
+two replacement objects using the pinned ARM64EC configuration and
+the original include paths, relink the private ntdll target, strip it and
+pad to SizeOfImage plus 0x50000. The two objects were rebuilt against
+the private symbol build, which differs from the original full PE.
+The provider is identified by the actual module initialized by Wine.
+Only on its final process detach and on the detaching thread, Wine
+performs local frees without reentering that provider. Callback scope
+ends when the module returns. A completion counter reports coverage.
+FEX, the Unix Wine archive, Valve SDK, wrapper and caller are unchanged.
+
+The original Play still selects a diagnostic. Its files now go into a
+fresh canonical UUID directory beneath drive_c/iDeckLab using exclusive
+creation and the existing prefix lease. Add a third const char pointer
+argument for the attempt to ideck_title_client_reopen in the Lab header.
+No old messages may be used. Host sanitizer tests exercised malformed
+names, same-attempt collision, lock contention, normal unload, other
+modules, other threads, remote frees and syscall failure propagation.
+Neither a host control nor signing establishes a normal Wine exit.
+Require a matching original Play, successful response, provider counter,
+a second termination call, actual zero exit, joined server, physical
+input and no translator exception. No Windows game factory is bundled.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Baseline live receipt | 6cc0eac5739e6ac5bfbb2552a236d049758c9946b43f8e836526f91d258e32ca |
+| Baseline Wine observation | 9126ff4968d4744c7d3fd0c75efcc377334d5e85432c35f0efb9432d3a582f46 |
+| Earlier manifest | af2a757dc0d637efcb9d6adbebcb3c29308600fdcf4ed548c799c09f80784aa7 |
+| Preparation | d0bdf12e56cbb674428030b4e2761040a328c3899a1919559d1f3625078fd9bc |
+| Build inputs | 4d1a787a1f48c69af32937b4ae9d602066eaeef89c8d2688cd864ccf916e014c |
+| Build | f161ea85c2a3a8ac2f901fcee4235eacb2f9c526983f6e0518d89efff7133286 |
+| Package | d987e24d68863f526a48252bd0302f07c791b8d9a3c7b704ccd7493ac0504d9e |
+| Signing | ab09d41c5470ae976a8ff278a610e9b840c588202d9030130fdf30d275c5afe5 |
+| Linked code | 9b2dd1a18222b0ddf9d89465cb9f037fe99d66743f76c5f2d769d69ad58747df |
+| Lab | 88ae8a6258f698678d7ef8e291062a8ce5eb0a82c2ad5f296577e449eade2a57 |
+| Helper | ff1f0ce28a5bea80184ad5248aa557c8f5125144ff8cc91eceeb3eed085611ab |
+| Wine host | 4fa06fef8e6fed45926d39b8cf2f237164f615dd25ec06503f3dc641be083894 |
+| Wine PE previous | 596ba0e4853e56ed61e006a20651edfb86cf49162bb0ac9bedc91d5873d43ada |
+| Wine PE candidate | db85a43627162de1bc17d35cf3a4bb6a56af90e05afe37a368efa2350ce12410 |
+| FEX unchanged | a3365a0d47f02efab8b31f4ae178e742769bcb827fd87c41c5db49de25ee590c |
+| Template | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| Guest caller | f0c350e420b021b08253dfd15959effec3a580997510062a15fa08e299438ddf |
+| Linux SDK | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| PE caller | 49b14bf84d1309369371155514152c7d90b94ed25660d532fc4fe6df028d0ad1 |
+| Frontend | c79fd90a71da9147be172502643f09af1f4c7667b5c86f17935ab3eeaf20047d |
+| LinuxRunner | 69a620b9cbae7ecc167f560fa73684ee2caf632826d8c50f69791098e933fd14 |
+| Fakefs | f77a1f1869340622de096c9d126b365d8b489d1a2bf962ff37f262a07ae195a1 |
+| SDK waiter | 91a84073c326c86407ce2653eff540d7eee56141ac57d2734f571ce0a4daa081 |
+| Mount | fb2c74fc59876ab160fc71cbff301408acb2919824bde106cd6e3916bf661d18 |
+| Prefix validation | cf182e0e1a452c1bcdeea115aedd0791302bffad333e934830790b885eb7d7f9 |
+| Header | 5c5bcf8407939e6e48a0203f4dfe2aec8e7f2635e16ca28c56095e45e95e5791 |
+| Host claim | 7e0a655f6811c7659146e0a7896f26d24ffb11314376763dd7b5ba6f147ed41d |
+| Host claim tests | 139885351cfb83c2242fc14f3c71882cb40127bd477ffe5e6e03e90867570a98 |
+| Lifetime test | 3fe62959acec6f67ae4a0bde38959086915566e32b4f50dd0d1c1e0fdb6a09b4 |
+| Lifetime result | 5200221c14e347ed0c4f384868773871263362ca2688cbfada4abe18e3d8c1f7 |
+| loader.c | 68c46a80f1afc672e904ed1d0c233ee3cc0f39381f69fcb8a8e415491b1e4279 |
+| signal_arm64ec.c | a3d3ea1da958895dbf1180a12c87527440b8acecc37af380e9c94e642f6ba34a |
+| loader.o | 7047c8e3e4f53ef410d5f979b6e2547a211529c6c5b37809f4cdb2e62476d7ff |
+| signal_arm64ec.o | 9c9655d46fe0d084ec908116c39d86bb48cc215b0c2bc63177977c53d369597a |
+| ntdll.dll | 2b86b327adfab066fb3e2c9c77845c28a1af0ea3ea279c98afde48f27a64b04d |
+| TitleClient.inc | ddcf25fd2e88e21a1522d049801540d89f57f9bd823a6f28ea62c788b2ac8828 |
+| LabTitleClient.swift | 12846f509009a51759ca440c0565c0f94a060e2952674c0197bff20e27a3d0e6 |
+| client-control.c | 38e620786c337cf8878c9d6a6d53772291029174001316512498b6690796a89a |
+| stage-wine-provider-detach.py | da7932164f153b0dc3c1e4cfc8e9021fa108d16c7d23f581a855718ebdba9c80 |
+| test-provider-detach.py | 6d334232bf4add8855810d8966a8274d36c4ed52baadca13482bd8b6e4226f82 |
+| build.py | b2fce1a6ac1ab31bca88793be682e6a7ae9b00488c3e7e3037053abf6f9d8c6c |
+| wine.py | ef73b3f9401a6aa4ff42a07f8309f43cf09171ecac741bffd6e33b5387585a4f |
+| testclient.py | b242f81aa6aa29ed0bb39e94b5d1a9aeaeba765aa90d9f070f231dbd8b5cd8aa |
+| LabTitleClient.c | c1a29fef79ed8e5e719e1a7544f5868d0e2e9d533893b0e000b7e2a38c19990d |
+| preflight.py | f9b926e1567e049619e5f3a3cc9809ec98d6e9659d55bf0dc21778387038d040 |
+| fresh.py | a6cb7b99860d4f9df906c7035a8f2f2d496bb3cc543c7332d3b8d21313bbdfc0 |

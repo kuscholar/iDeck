@@ -40,6 +40,10 @@ private final class LabOwnedTitlePath {
                 exe == "2cbd29c05180cb9ce866cfa2e98d0852f698e9dc72ed34f30a99be572d2386b4"
         } catch { return false }
     }
+    private var exchangeFolder: URL {
+        prefix.appendingPathComponent("drive_c/iDeckLab").appendingPathComponent(tokenString)
+    }
+    private var workDirectory: String { #"C:\iDeckLab\"# + tokenString }
     private var tokenString: String { token.uuidString.lowercased() }
 
     @MainActor
@@ -208,9 +212,9 @@ private final class LabOwnedTitlePath {
         }
         guard let source = Bundle.main.url(forResource: "owned-title-path", withExtension: "exe"),
               (try? fileHash(source)) == fixtureHash else { finish("fixture_mismatch"); return }
-        binding = ideck_title_client_reopen(prefix.path,source.path)
+        binding = ideck_title_client_reopen(prefix.path,source.path,tokenString)
         guard binding == 0, ideck_title_client_ready(prefix.path) == 1,
-              (try? fileHash(prefix.appendingPathComponent("drive_c/iDeckLab/client177.exe"))) == fixtureHash else {
+              (try? fileHash(exchangeFolder.appendingPathComponent("client.exe"))) == fixtureHash else {
             finish("prefix_binding_refused", status: binding)
             return
         }
@@ -227,8 +231,8 @@ private final class LabOwnedTitlePath {
               export("WINE_IOS_JIT_HOLE", StikJITHelper.poolHole),
               export("WINE_IOS_JIT_HOLE2", StikJITHelper.poolHole2),
               export("WINE_IOS_JIT_TAIL_REGION", StikJITHelper.poolLow.map { ($0.rx, $0.size) }),
-              setenv("MADEIRA_EXE", #"C:\iDeckLab\client177.exe"#, 1) == 0,
-              setenv("MADEIRA_WORKDIR", #"C:\iDeckLab"#, 1) == 0,
+              setenv("MADEIRA_EXE", workDirectory + #"\client.exe"#, 1) == 0,
+              setenv("MADEIRA_WORKDIR", workDirectory, 1) == 0,
               setenv("MADEIRA_STEAM_APPID","2949320",1) == 0,
               setenv("MADEIRA_STEAM_APPPATH", #"C:\SteamLibrary\steamapps\common\Ratatan"#,1) == 0,
               unsetenv("MADEIRA_ARGS") == 0, unsetenv("MADEIRA_DESKTOP") == 0, live else {
@@ -270,7 +274,7 @@ private final class LabOwnedTitlePath {
     }
 
     private func observe() {
-        let dataPath = prefix.appendingPathComponent("drive_c/iDeckLab").path
+        let dataPath = exchangeFolder.path
         var exchange: Int32 = 0
         let deadline = DispatchTime.now() + .seconds(90)
         var state = ideck_wine_initial_snapshot()
