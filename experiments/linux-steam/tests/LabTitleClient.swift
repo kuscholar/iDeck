@@ -21,7 +21,7 @@ private final class LabOwnedTitlePath {
     private let root: URL
     private let wave: UInt32
     private let templateHash = "7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f"
-    private let fixtureHash = "49b14bf84d1309369371155514152c7d90b94ed25660d532fc4fe6df028d0ad1"
+    private let fixtureHash = "bbac359cd7fd8b57c346c18f4afb4c451a98557c856abc417896ad49d52b805f"
     @MainActor private var awaitingJIT = false
     @MainActor private var holdsInput = false
 
@@ -58,7 +58,7 @@ private final class LabOwnedTitlePath {
         // The operator verifies the real interactive Library before using
         // this diagnostic control. The updater alone can present RFB frames.
         let button = UIButton(configuration: .borderedProminent())
-        button.setTitle("Arm client interface check", for: .normal)
+        button.setTitle("Arm loaded factory check", for: .normal)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addAction(UIAction { [weak viewer, weak button] _ in
             guard let viewer, let button, !attempted,
@@ -141,7 +141,7 @@ private final class LabOwnedTitlePath {
         }
         if jit_check_debugged(), StikJITHelper.ready { armQuery(); return }
         let alert = UIAlertController(title: "Ratatan Steamworks check",
-            message: "Enable JIT, then press Play once on Ratatan. Check the current Linux client interfaces from Wine in the existing locked prefix. This test stops before gameplay.",
+            message: "Enable JIT, then press Play once on Ratatan. Check the already loaded Linux Steam client factory from Wine in the existing locked prefix. This test stops before gameplay.",
             preferredStyle: .alert)
         awaitingJIT = true
         alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in
@@ -293,7 +293,7 @@ private final class LabOwnedTitlePath {
                     state.server_main_outcome == IDECK_WINE_SERVER_MAIN_RETURNED_ZERO.rawValue
                 let result = !joined ? "runtime_join_unverified" :
                     exchange == 1 && state.body_exit_code == 0 && ideck_air_live() == 1 ?
-                    "owned_client_views_received" : "owned_client_views_incomplete"
+                    "owned_loaded_factory_received" : "owned_loaded_factory_incomplete"
                 finish(result, status: Int32(bitPattern: state.body_exit_code), safeToResume: joined)
                 return
             }
@@ -313,7 +313,7 @@ private final class LabOwnedTitlePath {
             let resumed = self.holdsInput && safeToResume && self.live &&
                 IDECKLabResumeSteamInput(self.viewer, self.token)
             var receipt: [String: Any] = [
-                "scope": "owned_client_views", "prefix_bind": self.binding,
+                "scope": "owned_loaded_factory", "prefix_bind": self.binding,
                 "guest_write_refusals": ideck_title_storage_refusals(), "query_phase": queryPhase, "sequence": 1, "schema": 1, "pid": getpid(),
                 "build": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
                 "result": result, "token": self.tokenString, "wave_before": self.wave,

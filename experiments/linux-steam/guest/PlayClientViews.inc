@@ -2,6 +2,10 @@
 #include "PlayClientViews.h"
 extern void *dlsym(void *, const char *);
 
+#ifdef IDECK_LAB_LOADED_FACTORY
+#include "LoadedClientFactory.inc"
+#endif
+
 /* Borrow the original wrapper's initialized Steamworks interfaces on the
  * SDK thread. SteamAPI_Shutdown owns release of its existing pipe and user. */
 static unsigned client_views(void *sdk,uint32_t expected) {
@@ -29,7 +33,12 @@ static unsigned client_views(void *sdk,uint32_t expected) {
     if (!subscribed(v)) return 7;
     v=user(c,u,p,"SteamUser023");
     if (!v) return 8;
-    return online(v) ? 0 : 9;
+    if (!online(v)) return 9;
+#ifdef IDECK_LAB_LOADED_FACTORY
+    return check_loaded_factory(c);
+#else
+    return 0;
+#endif
 }
 
 static bool query_views(struct ideck_play_sdk_scope *sdk, const struct ideck_play_query *q,
