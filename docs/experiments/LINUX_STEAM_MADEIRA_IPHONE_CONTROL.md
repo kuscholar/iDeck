@@ -6524,3 +6524,103 @@ Installation alone demonstrates none of these.
 | start-0-startup.json | 2bbf42457ffa0a56cd6133d28b577df7ce96cc7b031eb133066bda93e1d8a08f |
 | start-0-health.json | c63842f61c84fb04955365104a604345343ff54a36177c0106b5266052ba6b53 |
 | launch-181.json | 24ef403c88c7e8ebcd9bff47899445f0b0f847fecc353d7d599b625761e180d3 |
+
+#### Build 181 Air adopted the reservation and matched the versioned factory
+
+Build 181 on the configured wired Air recorded backing enabled,
+hold status 0 and 2147483648 bytes before Linux. Wave 2 at the 198 s
+sample was followed by the real Steam home, menu, Library (40),
+Installed (1) and Ratatan. Menu and title transitions took multiple
+observations. The selected Lab remained in the foreground. The installed
+ARM64 wrapper and Linux SDK matched the signed package. Enabled JIT
+after the Lab control and checked the armed receipt at zero Play
+submissions and six pointer jobs.
+
+A single wired tap at 110,386 caused a spinner. PID 70280 recorded
+one native capture, one SDK observation at stage 9, sequence 1 and
+AppID 2949320. Reopened the existing prefix exclusively with status
+zero and no guest write refusal. The matched Wine log explicitly
+records adoption of the early 2048 MiB reservation. No fallback
+failure or guest translation OOM in the captured logs. This distinguishes
+180, which had the same caller and wrapper but failed before the query.
+This sample cannot establish repeatability or sustained gameplay capacity.
+
+The x64 request 0x34515149 received 0x34525149 for the same AppID,
+generation and sequence 1. The explicit SDK SteamClient023 request and
+resident factory agreed, SteamClient017 resolved and the extra reference
+closed. The six auxiliary exports resolved. Only the live AppID,
+subscription and online views were queried. No Windows Steamworks
+client objects were returned. Compared with category 14 on 179, this
+supports using the SDK's versioned accessor. The change in address
+reservation timing prevents a strict single-variable comparison to 179.
+
+Five provider frees, both termination calls and the Wine host agreed
+on a clean exit. The Linux wrapper remained diagnostic 125 (guest 403
+wait status 32000). The native terminal reported phase 7, status 0
+and resumed input. The title page reappeared. Back returned to the
+Installed list, with 10 pointer jobs, zero failed and wave 2 at
+health sequence 77. A separate Steam process-log follow-up was
+unavailable. Counts are from the original native log, SDK receipt,
+paired files, before and after health and observed input.
+
+The prefix listing had 1764 entries with three complete exchanges.
+The game and Windows DLL hashes remained fixed. Only LastPlayed
+changed in the manifest. Cloud showed out of sync without a chooser.
+No additional login, Steam exit, or manual save choice. No game.exe.
+Zero full game cycles.
+
+Next verify an actual game-facing Windows interface and callback
+lifetime. The owned x64 control has no CreateInterface export.
+The [Valve PE adapter](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamclient_main.c#L362-L369)
+requires translated Windows objects and a corresponding native side.
+The [native loader](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/unixlib.cpp#L681-L700)
+cannot directly access the separate guest ELF from the Darwin host.
+Preserve this live session and the Linux SDK owner's lifetime. Do
+not substitute the one-shot diagnostic for game client admission.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Package manifest | 37f0750c2dd07050216d50abd525775951884a369431acb760f3d5c461f7d5a4 |
+| Inputs | d3a440366db56cd483ffa655a5a4069c933b7da1e3afa67b0d5e2e33eb89f74a |
+| Early wave | ad92a1d804bcb8d75f358c50ebf2f76f39e07203db17a49a70c129b4ac668ee5 |
+| Armed | ae0244ce61c1d21c814d8d4d9de6ba29bf73d22c283abbb5d5ab037794181378 |
+| Bridge | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| Compatibility | 0b21e10bc6bf506fe8bb18a689db383e379f7fad7e2294faf5e48dd459292a5a |
+| Views | ec666e071a06b455e64c0cb4d47dd20e918f2937c6b71060fb5ba65ca5399604 |
+| Factory | 195738206a513c665143b360bf25743b3002c2bba46e345a37594b1cbe427127 |
+| Live summary.json | 1208616c2046c737f84faf541dcafef80dbc6ba13948364852e828cf24e9c218 |
+| Live wrapper.private | ab20d6f9978502b27f047434869ce56b43e65f0fb1bcbba769924b12540034d4 |
+| Live sdk.private | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Diagnostic readback.json | 6c1f69aa58a323c1dac9639fbecb0e9a7143f67a259a4468c3c182aa51cbf6c8 |
+| Diagnostic owned-terminal.json | 1565e99f962cd118771668fefc69801e032aad63d1fa92075fb69df3f5c10666 |
+| Diagnostic owned-health.json | c0d1cca811f8029adfc09d3cc2cee7546cd2ac691a631bdd59d72cfe94a93fa1 |
+| Diagnostic owned-startup.json | 2bbf42457ffa0a56cd6133d28b577df7ce96cc7b031eb133066bda93e1d8a08f |
+| Diagnostic owned-native.private.log | 4174fbe64c9666f6b2a2e300129339005018bd96b43d13813cae1b176f8d31c4 |
+| Diagnostic jit.private.log | b104f6fda15ae5c349264822cf460ec5c38b6018be0fb50475ca85ae47e8b5dc |
+| Diagnostic client.exe | bbac359cd7fd8b57c346c18f4afb4c451a98557c856abc417896ad49d52b805f |
+| Diagnostic x64-query.bin | 397fca39f6496e9732bcdf32ea4a0ed9a92f3210b17e6ba78d882684102a81af |
+| Diagnostic linux-reply.bin | 34a508eeeab1d40b6bc05e3178923df6bab2d3dc63ac136fe41efe7c249d3634 |
+| Return current-startup.json | 2bbf42457ffa0a56cd6133d28b577df7ce96cc7b031eb133066bda93e1d8a08f |
+| Return current-health.json | c1f0d6e84336c1414d10b936e8e5ce90ebb2ded193b1dc639366978bc32ddf1a |
+| After verification.json | 3ad65e51ff873a9e9b2739665beb5e8ba242e2dae98361738b7705357928fd22 |
+| After compat.json | edbd462c3176c1f5b750af6195ee27744743f7376630ba93823c9c98f23790f0 |
+| After manifest.private | 9493fa304526f839c3c2b865dacba8195993a764fd1c2f92053d3eea4141a907 |
+| After exe.private | 2cbd29c05180cb9ce866cfa2e98d0852f698e9dc72ed34f30a99be572d2386b4 |
+| After sdk.private | e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d |
+| Screen b181-armed | 4389280c2dfdc249038e8bc41e69e298b2f4fcc19b9784250d4bccbcc70ac729 |
+| Screen b181-before | 532fb85bb996e34723d70f239fd9a2141dd1993d444688552fbaeb392fc6be09 |
+| Screen b181-detail | 34618a1a99b66a6352089e7fc362d336918023865b7bf8018c343417100dc9a6 |
+| Screen b181-home | 6e72e840b47bc5b13deec5c0e3772f2e44d3312542c162d1e54eb23cb9347c16 |
+| Screen b181-idle | 2100ad7f3f9e947a2eb88299dd480b6e50532be53fc29be81c4911eedb51bd58 |
+| Screen b181-library-return | dfa19c5f1e37d3455828ece880bb27e7f49b823c632abb614413ac4e96b00306 |
+| Screen b181-library | 0a76cdc0ff0f772141143cb9e262ef39919e036730d374050beaea030880d61b |
+| Screen b181-main | 368a4ba89e851b487e8e1009db4bf18728a730cc5ba98850f44ab77a436983d0 |
+| Screen b181-menu-loaded | f52f238938532b06c74e5d312d3bb0a8cfc8b3b511713f1e245a72bc287e91fe |
+| Screen b181-menu-open | 4c0eff9485f46915952efdb0afcbb15de969eedd7cedf4e7293979b26b5e9782 |
+| Screen b181-menu-ready | 66c7397cc101ae82b2827f36cc054f9f73b6ac6c7962ec3646dce357069a38c5 |
+| Screen b181-menu | 273bca811ef8437ae676f967845d20ba382a053d557448ba4231758b4d0325a4 |
+| Screen b181-play | 88f70a60b504bea48f97ce00dc54d69c8feb06a76f1f4cfc68902999a1da6fa6 |
+| Screen b181-prompt | 4425bc3623e332324f0acacef0f1b1ea44afb3e3f39815fe2f85555890ad8f17 |
+| Screen b181-ratatan | 90d02ba1a20a73243b47cd3c281824f91e1c5bf960332d9f92a24421412f18a5 |
+| Screen b181-return | bcbb41b51e7ba6394582fd2d503530faa4ed8821a6969bccc08a04e20c032b0a |
+| Screen b181-title | 3274475f28e36abaa60104e706205b9ab4cadb14a5c55261bfb730674d0a5cc7 |

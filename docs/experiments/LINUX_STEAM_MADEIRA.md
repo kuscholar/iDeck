@@ -2,16 +2,17 @@
 
 ## Current Air checkpoint, December 17
 
-Build 180 on the selected Air retained interactive Linux Steam
-after one Ratatan Play and successful prefix binding. All nine
-on-demand Wine reservations failed. Wine stopped at 0xc00000fd
-before the x64 request, so the new SDK accessor remains untested.
-The diagnostic wrapper returned 125. Zero of two game cycles qualify.
+Build 181 on the selected Air combined private file sharing and
+the early 2 GiB Wine reservation. Wine adopted it on one Ratatan
+Play. The owned Windows x64 query received the versioned Linux
+client result and exited 0. Back returned to Installed on the same
+responsive Steam frontend. The wrapper returned diagnostic 125.
+No game.exe ran. Zero of two full game cycles qualify.
 
-See [device evidence](LINUX_STEAM_MADEIRA_IPHONE_CONTROL.md#build-180-air-exhausted-wine-arena-candidates-before-the-query).
-Isolate early reservation with private file sharing and confirm
-actual adoption before interpreting the client check. Preserve
-the live session and use fresh exclusive files per attempt.
+See [device evidence](LINUX_STEAM_MADEIRA_IPHONE_CONTROL.md#build-181-air-adopted-the-reservation-and-matched-the-versioned-factory).
+The game still needs a supported Windows factory, typed methods,
+callback handling and release tied to the original Linux Play.
+Preserve the live session and use fresh exclusive files per attempt.
 
 
 Status (Run83): Build 120 preserved authentic Linux Steam login and rendered Big Picture Home on Air. Interactive idle recovery and the one-login game and return cycle are still unverified.
