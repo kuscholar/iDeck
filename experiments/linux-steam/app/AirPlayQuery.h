@@ -9,4 +9,9 @@ int ideck_air_claim(void);
 int ideck_air_live(void);
 int ideck_air_exchange(const char *data_path);
 unsigned ideck_air_finish(void);
+#ifdef IDECK_LAB_WINE_ROUND_TABLE
+int ideck_air_round_service(const char *path,unsigned step);
+int ideck_wine_round_prepare(const char *path,const char *token);
+unsigned ideck_wine_round_counter(unsigned key);
+#endif
 #endif

@@ -1,0 +1,83 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include "PlayClientViews.h"
+
+#include "PlayRounds.h"
+
+#ifdef IDECK_LAB_WINE_ROUND_TABLE
+#include "WindowsWineDispatch.inc"
+#endif
+
+/* Exercise the real Linux SDK from one owned x64 process. Nothing here
+ * registers as a Steam client or implements a replacement game API. */
+static unsigned exchange(unsigned step, uint32_t *out) {
+    static const WCHAR *const temps[]={L"x64-query.tmp",L"x64-stats.tmp",L"x64-result.tmp",L"x64-close.tmp"};
+    static const WCHAR *const queries[]={L"x64-query.bin",L"x64-stats.bin",L"x64-result.bin",L"x64-close.bin"};
+    static const WCHAR *const replies[]={L"linux-reply.bin",L"linux-stats.bin",L"linux-result.bin",L"linux-close.bin"};
+    struct ideck_play_query q={1,step,round_kind(step),2949320}, r={0};
+    if (!round_request(&q,step)) return 11;
+    unsigned i=step-1;
+    HANDLE h=CreateFileW(temps[i],GENERIC_WRITE,0,NULL,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,NULL);
+    if (h==INVALID_HANDLE_VALUE) return 12;
+    DWORD n=0;
+    BOOL ok=WriteFile(h,&q,sizeof q,&n,NULL);
+    if (!CloseHandle(h) || !ok || n!=sizeof q || !MoveFileW(temps[i],queries[i])) return 13;
+    for (unsigned j=0;j<500;++j) {
+#ifdef IDECK_LAB_WINE_ROUND_TABLE
+        unsigned status=pump(step);
+        if (status) return status;
+#endif
+        h=CreateFileW(replies[i],GENERIC_READ,FILE_SHARE_READ,NULL,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,NULL);
+        if (h!=INVALID_HANDLE_VALUE) {
+            LARGE_INTEGER size;
+            ok=GetFileSizeEx(h,&size) && size.QuadPart==sizeof r && ReadFile(h,&r,sizeof r,&n,NULL);
+            if (!CloseHandle(h) || !ok || n!=sizeof r || !round_reply(&r,step)) return 14;
+            if (!round_success(&r,step)) return 40*step+r.appid;
+            *out=r.appid;
+            return 0;
+        }
+        if (GetLastError()!=ERROR_FILE_NOT_FOUND) return 15;
+        Sleep(50);
+    }
+    return 20+step;
+}
+
+/* Lab-only, one borrowed completion. Its payload may be read exactly
+ * once. Close asks the Linux owner to release before rechecking Steam. */
+struct player_event { uint32_t type, players; bool consumed; };
+static unsigned receive_event(struct player_event *event) {
+    return exchange(IDECK_STATS,&event->type);
+}
+static unsigned read_result(struct player_event *event) {
+    if (event->type!=IDECK_EVENT_TYPE || event->consumed) return 17;
+    unsigned err=exchange(IDECK_RESULT,&event->players);
+    event->consumed=!err;
+    return err;
+}
+static unsigned release_event(struct player_event *event, uint32_t *after) {
+    if (event->type!=IDECK_EVENT_TYPE || !event->consumed) return 18;
+    *event=(struct player_event){0};
+    return exchange(IDECK_CLOSE,after);
+}
+
+void mainCRTStartup(void) {
+    WCHAR app[16];
+    if (GetEnvironmentVariableW(L"SteamAppId",app,16)!=7 ||
+        lstrcmpW(app,L"2949320")) ExitProcess(10);
+#ifdef IDECK_LAB_WINE_ROUND_TABLE
+    unsigned attach=lab_attach();
+    if (attach) ExitProcess(attach);
+#endif
+    struct player_event event={0};
+    uint32_t before=0,after=0;
+    unsigned err=exchange(IDECK_OPEN,&before);
+    if (!err) err=receive_event(&event);
+    if (!err) err=read_result(&event);
+    if (!err) err=release_event(&event,&after);
+    if (err) ExitProcess(err);
+#ifdef IDECK_LAB_WINE_ROUND_TABLE
+    if (!lab_sdk_observe()) ExitProcess(69);
+#endif
+    ExitProcess(before==2949320 && !event.type && after==before ? 0 : 16);
+}

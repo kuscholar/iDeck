@@ -20,6 +20,9 @@ int ideck_game_file_policy_observation(struct ideck_game_file_observation *o) {
     *o=(struct ideck_game_file_observation){.submitted=1,.completed_sequence=1,.machine=0x8664,.appid=2949320};return 0;
 }
 #include "AirPlayQuery.inc"
+#if IDECK_LAB_PLAY_ROUNDS
+#include "air-rounds-control.inc"
+#else
 int main(void){
     struct transaction other={0},actual={1,1};
     struct ideck_play_query query={0};
@@ -36,3 +39,4 @@ int main(void){
     assert(air_io(&actual,NULL,&query)==_EINVAL && !ideck_air_arm());
     return 0;
 }
+#endif

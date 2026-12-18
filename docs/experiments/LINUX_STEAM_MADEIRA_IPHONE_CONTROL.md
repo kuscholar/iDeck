@@ -6624,3 +6624,1132 @@ not substitute the one-shot diagnostic for game client admission.
 | Screen b181-ratatan | 90d02ba1a20a73243b47cd3c281824f91e1c5bf960332d9f92a24421412f18a5 |
 | Screen b181-return | bcbb41b51e7ba6394582fd2d503530faa4ed8821a6969bccc08a04e20c032b0a |
 | Screen b181-title | 3274475f28e36abaa60104e706205b9ab4cadb14a5c55261bfb730674d0a5cc7 |
+
+#### Build 182 keeps one Linux Play across three Windows requests
+
+Build 182 starts at 0f579d2fde113cb87989adc89e8c75c300980843
+plus working inputs. At session resumption the last 181 receipt (PID
+70280, sequence 776) was stale. CoreDevice identified another owner.
+Activating the same isolated shell produced PID 71509, no startup
+arguments, zero guest workers and no Play. The white page explicitly
+reported the missing retained-frontend argument. This is separate
+from the earlier successful diagnostic. The reason for the PID change
+is undetermined.
+
+The original SDK query used a single message and consumed the AppID.
+The opt-in IDECK_LAB_PLAY_ROUNDS test retains that single SDK admission
+and uses the same descriptor for exactly three ordered exchanges.
+The owned x64 caller requests the versioned client views, an aggregate
+[Steamworks call](https://partner.steamgames.com/doc/api/ISteamUserStats#GetNumberOfCurrentPlayers)
+and revalidation before close. The original Linux Play thread pumps
+[manual dispatch](https://partner.steamgames.com/doc/sdk/api), matches
+the full call ID, event type 1107 and payload length and frees each
+borrowed event. It compares its local user and pipe across the call.
+Only a checked app ID, aggregate count or failure code can cross.
+No handles or account data are serialized. The last reply releases
+the local tracking state. The wrapper still owns SDK shutdown when
+the original transaction ends. There is no additional Steam client.
+
+Six sanitizer builds covered the legacy controls and the new guest
+and native transports. Checks included wrong AppID, stale generation,
+changed user, callback timeout, mismatched type, failed result, early
+close, a foreign descriptor and stale and duplicate replies. An
+unrelated callback sharing only the low call-ID bits was consumed
+and released before the matching completion. The 9624-byte new
+wrapper exceeds the old 8192-byte inspection limit. The new bound
+is 12288 with hash checks unchanged. All seven disposable fakefs
+checks passed including upgrade from 181 and downgrade refusal.
+A separate POSIX harness exercised the actual owned Windows control
+source with host-only file calls and injected callback fixtures.
+Eight scenarios included a successful exchange, bad callback type,
+timeout, changed user, lost descriptor, changed subscription, existing
+temporary file and truncated reply. Re-running the standalone test
+produced identical statuses and file hashes. This did not run the PE
+or any real Steam client. The Lab retains the same private backing
+and tagged Wine reservation.
+The signing tool completed a local deep verification, then the
+separate receipt collector exceeded its 30 s read deadline. Used
+the same app bytes with longer verification deadlines. Both certificate
+checks, entitlements, device profiles, whole-app deep strict verification
+and ARM64 linked text comparison passed without signing again.
+The original game DLL is outside this control. Success does not
+establish Windows client discovery, rendering or a game exit.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Earlier health | 5fb7d8085a7707dae2ad43601c11f86abb45fcd6dab3369a3f8bda2a1607c34b |
+| Idle shell startup | 407f946704d88c9081b9f5fd031e20148dea48552e0aea36a8b28bbb0e0baa62 |
+| Idle shell health | 7d28e41960ead3835771960ca2693b4962134bc6380d2604b9d8c325e612451d |
+| Idle shell screenshot | 666a33c9285b6342896f53bb55be19713e9652eef0124ddd1cef6b593c881882 |
+| LinuxRunner | 69a620b9cbae7ecc167f560fa73684ee2caf632826d8c50f69791098e933fd14 |
+| Fakefs | f77a1f1869340622de096c9d126b365d8b489d1a2bf962ff37f262a07ae195a1 |
+| ARM libc | 70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13 |
+| Combined test | 0efcacf6294be30d2dc2d76fd70a5b9e1138d428dbad8a5793de72e34a34f621 |
+| Combined results.json | a7d2ce47aa37db2eec0d839ed58cecea828315df0aa4cb95227e37c8d7e3924c |
+| Combined harness.c | 51e431816966aa5ec48ca5065dd0c6f06262891fd9239c0f181f9007323b239a |
+| Combined windows.h | 40a4ce6318d03af40eafdf5d316c160df880edf605f0a19c0fd56349c92354a3 |
+| Combined check | 4ab1dd624c0a675510199add675a1cd6e1459cd3fe563f51cfd621e132a62f41 |
+| experiments/linux-steam/app/ToolInstall.c | 0de93ad6b3ce10a5a6e23c2ac87f056107e5486cfe36b635b8fdf2b1e86fee79 |
+| experiments/linux-steam/app/AirPlayQuery.inc | 0e542e3f86669fdaa0457cd61646423dace14fb81640b8f571cb1d710748d90e |
+| experiments/linux-steam/guest/PlayRounds.h | a2b9b7186b67d9772c7d64772ecea097cc21e3081499cc25a7dc99649eaf1109 |
+| experiments/linux-steam/guest/PlayRounds.inc | 3274975e1dcd6a2756a849414e3190827505e7a77644613eedd9af6d0e23b7e9 |
+| experiments/linux-steam/guest/PlayDispatch.inc | 6858a4701f1c3957ab891487a25fb55fddcb3dae533381022dfe065952798caf |
+| experiments/linux-steam/guest/compatibility.c | e14dea5e4f8b17e938e830673502aa4c345ef09b97a29b2ea0836714d9fcc894 |
+| experiments/linux-steam/guest/windows-play-rounds.c | 060fb2f389aa60bc5d21a24a38dd0540c693508356941d54a8f724bcedd56844 |
+| experiments/linux-steam/tests/LabTitleClient.swift | c1ce687c00888c9a734812885b4199ff338581a921b06e694213a39af6ec40e3 |
+| experiments/linux-steam/tests/air-query-close.c | 2865caa3f64d88cd8171d2ccdb18e30dfd87c7f0e55b9cca3e7726a1604150e0 |
+| experiments/linux-steam/tests/client-views-control.c | 15124422c418771fb4be6187b58cc11846ac1b0005e526dcf11a69ee716cb418 |
+| experiments/linux-steam/tests/play-rounds-control.inc | 07d0cfbe67babcf01871374d64f58cc36975dc56d39b7ec5ef74adbd9df13b61 |
+| experiments/linux-steam/tests/air-rounds-control.inc | 67b10879e40c81ef07780678391e12841742df33e0b299b7ab985f3d7355f440 |
+| experiments/linux-steam/tools/verify-hybrid-package.py | e8159fe7fe63fae36c034487260df18179ac6647fcdf0895f7d9166dfa0e9b3a |
+| Build build.py | 3f3556d1dc010ee61ca57d704a43c91ade08529fa89e462847df5189c862cfb1 |
+| Build compile.py | 09854a62dff20263e5789c05d1ac0a825b7912a0340869b8f7c4936bc240772e |
+| Build adapt.py | 02b5da168d8ad16ea7cc74bc25d0280a6baef606f1a47dafcb84be329140ea6e |
+| Build controls.py | f31c10d58bb9a109da5d0fd92c4aab8651a28849eef5d13cde04d90c737e7f0f |
+| Build testpin.py | 2cfd4ccf5ddc0d0f9582aa506946d7026693da54e7031b41f5b6aaf792195c63 |
+| Build preflight.py | 1cf6f63274edb0f092953191b7eae68ec47b0470c9111f17f492bd48c0955a2e |
+| Build verify-hybrid-package.py | 255c28a789f13ef89eb85f9ba4ca7eafade41f7acd4ad3dec8e991ecee89fc0c |
+| Build stage.py | 55029064f245b39a0d4ddbd39cb92a704229f9f6ac6d074b102d138414c541cd |
+| Build sync.json | 5d7b09508c2a290459702040c27f9565b88e870b94512e243c5b57a06361c2cb |
+| Upgrade test.c | 80d2a57635a84089d9b78dcfdbf2abb8198455365967f94390b74dbc346e3f82 |
+| Upgrade 1/test | f7f9edbb85bafa8bdace3e622432279092753e61bad93881bed1f36e30cefaa7 |
+| Upgrade 1/result | 7ad6dec474150d01672bbca7b90ced95d4e3e4eec2c7d80afcd3910a937eebbb |
+| Sanitizers air0 | 92a6b09aef4e73e254ca466d22a0d98077550cd5d615a87ae9dfdf58859f2d4d |
+| Sanitizers air1 | 60f1586f2e708e9968d7e18f08288225ca287eaad1cd059ca340b4b7250fca14 |
+| Sanitizers air2 | 8cb6b674a346fda311af8ef1956180af76189c3393c694d31c8e5a17a5bf8bd2 |
+| Sanitizers views0 | 65ac61759c1b8650a43602cfc404d9550cf4603aa80634d0a4588c1951a08dd6 |
+| Sanitizers views1 | cb8c69e2114e620babffced7ab79aa2929f3aee99a80e6e0005ac64425866589 |
+| Sanitizers views2 | 68c4e4c3d79bbe10d847076e59cec7eee511a03cb0e979b01519910e1188f164 |
+| Sanitizers air2.log | 69a4e8ec61e1844c3c0e3ab82d002dd83262cbc011c40dd1a9ef63aaaf8baf8a |
+| Sanitizers views0.log | 9517fc2dfc565e9d64a4fe58b1580a798c2cf591ca7d1f9b5efc6fdf01183fcb |
+| Sanitizers views1.log | a998765196eff3976703d817b4b0fbab91020a74caf2a01fda2ceeecca72addc |
+| Sanitizers views2.log | 82ecbc52e02b87e14a54e0b473007b28a21436991ee0b9784e30312f350dfdef |
+| Pack prepare-evidence.json | d1f220185bc5523022c67afcf38c913c5b1b4b66719249c9795accabfd42eeb4 |
+| Pack preparation.json | 9ca93955c20aaf721497bebb40d2f698abebcf9b4d2d18426b32405c08e59551 |
+| Pack libideck_linux_frontend.a | ceb18aa0e13039b002eb313d017680e97bb9bb3e484cb5b7a33a0d0afdb70cb8 |
+| Source HybridLinuxMain.m | ed6e66d047e33a498c0717d5f9ba3a1bdcb76e8b741040c4ee740ec4338b53ff |
+| Source LabMappingOwnership.inc | cd639088112b1d63f2048ac49e59f29a7124a4a5802c74f8942dc0d54c313c15 |
+| Source libntdll_unix.a | 4fa06fef8e6fed45926d39b8cf2f237164f615dd25ec06503f3dc641be083894 |
+| Source LabOwnedTitlePath.swift | c1ce687c00888c9a734812885b4199ff338581a921b06e694213a39af6ec40e3 |
+| Source TitleClient.inc | ddcf25fd2e88e21a1522d049801540d89f57f9bd823a6f28ea62c788b2ac8828 |
+| Source TitlePrefixBinding.c | cf182e0e1a452c1bcdeea115aedd0791302bffad333e934830790b885eb7d7f9 |
+| Native ToolInstall.o | 7873cdb4604d78103703d55e0a9e33d8f4ce662e8e3c4349151380caed8968e1 |
+| Native LabBridge.o | 0edaa4bd323aed2d491cdeba5e96d14e0010fcb64948cad3fd9af11a25b9b29e |
+| Native app/LabBridge.c | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| Native app/GameFilePolicy.c | 91a84073c326c86407ce2653eff540d7eee56141ac57d2734f571ce0a4daa081 |
+| Native app/SharedSteamLibrary.c | fb2c74fc59876ab160fc71cbff301408acb2919824bde106cd6e3916bf661d18 |
+| Native guest/steam-launch-sdk-observer.c | c2471776c0975305537231ec823d5244227dfa579b849729ee5c90516f91ee20 |
+| Native guest/PlayClientViews.inc | ec666e071a06b455e64c0cb4d47dd20e918f2937c6b71060fb5ba65ca5399604 |
+| Native guest/LoadedClientFactory.inc | 195738206a513c665143b360bf25743b3002c2bba46e345a37594b1cbe427127 |
+| Native ideck-madeira | c0b1727896a5dd2335db52be7374cc9f2b9a9593e126a1b93cf6ce593b540008 |
+| Native owned-title-path.exe | 6e53dbf53eaa796d0986925dd58450566ba0ede6bf643288420bf8d7c1a8913e |
+| Read-only verification | 8b4e8d4813a98b8b581d4169dc68c60c16a303e6ce822e188ad50b0f0126e271 |
+| arm64ec-windows/xtajit64.dll | a3365a0d47f02efab8b31f4ae178e742769bcb827fd87c41c5db49de25ee590c |
+| arm64ec-windows/ntdll.dll | db85a43627162de1bc17d35cf3a4bb6a56af90e05afe37a368efa2350ce12410 |
+| LabCompatibility/libsteam_api.so | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| prefix-template.tar.gz | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| Madeira | 59152239cf07b4cefe808b6eec4137c54889dedd4940c2cc2c99ff84ee5639b0 |
+| PlugIns/MadeiraJITHelper.appex/MadeiraJITHelper | b505a0c4a31a2a8e2b24192a17fe37d379e3d2465c3fc7249809a713a72be2ad |
+| build-result.json | f161ea85c2a3a8ac2f901fcee4235eacb2f9c526983f6e0518d89efff7133286 |
+| package-validation.json | d947ecd7d6bb1c344813705eceae5a16ea92a382cb2bc0d5a6329019452d3654 |
+| linked-text.private.json | 5b27733a3d162515d5a90ab05931ddff5fcbda8f075f9e2e89bec4995c2668bf |
+| receipt.json | e28d932329501b343b86f172ae0dfe21a9610d651e90738c087a20198a2e6bb5 |
+
+#### Build 182 Air one Play and three matched Windows exchanges
+
+The CLI upgraded the idle 181 shell in place on the configured wired
+Air 4, iPadOS 27.2. The manifest matched byte for byte across install.
+PID 74195 retained the startup hash throughout. Before Linux the shared
+hold recorded 2147483648 bytes and status 0. The 198 s sample reached
+wave 2. The installed ARM64 wrapper and Linux SDK matched the signed
+package. See run83.dec17_b182_package for sources and dependencies.
+
+Foreground-checked iphone-control input reached Big Picture, Menu,
+Library (40), Installed (1) and Ratatan. Transitions sometimes took
+tens of seconds. Enabled the opt-in JIT diagnostic and read the armed
+state with six pointer jobs, prefix status 0 and no Play. One Play
+at (110,386) showed Starting launch, then the diagnostic notice.
+There was no second login, Steam exit or save selection. Steam showed
+Out of Sync without a conflict chooser.
+
+The first USB pull of the terminal receipt exceeded 14 s. Switched to
+a bounded CoreDevice read of the same attempt without launching again.
+One launch capture, SDK stage 9 with init 0, prefix binding 0, zero
+guest write refusals and one matched terminal. The exact x64 control
+and six 24-byte messages were present in the same private attempt
+directory. Generation 1 carried three ordered requests. Open and close
+both returned 2949320, with a Linux Steamworks asynchronous player count
+of 73 between them. See [the aggregate call](https://partner.steamgames.com/doc/api/ISteamUserStats#GetNumberOfCurrentPlayers).
+The checked SDK library, user and pipe stayed local to the original
+Linux Play. The same exchange worked after dispatch, which rules out
+a first-message lifetime limit in this control. It does not test delivery
+of a callback through the Windows SDK.
+
+Wine adopted the early hold once, released four provider allocations,
+and logged two zero termination codes without an access violation or
+stack overflow. The terminal reported phase 7, status 0 and resumed
+input. Guest 399 returned wait status 32000, diagnostic exit 125.
+The title page reappeared. Back at (1128,795) restored the Installed
+list. At health sequences 105 and 106 the same frontend was live on
+wave 2, one Play, ten pointer jobs, zero failed jobs. Prefix listing
+had 1796 entries with four directories containing the opening pair.
+Only LastPlayed differed from the reference manifest. Game and Windows
+SDK hashes were unchanged.
+
+The executable was the owned x64 test. No game.exe, game rendering,
+game input or game exit. Zero qualifying cycles. Preserve this live
+session. Next establish the game-facing boundary from the unmodified
+Windows SDK to a supported Wine-side client adapter, including native
+factory dispatch, callback delivery and release. The existing transport
+returns three typed results and exposes no Windows SteamClient objects.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Package manifest | e28d932329501b343b86f172ae0dfe21a9610d651e90738c087a20198a2e6bb5 |
+| Inputs | d1f220185bc5523022c67afcf38c913c5b1b4b66719249c9795accabfd42eeb4 |
+| Early wave | d4bfd3779049cd4fee2068907628eef2bb0deba5c0659a1e14fb2d3fc0fb9b0f |
+| Armed | 81345e5ceb7df9426d2d11e381430a4dc5b4dd436bf6bdc93b6a2e99bc94ea03 |
+| Early hold | b628215cb5b56838b64460bd3de771e4047d4203aa99074c111ff53bcf32d737 |
+| Failed pull health | 9741f8ddc1eb233b0dd35f51e71c3b7c4cf944e64f7a7144fb2b3f02ab421390 |
+| Core readback | ccda8c151aaca3f03e2f20f4150ef926dc6792f250278aa616ff63b993e89d68 |
+| Verify | 3434da44e612e26c72cda384b7ab742f765698d8b60250dffa0d23aee1679af9 |
+| Late health | 15afaefd150267a8211afe448a352fee03f2c7b8759d9c50982385be36f4486d |
+| Wrapper | c0b1727896a5dd2335db52be7374cc9f2b9a9593e126a1b93cf6ce593b540008 |
+| Diagnostic PE | 6e53dbf53eaa796d0986925dd58450566ba0ede6bf643288420bf8d7c1a8913e |
+| Admission last-health.json | d8c06b03c8adf0748a2c542badf7b5570f79cc17c0dfd2ac085a399e4385466f |
+| Admission last-terminal.json | 1565e99f962cd118771668fefc69801e032aad63d1fa92075fb69df3f5c10666 |
+| Admission ratatan-before.acf | 9493fa304526f839c3c2b865dacba8195993a764fd1c2f92053d3eea4141a907 |
+| Admission ratatan-after.acf | 9493fa304526f839c3c2b865dacba8195993a764fd1c2f92053d3eea4141a907 |
+| Admission install-182.json | b858204aa5532e1e2ca994b8e40251258469e583a660b1ee40f25daa9f8ff7e2 |
+| Admission launch-182.json | 98561e089542f862a271405c0a8111adb6b1e6a23686fdd026efe0ad69d46948 |
+| Admission start-0-startup.json | 46314d6e1156c6f3d05f7ea2b1a0788ef85a5b839a562376c18a5782af3967a2 |
+| Admission start-0-health.json | d4fe1c9efa132bcf889d2cf3b9b1274066e3042cbb326be6667e6b1f634cc90f |
+| Live summary.json | 0e89d30a7c8f49be92c3bbc47ff9593b341eb1f62ec132d6589f18e4a6187de1 |
+| Live wrapper.private | c0b1727896a5dd2335db52be7374cc9f2b9a9593e126a1b93cf6ce593b540008 |
+| Live sdk.private | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Diagnostic readback.json | 85887986619ebf888a5df832c40265ab4be1766f8e1085a2d428b56eafd3c241 |
+| Diagnostic owned-terminal.json | e21bd9d3dbed37846335c727d5566652167514c0000f3ded1fca56c4a88dc393 |
+| Diagnostic owned-health.json | 3d481daa11b14528ca9d84b841562aa8a84eded85709ff99116b399ce39a0f1e |
+| Diagnostic owned-startup.json | 46314d6e1156c6f3d05f7ea2b1a0788ef85a5b839a562376c18a5782af3967a2 |
+| Diagnostic owned-native.private.log | 7ecff91f2c6ac2db7323ac1c75f22801768046a734de4bce818791a96dea2297 |
+| Diagnostic jit.private.log | bb113e03aa1296b2fa599fd40bed89750a786f660180cd2e39efe1faef01c80a |
+| Diagnostic client.exe | 6e53dbf53eaa796d0986925dd58450566ba0ede6bf643288420bf8d7c1a8913e |
+| Return now-startup.json | 46314d6e1156c6f3d05f7ea2b1a0788ef85a5b839a562376c18a5782af3967a2 |
+| Return now-health.json | 5f2325ca110963916f80605f08952d792189bf22943991436259656c1ad56278 |
+| Return kernel.private | 024318ddefea4f509b4b50a80c27ff9ce51b582323c26e39a7e0c731fa3a9015 |
+| Return summary.json | 88c7ab7afd3c49de7f5262b7e4aae31a5cb3a9b222ee786c1696aaa4bb3a92b0 |
+| After current-startup.json | 46314d6e1156c6f3d05f7ea2b1a0788ef85a5b839a562376c18a5782af3967a2 |
+| After current-health.json | 7cff05a0642b3378eea4898ce50a01e1563f8d0c02025d00a65083d7cbbe8c4e |
+| After verification.json | 045105f8e81e45c51b445c47307965cf0d96636ab6bb60985ba541e6392c6955 |
+| After compat.json | b465f1bff14b3537c2fa8dbaf943ef3fa0fe50530d61ee08b9decc4152349791 |
+| After manifest.private | 714df2f3a625cada9c5aae829e3f1840f6b6478aa43ffa62881bad002b510306 |
+| After exe.private | 2cbd29c05180cb9ce866cfa2e98d0852f698e9dc72ed34f30a99be572d2386b4 |
+| After sdk.private | e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d |
+| x64-query.bin | 397fca39f6496e9732bcdf32ea4a0ed9a92f3210b17e6ba78d882684102a81af |
+| linux-reply.bin | 34a508eeeab1d40b6bc05e3178923df6bab2d3dc63ac136fe41efe7c249d3634 |
+| x64-stats.bin | 8abb949da3bfe65970c937150516b7cf04e76b82075f797e47b1d49ba3aaf1d0 |
+| linux-stats.bin | b76bad541f6dde13e83ac469ae804ca135a014ad3c004b4f78a3beed986d30f5 |
+| x64-close.bin | f8f5b5e17a0173b6951dc7943be914cfbe9ea71a2ea89473e17a574dda669198 |
+| linux-close.bin | 97b7a53ff51cc517962c4e3d1cb027a547f6aa20bcea634ae8a63ad2f85ca8b0 |
+| Screen b182-armed | 5d2e191f59a978b916d5de1baced0aa6f27d2246f91d22d081084764a44c9211 |
+| Screen b182-bpm | b3bf843ed4f5fbb12829813a956e6682446fc6521a1f6aa350e3bfe46025b71d |
+| Screen b182-current | 6ca1294a011dd217034e82d0141ab15bd79b6d8945bbda27d66bdcb08c9023e4 |
+| Screen b182-home-ready | b7dde36b160191169dfdaf554e75d6fdc1c70cded517b393b1a8e9c253888517 |
+| Screen b182-home | f534f669a0f879c2ff09cc866aaa7fe1a950f6492ddd1d759eaf1790a7fe5646 |
+| Screen b182-idle | 666a33c9285b6342896f53bb55be19713e9652eef0124ddd1cef6b593c881882 |
+| Screen b182-installed-return | 1e8974918a6f110e05bed8a2f66ceb2f442f0be5e0a04ce4546c430d2fc9ea63 |
+| Screen b182-installed | a67fe6204c963159f38d4aaa544f7a60bc992103ea302a846169fa54cad49c98 |
+| Screen b182-library-return | 7a265b95b9d7aa3a7cdca08418d2527bf948b667328a18d48f9e8c234cb7a670 |
+| Screen b182-library | c1661ac83957a6b9867a998014cd318df5798f96828cf79b745e3a2ab1ba72e7 |
+| Screen b182-list | 022a5a1f4d72c66fdbaa8fd68204bbf98c8b3f8f1954588cc1101d4d9c4cce10 |
+| Screen b182-main | 1db872868a592190cf39e8b495891bf9ac345b1a6eed6fa18ee9fbe23ea68c77 |
+| Screen b182-menu-check | c7445f32cf5b9b491589dd770136c8adaee8f4e681e9207e6500a7f1fc45ac2e |
+| Screen b182-menu-loaded | caaeedecf6334ab011965e559964a51c34ce8fc0127d0a9a7ec4e4e012665f2c |
+| Screen b182-menu | 47f3b4550f0f11b3f044b2f5218011da82f4d1ff007279256ec62dd6d6464145 |
+| Screen b182-play | b3a8a990e1459b0219caaa5a5759b585cdcbf5c65decf13e3810a9f855b5e589 |
+| Screen b182-progress | e558930f2b5b882edcace16b5a8efbd20b024f0b7a28acf7ba93b85818a31228 |
+| Screen b182-prompt | e639ae8d051df9c3d543fc9352296875e8207179c3f2d361df2a89d8fe7b979d |
+| Screen b182-return | 20a7afdc580226f25a2bcf579ebb66d5c48cc0dba01ac2802461f52216a7c498 |
+| Screen b182-shell | 666a33c9285b6342896f53bb55be19713e9652eef0124ddd1cef6b593c881882 |
+| Screen b182-stage | 61039499c71065c9d1755b68e553be6834430c4624ce343cc743b01ac76d3f99 |
+| Screen b182-title | d417911b46caf75b284790a7d2e5a8173d20a9d4fac0d93fa1fcdb59e63d9e9a |
+
+#### Build 182 host check of the Wine client adapter boundary
+
+Build 182 remains live. No device input or new Play for this check.
+The earlier Build 176 Windows SDK control returned category 1 during
+InitFlat, unable to determine the Steam client install directory.
+The current 1796-entry title prefix inventory and top-level bundled
+PE directories contain no steamclient-named file. No client dispatch
+table named for Steam appeared among the Unix call symbols in the
+signed app or linked ntdll archive. Both contain the generic fallback
+and DXMT's named winemetal table. These are inventory observations.
+
+A separate host test compiled Madeira's current by-module iOS
+selection branch, table initializer and binder with ASan and UBSan.
+It supplies module names and distinct addresses for unrelated libraries
+after a hypothetical STATUS_DLL_NOT_FOUND from Unix loading. The
+winemetal positive control selected the dedicated table. With
+steamclient64.dll, steamclient.dll, lsteamclient.dll or an explicit
+lsteamclient.so lookup name, 64-bit table selection returned success.
+Every one of 4096 slots in each selected table returned
+STATUS_NOT_SUPPORTED and left the output sentinel intact. The wow64
+control refused the binding. No on-device SDK load was attempted here.
+
+This distinguishes two failures. Client discovery already failed
+on 176. Even if a PE adapter were found, a successful table bind
+alone could not supply its native calls in the tested fallback.
+[Valve's Windows adapter](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamclient_main.c#L51-L83)
+initializes this Wine interface and dispatches through it.
+A PE-only copy would leave the native side unresolved. Next check
+a supported paired adapter's actual method and callback interfaces
+against the guest-owned Linux SDK lifetime. Keep the game disabled
+until both discovery and native dispatch are demonstrated. No substitute
+Steam client, login transfer or change to Wine selection was made.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Host test | 591148e7638c2ae7e43f01942a8ea807cb8778407fd13a62fe9f1a36b2cf70a3 |
+| Source | 26330221b5fd2837440d95ba158b24de8399f2b8e7247d0a97372758b06c0320 |
+| Selected branch harness | e3c005a6e7dc716a609bf78a389b7a1b73bdaab2492fff25d16ddca269beb173 |
+| Sanitized test executable | 276f29b82414835f4672218a2b493c7b17b37943e4b86182023df702cf17cdb0 |
+| Host result | c3906b8f6d3acc2ac1cc62f77c27409d4813f5d615fa997fdfd8f976f8a2dd5b |
+| Named call tables | 5d09d219ecc9c4ce17a8ff0655b6c14a3cdf9d537348000cf5c8dc12c8685ae8 |
+| Inventory check | e9d6492b65a16e98ddb80ad87b49246f0c19b93d760adc65624fce0967defe54 |
+| Signed executable | 59152239cf07b4cefe808b6eec4137c54889dedd4940c2cc2c99ff84ee5639b0 |
+| Unix archive | 4fa06fef8e6fed45926d39b8cf2f237164f615dd25ec06503f3dc641be083894 |
+| Wine PE | db85a43627162de1bc17d35cf3a4bb6a56af90e05afe37a368efa2350ce12410 |
+| Metal PE | 20a9e486bd97bae599177890d280060e3e27478ca6d697fde68493233f2de8f0 |
+| Prefix listing | b465f1bff14b3537c2fa8dbaf943ef3fa0fe50530d61ee08b9decc4152349791 |
+| Windows SDK | e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d |
+| Earlier SDK control | 852d1bf41564fd24df4f914caed99ef93a90609c1f8842d7c13b4bfdac417a0f |
+| Earlier failure | 5610bb7c476e033437015ce4172ed56f24c1fa4ebb6571d5cb4d83a612990574 |
+| Earlier category | e014b873eeeb48ae5bb5f624428dfcd5ab2db262c94bb9b9db1c82f5db7de54f |
+
+#### Build 182 retained frontend after the callback check
+
+The Air remained on the original Build 182 launch after the callback
+test. Two reads about 400 seconds apart saw health sequence 105 to 145
+and frame calls 207 to 298. Both reported one submission, ten pointer
+jobs with no failures and the same wave 2 frontend. No further input.
+The later owner audit was empty. This extends the observation window
+after diagnostic exit only. No game has run in this attempt.
+
+[Valve's PE factory](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamclient_main.c#L362-L369)
+wraps the native result as a Windows interface. Its
+[native component](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/unixlib.cpp#L680-L729)
+uses an Apple dylib or a Linux ELF depending on the build platform.
+All seven relevant exports were checked on the Linux side in this
+control. The original SDK thread alone handled callbacks. No Windows
+factory or Windows callback queue is bound to it. The host selector
+test in dec17_b182_unixlib also rules out relying on the generic
+64-bit fallback. The next useful test needs a paired Wine adapter
+with typed Windows method dispatch and a callback consumed and freed
+by a Windows caller, keeping SDK handles and ownership inside Linux.
+Keep the idle Steam frontend available. Do not repeat this Play for
+the same aggregate result.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| First | 88c7ab7afd3c49de7f5262b7e4aae31a5cb3a9b222ee786c1696aaa4bb3a92b0 |
+| Late | 2606a7f1a1002f45a1cfee4c238608333d59a705146eb42d9a90ee4b3e082123 |
+| Health | 4b8d35b9537e5de2b79080676fd51affc7d2692849ea3a55103ceeb0afd08b32 |
+| Startup | 46314d6e1156c6f3d05f7ea2b1a0788ef85a5b839a562376c18a5782af3967a2 |
+| Log | 86e6b52fea907b6009eac8b5486a03f8bc67bf11ff30a658c5ef78ce8b1f6175 |
+| Linux factory | 195738206a513c665143b360bf25743b3002c2bba46e345a37594b1cbe427127 |
+| Linux dispatch | 6858a4701f1c3957ab891487a25fb55fddcb3dae533381022dfe065952798caf |
+| Windows control | 060fb2f389aa60bc5d21a24a38dd0540c693508356941d54a8f724bcedd56844 |
+
+#### Build 183 Windows requests event consumption and release
+
+Source 0f579d2fde113cb87989adc89e8c75c300980843 plus the hashed working
+inputs below. Build 182 still owned the selected Air at sequence 282.
+The same guest, ten pointer jobs and one Play remained. The previous
+Linux SDK loop obtained the aggregate payload and freed the callback
+before Windows read a single reply. That did not exercise a Windows
+request for a payload or release.
+
+The Build 183 owned x64 caller now opens the original scope, requests
+one aggregate completion, consumes its typed result separately and
+asks for release on close. The Linux owner borrows only the matched
+703 completion for 1107 with the expected size and full call ID.
+It releases unrelated events immediately and keeps the matched
+event until close or early termination. The wrapper cleans up on EOF,
+timeout, failed write and malformed input before SDK shutdown. No
+handles, account data or native pointers cross the boundary. This is
+a narrow test of [manual dispatch](https://partner.steamgames.com/doc/sdk/api).
+It does not implement the game's [Windows factory and callbacks](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamclient_main.c#L452-L539).
+
+Six sanitizer executables covered earlier checks and the four-message
+control. All seven disposable fakefs upgrade checks passed. Eight
+POSIX end-to-end cases and twelve exits from the extracted wait loop
+passed again with the repository inputs. The latter forced EOF,
+deadline, short frame, failed read, replay and failed reply at two
+points. All released the one matching event exactly once, plus the
+unrelated event. These used test inputs on the host. Package, original
+profiles, certificate, linked ARM64 text, unchanged Wine and SDK
+resources and deep signature checks passed. The first verification
+attempt looked for Info.plist relative to the private verifier copy.
+The identical script in the repository resolved its scene manifest
+and passed the original checks before signing. No game qualification.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Lab before | b867b4c8fd0784f769db9a0a4d12bd3ea5c6a0e28da837868a650ed09cb8c672 |
+| Earlier terminal | 85887986619ebf888a5df832c40265ab4be1766f8e1085a2d428b56eafd3c241 |
+| First screen | 1dc3773e9464cfbe6a9c45a041337437ad693591168ee259213fc509e2004b6f |
+| LinuxRunner | 69a620b9cbae7ecc167f560fa73684ee2caf632826d8c50f69791098e933fd14 |
+| Fakefs | f77a1f1869340622de096c9d126b365d8b489d1a2bf962ff37f262a07ae195a1 |
+| ARM libc | 70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13 |
+| Scene source | 6b59bd19a98290d9d62cea939ecfe67b14a83e3adc96f8dc0ddbbd1d8f3ddb70 |
+| experiments/linux-steam/app/ToolInstall.c | f61d203586abfa74426f49a368e8ec020f195a7a8773323aa4ad439bedf4be9b |
+| experiments/linux-steam/app/AirPlayQuery.inc | 11707c4117e98bb46e98491d59ed28a0915a38a792881bd6e02bbda50bd0e9a5 |
+| experiments/linux-steam/guest/PlayRounds.h | ab6eef9919abbafce7420f2e234a29e40133cc38be052d901fd3167cc74ae52d |
+| experiments/linux-steam/guest/PlayRounds.inc | 4a299037efff856a15f74962b6deebc451e6270502c2da3efae42a4496c1e5b5 |
+| experiments/linux-steam/guest/PlayDispatch.inc | 074aa7064c13fe2d725c6af5442ffdfde17d7296891dc7294f5b5a35e2cf27ff |
+| experiments/linux-steam/guest/compatibility.c | 69defebccfdc6d7356b1db884b4552d442da3e05eb3cb564f5e1548f54b703b9 |
+| experiments/linux-steam/guest/windows-play-rounds.c | 2773bb483b30110a2b5a201a389f43474f0d92f0ac766cb4a93fbf6ae45f1968 |
+| experiments/linux-steam/tests/LabTitleClient.swift | a3e27b8121b7cb6ee241255e3b83dcdd302051ce4852f1e9621749d1104bb880 |
+| experiments/linux-steam/tests/play-rounds-control.inc | 1a379d5b16d3941e3627621c6abf037e5a8fe4a8c7b586c039da22b2666caa97 |
+| experiments/linux-steam/tests/air-rounds-control.inc | a08b4d9c30a34fadaa2b44f46315d76b4e8e0db558f4a519e2b53a4c05b72b78 |
+| experiments/linux-steam/tools/verify-hybrid-package.py | 546d1478cab26fcffc7bff26d589cb6768222b17a6af34339d800fbf1b0623e8 |
+| experiments/linux-steam/tools/test-play-rounds.py | f8bf2882718077b6cbf1d034146c5377642d621585ea97441775ed4d3e3b3792 |
+| Private build.py | f51270691ed957753fd40cdd74e1e039f7959c0d18e2833691a3cad8f82a841f |
+| Private compile.py | d040ec6f7eedd016e6d69a320293d4f3afe79b9ba56d6a92e0875ceafe147524 |
+| Private adapt.py | 00f61489553e9ab98ec06dec454f6ce00950cc93c91ebb9717e4680e86a2bf9a |
+| Private controls.py | 3b126f193999388792578fd271f5413f3984c8b6a20231c3a23d01da014ef042 |
+| Private testpin.py | 7e8bd5df022df6875a674d349f879da73b1feda2ecc73ee6acb51680bbe0bfcd |
+| Private preflight.py | 6106ca4bc2b956296f067d410b5dad3326f57068e268f3d69d351ee36bfa0439 |
+| Private verify-hybrid-package.py | 546d1478cab26fcffc7bff26d589cb6768222b17a6af34339d800fbf1b0623e8 |
+| Private stage.py | dfb3d478535efad65cb0dea9dc6170ddc892583480e97c3fbd0c10dbca8fdf3b |
+| Private sync.json | fd577f0555ff2ce43a97691d28eca12005a09d749b99b119d54372ee9e7eef6a |
+| Upgrade test.c | 1432d0c81d6067803b9f145d74ac0f7d1336ab5188647141fd51475d68c049d6 |
+| Upgrade 1/test | 4dd3f1fc06532f08b29ebdfff3d21c9c9a9eeeff9ff12e17301d51d0d27ca01b |
+| Upgrade 1/result | 7ad6dec474150d01672bbca7b90ced95d4e3e4eec2c7d80afcd3910a937eebbb |
+| Harness harness.c | f8fbfae5ade72fcb8a41111d9acdb01b99ace846579ed2d75fc815485dc3625e |
+| Harness windows.h | 40a4ce6318d03af40eafdf5d316c160df880edf605f0a19c0fd56349c92354a3 |
+| Harness check | 08801658fb25ef210a3cad2f0613cc7fe2e4339bb6878422f1ce5e765f99c9b0 |
+| Harness results.json | ed1dd7ce9dc11180e52d73d6021a9d8b02ddcd7b4940fa968b7cc99734c7303a |
+| Harness waiter.c | 904c15f1820108bae80bce61f40aee95368c9768b4f10d7841e8af64bdfb7ee3 |
+| Harness waiter | b98e8a11c2443dd840a6b06911f71aa9cb6261a832c5f9dfd329a7a65eb05bbe |
+| Sanitizers air0 | e62c1a13d3764ea23cb6023226d8e47dcb4db53f03e9103d25a9c660ab64c6ae |
+| Sanitizers air1 | 5b733c794d2d14d78a2e412c76e7a259fe3d3463b2912cbd1ef5b997f92f77a0 |
+| Sanitizers air2 | 1ffada427e4301b22204c90cd48037ee8c074593e340ffa239e53115137afdc7 |
+| Sanitizers views0 | f86db4c635fe649858ddaa1fc0ba2f7f99eb2c3c4c3334f7a85152784a8d0717 |
+| Sanitizers views1 | ed7a126cc99a8bba4eaca1cc7529b14750cb4c47536fde9b075f44625e05b293 |
+| Sanitizers views2 | dc284f87f1fa79a9a45cce7e179d18c81bcdc03f94a4a617299f5297319c6caf |
+| Sanitizers air2.log | 1278df8bdf764246aaea844ffb31c67913f165ee33f25c420ba8c64c75aae9dd |
+| Sanitizers views0.log | 9517fc2dfc565e9d64a4fe58b1580a798c2cf591ca7d1f9b5efc6fdf01183fcb |
+| Sanitizers views1.log | a998765196eff3976703d817b4b0fbab91020a74caf2a01fda2ceeecca72addc |
+| Sanitizers views2.log | 839dc235456aedda3018a067dec680085996f1659fc337dd7a415b51532286f6 |
+| Pack prepare-evidence.json | d8ab8219fb3b636a54ad356b33bd93601175a97552c297020bc4e9e583716495 |
+| Pack preparation.json | d9e288ac96ef155cf8bae90d5c98cf43962702b6512e1a11e318c6590961c295 |
+| Pack libideck_linux_frontend.a | 1269286d4cc1f883a1cae38ac0180d8e7b35784b63b2e49c55902208977e57b2 |
+| Source HybridLinuxMain.m | ed6e66d047e33a498c0717d5f9ba3a1bdcb76e8b741040c4ee740ec4338b53ff |
+| Source LabMappingOwnership.inc | cd639088112b1d63f2048ac49e59f29a7124a4a5802c74f8942dc0d54c313c15 |
+| Source libntdll_unix.a | 4fa06fef8e6fed45926d39b8cf2f237164f615dd25ec06503f3dc641be083894 |
+| Source LabOwnedTitlePath.swift | a3e27b8121b7cb6ee241255e3b83dcdd302051ce4852f1e9621749d1104bb880 |
+| Source TitleClient.inc | ddcf25fd2e88e21a1522d049801540d89f57f9bd823a6f28ea62c788b2ac8828 |
+| Source TitlePrefixBinding.c | cf182e0e1a452c1bcdeea115aedd0791302bffad333e934830790b885eb7d7f9 |
+| Native ToolInstall.o | 3b284090bfec8ead554cb2b6dbaca87c1706a388c02846055f8bb26cf908c520 |
+| Native LabBridge.o | ea418e1c447f6ec6d8126c2abe75302b9c7dc0d16714775610c524cb56df14dd |
+| Native app/LabBridge.c | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| Native app/GameFilePolicy.c | 91a84073c326c86407ce2653eff540d7eee56141ac57d2734f571ce0a4daa081 |
+| Native app/SharedSteamLibrary.c | fb2c74fc59876ab160fc71cbff301408acb2919824bde106cd6e3916bf661d18 |
+| Native guest/steam-launch-sdk-observer.c | c2471776c0975305537231ec823d5244227dfa579b849729ee5c90516f91ee20 |
+| Native guest/PlayClientViews.inc | ec666e071a06b455e64c0cb4d47dd20e918f2937c6b71060fb5ba65ca5399604 |
+| Native guest/LoadedClientFactory.inc | 195738206a513c665143b360bf25743b3002c2bba46e345a37594b1cbe427127 |
+| Native ideck-madeira | f7450950070a27131c47f6961471cf1ffc9eba394db384b124d1da64718ee503 |
+| Native owned-title-path.exe | 88612a77bb6a6a576f433b07578000ddb59ace04859d7cc0bc0602d9e754c270 |
+| Verification sign-183.py | 618012a14d2c0c0863061fb1171b0bd110d9ebcfdf8bb60825a79b52a204d7cf |
+| Verification verify-signed-183.py | bf648bbc22b88bf8f94bf67cbb4567d289010b4161ce97d4fcea221d3b387ba5 |
+| Verification admit-183.py | 2abb6a654c2759b46385db8f8708fc5191fc44fc0637207f562816f50f2c06db |
+| arm64ec-windows/xtajit64.dll | a3365a0d47f02efab8b31f4ae178e742769bcb827fd87c41c5db49de25ee590c |
+| arm64ec-windows/ntdll.dll | db85a43627162de1bc17d35cf3a4bb6a56af90e05afe37a368efa2350ce12410 |
+| LabCompatibility/libsteam_api.so | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| prefix-template.tar.gz | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| Madeira | f3b64f2d0d022c2e0979d05172df482becc571b989e889703ea9a4b8a1976a68 |
+| PlugIns/MadeiraJITHelper.appex/MadeiraJITHelper | 1283be056244aef0b766047e016da62d4a3114dc029b1265205f88949100560b |
+| build-result.json | f161ea85c2a3a8ac2f901fcee4235eacb2f9c526983f6e0518d89efff7133286 |
+| package-validation.json | 5eeff7255711e8706247182d88b20b80d4b6bc9b6eaa3ae620abff9befb0844b |
+| linked-text.private.json | 3863db2b55512d3191cd3232273aa1fa114c215a46558dc161929aa317210b25 |
+| receipt.json | cd98de9a78075c8b6b642799013311fb594c4d7251b73a9455e5ae72f8bd7fb9 |
+
+#### Build 183 Air Windows directed callback lifetime
+
+Build 183 on the configured wired iPad13,1, iPadOS 27.2. Sources
+and dependencies are in run83.dec17_b183_package. The previous Lab
+showed the idle Steam screensaver. SIGTERM was accepted but 182 PID
+74195 remained present with health sequence 366. After a fresh screen,
+matching terminal, unchanged input, inactive Steam logs and another
+owner check, SIGKILL stopped only that idle Lab. Installation in place
+preserved the Ratatan manifest and the previous seven exchange files.
+The first startup copy still named 182 PID 74934. Its origin is unclear.
+It was rejected. The next read matched 183 PID 74980 and its live owner.
+All readings below match that startup hash.
+
+The second frontend wave was observed at 221 s. The installed ARM64
+ELF and SDK hashes matched the package. The early reservation recorded
+2147483648 bytes, status 0. The iPad showed the X cursor, Steam logo,
+Big Picture, side menu, Library with 40 games and Installed with Ratatan.
+Menu and title transitions took tens of seconds. Wired iphone-control
+checked Lab foreground before each tap. No new login. The Lab JIT
+control armed at six pointer jobs and zero Play. There was no terminal
+file yet. One tap at (110,386) displayed Starting launch. Steam Cloud
+showed Out of Sync without a chooser. No save choice was made.
+
+The first read combined health sequence 74 (zero submissions) with an
+already completed terminal. The checker rejected the inconsistent pair.
+Without new input, health 77 recorded one Play for 2949320, stage 9,
+init result 0 and the exact same terminal SHA-256. Prefix binding was 0,
+guest write refusals 0. The single private attempt directory contained
+the exact owned client and eight 24-byte messages. In order, Windows
+opened the session, received event type 1107, requested the aggregate
+result (46) and requested release plus a fresh original-client check.
+Both endpoints returned AppID 2949320 at the session boundaries. The
+release evidence is the matched fourth reply and pinned code path.
+There was no independent SDK release counter on the device. All SDK
+pointers and handles remained local to the original Linux Play thread.
+
+Wine adopted the early hold once. Four provider frees, two zero
+termination codes, no recorded stack overflow or access violation.
+Terminal phase 7, status 0 and input resumed. Guest 399 reported wait
+status 32000 (diagnostic 125). Ratatan details reappeared. Back at
+(1128,797) returned to the Installed list. Health sequences 89 and 90
+still showed the same frontend with one Play and ten pointer jobs,
+no failed jobs. The prefix inventory contained 1831 entries and five
+directories with at least the opening pair. The original game and
+Windows SDK hashes remained unchanged. Only LastPlayed differed in the
+reference manifest.
+
+This controlled callback protocol does not supply a Windows Steam client
+object to the original DLL. The SDK discovery failure and missing native
+Wine table remain separate blockers. No game.exe ran. No game frames,
+game input or game exit. Zero qualifying cycles. Preserve the live Lab.
+Do not repeat the same aggregate test. Next test the boundary between
+a real Windows PE caller and a dedicated native Wine call table under
+a Lab-only module name. Require a typed response and clean refusal
+without a matching owner before considering game-facing integration.
+[Valve's adapter](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamclient_main.c#L362-L369)
+requires translated interfaces. No second login or replacement client.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Signed package | cd98de9a78075c8b6b642799013311fb594c4d7251b73a9455e5ae72f8bd7fb9 |
+| Inputs | d8ab8219fb3b636a54ad356b33bd93601175a97552c297020bc4e9e583716495 |
+| Startup wave | 65ea76b03930506fc20c1263df5a28517c8efe457fd800d01b264fda67af1118 |
+| Armed | 4e1b16acc65103b2cb8d52dbb7a9a2b716bd8ce96b3150ca2f1888bd00290235 |
+| Earlier stop | 376902defcc1fc1d54d0257850fb52fc98cedd3ed400b84799c4feec5bcf88f7 |
+| Old owner after stop | c52df7405dd4e8ff491f2cf1cdd34df8f16b912e05794d180823994039779b95 |
+| First health | 60a864312ad58e348498e0466f981966cbb72299db113e86a90f9327d05c254b |
+| First terminal | 8be7fe7f010d00d4f1fdb8b78eced50364c32a08af5dd7f68e39f99b26b717df |
+| Core readback | 1a41eb8bc4c9fb87da67a40f731999e945f132ecb996dab597a201ea25f0f59e |
+| Verify | e425d5bd72980b3573c57a2fcd60942a7956ac22cdd6341d636734017156a110 |
+| Validator | 6f85391a9d50926697c4b59757923b1b460128f613dac7f91e23cfaf6a140eb8 |
+| Wrapper | f7450950070a27131c47f6961471cf1ffc9eba394db384b124d1da64718ee503 |
+| Diagnostic PE | 88612a77bb6a6a576f433b07578000ddb59ace04859d7cc0bc0602d9e754c270 |
+| x64-query.bin | 397fca39f6496e9732bcdf32ea4a0ed9a92f3210b17e6ba78d882684102a81af |
+| linux-reply.bin | 34a508eeeab1d40b6bc05e3178923df6bab2d3dc63ac136fe41efe7c249d3634 |
+| x64-stats.bin | fce4aaecc2bab88e2f2a04566962ae288b1caad413b01723db1c5ab4443042a7 |
+| linux-stats.bin | f74d1a1356c11c21a2a304f924a1b62434964cd6718ad67266da808bcc6b997c |
+| x64-result.bin | 9dfb3fc5825e20c4cdc2c3fa7cc8bc36166784941c775c7a6cc8fac7bf263031 |
+| linux-result.bin | c05bffc741322e6782efafc35c86fa3983b07fc76e40640fbb26029974c05941 |
+| x64-close.bin | 4ee9adc01251de807f4053830d122e4c822a8f7936de35aeb36cf415d1eed5ad |
+| linux-close.bin | fe005862f6b786d57271b824423421a239d25f81766035b4b4c213d95613807c |
+| Admission last-health.json | 176c56f4762e1e56bea1b1d0b5aff4566093b3caa05ec26606b0e32ed7d92e17 |
+| Admission last-terminal.json | e21bd9d3dbed37846335c727d5566652167514c0000f3ded1fca56c4a88dc393 |
+| Admission ratatan-before.acf | 714df2f3a625cada9c5aae829e3f1840f6b6478aa43ffa62881bad002b510306 |
+| Admission ratatan-after.acf | 714df2f3a625cada9c5aae829e3f1840f6b6478aa43ffa62881bad002b510306 |
+| Admission retire.json | f5848e605997766e5c73e7a7af41d2d9ea8452b3348b0559d2b399b335d5dbb9 |
+| Admission install-183.json | 109d079ab3c6d1eb894ea373179ad5fde89f118a2d0040de1088ec8edf62192a |
+| Admission launch-183.json | 3a5e60283d69c413f13ad120a1a1080b296b0258e7cf71cf424d6741c26cb573 |
+| Admission start-0-startup.json | aa0040271d53cc3b01c4c3c67864414877425c48fdf9dfb8e129a6920aded4d0 |
+| Admission start-1-startup.json | 8c9b233bb1a4b944bffc686dd7f27fdff6a3fe584ab6df6af11a366751ce4824 |
+| Admission start-1-health.json | 6dcc4101ecd3ae61742725ab8ededb856173c2f457832bc8619bb039e0e36c11 |
+| Live summary.json | 0f9184c80387cabf120987dd8e72a272e6e46fd2c2b9b78a7bba89fd027eb705 |
+| Live wrapper.private | f7450950070a27131c47f6961471cf1ffc9eba394db384b124d1da64718ee503 |
+| Live sdk.private | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Diagnostic readback.json | d119e2a7cdce574131416e5eadf472faf3b9b7dbf2753402eac0764055c8061c |
+| Diagnostic owned-terminal.json | 8be7fe7f010d00d4f1fdb8b78eced50364c32a08af5dd7f68e39f99b26b717df |
+| Diagnostic owned-health.json | 651ef01a8f72717967e61d6bb0068406bfebf8bb9b090bdfc2c626bef9153c98 |
+| Diagnostic owned-startup.json | 8c9b233bb1a4b944bffc686dd7f27fdff6a3fe584ab6df6af11a366751ce4824 |
+| Diagnostic owned-native.private.log | ebab5d9e3b3cdd8e2d8191580e43b28743992a21553817fdd33ef952d50fcd7e |
+| Diagnostic jit.private.log | 51c40e7dc78c10effbda0a18eee245e8e3c8621a607f3257beaa172b32ce1432 |
+| Diagnostic client.exe | 88612a77bb6a6a576f433b07578000ddb59ace04859d7cc0bc0602d9e754c270 |
+| Return now-startup.json | 8c9b233bb1a4b944bffc686dd7f27fdff6a3fe584ab6df6af11a366751ce4824 |
+| Return now-health.json | 3931c53e814737ebde044d0e2dbb403a3d0bd0d06d08051949d229f72b607af4 |
+| Return kernel.private | f4069a3d31988524d0d046436d147a16965b6a4aba93153afbb315cab9f2485b |
+| Return summary.json | cb13b0440183a60a97e9642e5cf4796128b3a7f7d43b4db1720af80a37bdfb61 |
+| After current-startup.json | 8c9b233bb1a4b944bffc686dd7f27fdff6a3fe584ab6df6af11a366751ce4824 |
+| After current-health.json | 7dda726821e90a874bcf3be9f29f9b861767edb21cbb35a2ce259e6d2ee457cc |
+| After verification.json | 5e25812835f817af3dacace3937a31df60c26da76bcb476c3cd69d9061a89839 |
+| After compat.json | ac7b8bec9b1916f0fd5303de92c7ab2a210135f274be5873216b0cd516a9c063 |
+| After manifest.private | 6b7fd955b94f242c8ad640766fb61fa0bdce21312a60e982976c4c381b7e34c4 |
+| After exe.private | 2cbd29c05180cb9ce866cfa2e98d0852f698e9dc72ed34f30a99be572d2386b4 |
+| After sdk.private | e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d |
+| Screen b183-armed | 208c568ab97ccfdaae9f0d2e011d62de9b4287a508d125f5af09e05ebd294ef0 |
+| Screen b183-bpm | 467507a6499d371b67d1d3fa8f42d1ba1e9e62ecac2b27818d09589483cf1baa |
+| Screen b183-details | 163515dd1a763a6beefe28dbbe291c8033ead239f26b6bd53ad889c9cfbc3563 |
+| Screen b183-front | 6f7aa1ffca4ea78b9b19a14bc9fcb6382f9ecf8dcfe96bf8751b528d15a402e8 |
+| Screen b183-home | fe314ee8a33632a2bdf97c92b5ea7881887489c800d693a19eb4b91204831c33 |
+| Screen b183-home2 | edd7cf68fa52d2938a044c82a44d6fe8c98e9886754e712f66481c49a2d829c1 |
+| Screen b183-idle-recheck | fd37df8600228c6c91e0e2bb5d574b4f5d92f33f330707fb07b74a41a776c309 |
+| Screen b183-idle | 51ac7921ce004a93dee5d0a849933c7093c6e755cdb6a18f6fd92f0b0907ad58 |
+| Screen b183-installed-return | 347ee02e584b30bdc34310badcaa1f69d4fee6b6ecf1a064730d2aba3c1d65bc |
+| Screen b183-installed | 765d7a3d2f53d2bc8505fae7f35062f23c9c9c27910f5fdb6b0a78aad04d7353 |
+| Screen b183-installed2 | d644f5823ad36735ebcd052c4b83545f77b3cc78aa53bf37c4c30ee1e8dfd423 |
+| Screen b183-library | 8ae92e4f0581a16eff27c0f438e91f47d2723b77f6506158d5cd03de97f85e5c |
+| Screen b183-menu | d49b1e158a683200e5cf37d2e58d37da74b82b9dab960f6027fad7184979b059 |
+| Screen b183-menu2 | abd987b038b52fa4106ce9021563647160a9dda38d35ca056f8cb61a6cd20e40 |
+| Screen b183-menu3 | cadb86dda3f59defdfe1254c6be029f4e7ecb8bda669b97e66f8d1ffe7148ee4 |
+| Screen b183-play | c30dc283080fa536a4d89252388c265e49d07b885d997c6f08ee4b952e687995 |
+| Screen b183-pre | 1dc3773e9464cfbe6a9c45a041337437ad693591168ee259213fc509e2004b6f |
+| Screen b183-prompt | 57bbf03d588beeb935682756412582ffad4ab09dc3bad11dc59fa54873f16bfc |
+| Screen b183-return | e3d808ec3239207fc138e1148a92f9d0c9ed43d8ebf70b1ae81f987094056113 |
+| Screen b183-starting | c30dc283080fa536a4d89252388c265e49d07b885d997c6f08ee4b952e687995 |
+| Screen b183-title | db906943c251ade446c825e7f48f9344849d23308d7ebeaf828016596f0ea4d9 |
+
+#### Build 183 host comparison of an owned Wine module table
+
+After the physical 183 check, the paired host control compiled the
+same Madeira iOS fallback with a Lab-only branch disabled and enabled.
+It used a synthetic module descriptor, native test buffers and injected
+SDK fixtures with the actual Air transaction and guest round handlers.
+No patch to the shipped selector, Wine module, Valve DLL or iPad app.
+The untouched selector returned the generic table for the owned name.
+An exact x64 Lab name in the test-only branch selected two typed
+operations. The other 4094 slots were empty. The positive Metal case
+and all previous Steam-name fallback cases stayed unchanged. A near
+name, wrong Unix name and wow64 caller could not select the Lab table.
+
+The submit and collect entries passed all four typed frames with
+one borrowed completion. A missing or different owner, wrong AppID,
+duplicate request, early read, replay and late call were distinguished
+without exposing SDK pointers. Both sanitizer variants passed twice.
+The test does not exercise a PE, guest addresses, real callback
+delivery or Steam client discovery. The test supplies its own trusted
+thread-to-transaction association. Next prove that association in
+the actual Wine initial thread and a checked guest memory copy before
+enabling any device module. A filename cannot confer ownership.
+Keep the Linux session and original game files unchanged.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Selector test | e8e20d809decd803b63db746c8733eadfc8665e79fb09f89595a86c7a2a94dc8 |
+| Base | 591148e7638c2ae7e43f01942a8ea807cb8778407fd13a62fe9f1a36b2cf70a3 |
+| Binder | 26330221b5fd2837440d95ba158b24de8399f2b8e7247d0a97372758b06c0320 |
+| Dispatch bound | eda949b14df7a297c8ecc1bbd5b09edbed8e0c20af5cb9cce97693e8187f5929 |
+| selection.c | 9bf9c63a3132485400d9a797ebc941f31a54c4239f9e8e20518710f6627ae9d9 |
+| control0 | e47b03acee7c00c3b250e197b3c627b2a09d5142f987f0141748d9edd29ab647 |
+| control1 | e18cd6dcbdb1f6afe3d5310d39dda5784fd6a24b01d5bd90b4d52cec6fdd715b |
+| result0 | 45bc30a91587163ecb4f04080e450c8d14becf95ac6fe349972c96072c212254 |
+| result1 | 6e696f55bd23375bbd6d577bc490b6f7c1947d4465862095a62bbb0094ada565 |
+| app/AirPlayQuery.inc | 11707c4117e98bb46e98491d59ed28a0915a38a792881bd6e02bbda50bd0e9a5 |
+| tests/air-query-close.c | 2865caa3f64d88cd8171d2ccdb18e30dfd87c7f0e55b9cca3e7726a1604150e0 |
+| tests/client-views-control.c | 15124422c418771fb4be6187b58cc11846ac1b0005e526dcf11a69ee716cb418 |
+| tests/play-rounds-control.inc | 1a379d5b16d3941e3627621c6abf037e5a8fe4a8c7b586c039da22b2666caa97 |
+| guest/PlayRounds.h | ab6eef9919abbafce7420f2e234a29e40133cc38be052d901fd3167cc74ae52d |
+| guest/PlayRounds.inc | 4a299037efff856a15f74962b6deebc451e6270502c2da3efae42a4496c1e5b5 |
+| guest/PlayDispatch.inc | 074aa7064c13fe2d725c6af5442ffdfde17d7296891dc7294f5b5a35e2cf27ff |
+| guest/PlayClientViews.inc | ec666e071a06b455e64c0cb4d47dd20e918f2937c6b71060fb5ba65ca5399604 |
+| guest/LoadedClientFactory.inc | 195738206a513c665143b360bf25743b3002c2bba46e345a37594b1cbe427127 |
+
+#### Air inventory of Linux Steam compatibility modules
+
+The wired Air 4 running the 183 shell had two small files in the
+Linux Steam legacycompat directory, 20 and 18 bytes. Their literal
+relative targets were present in the same Steam installation. The
+64-bit Windows PE had 26547864 bytes, the x86 PE 21554840. Both
+exported CreateInterface, Steam_BGetCallback, Steam_FreeLastCallback
+and Steam_GetAPICallResult. Files were checked privately, never loaded,
+modified, or copied to a prefix by this inventory. This narrows the
+prior absence finding to the Windows prefix and top-level bundled PE
+directories. The original Linux package does contain the matching
+architecture. No working Steam connection follows from the exports.
+
+[Valve's staging code](https://github.com/ValveSoftware/Proton/blob/proton_11.0/proton#L1114-L1133)
+considers legacycompat files and a runtime-specific client. The
+[Wine initialization](https://github.com/ValveSoftware/wine/blob/proton_11.0/loader/wine.inf.in#L1396-L1409)
+configures client paths. The [Steam helper](https://github.com/ValveSoftware/Proton/blob/proton_11.0/steam_helper/steam.c#L206-L220)
+also invokes the adapter. The [native bridge](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/unixlib.cpp#L706-L726)
+creates a pipe and connects to the running user. Source blob IDs,
+respectively, 268d6e0039278633fc4aaee3c230643743203fcb,
+33896d13ff9d7bc3525ccb6ef9aee376f4bbb2a8,
+b81622dd61ffa17784413fa1d6918558516d9700 and
+229c96bea75f952488fdf844b1114120bb0ea01c. Test discovery and actual
+connection separately. Never advertise a fake running Windows client,
+copy login state or treat an installation path as authorization.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Scanner | 46668aee900faf99340b6566e8100a691c364688ee67257099365d5d3e7f6de1 |
+| Reader | 9885b96cb87fe691b0123f038fa7100d88de738e2f139fa0ee9295004a53761d |
+| PE inspector | e7991d37d5188a4952ceb7947b81c32acc598a50512ddc72c5369720edbaba2d |
+| Links | 7835eff9a5d60dad400c0ddf23a5fc41bf055ac477a14d02092b12f78741de53 |
+| Targets | 1de57adcd641e827097b04a0442beecdb380c6a4f35f827f8c3b7b3c723a5451 |
+| Root steamclient64.dll | 253e0a11a4415b38c78a42f7bdd6ecc426455f06c1ba6453a48090df3142dbbc |
+| Link steamclient64.dll | 0501d19acd4d3c17f8d8d801a7d625f8672bc3232fd6fdc542baee76b9a594ed |
+| Root steamclient.dll | a9b8b9905889888787f9da18aa91550814cc36708129b3956af66e5dc037dc3f |
+| Link steamclient.dll | d83bea0696e03461d5faa412562d15b8141ba3ab6d020240442ca18001f82a1f |
+
+#### Build 184 dedicated Wine dispatcher and original SDK check
+
+Source 0f579d2fde113cb87989adc89e8c75c300980843 plus working inputs.
+The old PID 74980 startup no longer matched the Lab owner. Its retained
+health sequence 711 had one diagnostic Play and no game. The foreground
+was SpringBoard. Ordinary activation left the same new owner 76144,
+an idle 183 shell with no Linux workers, guest entries, input or Play.
+The previous session's end has no determined cause.
+
+The disposable Wine source reproduced the prior virtual.o ARM64 text
+SHA-256 40b11bdc0e909d164a98b5bbb5001602f5b7794a41ac01d0845305df80ccacaf.
+Only that archive member changed. The Lab PE uses the
+[Wine module lookup](https://github.com/wine-mirror/wine/blob/master/libs/winecrt0/unix_lib.c)
+with its own export name. The dedicated 64-bit branch requires an
+active matching initial Wine pthread, generation, attempt token,
+retained launch and title storage. Calls carry no pointers. Only four
+ordinals can pump the fixed 24-byte records in the attempt directory.
+The former independent Swift pump is absent. This isolates whether
+the PE can drive all four rounds through the native Wine dispatcher.
+The original game SDK initialization is a separate, classified follow-up
+on that same Play. No Steam client module, registry changes or Windows
+Steam installation. The control never starts game.exe.
+
+Sanitizer checks against the actual Wine initial owner tested wrong
+tokens and threads, premature or repeated calls, argument refusal,
+removed storage or Play and changed directory permissions. The pinned
+staging tool reproduced the two source copies. Eight existing file
+controls and twelve waiter exits passed. The original ARM64 wrapper,
+Linux SDK, PE ntdll, FEX module and prefix template are unchanged.
+Build, pinned package, signature, original device profiles, certificate
+and linked ARM64 text checks passed. No physical conclusion from signing.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Prior terminal | d119e2a7cdce574131416e5eadf472faf3b9b7dbf2753402eac0764055c8061c |
+| Last old health | a0f0aa7b3593d8e79e636256d0e8efdf1163d8c61a01d62cf58de39a88679360 |
+| Activated shell | 90d82521509d342bec0d800507fb81b3c447d862b3b1818a18db202223f1c101 |
+| Startup after activation | 4c858d6bf502c6f8a2b21ad4627a0bd5e92cc6f69b0f498956fd8eaf4b639ba7 |
+| LinuxRunner | 69a620b9cbae7ecc167f560fa73684ee2caf632826d8c50f69791098e933fd14 |
+| Fakefs | f77a1f1869340622de096c9d126b365d8b489d1a2bf962ff37f262a07ae195a1 |
+| ARM libc | 70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13 |
+| Wine recipe | 44db5895722d3be44c59966e9cfbf4972a0aafed62a05a29f4a394af3ba1611f |
+| Wine config | c76bdf0604151fa157155ced412e70b1aa3e561bd3f74ea378e618f4347d2cc8 |
+| Wine PE reference | 1626e51eaaa8841cc6a034afd868581efe2ee2f8357ecc96128d0120a2e02f81 |
+| Base virtual | 8f58806a4f753b7fab24e697f1b1a95cbc24edd13228587404ec652d03d7312b |
+| Base archive | 4fa06fef8e6fed45926d39b8cf2f237164f615dd25ec06503f3dc641be083894 |
+| experiments/linux-steam/app/AirPlayQuery.h | 853cc496d6bdae048df3fd5ac1e3e950b4b364e0475a5756faa1d37504195e94 |
+| experiments/linux-steam/app/AirPlayQuery.inc | 2909aae6b3c5103c724e575b696ea1470b894c0b7f2291d12656a7475332c45d |
+| experiments/linux-steam/guest/windows-play-rounds.c | 0448c23bf6bcfeb2c5209167030435ae70cdb9d55657d93f5ff37a56b737f110 |
+| experiments/linux-steam/app/WineRoundSelector.inc | 191eb0e5bd36a4b4daab11f956e9f9776b23ecfffda14e79d2ff142af6f23661 |
+| experiments/linux-steam/app/WinePlayTable.inc | ef90d3f690f77593ddf0c328e7793b0c44f77a881f024c1594d48e18373f820c |
+| experiments/linux-steam/app/WineRoundService.inc | 78d4dd3e393279b3195378d6b738990c22ca01e574327b861f89028e0b5e412e |
+| experiments/linux-steam/guest/WindowsWineDispatch.inc | 9ffedc2987e91e2b5bf7a8b50d4c5f503125d98dad702ea53203cd54e3cabcb5 |
+| experiments/linux-steam/tools/stage-play-unixlib.py | 856f3797251063c13b330e7657a91787ba4e068ebbbecbd22a5eb046edd8eafb |
+| experiments/linux-steam/tests/test-round-table.c | 9acab5bbfbf6d68b045d705e0b49daed1fe2173c79284cf887a2c07026c50545 |
+| experiments/linux-steam/tests/LabWineTableClient.swift | f9ffd195801d525e0e185b4c905bdf1e510178ca12ebc34fbe4f9597ae6d52bd |
+| Private build.py | 894b8465c5736074a3d2ae7bc334824da1cb077decfaa858214826639813fe0b |
+| Private compile.py | fb2cb76353e1c9119b94ac402d1b8edd7ba86576063b1b3e40566e8dbf142e72 |
+| Private prepare.py | 24d2a8d7bba39ff3c6eaf4d7c587c0267eb48912e7d9466fb612385206dcb468 |
+| Private rebuild.py | 6ecaa2afd8a4dfd917dcb29afb4b1c664f841c460c802b05173a9b2bc6c1a1fc |
+| Private preflight.py | 3dc3842470469eb938515867937a4799ee355340e627b08c005ffa3dfe990f9c |
+| Private verify-hybrid-package.py | 546d1478cab26fcffc7bff26d589cb6768222b17a6af34339d800fbf1b0623e8 |
+| Private stage.py | 129859db090b40135b528413f92512d795b42d89d8d4a3861da3791357b3bef4 |
+| Private sync.json | 06cf4e582740f698608bf72257a714723b31aba0594f653c04346a3009c4d117 |
+| Regression harness.c | f8fbfae5ade72fcb8a41111d9acdb01b99ace846579ed2d75fc815485dc3625e |
+| Regression windows.h | 40a4ce6318d03af40eafdf5d316c160df880edf605f0a19c0fd56349c92354a3 |
+| Regression check | 59e6d4d4e486a4743d8941a969fa07f45a25b7c2e539fd7aed205dad67ecf0fe |
+| Regression results.json | ed1dd7ce9dc11180e52d73d6021a9d8b02ddcd7b4940fa968b7cc99734c7303a |
+| Regression waiter.c | 904c15f1820108bae80bce61f40aee95368c9768b4f10d7841e8af64bdfb7ee3 |
+| Regression waiter | 38bdcc060efadbebf49f3b4d0e5e6155fe53784fdfb5a5cd1cfe3a68b03e2a54 |
+| Sanitizer check-owner | 7705b5d51acd1cac5400c592f590c15d1e53f5cc98342380d8a74d80399976de |
+| Sanitizer WineInitialJoin.c | a18ca065a235293d37af4650d8c46d48dde3a6a2be33290c21e31a5dcae884a9 |
+| Sanitizer virtual_ios.c | de8661a3784502caed8627c08a563b6d71b6394ab8d75a2649c8dc2d9dbeec97 |
+| Wine stock.o | 84a81e9323c3cb66db65873d5ea5797855399c6b50621eb81ac6b3edacc4389e |
+| Wine rebuilt.o | 84a81e9323c3cb66db65873d5ea5797855399c6b50621eb81ac6b3edacc4389e |
+| Wine virtual.o | 382979943f16675d7b472ca0b35321e52b297545f75faa9add64a18b042ee6f8 |
+| Wine libntdll_unix.a | a7e1261c75f01b0602b171ebe1e14c59ad428868b5ceb915a727d00db33f29b9 |
+| Pack prepare-evidence.json | 8e891a45e351b2ba7fa6479d30a4fdf3fc2b6b9d5e7ece19d2a2f716d97ebae5 |
+| Pack preparation.json | 469d934f8e2e5abf46aff313bfff165e5074ba14ccee28085ecbc75be223e5da |
+| Pack libideck_linux_frontend.a | beff44ba04735dff45b77b30ec887bdbb59187ffa328a58acb62d25414e58af8 |
+| Source WineInitialJoin.c | a18ca065a235293d37af4650d8c46d48dde3a6a2be33290c21e31a5dcae884a9 |
+| Source WineInitialJoin.h | 088e3de860226d66c125a19e08e3d5cdf8260e661fd5e2be991cb469b7894108 |
+| Source WinePlayTable.inc | ef90d3f690f77593ddf0c328e7793b0c44f77a881f024c1594d48e18373f820c |
+| Source HybridLinuxMain.m | ed6e66d047e33a498c0717d5f9ba3a1bdcb76e8b741040c4ee740ec4338b53ff |
+| Source LabMappingOwnership.inc | cd639088112b1d63f2048ac49e59f29a7124a4a5802c74f8942dc0d54c313c15 |
+| Source libntdll_unix.a | a7e1261c75f01b0602b171ebe1e14c59ad428868b5ceb915a727d00db33f29b9 |
+| Source LabOwnedTitlePath.swift | f9ffd195801d525e0e185b4c905bdf1e510178ca12ebc34fbe4f9597ae6d52bd |
+| Source TitleClient.inc | ddcf25fd2e88e21a1522d049801540d89f57f9bd823a6f28ea62c788b2ac8828 |
+| Source TitlePrefixBinding.c | cf182e0e1a452c1bcdeea115aedd0791302bffad333e934830790b885eb7d7f9 |
+| Native ToolInstall.o | 3b284090bfec8ead554cb2b6dbaca87c1706a388c02846055f8bb26cf908c520 |
+| Native LabBridge.o | 4e1c289a3175b2f6d02ccb5b0ad067c397e8d97c9efd6e3cf5ab49d092f4a513 |
+| Native app/LabBridge.c | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| Native app/GameFilePolicy.c | 91a84073c326c86407ce2653eff540d7eee56141ac57d2734f571ce0a4daa081 |
+| Native app/SharedSteamLibrary.c | fb2c74fc59876ab160fc71cbff301408acb2919824bde106cd6e3916bf661d18 |
+| Native guest/steam-launch-sdk-observer.c | c2471776c0975305537231ec823d5244227dfa579b849729ee5c90516f91ee20 |
+| Native guest/PlayClientViews.inc | ec666e071a06b455e64c0cb4d47dd20e918f2937c6b71060fb5ba65ca5399604 |
+| Native guest/LoadedClientFactory.inc | 195738206a513c665143b360bf25743b3002c2bba46e345a37594b1cbe427127 |
+| Native guest/PlayDispatch.inc | 074aa7064c13fe2d725c6af5442ffdfde17d7296891dc7294f5b5a35e2cf27ff |
+| Native guest/PlayRounds.inc | 4a299037efff856a15f74962b6deebc451e6270502c2da3efae42a4496c1e5b5 |
+| Native ideck-madeira | f7450950070a27131c47f6961471cf1ffc9eba394db384b124d1da64718ee503 |
+| Native owned-title-path.exe | be98edbb35de3532ef89ebf7e4518582c5dabac48fb128d842553636e1283383 |
+| Verification sign-184.py | 3db8637bd4e89e11402faa8a7d660c8e53073e7d3b527d0e788a0fee40663a7b |
+| Verification verify-signed-184.py | 24ce239b23ee4a7be461650d799b67f068c24423af89b65a0d4afed7af37af78 |
+| Verification admit-184.py | d494b085e98b3d4d02138dd1805255f1b7a329f1e61ee33588e3d95781f69ebe |
+| arm64ec-windows/xtajit64.dll | a3365a0d47f02efab8b31f4ae178e742769bcb827fd87c41c5db49de25ee590c |
+| arm64ec-windows/ntdll.dll | db85a43627162de1bc17d35cf3a4bb6a56af90e05afe37a368efa2350ce12410 |
+| LabCompatibility/libsteam_api.so | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| LabCompatibility/ideck-madeira | f7450950070a27131c47f6961471cf1ffc9eba394db384b124d1da64718ee503 |
+| prefix-template.tar.gz | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| Madeira | 330a5ddea866b559beda11c07784bc05708a87600f49db0b41507356dc54ff73 |
+| PlugIns/MadeiraJITHelper.appex/MadeiraJITHelper | a4ee0b25a8bf7b08373e39c958880a04b9c46e386ea21ced189bc5c4c96ea53f |
+| build-result.json | f161ea85c2a3a8ac2f901fcee4235eacb2f9c526983f6e0518d89efff7133286 |
+| package-validation.json | 51372418ec3b2dc5bd957fc4fb83cecb8dc1e226fd5f591a026e14f9a4dc4115 |
+| linked-text.private.json | 9c0098c3d48dab1cfebace846d3cbff341bcfd7efa11b8b35af000d02004a7fb |
+| receipt.json | 96ce25b66e629faf10882d202be031dcf2aeb358d09a10b5502bd84c8f32d75d |
+
+#### Build 184 Air stopped before Play at a Steam update
+
+On the configured wired Air 4 the first upgrade stopped before install.
+Idle Lab 183 PID 76144 exited after the normal termination signal, but
+a new Lab owner appeared. Rechecked PID 80891 and its own startup and
+health. No Linux workers, guest entries or input. Both screens showed
+the missing retained-frontend argument. The system installed 184 in
+place over the verified idle shell. The exact Ratatan manifest and nine
+previous diagnostic files survived. The matched 184 startup identified
+PID 80935. Wave 2 at 185 s, private 2 GiB hold, matching ELF and SDK.
+Wired touches on Menu and Library reached Installed (1 of 40) and
+the Ratatan page without new authentication.
+
+The Ratatan page showed Update Failed and Resume, an announcement for
+1.3.2 and separately Out of Sync. The Steam content log dated 06:15:46
+reported the Ratatan install directory was not writable and the next
+second reported staging not writable. The old manifest build 27015170
+was still installed. StateFlags changed from 4 to 518, no download or
+staging progress. TitleStorage.inc denies writes to the game tree even
+before Play. This is consistent with the update failure, independent of
+the cloud label. There was no Play submission, no Wine entry, no new
+Windows SDK result and no game. Do not claim a native dispatcher result.
+
+Next isolate Steam maintenance in a cold mode before mounting. Allow
+official updates there while retaining the protected prefix. Refuse
+Wine throughout that process. Recheck the installed manifest and file
+hashes before returning to the protected Play process.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Package | 96ce25b66e629faf10882d202be031dcf2aeb358d09a10b5502bd84c8f32d75d |
+| Initial admission | 53b9e5c98359718a4e963ca88840382573f3a500308c0c4c859c5efb09adadc0 |
+| Retired | 2831575d2da03209c826896410e9a129d0809251561b36193a0ac0b4dd0097f1 |
+| New owner | 6ab2781cc7dec10cc1b07918f68476f9c92f6ae4b553cd0842483b0e2cbf06a0 |
+| Reactivated | 5132443610cb43fc13fe45fa7b79496381c1c8e9cb899b2f3d8b7faa8b689dc1 |
+| Wave | 52b8be95bb56dbe1d50be870852787686ce88045e67e2b8c89cfcfc1c4b0ff7c |
+| Storage policy | 6e72e66c87a9c0d6fd4526fecb44e250593a6133817008bfbcea5d0eac42ba1e |
+| Exact mount | fb2c74fc59876ab160fc71cbff301408acb2919824bde106cd6e3916bf661d18 |
+| Updater observer | 84f4c2db743cd3fdb6af81d44e340c58e0051af150e6c2f2511947c3781d41cd |
+| Installer | 04a0c8669314ebbdee0ffdc0810544b4ef26fc29bb56dfcbc914be3bbbccb1c1 |
+| Install last-health.json | c9ba814806630338ec9ca426f79409841174c16689c46dcad1b6b297de1e6f55 |
+| Install last-terminal.json | 8be7fe7f010d00d4f1fdb8b78eced50364c32a08af5dd7f68e39f99b26b717df |
+| Install ratatan-before.acf | 6b7fd955b94f242c8ad640766fb61fa0bdce21312a60e982976c4c381b7e34c4 |
+| Install ratatan-after.acf | 6b7fd955b94f242c8ad640766fb61fa0bdce21312a60e982976c4c381b7e34c4 |
+| Install install-184.json | 59f3d2850d21ea525d84ed8ac5bccbf4ec87c487cb3817a0561df30e3a8ade00 |
+| Install launch-184.json | b76bea12941df3efec2ef38b9cfc2cf515dbd9260c2e7a566a4144ce3069d927 |
+| Install start-1-startup.json | 265c9a34ad7e176e7e0f007424cfb4769a713cde9bb4eb624bec1db95875a393 |
+| Install start-1-health.json | 94928fc27bf63048db46afdac4bfab6627d458d48df2922e21ca7ac12f85f481 |
+| Boot summary.json | e889e16e6ece7a74ca6ebfedc14c307bfbb56b6a0a8862c29db3898536edefcb |
+| Boot kernel.private | 0cbb522bf8f7059050105d68f55efceab3f069dbc24302d1810f28249cff6a44 |
+| Boot wrapper.private | f7450950070a27131c47f6961471cf1ffc9eba394db384b124d1da64718ee503 |
+| Boot sdk.private | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Update manifest.private | 8dca79c30e1c3a95c87633a9d617ee03479acbd820f31e4df9814dbbbffe8ca0 |
+| Update content.private | ef5144f50415bb592c2eeb23a8616f501b8cbe609d58a79aeb1a0af96ca83a7b |
+| Update now-health.json | f33242393e472cd4e02fdd22a40baa899fd544933dbfa6e7ebe9bbaf94b4e0f2 |
+| Update now-startup.json | 265c9a34ad7e176e7e0f007424cfb4769a713cde9bb4eb624bec1db95875a393 |
+| Screen b184-bpm | 326e2ebe65882dc9960784e7fae96742fea99b9fb48fe6ed4a6ab809368b31a8 |
+| Screen b184-details | cbe2d284102087dca6b40afdfed81fddea64bbd5c1ef6b415c942f3eb5a1824e |
+| Screen b184-front | 6a7cda4a8fa51870d9d22475928345e88b6aa78d2f125e28a5252fd295d905a7 |
+| Screen b184-home | 95827c9e77fe75f9e9756a7a932b31e2d20c455ad863d0c7fbd607dee87b5e20 |
+| Screen b184-idle | 50cec4b5a6c8757ee4093d369211215ee4cd8bade1f51b334c31b0c9ad00fca4 |
+| Screen b184-library | 5b14018c51b26bf72cdf3d85a53ea3323894312b2249ffb2d101c6739aabba12 |
+| Screen b184-matched | e1253d907b6f84a7142b0f28e8e84c621dee49300b0de82f23a67ec4e4dd2d2f |
+| Screen b184-menu | 3311d5ddc2e54eb73875fd106de58c1c3b7c774e3a830788d2aa93fcbfe06ddd |
+| Screen b184-title | 200c1b66edafb17b4767c1620ed1f90ae4b78345a4c30213d89d543582b2467f |
+
+#### Build 185 cold update admission on Air
+
+Source 0f579d2fde113cb87989adc89e8c75c300980843 plus hashed inputs.
+The disposable HybridLinuxMain.m includes TitleUpdateMode.inc immediately
+after the arguments local in connectWindowScene. Before mounting, select
+linux-steam-ratatan-update-only with retained frontend and private file
+backing. No owned title control, reservation or optional thread exit trace
+in this maintenance process. Normal Wine runs retain all three controls.
+Both disposable host tests ran ARM64 probes with TEST_UPDATE_MODE set to
+0 or 1 under ASan and UBSan. Both rejected prefix writes and a late mode
+change. Only maintenance could create a game file. Moving it into the
+prefix failed. Neither host check qualifies as an Air game run.
+
+Wired Air 4 showed idle Steam Away. Lab 184 input was unchanged at six
+pointer jobs and no Play. In-place install preserved the paused manifest
+and nine prior files. PID 81225 failed before Linux. The screen was black,
+health was absent and the log recorded native_log_refusal. LabFakeFSExitAudit
+requires owned-title control when its optional trace is selected. The
+first invocation requested that trace in the incompatible maintenance
+mode. After rechecking the terminal owner and unchanged logs, the same
+signed binary started with the three maintenance options only. PID 81242
+reported the expected update-only marker and wave 1. On-device Linux
+wrapper and SDK matched. No Play, Wine or save decision. Next verify
+Steam's own update result and rehash the title before a separate
+protected launch.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| LinuxRunner | 69a620b9cbae7ecc167f560fa73684ee2caf632826d8c50f69791098e933fd14 |
+| Fakefs | f77a1f1869340622de096c9d126b365d8b489d1a2bf962ff37f262a07ae195a1 |
+| ARM libc | 70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13 |
+| Mount | fb2c74fc59876ab160fc71cbff301408acb2919824bde106cd6e3916bf661d18 |
+| Installation script | 20d6ff7ee97aadc613b258fe4bc1b3612f5426d662a2685c3f3d9f077ed3dce4 |
+| experiments/linux-steam/app/TitleStorage.inc | c3f01a04f092f9a0d32d4bb67b0ccbb89c00949276c031456e8b0e38856801a5 |
+| experiments/linux-steam/app/TitleUpdateMode.inc | 5130aa867d809ef076d725346b9eb75c40fd3ac305650633d64a50320b6efa2a |
+| experiments/linux-steam/tests/title-update-guest.c | 67ed2d5dc746cbeea2be2826c16ce128d9c77e470565740facad81d1caa4d7f0 |
+| experiments/linux-steam/tests/title-update-host.c | 30e36644f211506f77cdcd6150e29d354710d21840abfc5fc251bc69b19300b4 |
+| Source build.py | b2eba52e22d7a153c598f188c2742ddc3d00eb4042d9b9b101e17fb7728472e7 |
+| Source compile-storage.py | cbae6d0917fd8189d8576bbd8fcb0ed4a88c270fac2eea465f7aded5ec15b5ce |
+| Source guard.py | 4311b3cc6be48a8a9019b47a3f7e6c7898084f65babeded93a508db3e1c6ce96 |
+| Source preflight.py | 9fd7d85cd12dc574edbf978d8a4678ad7ae637984dcc8f7a4abd1caf3be3ad19 |
+| Source retry.py | 59970c7685235bffa31e78e870610bd3c0dd4853a7d3213801e6f351ebcc850d |
+| Source WinePlayTable.inc | ef90d3f690f77593ddf0c328e7793b0c44f77a881f024c1594d48e18373f820c |
+| Source LabTitleClient.swift | f9ffd195801d525e0e185b4c905bdf1e510178ca12ebc34fbe4f9597ae6d52bd |
+| Source guest/WindowsWineDispatch.inc | 9ffedc2987e91e2b5bf7a8b50d4c5f503125d98dad702ea53203cd54e3cabcb5 |
+| Staged HybridLinuxMain.m | 63eda4586eb36e44bd804eb75759f9a7c882d874fdb63d2809db4348afa0a465 |
+| Staged LabFakeFSExitAudit.inc | 1373532f23a2e9c6993801316edd9861fd66f71d012e67621d2f15a1e7b68383 |
+| Staged libntdll_unix.a | a7e1261c75f01b0602b171ebe1e14c59ad428868b5ceb915a727d00db33f29b9 |
+| Build preparation.json | be44eb333768220f958360621e4a02c48e774ed644de9a4fbce615de7f460ac2 |
+| Build prepare-evidence.json | d24e5a1ebf17e2f84fcd46c6ab1af164fff81a7351003277502e1deb25e4b514 |
+| Build build-result.json | f161ea85c2a3a8ac2f901fcee4235eacb2f9c526983f6e0518d89efff7133286 |
+| Build package-validation.json | 0c38e3432f103d845a34c1b94d33f6ba9142574958d8aeedbc5c17e59484843e |
+| Build linked-text.private.json | 1edeb3ac98b741a6768fff268fa57b171a3d8af17a3b759fd0ee239216ffeaf2 |
+| Build signed-owned-control/receipt.json | 13cf4da68e560fcd6b75e52277d99f948ddfb80fbc5a95209c36d26276c961e4 |
+| Build libideck_linux_frontend.a | 85b6077bed92b5b49eb2a21af0b80ca5bf655a9bdb28c822ffad98649352fdd3 |
+| Signed Madeira | 285c6f929218c3cd066ded384f7a1519f484edd4f302fc3c0b7fa96bd1c02573 |
+| Signed PlugIns/MadeiraJITHelper.appex/MadeiraJITHelper | eaecc6765722b04b594148ffeee344486503c369379659a59f6246c7d050131a |
+| Install last-health.json | 1fabef2508ce2490b0f797764dd5ecb6f2816d8292761c8a420307866de1c447 |
+| Install last-terminal.json | 8be7fe7f010d00d4f1fdb8b78eced50364c32a08af5dd7f68e39f99b26b717df |
+| Install ratatan-before.acf | 8dca79c30e1c3a95c87633a9d617ee03479acbd820f31e4df9814dbbbffe8ca0 |
+| Install ratatan-after.acf | 8dca79c30e1c3a95c87633a9d617ee03479acbd820f31e4df9814dbbbffe8ca0 |
+| Install install-185.json | 4c67227524b642dcd937b484842600ade9afdaf818fb43e2d9f0c7c50eb3927c |
+| Install launch-185.json | 6626226694b9d12a0f98c9e55a2d9751266bab6f3b20a6d8138914b23f7e713d |
+| Install start-1-startup.json | ca3b040c42aa2b7ad86ba9ff4622e038000857a4a145a28fb8bf4d1e85e56561 |
+| Maintenance b-kernel.private | e788c4e373470cd9564a039a98fa3b4001beee4d725db02a244d117477bf3ce7 |
+| Maintenance maintenance.json | 682de2a50aea39c48bd71f347f817989f4588281b3c4d8daa1c0fbccf2fec153 |
+| Maintenance start-0-startup.json | ef36446c034dd50990776a73e09635d8600bfb28a037d99c502783cf98584e49 |
+| Maintenance start-0-health.json | 2a62ae70a17cac375aa47af5f69e8f27eb87f54b676231a858eed5344d0f7bcc |
+| Maintenance kernel.private | e1e17d3974905b7f786e1a1c707bc1d8c02806c6f95646130da14ea8d9b89bc6 |
+| Boot summary.json | c3b9739c3b00f26ddeb7e01059c0c5caffcce1c6f91388aaf100cffe17207eca |
+| Boot kernel.private | 5f6b3a4c5928d2a65b22d6fd3c101d64224b5d845bc12f0a46f2493479a870ac |
+| Boot wrapper.private | f7450950070a27131c47f6961471cf1ffc9eba394db384b124d1da64718ee503 |
+| Boot sdk.private | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| UI b185-idle.jpg | 5e049e8320804f810722a6a5187f1b421296e62197fd3187520cbe2804f75530 |
+| UI b185-refused.jpg | 6515badf1b8c00888bcda73c03120d23ee8eeae00dcfe101ef922892ab823d69 |
+| Play host | 71cbdae5d15cae5e4236ac0ef56e626f9fc13d8465db630f1867b8e76ba40422 |
+| Play probe | 61b704bbe2c3fd3f79f8f615fc218c572f4547e19d38290e47cc76f66fb3c61d |
+| Play result | d8e3e9bfe545f46e8f066f3e9866881b16e7b70a3fa16a1a8b65e877f9e3a0e0 |
+| Update host | ae678c37cec1ef34c390a92ded4580693333cc7c31a7d76ec5bf950cc6ee5aa2 |
+| Update probe | 8818d872b359d3ca07fff62d4d8f9fcb1f01354e4f7bf6eb8d5ab615083b5fe3 |
+| Update result | d8e3e9bfe545f46e8f066f3e9866881b16e7b70a3fa16a1a8b65e877f9e3a0e0 |
+| arm64ec-windows/xtajit64.dll | a3365a0d47f02efab8b31f4ae178e742769bcb827fd87c41c5db49de25ee590c |
+| arm64ec-windows/ntdll.dll | db85a43627162de1bc17d35cf3a4bb6a56af90e05afe37a368efa2350ce12410 |
+| LabCompatibility/libsteam_api.so | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| LabCompatibility/ideck-madeira | f7450950070a27131c47f6961471cf1ffc9eba394db384b124d1da64718ee503 |
+| prefix-template.tar.gz | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| owned-title-path.exe | be98edbb35de3532ef89ebf7e4518582c5dabac48fb128d842553636e1283383 |
+
+#### Build 185 Steam completed the Ratatan update on Air
+
+Same signed package and dependencies as dec18_b185_admission. Wave 2
+at observer second 188. Wired native touches on the Ratatan tile and
+Resume changed Update Paused to Updating. The client downloaded
+426,514,224 bytes and staged 641,512,439. Steam verified, committed
+and reported No Error, Fully Installed, build 27224151, StateFlags 4
+at 06:39:24 in the guest log. Play returned to green. The manifest
+changed as expected. game.exe and steam_api64.dll matched their
+pre-update pins byte for byte. This resolves the observed write failure
+with a separate cold maintenance mode. Out of Sync was a badge. No
+save chooser, cloud overwrite, second sign-in or Play in maintenance.
+
+After two idle checks the switch returned CoreDevice 10004. The next
+Lab owner PID 81420 lacked retained arguments and had zero guest
+entries, workers or Play. Activating it from SpringBoard confirmed
+the missing argument screen. Only that idle shell was relaunched after
+rechecking input and manifest. New PID 81445 reserved 2 GiB and the
+wrapper and Linux SDK hashes matched the signed package. No attribution
+of the launch error to Linux. Next use one genuine Play in protected
+mode to measure the dedicated Wine table then the original SDK.
+The prior update and cold switch are outside the Play cycle.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Signed package | 13cf4da68e560fcd6b75e52277d99f948ddfb80fbc5a95209c36d26276c961e4 |
+| Startup | ef36446c034dd50990776a73e09635d8600bfb28a037d99c502783cf98584e49 |
+| Cold maintenance inputs | 25dc33dc9c4dc4a951e5cff660e1b3174705cf1e34a9e640edd8d4f6592b90b8 |
+| Previous controller | 5e72045aa9d9275c480f274d30ef66cab8448d1be472c3ff5c4283a72ed9e834 |
+| Empty shell controller | 674c5036e83c6f3cc621f71bf51e3d0cab66c19e796c0d4b4496d296842ca483 |
+| Content observer | 1cbd21c90fa61f47f5335295b4f95ede90d87af7be3036078a1f1759a3ae57d9 |
+| Cold wave | e857d053b13e7b80fbe04ca8a703553b94a4f9dc236b0913062dec6887a647b2 |
+| Before manifest.private | 8dca79c30e1c3a95c87633a9d617ee03479acbd820f31e4df9814dbbbffe8ca0 |
+| Before content.private | ef5144f50415bb592c2eeb23a8616f501b8cbe609d58a79aeb1a0af96ca83a7b |
+| Before now-health.json | a1a57823492d68b3184e0ee0938c06d7746df93c909e334218c10890ef69d242 |
+| Resume manifest.private | 6e6e7750d728f9fbbc15f5415b69c2ffc9733020acf36aef27963778a2f19f0d |
+| Resume content.private | a44da10b01515820d02ebd3e2b6da06b4ec48e4d072911a0017f9b34cdccbfd5 |
+| Resume now-health.json | 853dcba7fc48f8711ef159c09c8338a01ac8093f158ec565b9ead92515fb2812 |
+| Commit manifest.private | b19434f5d9b07389d4345374242e31081134ad4cd2991e39a36f39fb1140df9e |
+| Commit content.private | 1dd5dc988606f66337efcb0c24521645325ba02e0bde6dd74bcdce5e07766a21 |
+| Commit now-health.json | 7f51fdfd980e2f941969bb73b996fce6fc3c15420974d6d7760e0858a1a3cd68 |
+| Installed manifest.private | ce6b30d971b590f92138af10ce0400f46abaccd2eca3bc956684b2996cafcaed |
+| Installed content.private | a91c0b802592ada4a863707fc75d4e928a3e447a6eb0f0ab572f1c57919ad1ac |
+| Installed now-health.json | 7f51fdfd980e2f941969bb73b996fce6fc3c15420974d6d7760e0858a1a3cd68 |
+| Title verification.json | a48da7b6cda3fbf246945b13b23e39e26855f3686c54ecde8fadb8ae5ad6432d |
+| Title exe.private | 2cbd29c05180cb9ce866cfa2e98d0852f698e9dc72ed34f30a99be572d2386b4 |
+| Title sdk.private | e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d |
+| CoreDevice protected.json | a8904faaff6d0234899f3d06ede0d22cba36ac8e9c4892daed026d89937a4fde |
+| CoreDevice last-health.json | 276fb43780e0d4a181f04ea27ae3ae99073d9b636e5695689793543873b116e9 |
+| Empty shell now-startup.json | 7c699ed5e3d671f3eb34d7719da799c48bea2d9ee7454cb47f832700cecee50e |
+| Empty shell try-health.json | 5d5dfb43e6f2a30ac31547413713d24983ef078b74891ea1c026bd73910d5ab0 |
+| Empty shell kernel.private | d9509e0207aa847510be2a7af493d18ff407b4e6d2b052b899d5940f25bef2f8 |
+| Protected last-health.json | 4a4f80740ad6df03a2d9e4d937d76053339d063724b1f46346ca1aa8366f7bec |
+| Protected protected.json | a157ddf46641b86e1bb5491e69ecfb3015ac720f4ef541a448baa98825760746 |
+| Protected start-0-startup.json | 7dec814d1e5d3856e5bdb02559ab2b3f9680bbaa8d0a25785b68ad5cfaa11b4f |
+| Protected start-0-health.json | 6e8f0b10cd49508341f26824605e90363cfd40a9b896fb5b4da21713c5148443 |
+| Protected kernel.private | 468ff9dfa0721e47f3c0699fc0ce7973848beb2ac3ec540db9932e24115aa5c9 |
+| Installed wrapper.private | f7450950070a27131c47f6961471cf1ffc9eba394db384b124d1da64718ee503 |
+| Installed sdk.private | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Installed summary.json | d491f5c01a37099b5d462d5a7c135fa8c282ddcab7ca602c15e3f1b03708e8f4 |
+| Installed kernel.private | 556efb6b80d6cb1a51a883584015370a6a0a95e1de5b6511f8b63edc8fbc36a4 |
+| Screen home | 4e63c6b3f1cf9a23ec723e6e09ae06079df31c6af0a9e55145a6c9f373614b57 |
+| Screen loading | c045b2048011e05c3ba3c912d64b060dfc1922cad7c74500796cb9a877375e33 |
+| Screen main | 9c2e832299fe609a3369d39d2cc7568c0196a8d7dcc0fbd9de8edc0abe1c5de1 |
+| Screen main2 | 4b74168f5df7c1b564d5dba6ef8ba4c7e403c0f9c48b3fc94a7ef8e57fd29739 |
+| Screen title | 48e18b6ea8a21cb2f03fd1247a94d675e038ded9e9a916211916704955bdc43a |
+| Screen resume | 2d94fba38e519f6fe97055c2d2bbb8cd08ed7bf8d56ea6d860ade96c13aa6196 |
+| Screen updated | e61602ba32a56744f6389945e088597ac94bcf86897bf4742d1d5275f960b198 |
+| Screen empty | 650b265467c0456856b42adc6c4c8698003c324cff10948be78e5da9cb9a6104 |
+
+#### Build 185 Air Wine dispatch passed and Windows discovery failed
+
+Same signed 185 and source inputs as dec18_b185_admission. The protected
+Air 4 PID 81445 reached wave 2 by observer second 220. Wired native
+touches opened Big Picture Menu, Library, Installed (1 of 40), Ratatan,
+Arm Wine interface check and the Lab JIT action. Six guest pointer jobs,
+prefix preparation 0, armed, zero Play before one touch at (110,386).
+Guest 382, sequence 1, AppID 2949320, one capture. Linux SDK stage 9,
+init result 0. Exclusive prefix bind 0 and no guest write refusal.
+The private 2 GiB reservation was adopted. The x64 PE called the native
+table 31 times including polls. Four rounds completed, zero denied.
+All eight 24-byte files match this attempt, including callback 1107
+and its single result (34). The first successful dedicated Wine table
+on this Air still does not supply a Windows client interface.
+
+The original unmodified Windows steam_api64.dll loaded at its expected
+path. InitFlat returned 1 at stage 4, status 41, category 1 (cannot
+determine Steam client install directory). Unload succeeded. This is
+before connecting a Windows user. No fake PID or sign-in transfer.
+Wine returned zero, both recorded termination codes were zero and the
+provider reported five frees. The Linux wrapper returned diagnostic
+125. No game launched. The title page reappeared. One Back tap repainted
+Installed under the same startup, wave 2, ten pointer jobs and no
+failed job. No account prompt or cloud conflict chooser. Only LastPlayed
+changed in the manifest. The game and SDK still match. This is a return
+after diagnostics only. Next distinguish runtime adapter discovery
+from the native table and from the legacy Windows module on disk.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Build 185 | 13cf4da68e560fcd6b75e52277d99f948ddfb80fbc5a95209c36d26276c961e4 |
+| Build dependencies | be44eb333768220f958360621e4a02c48e774ed644de9a4fbce615de7f460ac2 |
+| Wine table | ef90d3f690f77593ddf0c328e7793b0c44f77a881f024c1594d48e18373f820c |
+| Wine x64 caller | 0448c23bf6bcfeb2c5209167030435ae70cdb9d55657d93f5ff37a56b737f110 |
+| Windows discovery | 9ffedc2987e91e2b5bf7a8b50d4c5f503125d98dad702ea53203cd54e3cabcb5 |
+| Linux lifetime | 4a299037efff856a15f74962b6deebc451e6270502c2da3efae42a4496c1e5b5 |
+| Observer | e41beae1ae6611b48c465cf1ce6f0c8a42553acd839934650b90d57a0e5df0d0 |
+| Offline checker | b2cd6b14974c0dc32ae30c1d27087439d4ea366a9f615a6a88664b10556687c0 |
+| Wave | e1068de7f74f31496303d3bd7057cbc9e5ff23337ec09f94fb83dea480eac0f8 |
+| Lab startup | 7dec814d1e5d3856e5bdb02559ab2b3f9680bbaa8d0a25785b68ad5cfaa11b4f |
+| Armed | 2276c47e47b556587f04b8a251f865a9e17465323cd55afa98ebb00221ebd4e9 |
+| Prefix preparation | 406bb35679e19201c166269031d4ad617c31471caf1ebb4fe7603ba9c75a711e |
+| Play client.exe | be98edbb35de3532ef89ebf7e4518582c5dabac48fb128d842553636e1283383 |
+| Play readback.json | 62f629e46626531311b5bc7c8aca64bb9994dae08b030ae8de0038d59fe1b6ef |
+| Play owned-health.json | f6b83cf854ac4a6d552d474e9e9ea36c2bf0a0021b3851152e3437c64f87f618 |
+| Play owned-native.private.log | ba73cebf729acaf71e173205416c88235e473058b718e68aca4cc413527d14b2 |
+| Play owned-startup.json | 7dec814d1e5d3856e5bdb02559ab2b3f9680bbaa8d0a25785b68ad5cfaa11b4f |
+| Play owned-terminal.json | b926875d99bd8e018de2d11b0d7d65a0b14a333b895c2a159acf9dc501cb39de |
+| Play sdk-check.bin | 9874eb311bc84323a6c8fcb88fb149f14b8bf49e492ba0a56cb0e4f856f0c155 |
+| Play jit.private.log | 5b6b7b234104f1ab2e42135655bcdcaccd29f9c03f4b327c4fd95bb1e95b3f76 |
+| Play fakefs-exits.private.txt | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 |
+| Play x64-query.bin | 397fca39f6496e9732bcdf32ea4a0ed9a92f3210b17e6ba78d882684102a81af |
+| Play linux-reply.bin | 34a508eeeab1d40b6bc05e3178923df6bab2d3dc63ac136fe41efe7c249d3634 |
+| Play x64-stats.bin | fce4aaecc2bab88e2f2a04566962ae288b1caad413b01723db1c5ab4443042a7 |
+| Play linux-stats.bin | f74d1a1356c11c21a2a304f924a1b62434964cd6718ad67266da808bcc6b997c |
+| Play x64-result.bin | 9dfb3fc5825e20c4cdc2c3fa7cc8bc36166784941c775c7a6cc8fac7bf263031 |
+| Play linux-result.bin | 4b197f47db0914d9c56e0fd4599a6baf41ec11a6413c1360618be3a0752a5210 |
+| Play x64-close.bin | 4ee9adc01251de807f4053830d122e4c822a8f7936de35aeb36cf415d1eed5ad |
+| Play linux-close.bin | fe005862f6b786d57271b824423421a239d25f81766035b4b4c213d95613807c |
+| Back current-health.json | b33ed9cd54576a73ed9d9124947789fc78f476ad8653dcbaa416c150cb7f20c4 |
+| Back verification.json | 6ce8542b1844debc3668943df0ea9bb6c84f288cf2fd971cb439e24d25cdf435 |
+| Back manifest.private | 12f4fe9ceae2030f84f43b3a0fc225d3a7c06c1a87572d525f241c5772c9de5d |
+| Back exe.private | 2cbd29c05180cb9ce866cfa2e98d0852f698e9dc72ed34f30a99be572d2386b4 |
+| Back sdk.private | e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d |
+| Back compat.json | ac72a6e2091b0b1efd1fe9a1fa10ff3acd2eb6f465832eac3346ace77ecf5c3d |
+| Screen protected | ba6b7d1b960dfa31ec679d32a44e2fc12d0b8507d97098e5f465422e46de2268 |
+| Screen home-protected | 57e0a9ea9521c4f0aaf6473ab163a16bb2b08a11cb2479b034f4ffec53facea6 |
+| Screen bpm | ffd1cec62c811ec79cf2d48e2c535c7e7f325fad2d51c022a4e68db9ec5800e0 |
+| Screen menu | a33df6e572d9a4f7c34c3521687bea64927300da97425eff976b2c647f03e826 |
+| Screen library | c6ab10cc96470843da2db1a15f72eeec2019acf32c8bda132f470a94afd85c78 |
+| Screen gamepage | 183a0fdd720318618da590b7c3938bd7a4f170b7577a374efbfd36b636f03df6 |
+| Screen arm | 72bbe5fa93ba0b7f405965f2f7ff4e5a5a4d5b017812475d6b32e125d129e65e |
+| Screen beforeplay | f486da3a1ae1e48229ba7f407c02d51513b3e1dea7ab9a3448f96c701d7c6873 |
+| Screen play | 8f856fa5d209caf4beae7f4caf6f6efe4c0a50d0a44eae89204e6c4d1236a36a |
+| Screen diagnostic | 7d6764782666c3f2ea5d32ba59c25879d94cd1cd100cbbd8ef0808ad15c2de71 |
+| Screen back | 3e2ab134d6addfb509b4cd662e50bc61c7f44579ad87b23db34bb9360656827a |
+
+#### Build 185 client discovery boundaries
+
+Read-only checks on the same protected Air PID before Play, and
+the prefix inventory after the attempt. The 26,547,864-byte root
+steamclient64.dll matched the earlier inventory. Of 21 direct imports,
+tier0_s64.dll and vstdlib_s64.dll were outside the checked Wine system
+directory. Both root lookups returned CoreDevice 7000. Neither name
+appeared in the six legacycompat entries or six bin entries. No global
+absence claim. The protected prefix listing lacked those DLLs, the
+client and lsteamclient.dll. The Windows SDK failed during directory
+discovery before any demonstrated attempt to load that client.
+
+[Valve's loader](https://github.com/ValveSoftware/wine/blob/proton_11.0/dlls/ntdll/loader.c)
+uses lsteamclient in addition to the compatibility files. The checked
+Madeira Wine loader.c and wine.inf.in sources have no steamclient
+reference. Valve's [build](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/Makefile.in)
+pairs a PE with a Unix module (blob a3239f5237a858591cb2ca914962d5ae6bd742ee).
+Its [PE factory](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamclient_main.c#L388-L396)
+wraps a native result (blob 07c4120c05634379e7c0b155e0d6cd9b693083d9).
+The [Unix side](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/unixlib.cpp#L749-L780)
+expects a dylib on Apple and an ELF inside Linux. The signed Lab's
+Wine table has neither a Windows client factory nor the corresponding
+versioned objects. A path alone cannot establish this pairing. No
+registry mutation, DLL staging, Valve modification or second login.
+Next validate the client-facing method boundary with the real Linux
+owner. Keep login, callbacks and all client handles on that side.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Module | 253e0a11a4415b38c78a42f7bdd6ecc426455f06c1ba6453a48090df3142dbbc |
+| Reader | e7991d37d5188a4952ceb7947b81c32acc598a50512ddc72c5369720edbaba2d |
+| Import inventory | 5481920d168c3b1e79343b3017bd607b326cc01151c39537823b975b73df938d |
+| Imports script | d70a1d2983e160bd0f815b60cba11e83f263d3cefe0db0bee9a822a759872c8e |
+| Directory script | c5202cbd47b0ddcb3ec762b00d9a0165b36a81cafa82343384b9cbae16b7e1f3 |
+| Directory matches | 3c0e1467972eb4c5756228262ae9f0c11888138e170e54d35191abe3d27091e8 |
+| Prefix inventory | ac72a6e2091b0b1efd1fe9a1fa10ff3acd2eb6f465832eac3346ace77ecf5c3d |
+| Loader source | 2c37e04bab1974bbd712158170ce0279e2cbe1d03b1e8387bc1d27b7cfc857ea |
+| Wine template source | 18348b4c54d4bcdfa498b607bc20ecd53a6db2b0b9825b2fc9ae8730810200a1 |
+| Packaged ntdll | db85a43627162de1bc17d35cf3a4bb6a56af90e05afe37a368efa2350ce12410 |
+| Title SDK | e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d |
+| Package | 13cf4da68e560fcd6b75e52277d99f948ddfb80fbc5a95209c36d26276c961e4 |
+| Scope checker | ba804da53d130000a6fedefa036894c79a0b6102bbf12fdf77a5196aac2f00f9 |
+| Lookup tier0_s64.dll | ea82bd90afa61b296eac6a33904e1d45aa214b6bd18e04a481917d37995ad589 |
+| Lookup vstdlib_s64.dll | bccb2a8706e7f93e8d018ae57c5de0c908dc9119acab3fcff8a23b09bc256269 |

@@ -5,12 +5,20 @@
 
 /* This single-title experiment installs its filesystem before the guest
  * starts. No guest description of the reserved files predates the mount.
- * Protect both the title and prefix from writes, including rename of an
- * ancestor. The rest of the library, including Steam's manifest, stays live. */
+ * Protect both title and prefix during Play. A separate cold update
+ * run keeps the prefix and its ancestors protected and cannot admit Wine. The rest of the library, including Steam's manifest, stays live. */
 static struct fs_ops title_fs;
 static pthread_once_t title_once = PTHREAD_ONCE_INIT;
 static atomic_uint title_refusals;
 static atomic_int title_mounted;
+/* No transition back to Wine in this process. A writable game descriptor
+ * must never survive across a transition to the protected launch path. */
+static atomic_int title_mode;
+enum { TITLE_UNSET, TITLE_WANT_UPDATE, TITLE_PLAY, TITLE_UPDATE };
+int ideck_title_update_before_mount(void) {
+    int expected=TITLE_UNSET;
+    return atomic_compare_exchange_strong(&title_mode,&expected,TITLE_WANT_UPDATE);
+}
 static int protects_title(const char *path) {
     static const char *const roots[] = {
         "steamapps/compatdata/2949320/pfx", "steamapps/common/Ratatan"
@@ -18,7 +26,8 @@ static int protects_title(const char *path) {
     if (!path) return 1;
     while (*path=='/') ++path;
     if (!*path || !strcmp(path,".")) return 1;
-    for (unsigned i=0;i<2;i++) {
+    unsigned count=atomic_load(&title_mode)==TITLE_UPDATE ? 1 : 2;
+    for (unsigned i=0;i<count;i++) {
         size_t a=strlen(path), b=strlen(roots[i]);
         size_t n=a<b?a:b;
         if (!strncasecmp(path,roots[i],n) &&
@@ -73,6 +82,9 @@ static int title_utime(struct mount *m,const char *p,struct timespec a,struct ti
     return protects_title(p)?refuse_title():realfs.utime(m,p,a,b);
 }
 static void title_setup(void) {
+    int expected=TITLE_WANT_UPDATE;
+    if (!atomic_compare_exchange_strong(&title_mode,&expected,TITLE_UPDATE))
+        atomic_store(&title_mode,TITLE_PLAY);
     title_fs=realfs;
     title_fs.open=title_open;
     title_fs.mkdir=title_mkdir;
@@ -86,5 +98,7 @@ static void title_setup(void) {
     title_fs.fsetattr=title_fsetattr;
     title_fs.utime=title_utime;
 }
-int ideck_title_storage_active(void) {return atomic_load(&title_mounted);}
+int ideck_title_storage_active(void) {
+    return atomic_load(&title_mounted) && atomic_load(&title_mode)==TITLE_PLAY;
+}
 unsigned ideck_title_storage_refusals(void) {return atomic_load(&title_refusals);}

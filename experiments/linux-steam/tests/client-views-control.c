@@ -11,7 +11,11 @@
 #define dlopen local_open
 #define dlclose local_close
 #endif
+#if IDECK_LAB_PLAY_ROUNDS
+#include "play-rounds-control.inc"
+#else
 #include "PlayClientViews.inc"
+#endif
 
 static int failure, scope_key, utils_key, user_key, apps_key, consumed;
 static int32_t pipe_key(void) {return failure==3 ? 0 : 22;}
@@ -79,6 +83,16 @@ void *local_lookup(void *sdk,const char *key) {
 #else
     CASE("SteamClient",client);
 #endif
+#if IDECK_LAB_PLAY_ROUNDS
+    CASE("SteamAPI_IsSteamRunning",running);
+    CASE("SteamAPI_ManualDispatch_Init",start_dispatch);
+    CASE("SteamAPI_SteamUserStats_v013",stats);
+    CASE("SteamAPI_ISteamUserStats_GetNumberOfCurrentPlayers",request);
+    CASE("SteamAPI_ManualDispatch_RunFrame",run_frame);
+    CASE("SteamAPI_ManualDispatch_GetNextCallback",next_event);
+    CASE("SteamAPI_ManualDispatch_GetAPICallResult",get_result);
+    CASE("SteamAPI_ManualDispatch_FreeLastCallback",free_event);
+#endif
     CASE("SteamAPI_GetHSteamPipe",pipe_key);
     CASE("SteamAPI_GetHSteamUser",user_key_fn);
     CASE("SteamAPI_ISteamClient_GetISteamUtils",utils);
@@ -129,4 +143,8 @@ int main(void) {
     assert(consumed==IDECK_VIEWS_MAX_ERROR+1);
     printf("PASS one query, %d failure categories, wrong sequence, wrong app, stale reply and replay refusal\n",
            IDECK_VIEWS_MAX_ERROR);
+#if IDECK_LAB_PLAY_ROUNDS
+    failure=0;
+    exercise_rounds(&scope_key);
+#endif
 }

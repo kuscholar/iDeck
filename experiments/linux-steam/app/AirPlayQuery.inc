@@ -1,7 +1,10 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
 #include "AirPlayQuery.h"
 #include "PlayQuery.h"
-#if IDECK_LAB_CLIENT_VIEWS
+#if IDECK_LAB_PLAY_ROUNDS
+#include "PlayRounds.h"
+#define AIR_REPLY_VALID(r) round_reply(r,air.step)
+#elif IDECK_LAB_CLIENT_VIEWS
 #include "PlayClientViews.h"
 #define AIR_QUERY_KIND IDECK_QUERY_VIEWS
 #define AIR_REPLY_VALID(r) ideck_views_reply(r)
@@ -24,6 +27,9 @@ static struct {
     pthread_mutex_t lock;
     enum air_phase phase;
     struct transaction *owner;
+#if IDECK_LAB_PLAY_ROUNDS
+    unsigned step;
+#endif
     struct ideck_play_query message;
 } air = { .lock = PTHREAD_MUTEX_INITIALIZER };
 
@@ -47,6 +53,9 @@ static void air_bind(struct transaction *t, const struct ideck_play_sdk_receipt 
     pthread_mutex_lock(&air.lock);
     if (air.phase == AIR_ARMED) {
         air.owner = t;
+#if IDECK_LAB_PLAY_ROUNDS
+        air.step = IDECK_OPEN;
+#endif
         air.phase = AIR_BOUND;
     }
     pthread_mutex_unlock(&air.lock);
@@ -114,24 +123,48 @@ int ideck_air_exchange(const char *path) {
     int status=0;
     struct ideck_play_query frame;
     pthread_mutex_lock(&air.lock);
+#if IDECK_LAB_PLAY_ROUNDS
+    static const char *const queries[]={"x64-query.bin","x64-stats.bin","x64-result.bin","x64-close.bin"};
+    static const char *const temps[]={"linux-reply.tmp","linux-stats.tmp","linux-result.tmp","linux-close.tmp"};
+    static const char *const replies[]={"linux-reply.bin","linux-stats.bin","linux-result.bin","linux-close.bin"};
+    unsigned idx=air.step-1;
+    if (idx>=IDECK_ROUNDS) {
+        pthread_mutex_unlock(&air.lock);
+        close(dir);
+        return -8;
+    }
+    const char *query=queries[idx], *temp=temps[idx], *answer=replies[idx];
+#else
+    const char *query="x64-query.bin", *temp="linux-reply.tmp", *answer="linux-reply.bin";
+#endif
     if (air.phase == AIR_CLAIMED) {
-        int fd=openat(dir,"x64-query.bin",O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC);
+        int fd=openat(dir,query,O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC);
         if (fd >= 0) {
             struct stat st;
             if (fstat(fd,&st) || !S_ISREG(st.st_mode) || st.st_nlink!=1 ||
                 st.st_uid!=geteuid() || st.st_size!=sizeof frame ||
                 read(fd,&frame,sizeof frame)!=sizeof frame ||
+#if IDECK_LAB_PLAY_ROUNDS
+                !round_request(&frame,air.step)) status=-3;
+#else
                 !ideck_play_query_matches(&frame,1,1,AIR_QUERY_KIND,2949320)) status=-3;
+#endif
             else { air.message=frame; air.phase=AIR_SENT; }
             close(fd);
         } else if (errno!=ENOENT) status=-4;
     } else if (air.phase == AIR_ACK) {
-        int fd=openat(dir,"linux-reply.tmp",O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC,0600);
+        int fd=openat(dir,temp,O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC,0600);
         if (fd<0) status=-5;
         else {
             ssize_t n=write(fd,&air.message,sizeof air.message);
             if (close(fd) || n!=sizeof air.message ||
-                linkat(dir,"linux-reply.tmp",dir,"linux-reply.bin",0)) status=-6;
+                linkat(dir,temp,dir,answer,0)) status=-6;
+#if IDECK_LAB_PLAY_ROUNDS
+            else if (air.step<IDECK_ROUNDS && round_success(&air.message,air.step)) {
+                ++air.step;
+                air.phase=AIR_CLAIMED;
+            }
+#endif
             else { air.phase=AIR_DELIVERED; status=1; }
         }
     } else if (air.phase == AIR_DELIVERED) status=1;
@@ -140,3 +173,7 @@ int ideck_air_exchange(const char *path) {
     close(dir);
     return status;
 }
+
+#ifdef IDECK_LAB_WINE_ROUND_TABLE
+#include "WineRoundService.inc"
+#endif

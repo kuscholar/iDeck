@@ -95,7 +95,10 @@ static int parse_appid(const char *text, uint32_t *result) {
 #ifdef IDECK_COMPAT_STEAM_SDK_PROBE
 #include "SteamPlaySDK.h"
 #ifdef IDECK_COMPAT_AIR_PLAY_QUERY
-#if IDECK_LAB_CLIENT_VIEWS
+#if IDECK_LAB_PLAY_ROUNDS
+#include "PlayRounds.inc"
+#define AIR_DISPATCH(s,q,r) play_round(&rounds,s,q,r)
+#elif IDECK_LAB_CLIENT_VIEWS
 #include "PlayClientViews.inc"
 #define AIR_DISPATCH(s,q,r) query_views(s,q,r)
 #elif defined(IDECK_LAB_AIR_DISPATCH)
@@ -109,6 +112,10 @@ static int wait_air_query(long fd, struct ideck_play_sdk_scope *sdk) {
     if (!sdk->observed_appid) return 0;
     int64_t start = monotonic_ns();
     if (start<0) return -1;
+#if IDECK_LAB_PLAY_ROUNDS
+    /* Includes EOF, write failure, timeout and malformed transport exits. */
+    struct play_rounds rounds __attribute__((cleanup(end_play_rounds)))={.next=IDECK_OPEN};
+#endif
     int sent=0;
     for (unsigned i=0;i<3000;i++) {
         struct ideck_play_query request, reply;
@@ -124,7 +131,11 @@ static int wait_air_query(long fd, struct ideck_play_sdk_scope *sdk) {
         }
         if (sent || count!=sizeof request || !AIR_DISPATCH(sdk,&request,&reply) ||
             call(64,fd,(long)&reply,sizeof reply,0)!=sizeof reply) return -1;
+#if IDECK_LAB_PLAY_ROUNDS
+        sent=rounds.next==0;
+#else
         sent=1;
+#endif
     }
     return -1;
 }

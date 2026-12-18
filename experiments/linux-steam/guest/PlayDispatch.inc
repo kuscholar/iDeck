@@ -10,7 +10,31 @@ _Static_assert(__builtin_offsetof(struct dispatch_message,size)==16, "callback A
 _Static_assert(sizeof(struct completed_call)==16 && sizeof(struct players_result)==8, "result ABI");
 enum { CALL_COMPLETE = 703, PLAYERS_RESULT = 1107 };
 
-static unsigned fetch_players(void *lib, uint32_t *value) {
+/* A single SDK-owned event can be borrowed on the original Play thread.
+ * Nothing in this structure is exposed to the Windows process. */
+struct pending_players {
+    int pipe;
+    uint64_t handle;
+    bool (*result)(int,uint64_t,void *,int,int,bool *);
+    void (*release)(int);
+};
+static void drop_players(struct pending_players *event) {
+    if (event->release) event->release(event->pipe);
+    *event=(struct pending_players){0};
+}
+static unsigned read_players(struct pending_players *event, uint32_t *value) {
+    if (!event->result || !event->release) return 8;
+    struct players_result data = {0};
+    bool failed=true;
+    if (!event->result(event->pipe,event->handle,&data,sizeof data,PLAYERS_RESULT,&failed) ||
+        failed) return 8;
+    event->result=NULL;
+    if (data.success!=1 || data.players<0) return 9;
+    *value=(uint32_t)data.players;
+    return 0;
+}
+static unsigned borrow_players(void *lib, struct pending_players *pending) {
+    if (pending->release) return 1;
     void (*init)(void) = dlsym(lib,"SteamAPI_ManualDispatch_Init");
     int (*pipe_id)(void) = dlsym(lib,"SteamAPI_GetHSteamPipe");
     void *(*stats)(void) = dlsym(lib,"SteamAPI_SteamUserStats_v013");
@@ -36,25 +60,23 @@ static unsigned fetch_players(void *lib, uint32_t *value) {
             struct dispatch_message msg = {0};
             if (!next(pipe,&msg)) break;
             unsigned status = 0;
-            bool matched = false;
             if (msg.type == CALL_COMPLETE) {
                 struct completed_call event;
                 if (!msg.data || msg.size != sizeof event) status = 6;
                 else {
                     __builtin_memcpy(&event,msg.data,sizeof event);
                     if (event.handle == handle) {
-                        matched = true;
-                        struct players_result data = {0};
-                        bool failed = true;
-                        if (event.type != PLAYERS_RESULT || event.size != sizeof data) status = 7;
-                        else if (!result(pipe,handle,&data,sizeof data,PLAYERS_RESULT,&failed) || failed) status = 8;
-                        else if (data.success != 1 || data.players < 0) status = 9;
-                        else *value = (uint32_t)data.players;
+                        if (event.type!=PLAYERS_RESULT || event.size!=sizeof(struct players_result))
+                            status=7;
+                        else {
+                            *pending=(struct pending_players){pipe,handle,result,release};
+                            return 0;
+                        }
                     }
                 }
             }
             release(pipe);
-            if (matched || status) return status;
+            if (status) return status;
         }
         const struct guest_timespec delay = {0,50000000};
         long rc = call(101,(long)&delay,0,0,0);
@@ -63,6 +85,7 @@ static unsigned fetch_players(void *lib, uint32_t *value) {
     return 5;
 }
 
+#ifndef IDECK_LAB_PLAY_ROUNDS
 static bool dispatch_once(struct ideck_play_sdk_scope *sdk, const struct ideck_play_query *q,
                           struct ideck_play_query *reply) {
     if (!ideck_play_query_matches(q,1,1,IDECK_QUERY_PLAYERS,sdk->observed_appid)) return false;
@@ -70,8 +93,12 @@ static bool dispatch_once(struct ideck_play_sdk_scope *sdk, const struct ideck_p
     check.kind = IDECK_QUERY_APP_ID;
     if (!ideck_play_sdk_query(sdk,1,1,&check,sizeof check,reply)) return false;
     uint32_t count = 0;
-    unsigned error = fetch_players(sdk->library,&count);
+    struct pending_players pending={0};
+    unsigned error=borrow_players(sdk->library,&pending);
+    if (!error) error=read_players(&pending,&count);
+    drop_players(&pending);
     reply->kind = error ? IDECK_ERROR_PLAYERS : IDECK_REPLY_PLAYERS;
     reply->appid = error ? error : count;
     return true;
 }
+#endif

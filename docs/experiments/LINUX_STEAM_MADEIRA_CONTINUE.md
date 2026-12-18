@@ -1,3 +1,476 @@
+## Build 185 client discovery boundaries
+
+Read-only checks on the same protected Air PID before Play, and
+the prefix inventory after the attempt. The 26,547,864-byte root
+steamclient64.dll matched the earlier inventory. Of 21 direct imports,
+tier0_s64.dll and vstdlib_s64.dll were outside the checked Wine system
+directory. Both root lookups returned CoreDevice 7000. Neither name
+appeared in the six legacycompat entries or six bin entries. No global
+absence claim. The protected prefix listing lacked those DLLs, the
+client and lsteamclient.dll. The Windows SDK failed during directory
+discovery before any demonstrated attempt to load that client.
+
+[Valve's loader](https://github.com/ValveSoftware/wine/blob/proton_11.0/dlls/ntdll/loader.c)
+uses lsteamclient in addition to the compatibility files. The checked
+Madeira Wine loader.c and wine.inf.in sources have no steamclient
+reference. Valve's [build](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/Makefile.in)
+pairs a PE with a Unix module (blob a3239f5237a858591cb2ca914962d5ae6bd742ee).
+Its [PE factory](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamclient_main.c#L388-L396)
+wraps a native result (blob 07c4120c05634379e7c0b155e0d6cd9b693083d9).
+The [Unix side](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/unixlib.cpp#L749-L780)
+expects a dylib on Apple and an ELF inside Linux. The signed Lab's
+Wine table has neither a Windows client factory nor the corresponding
+versioned objects. A path alone cannot establish this pairing. No
+registry mutation, DLL staging, Valve modification or second login.
+Next validate the client-facing method boundary with the real Linux
+owner. Keep login, callbacks and all client handles on that side.
+See `run83.dec18_b185_discovery` for exact hashes.
+
+## Build 185 Air Wine dispatch passed and Windows discovery failed
+
+Same signed 185 and source inputs as dec18_b185_admission. The protected
+Air 4 PID 81445 reached wave 2 by observer second 220. Wired native
+touches opened Big Picture Menu, Library, Installed (1 of 40), Ratatan,
+Arm Wine interface check and the Lab JIT action. Six guest pointer jobs,
+prefix preparation 0, armed, zero Play before one touch at (110,386).
+Guest 382, sequence 1, AppID 2949320, one capture. Linux SDK stage 9,
+init result 0. Exclusive prefix bind 0 and no guest write refusal.
+The private 2 GiB reservation was adopted. The x64 PE called the native
+table 31 times including polls. Four rounds completed, zero denied.
+All eight 24-byte files match this attempt, including callback 1107
+and its single result (34). The first successful dedicated Wine table
+on this Air still does not supply a Windows client interface.
+
+The original unmodified Windows steam_api64.dll loaded at its expected
+path. InitFlat returned 1 at stage 4, status 41, category 1 (cannot
+determine Steam client install directory). Unload succeeded. This is
+before connecting a Windows user. No fake PID or sign-in transfer.
+Wine returned zero, both recorded termination codes were zero and the
+provider reported five frees. The Linux wrapper returned diagnostic
+125. No game launched. The title page reappeared. One Back tap repainted
+Installed under the same startup, wave 2, ten pointer jobs and no
+failed job. No account prompt or cloud conflict chooser. Only LastPlayed
+changed in the manifest. The game and SDK still match. This is a return
+after diagnostics only. Next distinguish runtime adapter discovery
+from the native table and from the legacy Windows module on disk.
+See `run83.dec18_b185_play` for exact hashes.
+
+## Build 185 Steam completed the Ratatan update on Air
+
+Same signed package and dependencies as dec18_b185_admission. Wave 2
+at observer second 188. Wired native touches on the Ratatan tile and
+Resume changed Update Paused to Updating. The client downloaded
+426,514,224 bytes and staged 641,512,439. Steam verified, committed
+and reported No Error, Fully Installed, build 27224151, StateFlags 4
+at 06:39:24 in the guest log. Play returned to green. The manifest
+changed as expected. game.exe and steam_api64.dll matched their
+pre-update pins byte for byte. This resolves the observed write failure
+with a separate cold maintenance mode. Out of Sync was a badge. No
+save chooser, cloud overwrite, second sign-in or Play in maintenance.
+
+After two idle checks the switch returned CoreDevice 10004. The next
+Lab owner PID 81420 lacked retained arguments and had zero guest
+entries, workers or Play. Activating it from SpringBoard confirmed
+the missing argument screen. Only that idle shell was relaunched after
+rechecking input and manifest. New PID 81445 reserved 2 GiB and the
+wrapper and Linux SDK hashes matched the signed package. No attribution
+of the launch error to Linux. Next use one genuine Play in protected
+mode to measure the dedicated Wine table then the original SDK.
+The prior update and cold switch are outside the Play cycle.
+See `run83.dec18_b185_update` for exact hashes.
+
+## Build 185 cold update admission on Air
+
+Source 0f579d2fde113cb87989adc89e8c75c300980843 plus hashed inputs.
+The disposable HybridLinuxMain.m includes TitleUpdateMode.inc immediately
+after the arguments local in connectWindowScene. Before mounting, select
+linux-steam-ratatan-update-only with retained frontend and private file
+backing. No owned title control, reservation or optional thread exit trace
+in this maintenance process. Normal Wine runs retain all three controls.
+Both disposable host tests ran ARM64 probes with TEST_UPDATE_MODE set to
+0 or 1 under ASan and UBSan. Both rejected prefix writes and a late mode
+change. Only maintenance could create a game file. Moving it into the
+prefix failed. Neither host check qualifies as an Air game run.
+
+Wired Air 4 showed idle Steam Away. Lab 184 input was unchanged at six
+pointer jobs and no Play. In-place install preserved the paused manifest
+and nine prior files. PID 81225 failed before Linux. The screen was black,
+health was absent and the log recorded native_log_refusal. LabFakeFSExitAudit
+requires owned-title control when its optional trace is selected. The
+first invocation requested that trace in the incompatible maintenance
+mode. After rechecking the terminal owner and unchanged logs, the same
+signed binary started with the three maintenance options only. PID 81242
+reported the expected update-only marker and wave 1. On-device Linux
+wrapper and SDK matched. No Play, Wine or save decision. Next verify
+Steam's own update result and rehash the title before a separate
+protected launch.
+See `run83.dec18_b185_admission` for exact hashes.
+
+## Build 184 Air stopped before Play at a Steam update
+
+On the configured wired Air 4 the first upgrade stopped before install.
+Idle Lab 183 PID 76144 exited after the normal termination signal, but
+a new Lab owner appeared. Rechecked PID 80891 and its own startup and
+health. No Linux workers, guest entries or input. Both screens showed
+the missing retained-frontend argument. The system installed 184 in
+place over the verified idle shell. The exact Ratatan manifest and nine
+previous diagnostic files survived. The matched 184 startup identified
+PID 80935. Wave 2 at 185 s, private 2 GiB hold, matching ELF and SDK.
+Wired touches on Menu and Library reached Installed (1 of 40) and
+the Ratatan page without new authentication.
+
+The Ratatan page showed Update Failed and Resume, an announcement for
+1.3.2 and separately Out of Sync. The Steam content log dated 06:15:46
+reported the Ratatan install directory was not writable and the next
+second reported staging not writable. The old manifest build 27015170
+was still installed. StateFlags changed from 4 to 518, no download or
+staging progress. TitleStorage.inc denies writes to the game tree even
+before Play. This is consistent with the update failure, independent of
+the cloud label. There was no Play submission, no Wine entry, no new
+Windows SDK result and no game. Do not claim a native dispatcher result.
+
+Next isolate Steam maintenance in a cold mode before mounting. Allow
+official updates there while retaining the protected prefix. Refuse
+Wine throughout that process. Recheck the installed manifest and file
+hashes before returning to the protected Play process.
+See `run83.dec18_b184_device` for exact hashes.
+
+## Build 184 dedicated Wine dispatcher and original SDK check
+
+Source 0f579d2fde113cb87989adc89e8c75c300980843 plus working inputs.
+The old PID 74980 startup no longer matched the Lab owner. Its retained
+health sequence 711 had one diagnostic Play and no game. The foreground
+was SpringBoard. Ordinary activation left the same new owner 76144,
+an idle 183 shell with no Linux workers, guest entries, input or Play.
+The previous session's end has no determined cause.
+
+The disposable Wine source reproduced the prior virtual.o ARM64 text
+SHA-256 40b11bdc0e909d164a98b5bbb5001602f5b7794a41ac01d0845305df80ccacaf.
+Only that archive member changed. The Lab PE uses the
+[Wine module lookup](https://github.com/wine-mirror/wine/blob/master/libs/winecrt0/unix_lib.c)
+with its own export name. The dedicated 64-bit branch requires an
+active matching initial Wine pthread, generation, attempt token,
+retained launch and title storage. Calls carry no pointers. Only four
+ordinals can pump the fixed 24-byte records in the attempt directory.
+The former independent Swift pump is absent. This isolates whether
+the PE can drive all four rounds through the native Wine dispatcher.
+The original game SDK initialization is a separate, classified follow-up
+on that same Play. No Steam client module, registry changes or Windows
+Steam installation. The control never starts game.exe.
+
+Sanitizer checks against the actual Wine initial owner tested wrong
+tokens and threads, premature or repeated calls, argument refusal,
+removed storage or Play and changed directory permissions. The pinned
+staging tool reproduced the two source copies. Eight existing file
+controls and twelve waiter exits passed. The original ARM64 wrapper,
+Linux SDK, PE ntdll, FEX module and prefix template are unchanged.
+Build, pinned package, signature, original device profiles, certificate
+and linked ARM64 text checks passed. No physical conclusion from signing.
+See `run83.dec18_b184_package` for exact hashes.
+
+## Air inventory of Linux Steam compatibility modules
+
+The wired Air 4 running the 183 shell had two small files in the
+Linux Steam legacycompat directory, 20 and 18 bytes. Their literal
+relative targets were present in the same Steam installation. The
+64-bit Windows PE had 26547864 bytes, the x86 PE 21554840. Both
+exported CreateInterface, Steam_BGetCallback, Steam_FreeLastCallback
+and Steam_GetAPICallResult. Files were checked privately, never loaded,
+modified, or copied to a prefix by this inventory. This narrows the
+prior absence finding to the Windows prefix and top-level bundled PE
+directories. The original Linux package does contain the matching
+architecture. No working Steam connection follows from the exports.
+
+[Valve's staging code](https://github.com/ValveSoftware/Proton/blob/proton_11.0/proton#L1114-L1133)
+considers legacycompat files and a runtime-specific client. The
+[Wine initialization](https://github.com/ValveSoftware/wine/blob/proton_11.0/loader/wine.inf.in#L1396-L1409)
+configures client paths. The [Steam helper](https://github.com/ValveSoftware/Proton/blob/proton_11.0/steam_helper/steam.c#L206-L220)
+also invokes the adapter. The [native bridge](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/unixlib.cpp#L706-L726)
+creates a pipe and connects to the running user. Source blob IDs,
+respectively, 268d6e0039278633fc4aaee3c230643743203fcb,
+33896d13ff9d7bc3525ccb6ef9aee376f4bbb2a8,
+b81622dd61ffa17784413fa1d6918558516d9700 and
+229c96bea75f952488fdf844b1114120bb0ea01c. Test discovery and actual
+connection separately. Never advertise a fake running Windows client,
+copy login state or treat an installation path as authorization.
+See `run83.dec18_b184_modules` for exact hashes.
+
+## Build 183 host comparison of an owned Wine module table
+
+After the physical 183 check, the paired host control compiled the
+same Madeira iOS fallback with a Lab-only branch disabled and enabled.
+It used a synthetic module descriptor, native test buffers and injected
+SDK fixtures with the actual Air transaction and guest round handlers.
+No patch to the shipped selector, Wine module, Valve DLL or iPad app.
+The untouched selector returned the generic table for the owned name.
+An exact x64 Lab name in the test-only branch selected two typed
+operations. The other 4094 slots were empty. The positive Metal case
+and all previous Steam-name fallback cases stayed unchanged. A near
+name, wrong Unix name and wow64 caller could not select the Lab table.
+
+The submit and collect entries passed all four typed frames with
+one borrowed completion. A missing or different owner, wrong AppID,
+duplicate request, early read, replay and late call were distinguished
+without exposing SDK pointers. Both sanitizer variants passed twice.
+The test does not exercise a PE, guest addresses, real callback
+delivery or Steam client discovery. The test supplies its own trusted
+thread-to-transaction association. Next prove that association in
+the actual Wine initial thread and a checked guest memory copy before
+enabling any device module. A filename cannot confer ownership.
+Keep the Linux session and original game files unchanged.
+See `run83.dec17_b183_binder` for exact hashes.
+
+## Build 183 Air Windows directed callback lifetime
+
+Build 183 on the configured wired iPad13,1, iPadOS 27.2. Sources
+and dependencies are in run83.dec17_b183_package. The previous Lab
+showed the idle Steam screensaver. SIGTERM was accepted but 182 PID
+74195 remained present with health sequence 366. After a fresh screen,
+matching terminal, unchanged input, inactive Steam logs and another
+owner check, SIGKILL stopped only that idle Lab. Installation in place
+preserved the Ratatan manifest and the previous seven exchange files.
+The first startup copy still named 182 PID 74934. Its origin is unclear.
+It was rejected. The next read matched 183 PID 74980 and its live owner.
+All readings below match that startup hash.
+
+The second frontend wave was observed at 221 s. The installed ARM64
+ELF and SDK hashes matched the package. The early reservation recorded
+2147483648 bytes, status 0. The iPad showed the X cursor, Steam logo,
+Big Picture, side menu, Library with 40 games and Installed with Ratatan.
+Menu and title transitions took tens of seconds. Wired iphone-control
+checked Lab foreground before each tap. No new login. The Lab JIT
+control armed at six pointer jobs and zero Play. There was no terminal
+file yet. One tap at (110,386) displayed Starting launch. Steam Cloud
+showed Out of Sync without a chooser. No save choice was made.
+
+The first read combined health sequence 74 (zero submissions) with an
+already completed terminal. The checker rejected the inconsistent pair.
+Without new input, health 77 recorded one Play for 2949320, stage 9,
+init result 0 and the exact same terminal SHA-256. Prefix binding was 0,
+guest write refusals 0. The single private attempt directory contained
+the exact owned client and eight 24-byte messages. In order, Windows
+opened the session, received event type 1107, requested the aggregate
+result (46) and requested release plus a fresh original-client check.
+Both endpoints returned AppID 2949320 at the session boundaries. The
+release evidence is the matched fourth reply and pinned code path.
+There was no independent SDK release counter on the device. All SDK
+pointers and handles remained local to the original Linux Play thread.
+
+Wine adopted the early hold once. Four provider frees, two zero
+termination codes, no recorded stack overflow or access violation.
+Terminal phase 7, status 0 and input resumed. Guest 399 reported wait
+status 32000 (diagnostic 125). Ratatan details reappeared. Back at
+(1128,797) returned to the Installed list. Health sequences 89 and 90
+still showed the same frontend with one Play and ten pointer jobs,
+no failed jobs. The prefix inventory contained 1831 entries and five
+directories with at least the opening pair. The original game and
+Windows SDK hashes remained unchanged. Only LastPlayed differed in the
+reference manifest.
+
+This controlled callback protocol does not supply a Windows Steam client
+object to the original DLL. The SDK discovery failure and missing native
+Wine table remain separate blockers. No game.exe ran. No game frames,
+game input or game exit. Zero qualifying cycles. Preserve the live Lab.
+Do not repeat the same aggregate test. Next test the boundary between
+a real Windows PE caller and a dedicated native Wine call table under
+a Lab-only module name. Require a typed response and clean refusal
+without a matching owner before considering game-facing integration.
+[Valve's adapter](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamclient_main.c#L362-L369)
+requires translated interfaces. No second login or replacement client.
+See `run83.dec17_b183_device` for exact hashes.
+
+## Build 183 Windows requests event consumption and release
+
+Source 0f579d2fde113cb87989adc89e8c75c300980843 plus the hashed working
+inputs below. Build 182 still owned the selected Air at sequence 282.
+The same guest, ten pointer jobs and one Play remained. The previous
+Linux SDK loop obtained the aggregate payload and freed the callback
+before Windows read a single reply. That did not exercise a Windows
+request for a payload or release.
+
+The Build 183 owned x64 caller now opens the original scope, requests
+one aggregate completion, consumes its typed result separately and
+asks for release on close. The Linux owner borrows only the matched
+703 completion for 1107 with the expected size and full call ID.
+It releases unrelated events immediately and keeps the matched
+event until close or early termination. The wrapper cleans up on EOF,
+timeout, failed write and malformed input before SDK shutdown. No
+handles, account data or native pointers cross the boundary. This is
+a narrow test of [manual dispatch](https://partner.steamgames.com/doc/sdk/api).
+It does not implement the game's [Windows factory and callbacks](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamclient_main.c#L452-L539).
+
+Six sanitizer executables covered earlier checks and the four-message
+control. All seven disposable fakefs upgrade checks passed. Eight
+POSIX end-to-end cases and twelve exits from the extracted wait loop
+passed again with the repository inputs. The latter forced EOF,
+deadline, short frame, failed read, replay and failed reply at two
+points. All released the one matching event exactly once, plus the
+unrelated event. These used test inputs on the host. Package, original
+profiles, certificate, linked ARM64 text, unchanged Wine and SDK
+resources and deep signature checks passed. The first verification
+attempt looked for Info.plist relative to the private verifier copy.
+The identical script in the repository resolved its scene manifest
+and passed the original checks before signing. No game qualification.
+See `run83.dec17_b183_package` for exact hashes.
+
+## Build 182 retained frontend after the callback check
+
+The Air remained on the original Build 182 launch after the callback
+test. Two reads about 400 seconds apart saw health sequence 105 to 145
+and frame calls 207 to 298. Both reported one submission, ten pointer
+jobs with no failures and the same wave 2 frontend. No further input.
+The later owner audit was empty. This extends the observation window
+after diagnostic exit only. No game has run in this attempt.
+
+[Valve's PE factory](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamclient_main.c#L362-L369)
+wraps the native result as a Windows interface. Its
+[native component](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/unixlib.cpp#L680-L729)
+uses an Apple dylib or a Linux ELF depending on the build platform.
+All seven relevant exports were checked on the Linux side in this
+control. The original SDK thread alone handled callbacks. No Windows
+factory or Windows callback queue is bound to it. The host selector
+test in dec17_b182_unixlib also rules out relying on the generic
+64-bit fallback. The next useful test needs a paired Wine adapter
+with typed Windows method dispatch and a callback consumed and freed
+by a Windows caller, keeping SDK handles and ownership inside Linux.
+Keep the idle Steam frontend available. Do not repeat this Play for
+the same aggregate result.
+See `run83.dec17_b182_retained` for exact hashes.
+
+## Build 182 host check of the Wine client adapter boundary
+
+Build 182 remains live. No device input or new Play for this check.
+The earlier Build 176 Windows SDK control returned category 1 during
+InitFlat, unable to determine the Steam client install directory.
+The current 1796-entry title prefix inventory and top-level bundled
+PE directories contain no steamclient-named file. No client dispatch
+table named for Steam appeared among the Unix call symbols in the
+signed app or linked ntdll archive. Both contain the generic fallback
+and DXMT's named winemetal table. These are inventory observations.
+
+A separate host test compiled Madeira's current by-module iOS
+selection branch, table initializer and binder with ASan and UBSan.
+It supplies module names and distinct addresses for unrelated libraries
+after a hypothetical STATUS_DLL_NOT_FOUND from Unix loading. The
+winemetal positive control selected the dedicated table. With
+steamclient64.dll, steamclient.dll, lsteamclient.dll or an explicit
+lsteamclient.so lookup name, 64-bit table selection returned success.
+Every one of 4096 slots in each selected table returned
+STATUS_NOT_SUPPORTED and left the output sentinel intact. The wow64
+control refused the binding. No on-device SDK load was attempted here.
+
+This distinguishes two failures. Client discovery already failed
+on 176. Even if a PE adapter were found, a successful table bind
+alone could not supply its native calls in the tested fallback.
+[Valve's Windows adapter](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamclient_main.c#L51-L83)
+initializes this Wine interface and dispatches through it.
+A PE-only copy would leave the native side unresolved. Next check
+a supported paired adapter's actual method and callback interfaces
+against the guest-owned Linux SDK lifetime. Keep the game disabled
+until both discovery and native dispatch are demonstrated. No substitute
+Steam client, login transfer or change to Wine selection was made.
+See `run83.dec17_b182_unixlib` for exact hashes.
+
+## Build 182 Air one Play and three matched Windows exchanges
+
+The CLI upgraded the idle 181 shell in place on the configured wired
+Air 4, iPadOS 27.2. The manifest matched byte for byte across install.
+PID 74195 retained the startup hash throughout. Before Linux the shared
+hold recorded 2147483648 bytes and status 0. The 198 s sample reached
+wave 2. The installed ARM64 wrapper and Linux SDK matched the signed
+package. See run83.dec17_b182_package for sources and dependencies.
+
+Foreground-checked iphone-control input reached Big Picture, Menu,
+Library (40), Installed (1) and Ratatan. Transitions sometimes took
+tens of seconds. Enabled the opt-in JIT diagnostic and read the armed
+state with six pointer jobs, prefix status 0 and no Play. One Play
+at (110,386) showed Starting launch, then the diagnostic notice.
+There was no second login, Steam exit or save selection. Steam showed
+Out of Sync without a conflict chooser.
+
+The first USB pull of the terminal receipt exceeded 14 s. Switched to
+a bounded CoreDevice read of the same attempt without launching again.
+One launch capture, SDK stage 9 with init 0, prefix binding 0, zero
+guest write refusals and one matched terminal. The exact x64 control
+and six 24-byte messages were present in the same private attempt
+directory. Generation 1 carried three ordered requests. Open and close
+both returned 2949320, with a Linux Steamworks asynchronous player count
+of 73 between them. See [the aggregate call](https://partner.steamgames.com/doc/api/ISteamUserStats#GetNumberOfCurrentPlayers).
+The checked SDK library, user and pipe stayed local to the original
+Linux Play. The same exchange worked after dispatch, which rules out
+a first-message lifetime limit in this control. It does not test delivery
+of a callback through the Windows SDK.
+
+Wine adopted the early hold once, released four provider allocations,
+and logged two zero termination codes without an access violation or
+stack overflow. The terminal reported phase 7, status 0 and resumed
+input. Guest 399 returned wait status 32000, diagnostic exit 125.
+The title page reappeared. Back at (1128,795) restored the Installed
+list. At health sequences 105 and 106 the same frontend was live on
+wave 2, one Play, ten pointer jobs, zero failed jobs. Prefix listing
+had 1796 entries with four directories containing the opening pair.
+Only LastPlayed differed from the reference manifest. Game and Windows
+SDK hashes were unchanged.
+
+The executable was the owned x64 test. No game.exe, game rendering,
+game input or game exit. Zero qualifying cycles. Preserve this live
+session. Next establish the game-facing boundary from the unmodified
+Windows SDK to a supported Wine-side client adapter, including native
+factory dispatch, callback delivery and release. The existing transport
+returns three typed results and exposes no Windows SteamClient objects.
+See `run83.dec17_b182_device` for exact hashes.
+
+## Build 182 keeps one Linux Play across three Windows requests
+
+Build 182 starts at 0f579d2fde113cb87989adc89e8c75c300980843
+plus working inputs. At session resumption the last 181 receipt (PID
+70280, sequence 776) was stale. CoreDevice identified another owner.
+Activating the same isolated shell produced PID 71509, no startup
+arguments, zero guest workers and no Play. The white page explicitly
+reported the missing retained-frontend argument. This is separate
+from the earlier successful diagnostic. The reason for the PID change
+is undetermined.
+
+The original SDK query used a single message and consumed the AppID.
+The opt-in IDECK_LAB_PLAY_ROUNDS test retains that single SDK admission
+and uses the same descriptor for exactly three ordered exchanges.
+The owned x64 caller requests the versioned client views, an aggregate
+[Steamworks call](https://partner.steamgames.com/doc/api/ISteamUserStats#GetNumberOfCurrentPlayers)
+and revalidation before close. The original Linux Play thread pumps
+[manual dispatch](https://partner.steamgames.com/doc/sdk/api), matches
+the full call ID, event type 1107 and payload length and frees each
+borrowed event. It compares its local user and pipe across the call.
+Only a checked app ID, aggregate count or failure code can cross.
+No handles or account data are serialized. The last reply releases
+the local tracking state. The wrapper still owns SDK shutdown when
+the original transaction ends. There is no additional Steam client.
+
+Six sanitizer builds covered the legacy controls and the new guest
+and native transports. Checks included wrong AppID, stale generation,
+changed user, callback timeout, mismatched type, failed result, early
+close, a foreign descriptor and stale and duplicate replies. An
+unrelated callback sharing only the low call-ID bits was consumed
+and released before the matching completion. The 9624-byte new
+wrapper exceeds the old 8192-byte inspection limit. The new bound
+is 12288 with hash checks unchanged. All seven disposable fakefs
+checks passed including upgrade from 181 and downgrade refusal.
+A separate POSIX harness exercised the actual owned Windows control
+source with host-only file calls and injected callback fixtures.
+Eight scenarios included a successful exchange, bad callback type,
+timeout, changed user, lost descriptor, changed subscription, existing
+temporary file and truncated reply. Re-running the standalone test
+produced identical statuses and file hashes. This did not run the PE
+or any real Steam client. The Lab retains the same private backing
+and tagged Wine reservation.
+The signing tool completed a local deep verification, then the
+separate receipt collector exceeded its 30 s read deadline. Used
+the same app bytes with longer verification deadlines. Both certificate
+checks, entitlements, device profiles, whole-app deep strict verification
+and ARM64 linked text comparison passed without signing again.
+The original game DLL is outside this control. Success does not
+establish Windows client discovery, rendering or a game exit.
+See `run83.dec17_b182_package` for exact hashes.
+
 ## Run83 follow-up — Ready signed Build 141 and confirm fresh Air display
 
 Build 141's sealed disk copy passed full strict signing verification
