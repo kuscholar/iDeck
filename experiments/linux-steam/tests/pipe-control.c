@@ -26,6 +26,7 @@ static bool release_pipe(void *c,int32_t pipe) {
     assert(c && pipe==33 && !closed_pipe++);
     return mode!=10;
 }
+static int secondary_key, secondary_reads;
 static int failure, scope_key, utils_key, user_key, apps_key, consumed;
 static int32_t pipe_key(void) {return failure==3 ? 0 : 22;}
 static int32_t user_key_fn(void) {return 77;}
@@ -49,9 +50,23 @@ static void *apps(void *c,int32_t u,int32_t p,const char *version) {
 static bool entitled(void *v) {assert(v==&apps_key); return mode!=9 || !connected || closed_pipe;}
 static void *user(void *c,int32_t u,int32_t p,const char *version) {
     assert(c==&scope_key && ((u==77 && p==22) || (u==88 && p==33)) && !strcmp(version,"SteamUser023"));
-    return failure==8 ? NULL : &user_key;
+    return failure==8 ? NULL : p==33 ? &secondary_key : &user_key;
 }
-static bool logged_in(void *v) {assert(v==&user_key); return mode!=8 || !connected || closed_pipe;}
+static uint64_t account_of(void *v) {
+    assert(v==&user_key || v==&secondary_key);
+    if (v==&secondary_key) {
+        assert(connected && !closed_pipe);
+        ++secondary_reads;
+        if (mode==32) return 0;
+        if (mode>=33 && mode<=35 && secondary_reads==(int)mode-32) return 1;
+    } else {
+        if (mode==31) return 0;
+        if (mode==36 && opened_pipe) return 1;
+        if (mode==37 && closed_pipe) return 1;
+    }
+    return UINT64_C(0x100000001); /* Same low word as 1: compare all 64 bits. */
+}
+static bool logged_in(void *v) {assert(v==&user_key || v==&secondary_key); return mode!=8 || !connected || closed_pipe;}
 #ifdef IDECK_LAB_LOADED_FACTORY
 static int module_key,opened,closed,requested;
 void *local_open(const char *path,int flags) {
@@ -96,6 +111,7 @@ void *local_lookup(void *sdk,const char *key) {
     CASE("SteamAPI_ISteamClient_CreateSteamPipe",create);
     CASE("SteamAPI_ISteamClient_ConnectToGlobalUser",connect_global);
     if (mode!=2) {CASE("SteamAPI_ISteamClient_BReleaseSteamPipe",release_pipe);}
+    if (mode!=30) {CASE("SteamAPI_ISteamUser_GetSteamID",account_of);}
     CASE("SteamAPI_GetHSteamPipe",pipe_key);
     CASE("SteamAPI_GetHSteamUser",user_key_fn);
     CASE("SteamAPI_ISteamClient_GetISteamUtils",utils);
@@ -117,12 +133,12 @@ bool ideck_play_sdk_query(struct ideck_play_sdk_scope *sdk,uint64_t gen,uint64_t
 }
 static void done(void) {assert(0);}
 int main(void) {
-    unsigned modes[]={0,2,4,5,7,8,9,10,12,14,20,21,22,23};
+    unsigned modes[]={0,2,4,5,7,8,9,10,12,14,20,21,22,23,30,31,32,33,34,35,36,37};
     for (unsigned t=0;t<sizeof(modes)/sizeof(*modes);t++) {
         mode=modes[t];
         struct play_rounds session={.next=1};
         struct ideck_play_sdk_scope sdk={.library=&scope_key,.shutdown=done,.observed_appid=2949320};
-        opened_pipe=connected=closed_pipe=0;
+        secondary_reads=opened_pipe=connected=closed_pipe=0;
         unsigned error=0;
         for (unsigned i=1;i<=4;i++) {
             struct ideck_play_query q={1,i,round_kind(i),2949320},r={0};
@@ -138,12 +154,17 @@ int main(void) {
             if (!round_success(&r,i)) {error=r.appid;break;}
             assert(!round_reply(&r,i+1));
         }
-        assert(error==(mode==14?4:mode>=20?0:mode));
+        if (mode>=30) {
+            assert(error==(mode<=31 ? 13 : mode<=35 ? 14 : 15));
+            assert(opened_pipe==(mode>31));
+        } else assert(error==(mode==14?4:mode>=20?0:mode));
+        if (!mode) assert(secondary_reads==3);
+        assert(!session.owner_account && !session.account);
         assert(!session.next && !session.pipe && !session.user);
         end_play_rounds(&session);
         assert(closed_pipe==(opened_pipe && mode!=4 && mode!=14));
         assert(opened==closed);
     }
-    puts("14 scoped lifecycle cases passed");
+    puts("22 scoped lifecycle cases passed");
     return 0;
 }

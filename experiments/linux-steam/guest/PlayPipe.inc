@@ -9,6 +9,9 @@ struct play_rounds {
     unsigned next;
     void *sdk, *client;
     int32_t owner_pipe, owner_user, pipe, user;
+    /* Linux only. A matching user never replaces the game license check. */
+    uint64_t owner_account;
+    uint64_t (*account)(void *);
     bool (*release)(void *,int32_t);
     int32_t (*connect)(void *,int32_t);
 };
@@ -31,6 +34,13 @@ static bool owner_live(struct play_rounds *s) {
     return p && u && running && running() && s->owner_pipe>0 &&
         s->owner_user>0 && p()==s->owner_pipe && u()==s->owner_user;
 }
+static uint64_t current_account(struct play_rounds *s,int32_t user,int32_t pipe) {
+    void *(*view)(void *,int32_t,int32_t,const char *)=
+        dlsym(s->sdk,"SteamAPI_ISteamClient_GetISteamUser");
+    if (!view || !s->account || user<=0 || pipe<=0) return 0;
+    void *v=view(s->client,user,pipe,"SteamUser023");
+    return v ? s->account(v) : 0;
+}
 static unsigned open_pipe(struct play_rounds *s,struct ideck_play_sdk_scope *sdk,
                           const struct ideck_play_query *q) {
     struct ideck_play_query original=*q, reply={0};
@@ -48,6 +58,9 @@ static unsigned open_pipe(struct play_rounds *s,struct ideck_play_sdk_scope *sdk
     s->owner_pipe=p();
     s->owner_user=u();
     if (!(s->client=client("SteamClient023")) || !owner_live(s)) return 3;
+    s->account=dlsym(s->sdk,"SteamAPI_ISteamUser_GetSteamID");
+    s->owner_account=current_account(s,s->owner_user,s->owner_pipe);
+    if (!s->owner_account) return 13;
     int32_t fresh=create(s->client);
     if (fresh<=0 || fresh==s->owner_pipe) return 4;
     s->pipe=fresh;
@@ -87,9 +100,14 @@ static bool play_round(struct play_rounds *s,struct ideck_play_sdk_scope *sdk,
         s->user=s->connect(s->client,s->pipe);
         if (s->user<=0) error=5;
     } else if (i==IDECK_VIEWS) error=s->user>0 ? pipe_views(s,q->appid) : 5;
+    else if (current_account(s,s->user,s->pipe)!=s->owner_account) error=14;
     else if (!close_pipe(s)) error=10;
     else if (client_views(s->sdk,q->appid)) error=11;
     if (!error && !owner_live(s)) error=12;
+    /* Handles can be stable while the account changes. Recheck the
+     * original login even after releasing our dedicated pipe. */
+    if (!error && current_account(s,s->owner_user,s->owner_pipe)!=s->owner_account) error=15;
+    if (!error && s->user && current_account(s,s->user,s->pipe)!=s->owner_account) error=14;
     if (error || i==IDECK_CLOSE) {
         if (!close_pipe(s)) error=10;
         end_play_rounds(s);

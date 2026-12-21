@@ -1,3 +1,34 @@
+## Host comparison of both Linux Play users
+
+Base 8858fed6ec0a13ac0c405c641742f30f276d6325. A read-only Air
+check still found installed 188 with no owner. The last native
+receipt belongs to 186. No launch or input while awaiting user trust.
+
+The 188 wrapper checks login, app, entitlement and stable handles.
+Those observations alone cannot exclude a different account on a
+second pipe. The next wrapper also compares the full 64-bit local
+account of both user views to the original Play owner on the Linux
+thread. Recheck at connection, view access and release. Reject a
+missing or zero original ID, a mismatched second user, or a changed
+owner. Only the existing fixed failure stages cross Wine. ID values
+stay in the wrapper's in-memory scope and confer no authority.
+The underlying [Valve getter](https://partner.steamgames.com/doc/api/ISteamUser#GetSteamID)
+and [flat signature](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/steamworks_sdk_165/steam_api_flat.h#L57)
+match the ABI used. Verified all 14 symbol names required directly
+by PlayPipe.inc as defined global functions in the signed ARM64 SDK.
+
+22 host lifecycle cases including eight new negative cases and 18
+early wrapper exits passed with ASan and UBSan. One fixture differs
+only above bit 31. Previous ELF rebuilt byte-identically. Two clean
+builds matched for the new 9416-byte ELF. Compiled installer and
+native bridge objects. Only the prior pinned pipe tool can advance
+directly from that pipe version to this one. No new build installed.
+The account check is a host-tested prerequisite. It does not supply
+a Windows client factory or establish a successful InitFlat call.
+Next verify the already installed 188 after manual trust. Keep its
+observations separate from this later source change.
+See `run83.dec20_pipe_owner` for exact hashes.
+
 ## Build 188 Air installation and developer trust gate
 
 Same source base as dec20_b187_package. Omit only the i386-windows

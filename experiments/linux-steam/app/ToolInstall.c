@@ -266,6 +266,9 @@ static const struct tool_pin air_borrow_probe = {10232, {
 static const struct tool_pin air_pipe_probe = {9288, {
     0x24, 0x60, 0x83, 0xd1, 0x96, 0xab, 0x6e, 0xae, 0x94, 0x1d, 0x50, 0xdd, 0xf8, 0xfc, 0xdb, 0xc6, 0x9f, 0x5b, 0x88, 0x54, 0x82, 0xfc, 0x5c, 0xa1, 0x93, 0x8e, 0xea, 0x1e, 0x40, 0xe6, 0x19, 0xf3
 }};
+static const struct tool_pin air_account_probe = {9416, {
+    0x33, 0x28, 0xa5, 0xb9, 0x11, 0x13, 0x07, 0x84, 0x20, 0x5b, 0xc4, 0xee, 0xe3, 0x0b, 0xd1, 0x51, 0x20, 0x6c, 0x06, 0xf8, 0x0b, 0x6c, 0x63, 0x51, 0x85, 0xb6, 0x8e, 0xcd, 0xe9, 0xb4, 0xd6, 0x30
+}};
 static const struct tool_pin play_sdk = {390376, {
     0x60, 0x10, 0xff, 0x50, 0x49, 0xf0, 0x15, 0x4a,
     0x27, 0x00, 0x92, 0xcb, 0x93, 0x72, 0x9f, 0x1f,
@@ -398,7 +401,7 @@ static const struct tool_pin *installed_tool(void) {
     if (closed || offset != size) return NULL;
     const struct tool_pin *const known[] = {
         &legacy_lab_tool, &tool_v1, &tool_v2, &previous_play_probe, &play_probe, &subscribed_play_probe,
-        &retained_sdk_play_probe, &air_query_probe, &air_dispatch_probe, &air_views_probe, &air_factory_probe, &air_versioned_probe, &air_rounds_probe, &air_borrow_probe, &air_pipe_probe
+        &retained_sdk_play_probe, &air_query_probe, &air_dispatch_probe, &air_views_probe, &air_factory_probe, &air_versioned_probe, &air_rounds_probe, &air_borrow_probe, &air_pipe_probe, &air_account_probe
     };
     for (unsigned index = 0; index < sizeof known / sizeof known[0]; index++)
         if (pinned(known[index], payload, size)) return known[index];
@@ -417,6 +420,8 @@ static int upgrade_tool(const struct ideck_tool_payload *payload, int use_play_s
              pinned(&air_rounds_probe, payload->executable, payload->executable_size)) ||
             (old == &air_rounds_probe &&
              pinned(&air_borrow_probe, payload->executable, payload->executable_size)) ||
+            (old == &air_pipe_probe &&
+             pinned(&air_account_probe, payload->executable, payload->executable_size)) ||
             (old == &air_borrow_probe &&
              pinned(&air_pipe_probe, payload->executable, payload->executable_size)) ||
             (old == &air_dispatch_probe &&
@@ -451,7 +456,8 @@ static int upgrade_tool(const struct ideck_tool_payload *payload, int use_play_s
 static int install_tool(const struct ideck_tool_payload *p, int use_play_sdk, int *created) {
     if(created)*created=0;if(!created||!current||!valid(p))return -22;
     if(current->pid!=1)return -16;
-    if (!use_play_sdk && (pinned(&air_pipe_probe, p->executable, p->executable_size) ||
+    if (!use_play_sdk && (pinned(&air_account_probe, p->executable, p->executable_size) ||
+                          pinned(&air_pipe_probe, p->executable, p->executable_size) ||
                           pinned(&air_borrow_probe, p->executable, p->executable_size) ||
                           pinned(&air_rounds_probe, p->executable, p->executable_size) ||
                           pinned(&air_versioned_probe, p->executable, p->executable_size) ||
@@ -498,7 +504,8 @@ static int install_play_probe(const struct ideck_tool_payload *payload,
     static const char stage[] = "/ideck-diagnostics/play-sdk/.libsteam_api.installing";
     if (created) *created = 0;
     if (!created || !current || !valid(payload) ||
-        (!pinned(&air_pipe_probe, payload->executable, payload->executable_size) &&
+        (!pinned(&air_account_probe, payload->executable, payload->executable_size) &&
+         !pinned(&air_pipe_probe, payload->executable, payload->executable_size) &&
          !pinned(&air_borrow_probe, payload->executable, payload->executable_size) &&
          !pinned(&air_rounds_probe, payload->executable, payload->executable_size) &&
          !pinned(&air_versioned_probe, payload->executable, payload->executable_size) &&
