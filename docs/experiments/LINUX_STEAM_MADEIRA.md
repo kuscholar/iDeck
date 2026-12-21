@@ -2,11 +2,10 @@
 
 ## Current Air checkpoint, December 20
 
-[Build 188](LINUX_STEAM_MADEIRA_IPHONE_CONTROL.md#build-188-air-installation-and-developer-trust-gate)
-is installed on Air 4. The device explicitly showed Untrusted Developer.
-Last native receipt still belongs to 186. After user trust, check for
-a live owner and start 188 once if idle. No reinstall. Dedicated pipe
-and Windows discovery remain untested on Air. Zero of two game cycles qualify.
+Build 188 passed developer trust and launched on Air 4. PID 9936
+reported wave 2 phase 2 (error 0) with matching wrapper and Linux SDK. See
+`run83.dec20_b188_start`. Recheck the owner and visible UI before input.
+The diagnostic does not establish gameplay. Zero of two cycles qualify.
 
 Preserve the live session and use fresh exclusive files per attempt.
 

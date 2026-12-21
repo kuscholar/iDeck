@@ -1,3 +1,31 @@
+## Build 188 developer trust and first Air launch
+
+On the selected wired Air 4 running iPadOS 27.2 the user explicitly
+requested developer trust via AXe. Matched the developer in the system
+alert to the signing leaf, the installed provisioning UUID to the package,
+and the developer page to iDeck Linux Lab. The first Allow returned
+Unable to Trust. Reopening the detail page and confirming the same
+developer again produced the system trusted state with Lab verified.
+The first refusal remains unexplained. No reinstall or network change.
+
+With no previous Lab owner and the same Ratatan manifest, launched 188
+once. New PID 9936 and matching launch and health receipts replaced
+the stale 186 observation. The 2 GiB hold succeeded. The installed
+compatibility wrapper and Linux SDK matched signed bytes. Retained
+frontend last reported wave 2 phase 2 (error 0). Build and dependency pins match
+run83.dec20_b188_trust. The later host-only account comparison at
+d591df933c259b066ae252b50c4a5c978e67e92b is outside this binary.
+
+AXe showed the Lab with a controller animation and the native Wine
+pipe control. No Play input in this observation. The last screenshot
+attempt failed (AXe commandFailed and Apple capture timeout). Wired
+identity still matched but app inventory exited 2. Last matched health
+sequence 27. Current owner unknown after that. Recheck before any
+action. Preserve the live session, inspect
+the actual Steam screen and check responsiveness before a separate
+bounded Play diagnostic. No Windows SDK success or game cycle inferred.
+See `run83.dec20_b188_start` for exact hashes.
+
 ## Host comparison of both Linux Play users
 
 Base 8858fed6ec0a13ac0c405c641742f30f276d6325. A read-only Air
