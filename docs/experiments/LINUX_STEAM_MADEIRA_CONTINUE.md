@@ -1,3 +1,156 @@
+## Build 188 Air installation and developer trust gate
+
+Same source base as dec20_b187_package. Omit only the i386-windows
+folder reference A1000210 from the disposable Lab target's Resources
+phase before building 188. WineProcessBridge.m checks for the optional
+set. Lab PE, Ratatan and original SDK are x64. No 32-bit child support
+in this control. Full 187 retained. Signed file total 529281915 bytes
+versus 723463371. Same wrapper, SDK, PE, ARM64EC and ARM64 ntdll,
+FEX module and prefix template hashes. Same total bytes for notices,
+licenses, Steam64Compatibility, d3d12 and both retained Wine sets.
+Renewed profiles verified for this Air with matching identity and
+entitlements. Deep strict and linked code checks passed.
+
+No Lab owner, old health unchanged, SpringBoard foreground, 925704192
+then 940998656 free bytes. CoreDevice installed 188 in place. Ratatan
+manifest and ten old diagnostic files retained byte for byte. One
+launch refused by SpringBoard Security via CoreDevice 10002. Read-only
+Air screen recognition explicitly found Untrusted Developer and Cancel.
+No trust action automated. Recheck showed installed 188, no owner,
+last startup and health still 186 PID 81984 with zero Play. Title
+and SDK unchanged. No new Linux execution, Wine result or return.
+
+Wait for the user to trust the developer listed for iDeck Linux Lab.
+Then check existing owners before launching this installation once
+with the retained frontend, private file backing, owned title, exit
+audit and shared hold arguments. Bind observers to its new startup.
+Verify real UI, second wave, JIT and a single original Play. Distinguish
+Linux pipe and Windows discovery outcomes. Wrapper remains diagnostic
+125. Neither its exit nor a repainted Steam page qualifies as gameplay.
+See `run83.dec20_b188_trust` for exact hashes.
+
+## Build 187 Air installation stopped by storage
+
+Two CoreDevice 3002 failures with underlying IXRemoteErrorDomain 7
+and IXUserPresentableErrorDomain 11. At installation, 723463371 bytes
+required and 564129792 then 568053760 available. Shortfalls were
+159333579 and 155409611 bytes. The second attempt followed an
+independent space measurement of 861077504. Pre-install readings
+783101952 and 801964032 did not predict installer availability.
+The difference cannot be attributed to any one cause yet.
+
+The idle white 186 viewer had no Play. After the first refusal
+the old bundle remained installed with no running owner. Startup
+and last health matched before the second attempt. Ratatan manifest
+and ten previous diagnostic files still matched. After the second
+refusal CoreDevice still listed 186 with no owner. Neither attempt
+launched 187. No signing or guest failure inferred. All data kept.
+
+WineProcessBridge.m supports a 64-bit launch without the optional
+i386-windows resource set. Game, SDK and control are AMD64. Test a
+separate 64-bit-only package and retain full 187. This will not
+support 32-bit children. No change to the Wine launch checks.
+See `run83.dec20_b187_storage` for exact hashes.
+
+## Build 187 Windows installation metadata control
+
+Base 3cf0d2072c4a9e0893a85e82d1289f2c23a597c2 and the 186 pipe.
+Lab and Helper rebuilt and signed with renewed profiles matched to
+the same signing leaf, Air, identifiers, team and entitlements.
+Deep strict verification and matching pre/post-sign ARM64 text.
+FEX, Valve binaries, Wine gate, prefix binding and Linux wrapper
+unchanged. Reproducing from the experiment sources matched both
+the 185 callback PE and 187 pipe PE. Different linker output names
+change the export directory. Used the same leaf name in distinct
+directories. Five host ASan/UBSan cases checked the observer
+including missing loader/export, absent values and unload failure.
+
+The Windows probe records its original InitFlat outcome while the
+dedicated Linux pipe is live. After the call, inspect module presence
+and only status codes for three string metadata queries. They follow
+[Valve Wine's path entries](https://github.com/ValveSoftware/wine/blob/proton_11.0/loader/wine.inf.in#L1334-L1345).
+No value buffer, registry changes, credentials or PID emulation.
+Version 2 uses 13 little-endian words. The final five mean loaded
+steamclient64, reader status, SteamPath, ActiveProcess SteamPath
+and ActiveProcess SteamClientDll64. Interpret the last three only
+if reader status is zero. These observations do not reveal which
+keys the SDK queried. A loaded module alone cannot prove connection.
+Next test the original Play and dedicated pipe on the selected Air.
+Build and signing do not establish runtime behavior.
+See `run83.dec20_b187_package` for exact hashes.
+
+## Build 186 direct startup and December 20 Air recheck
+
+Same inputs as dec18_b186_package. The second launch reached a
+logged-on Linux Steam client on wave 1, phase 1. Helper and client
+module hashes matched the samples from the closed first launch.
+Wired wake and title selection showed Ratatan. Arm did not present
+a prompt. Source requires wave 2 even when Steam runs directly.
+The December 18 restart check was interrupted before any relaunch.
+December 20 Air 4 foreground showed a white viewer with the native
+Arm control. Both days show PID 81984 and the same startup digest,
+four pointer jobs, zero Play, zero Wine and no ELF exit audit entries.
+No conclusion on the white screen cause. Steam reported a pending
+1792618285 client manifest and subsequent HTTP 304 responses.
+Ratatan manifest, original title SDK and executable were unchanged.
+
+The installed Lab and helper profiles expired December 20 at
+05:09 UTC. No relaunch with those profiles. Use the existing renewed
+profiles for the same Air, team, signing leaf and entitlements.
+Next sample Windows module presence and availability of install
+metadata after the original InitFlat call under the dedicated pipe.
+No Windows client authorized or game executed.
+See `run83.dec18_b186_direct` for exact hashes.
+
+## Build 186 Air first launch closed before Play
+
+Same package and dependencies as dec18_b186_package. Idle 185 had
+one completed diagnostic, ten unchanged pointer jobs, Steam Away and
+no live game. Air 4 in-place install retained the manifest and all ten
+prior attempt files. Build 186 PID 81890 reserved 2 GiB. Installed
+wrapper and Linux SDK matched. Wave 2 at observer second 222.
+The guest logged an update completion at 07:16:11 and verification
+at 07:16:20. At 07:17:37 the Web Helper reported a changed binary
+between launches and browser host exit. Steam shutdown at 07:17:42.
+The screen offered Restart Steam. Phase 4, guest wait status 0,
+no Play, zero guest input and empty exit audit. This observation
+precedes any test of the new client connection.
+
+The prior working 185 launch and this one fetched the same manifest
+version 1792618285. No proof of an actual binary difference or of
+why Steam closed. Sampled the ARM64 helper and client module after
+shutdown. A separate linuxarm64/steam lookup returned CoreDevice 7000.
+After two checks the idle terminal Lab was cold-started for a file
+identity comparison. The Wine control requires the second wave.
+Do not restart the active owner. Additional host tests covered 18
+early exits of the actual wrapper loop with one release each and
+8 file cases plus 12 prior callback exit cases.
+See `run83.dec18_b186_boot` for exact hashes.
+
+## Build 186 dedicated Linux pipe control
+
+Base 3cf0d2072c4a9e0893a85e82d1289f2c23a597c2 plus listed inputs.
+IDECK_LAB_GLOBAL_PIPE selects a separate four-operation contract in
+the owned PE, native verifier and ARM64 Linux wrapper. Use only on
+the original initialized SDK thread after Steam Play. Windows requests
+a fresh pipe, connection to the current global user, live AppID, online
+and subscription checks, then release. SDK handles remain in Linux.
+The [Valve API](https://partner.steamgames.com/doc/api/ISteamClient#ConnectToGlobalUser)
+requires serialized access and an existing global user. The original
+pipe cannot be released through this path. The wrapper drops only its
+additional pipe, as in [Valve's client initialization](https://github.com/ValveSoftware/Proton/blob/proton_11.0/lsteamclient/unixlib.cpp#L705-L727).
+The first request consumes the original one-shot SDK query. Cleanup
+also covers malformed messages, EOF and timeout. The original Windows
+SDK check runs before the fourth request, while the new pipe is still
+held. No client registration, credentials or Windows client substitution.
+
+Fourteen host-only lifecycle cases passed with ASan and UBSan. The
+signed ARM64 wrapper and x64 PE have new exact pins. Retained Wine,
+FEX, SDK and prefix template checked. Host success and package checks
+cannot establish connection or discovery. Verify the current Air owner
+and terminal, then test one Play under a fresh startup.
+See `run83.dec18_b186_package` for exact hashes.
+
 ## Build 185 client discovery boundaries
 
 Read-only checks on the same protected Air PID before Play, and

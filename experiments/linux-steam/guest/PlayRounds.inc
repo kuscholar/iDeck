@@ -1,4 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
+#ifdef IDECK_LAB_GLOBAL_PIPE
+#include "PlayPipe.inc"
+#else
 #include "PlayRounds.h"
 #include "PlayClientViews.inc"
 #include "PlayDispatch.inc"
@@ -63,3 +66,4 @@ invalid:
     end_play_rounds(s);
     return false;
 }
+#endif

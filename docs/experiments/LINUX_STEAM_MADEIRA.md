@@ -1,14 +1,12 @@
 # Linux Steam + Madeira on iPad: experiment log
 
-## Current Air checkpoint, December 18
+## Current Air checkpoint, December 20
 
-The [Build 185 Air attempt](LINUX_STEAM_MADEIRA_IPHONE_CONTROL.md#build-185-air-wine-dispatch-passed-and-windows-discovery-failed)
-confirmed the exclusive prefix and dedicated native Wine table in one
-Linux Steam Play. The original Windows SDK failed at client directory
-discovery. Back after diagnostics repainted Installed. Ratatan itself
-did not run. Do not repeat this diagnostic unchanged. Look for a genuine
-Windows-facing client adapter backed by the Linux owner.
-Zero of two game cycles qualify.
+[Build 188](LINUX_STEAM_MADEIRA_IPHONE_CONTROL.md#build-188-air-installation-and-developer-trust-gate)
+is installed on Air 4. The device explicitly showed Untrusted Developer.
+Last native receipt still belongs to 186. After user trust, check for
+a live owner and start 188 once if idle. No reinstall. Dedicated pipe
+and Windows discovery remain untested on Air. Zero of two game cycles qualify.
 
 Preserve the live session and use fresh exclusive files per attempt.
 

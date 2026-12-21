@@ -1,0 +1,100 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
+#include "PlayPipe.h"
+#include "PlayClientViews.inc"
+
+/* Only the thread inside the original Linux Play wrapper may use this.
+ * Both pipes use the same loaded Valve library. The SDK's original
+ * pipe and user are borrowed. Never release or replace them. */
+struct play_rounds {
+    unsigned next;
+    void *sdk, *client;
+    int32_t owner_pipe, owner_user, pipe, user;
+    bool (*release)(void *,int32_t);
+    int32_t (*connect)(void *,int32_t);
+};
+static bool close_pipe(struct play_rounds *s) {
+    int32_t p=s->pipe;
+    s->pipe=0;
+    s->user=0;
+    /* ConnectToGlobalUser borrows the existing global user. As in Valve's
+     * lsteamclient initialization, close just the new communication pipe. */
+    return !p || (p!=s->owner_pipe && s->release && s->release(s->client,p));
+}
+static void end_play_rounds(struct play_rounds *s) {
+    close_pipe(s);
+    *s=(struct play_rounds){0};
+}
+static bool owner_live(struct play_rounds *s) {
+    int32_t (*p)(void)=dlsym(s->sdk,"SteamAPI_GetHSteamPipe");
+    int32_t (*u)(void)=dlsym(s->sdk,"SteamAPI_GetHSteamUser");
+    bool (*running)(void)=dlsym(s->sdk,"SteamAPI_IsSteamRunning");
+    return p && u && running && running() && s->owner_pipe>0 &&
+        s->owner_user>0 && p()==s->owner_pipe && u()==s->owner_user;
+}
+static unsigned open_pipe(struct play_rounds *s,struct ideck_play_sdk_scope *sdk,
+                          const struct ideck_play_query *q) {
+    struct ideck_play_query original=*q, reply={0};
+    original.kind=IDECK_QUERY_VIEWS;
+    if (!query_views(sdk,&original,&reply) || reply.kind!=IDECK_REPLY_VIEWS ||
+        reply.appid!=q->appid) return 1;
+    s->sdk=sdk->library;
+    void *(*client)(const char *)=dlsym(s->sdk,"SteamInternal_CreateInterface");
+    int32_t (*p)(void)=dlsym(s->sdk,"SteamAPI_GetHSteamPipe");
+    int32_t (*u)(void)=dlsym(s->sdk,"SteamAPI_GetHSteamUser");
+    int32_t (*create)(void *)=dlsym(s->sdk,"SteamAPI_ISteamClient_CreateSteamPipe");
+    s->release=dlsym(s->sdk,"SteamAPI_ISteamClient_BReleaseSteamPipe");
+    s->connect=dlsym(s->sdk,"SteamAPI_ISteamClient_ConnectToGlobalUser");
+    if (!client || !p || !u || !create || !s->release || !s->connect) return 2;
+    s->owner_pipe=p();
+    s->owner_user=u();
+    if (!(s->client=client("SteamClient023")) || !owner_live(s)) return 3;
+    int32_t fresh=create(s->client);
+    if (fresh<=0 || fresh==s->owner_pipe) return 4;
+    s->pipe=fresh;
+    return 0;
+}
+static unsigned pipe_views(struct play_rounds *s,uint32_t appid) {
+    typedef void *(*view)(void *,int32_t,int32_t,const char *);
+    view user=dlsym(s->sdk,"SteamAPI_ISteamClient_GetISteamUser");
+    view apps=dlsym(s->sdk,"SteamAPI_ISteamClient_GetISteamApps");
+    void *(*utils)(void *,int32_t,const char *)=dlsym(s->sdk,"SteamAPI_ISteamClient_GetISteamUtils");
+    bool (*online)(void *)=dlsym(s->sdk,"SteamAPI_ISteamUser_BLoggedOn");
+    bool (*subscribed)(void *)=dlsym(s->sdk,"SteamAPI_ISteamApps_BIsSubscribed");
+    uint32_t (*id)(void *)=dlsym(s->sdk,"SteamAPI_ISteamUtils_GetAppID");
+    if (!user || !apps || !utils || !online || !subscribed || !id) return 6;
+    void *v=utils(s->client,s->pipe,"SteamUtils011");
+    if (!v || id(v)!=appid) return 7;
+    v=user(s->client,s->user,s->pipe,"SteamUser023");
+    if (!v || !online(v)) return 8;
+    v=apps(s->client,s->user,s->pipe,"STEAMAPPS_INTERFACE_VERSION009");
+    if (!v || !subscribed(v)) return 9;
+    return 0;
+}
+static bool play_round(struct play_rounds *s,struct ideck_play_sdk_scope *sdk,
+                       const struct ideck_play_query *q,struct ideck_play_query *r) {
+    if (!s) return false;
+    unsigned i=s->next;
+    s->next=0;
+    if (!sdk || !r || !sdk->library || !sdk->shutdown || !round_request(q,i) ||
+        (i==IDECK_OPEN ? sdk->observed_appid!=q->appid : sdk->observed_appid!=0) || (i>IDECK_OPEN &&
+        (s->sdk!=sdk->library || !s->pipe || !owner_live(s)))) {
+        end_play_rounds(s);
+        return false;
+    }
+    unsigned error=0;
+    if (i==IDECK_OPEN) error=open_pipe(s,sdk,q);
+    else if (i==IDECK_CONNECT) {
+        s->user=s->connect(s->client,s->pipe);
+        if (s->user<=0) error=5;
+    } else if (i==IDECK_VIEWS) error=s->user>0 ? pipe_views(s,q->appid) : 5;
+    else if (!close_pipe(s)) error=10;
+    else if (client_views(s->sdk,q->appid)) error=11;
+    if (!error && !owner_live(s)) error=12;
+    if (error || i==IDECK_CLOSE) {
+        if (!close_pipe(s)) error=10;
+        end_play_rounds(s);
+    } else s->next=i+1;
+    *r=(struct ideck_play_query){1,i,error?q->kind-0xc0000u:q->kind+0x10000u,
+                                  error?error:q->appid};
+    return round_reply(r,i);
+}

@@ -43,6 +43,7 @@ static unsigned exchange(unsigned step, uint32_t *out) {
     return 20+step;
 }
 
+#ifndef IDECK_LAB_GLOBAL_PIPE
 /* Lab-only, one borrowed completion. Its payload may be read exactly
  * once. Close asks the Linux owner to release before rechecking Steam. */
 struct player_event { uint32_t type, players; bool consumed; };
@@ -61,6 +62,8 @@ static unsigned release_event(struct player_event *event, uint32_t *after) {
     return exchange(IDECK_CLOSE,after);
 }
 
+#endif
+
 void mainCRTStartup(void) {
     WCHAR app[16];
     if (GetEnvironmentVariableW(L"SteamAppId",app,16)!=7 ||
@@ -69,6 +72,17 @@ void mainCRTStartup(void) {
     unsigned attach=lab_attach();
     if (attach) ExitProcess(attach);
 #endif
+#ifdef IDECK_LAB_GLOBAL_PIPE
+    /* This calls the versioned Linux views through Wine while the new
+     * pipe is live. Never provide an artificial discovery path or PID. */
+    uint32_t value=0;
+    for (unsigned i=IDECK_OPEN;i<=IDECK_CLOSE;++i) {
+        unsigned status=exchange(i,&value);
+        if (status || value!=2949320) ExitProcess(status ? status : 16);
+        if (i==IDECK_VIEWS && !lab_sdk_observe()) ExitProcess(69);
+    }
+    ExitProcess(0);
+#else
     struct player_event event={0};
     uint32_t before=0,after=0;
     unsigned err=exchange(IDECK_OPEN,&before);
@@ -80,4 +94,5 @@ void mainCRTStartup(void) {
     if (!lab_sdk_observe()) ExitProcess(69);
 #endif
     ExitProcess(before==2949320 && !event.type && after==before ? 0 : 16);
+#endif
 }

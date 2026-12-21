@@ -104,12 +104,45 @@ static int check(void) {
     Shutdown();
     return status;
 }
+#ifdef IDECK_LAB_GLOBAL_PIPE
+/* Read only type/size availability after the real SDK has returned.
+ * No registry data, session information or client paths are collected.
+ * This does not imply that the DLL queried these exact keys. */
+static void observe_install(uint32_t *result) {
+    result[0]=GetModuleHandleW(L"steamclient64.dll")!=NULL;
+    HMODULE adv=LoadLibraryExW(L"advapi32.dll",NULL,LOAD_LIBRARY_SEARCH_SYSTEM32);
+    if (!adv) { result[1]=1; return; }
+    typedef LSTATUS (WINAPI *read_t)(HKEY,LPCWSTR,LPCWSTR,DWORD,LPDWORD,PVOID,LPDWORD);
+    read_t query=(read_t)GetProcAddress(adv,"RegGetValueW");
+    if (!query) result[1]=2;
+    else {
+        for (unsigned i=0;i<3;i++) {
+            DWORD bytes=0;
+            LSTATUS rc=query(HKEY_CURRENT_USER,
+                i==0 ? L"Software\\Valve\\Steam" : L"Software\\Valve\\Steam\\ActiveProcess",
+                i==2 ? L"SteamClientDll64" : L"SteamPath",
+                RRF_RT_REG_SZ|RRF_NOEXPAND,NULL,NULL,&bytes);
+            result[2+i]=rc==ERROR_SUCCESS && bytes<=sizeof(WCHAR) ? ERROR_INVALID_DATA : (DWORD)rc;
+        }
+    }
+    if (!FreeLibrary(adv)) result[1]=3;
+}
+#endif
 /* Only a classified result from the unmodified title DLL, never raw
  * text, handles or account information. No game or client is launched. */
 static int lab_sdk_observe(void) {
     s.status=check();
+#ifdef IDECK_LAB_GLOBAL_PIPE
+    uint32_t sample[]={0x38445749,2,s.stage,s.status,s.loader_error,s.appid,category,0,0,4,0,0,0};
+    if (s.stage>=4) {
+        sample[9]=0;
+        observe_install(sample+8);
+    }
+    uint32_t unloaded=sample[7]=!loaded ? 0 : FreeLibrary(loaded) ? 1 : 2;
+#else
     uint32_t unloaded=!loaded ? 0 : FreeLibrary(loaded) ? 1 : 2;
     uint32_t sample[]={0x38445749,1,s.stage,s.status,s.loader_error,s.appid,category,unloaded};
+#endif
     HANDLE file=CreateFileW(L"sdk-check.bin",GENERIC_WRITE,0,NULL,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,NULL);
     if (file==INVALID_HANDLE_VALUE) return 0;
     DWORD n=0;

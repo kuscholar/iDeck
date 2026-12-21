@@ -21,7 +21,7 @@ private final class LabOwnedTitlePath {
     private let root: URL
     private let wave: UInt32
     private let templateHash = "7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f"
-    private let fixtureHash = "be98edbb35de3532ef89ebf7e4518582c5dabac48fb128d842553636e1283383"
+    private let fixtureHash = "8c18141f5e94df1bbd910c78ae186defa4ef08be1776c18c4e620896ac66049d"
     @MainActor private var awaitingJIT = false
     @MainActor private var holdsInput = false
 
@@ -58,7 +58,7 @@ private final class LabOwnedTitlePath {
         // The operator verifies the real interactive Library before using
         // this diagnostic control. The updater alone can present RFB frames.
         let button = UIButton(configuration: .borderedProminent())
-        button.setTitle("Arm Wine interface check", for: .normal)
+        button.setTitle("Arm Wine pipe check", for: .normal)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addAction(UIAction { [weak viewer, weak button] _ in
             guard let viewer, let button, !attempted,
@@ -141,7 +141,7 @@ private final class LabOwnedTitlePath {
         }
         if jit_check_debugged(), StikJITHelper.ready { armQuery(); return }
         let alert = UIAlertController(title: "Ratatan Steamworks check",
-            message: "Enable JIT, then press Play once on Ratatan. Check Wine dispatch and the original Windows SDK in this Steam session. This test stops before gameplay.",
+            message: "Enable JIT, then press Play once on Ratatan. Check a dedicated pipe and the original Windows SDK in this Steam session. This test stops before gameplay.",
             preferredStyle: .alert)
         awaitingJIT = true
         alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in

@@ -1,4 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
+#ifdef IDECK_LAB_GLOBAL_PIPE
+#include "PlayPipe.h"
+#else
 #ifndef IDECK_PLAY_ROUNDS_H
 #define IDECK_PLAY_ROUNDS_H
 #include "PlayClientViews.h"
@@ -49,4 +52,5 @@ static inline bool round_success(const struct ideck_play_query *r, unsigned step
     return round_reply(r,step) && (r->kind==IDECK_REPLY_VIEWS || r->kind==IDECK_REPLY_EVENT ||
         r->kind==IDECK_REPLY_PLAYERS || r->kind==IDECK_REPLY_CLOSE);
 }
+#endif
 #endif
