@@ -1,3 +1,61 @@
+## Build 194 signed with six bounded Wine calls, Air 193 owner mismatch and RSD failure
+
+The earlier Ratatan SDK failure and the latest Play stopped at
+different points. On Air 191 the x64 probe read a real Linux Apps009
+build ID, then the original Windows SDK failed at install-directory
+discovery. On Air 193 Steam showed a concurrent game prompt before
+submission. That request expired with no call to Wine. Leave the other
+computer and its game alone. There was no new input or cloud decision.
+
+After expiry the Air showed SpringBoard. Two process reads at the
+installed Lab path found PID 23656. The last startup and health still
+belonged to PID 23280. A later USB read matched both hashes, sample 123,
+four pointer jobs and zero submissions. The limited crash list had no
+matching report. Neither a crash nor an idle replacement is established.
+USB again matched the selected iPad13,1 and installed Lab 193. CoreDevice
+listed a wired, paired, connected tunnel but process lookup failed to
+allocate the RSD device with 0xE8000003. Direct AXe also failed inside
+devicectl device info details, before capture. Using the same Air's
+CoreDevice identifier timed out as well. The underlying cause of the
+RSD failure is unresolved. No new Lab install or launch.
+
+The new opt-in diagnostic tests whether separate PE inputs can reach
+the retained Linux owner in order. The reference is lsteamclient tree
+60ba7a0b9eca21d160607cd9f5a0c8ae5c0ffb25. The owned x64 probe checks
+packed inputs for codes 0, 4 and 3457 against its own buffers at sizes
+26, 24 and 12. The six private calls cover initialization, factory
+resolution, dedicated pipe creation, connection and Apps009 lookup,
+GetAppBuildId and release. Only bounded records cross. Steam client
+objects, pipe handles and login data stay with the Linux owner.
+The Windows SDK still needs a supported discoverable client and
+a real PE to Unix service binding. This probe supplies neither to the
+game. Its acknowledgments cannot authorize a launch.
+
+The first two x64 outputs exceeded the 8192-byte cap at 13824 and
+9216 bytes. Corrected buffer widths, zero initialization and inlining
+kept the existing guards. Two cross builds matched at 8192 bytes for
+the PE and 11960 for the ARM64 wrapper. Disabling the switch reproduced
+both previous pins. Seven upgrade predicate cases passed. Offline
+fixtures rejected 62 byte and 23 string mutations, 19665 other method
+codes and stale requests. Ten joined controls passed with identical
+results from the private and worktree sources. The ABI, pipe, SDK
+lifetime and earlier round suites passed. These tests used local fixtures.
+The signed Mach-O table resolves to the six expected functions followed
+by 4090 null entries. Query, temporary and reply names match all six
+steps. Lab and Helper passed strict signature and device checks using
+the same profiles as 193. This private package uses the retained app
+source and frontend archive with scoped replacements. The experiment
+branch base and preparation inputs are recorded separately.
+
+Next verify a fresh matching screen, installation, owner and receipts
+after RSD recovers. Preserve any live session. Once the other game
+has exited normally and an idle Lab is established, recheck the signed
+candidate and upgrade in place. Use a new bounded attempt and one Play.
+Distinguish six real matched replies and pipe release from the original
+Windows SDK discovery result. No title rendering, input, exit or return
+was observed in this run.
+See `run83.dec22_b194_factory_wire` for exact hashes.
+
 ## Air 193 wait expires before submission and separate Linux client calls pass offline
 
 The single Play in dec22_air193_factory is terminal. The same

@@ -97,7 +97,13 @@ static int parse_appid(const char *text, uint32_t *result) {
 #ifdef IDECK_COMPAT_AIR_PLAY_QUERY
 #if IDECK_LAB_PLAY_ROUNDS
 #include "PlayRounds.inc"
+#ifdef IDECK_LAB_FACTORY_CALLS
+#include "PlayFactoryCalls.inc"
+#include "PlayFactoryWire.inc"
+#define AIR_DISPATCH(s,q,r) factory_round(&calls,s,q,r)
+#else
 #define AIR_DISPATCH(s,q,r) play_round(&rounds,s,q,r)
+#endif
 #elif IDECK_LAB_CLIENT_VIEWS
 #include "PlayClientViews.inc"
 #define AIR_DISPATCH(s,q,r) query_views(s,q,r)
@@ -114,7 +120,13 @@ static int wait_air_query(long fd, struct ideck_play_sdk_scope *sdk) {
     if (start<0) return -1;
 #if IDECK_LAB_PLAY_ROUNDS
     /* Includes EOF, write failure, timeout and malformed transport exits. */
+#ifdef IDECK_LAB_FACTORY_CALLS
+    struct play_factory_calls calls __attribute__((cleanup(end_factory_calls)))={
+        .rounds={.next=IDECK_OPEN}
+    };
+#else
     struct play_rounds rounds __attribute__((cleanup(end_play_rounds)))={.next=IDECK_OPEN};
+#endif
 #endif
     int sent=0;
     for (unsigned i=0;i<3000;i++) {
@@ -132,7 +144,11 @@ static int wait_air_query(long fd, struct ideck_play_sdk_scope *sdk) {
         if (sent || count!=sizeof request || !AIR_DISPATCH(sdk,&request,&reply) ||
             call(64,fd,(long)&reply,sizeof reply,0)!=sizeof reply) return -1;
 #if IDECK_LAB_PLAY_ROUNDS
+#ifdef IDECK_LAB_FACTORY_CALLS
+        sent=calls.rounds.next==0;
+#else
         sent=rounds.next==0;
+#endif
 #else
         sent=1;
 #endif

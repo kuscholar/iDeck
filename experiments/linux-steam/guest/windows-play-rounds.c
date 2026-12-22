@@ -12,9 +12,18 @@
 /* Exercise the real Linux SDK from one owned x64 process. Nothing here
  * registers as a Steam client or implements a replacement game API. */
 static unsigned exchange(unsigned step, uint32_t *out) {
+#ifdef IDECK_LAB_FACTORY_CALLS
+    static const WCHAR temps[IDECK_ROUNDS][15]={L"x64-init.tmp",L"x64-view.tmp",
+        L"x64-query.tmp",L"x64-stats.tmp",L"x64-result.tmp",L"x64-close.tmp"};
+    static const WCHAR queries[IDECK_ROUNDS][15]={L"x64-init.bin",L"x64-view.bin",
+        L"x64-query.bin",L"x64-stats.bin",L"x64-result.bin",L"x64-close.bin"};
+    static const WCHAR replies[IDECK_ROUNDS][17]={L"linux-init.bin",L"linux-view.bin",
+        L"linux-reply.bin",L"linux-stats.bin",L"linux-result.bin",L"linux-close.bin"};
+#else
     static const WCHAR *const temps[]={L"x64-query.tmp",L"x64-stats.tmp",L"x64-result.tmp",L"x64-close.tmp"};
     static const WCHAR *const queries[]={L"x64-query.bin",L"x64-stats.bin",L"x64-result.bin",L"x64-close.bin"};
     static const WCHAR *const replies[]={L"linux-reply.bin",L"linux-stats.bin",L"linux-result.bin",L"linux-close.bin"};
+#endif
     struct ideck_play_query q={1,step,round_kind(step),2949320}, r={0};
     if (!round_request(&q,step)) return 11;
     unsigned i=step-1;
@@ -48,6 +57,9 @@ static unsigned exchange(unsigned step, uint32_t *out) {
 #error Apps009 requires both the original Play pipe and Wine thread gate
 #endif
 #include "PlayAppsMethod.h"
+#ifdef IDECK_LAB_FACTORY_CALLS
+#include "WindowsFactoryInput.inc"
+#endif
 /* PE-local entry only. No binding exists until the versioned client
  * factory has produced an Apps009 view on the connected Play pipe. */
 bool ideck_windows_apps_method(struct ideck_apps_binding *binding, unsigned code,
@@ -88,9 +100,13 @@ void mainCRTStartup(void) {
 #ifdef IDECK_LAB_GLOBAL_PIPE
     /* This calls the versioned Linux views through Wine while the new
      * pipe is live. Never provide an artificial discovery path or PID. */
+#ifdef IDECK_LAB_FACTORY_CALLS
+    if (!lab_factory_inputs(app)) ExitProcess(73);
+#else
     uint32_t value=0;
     unsigned status=exchange(IDECK_OPEN,&value);
     if (status || value!=2949320) ExitProcess(status ? status : 16);
+#endif
     struct ideck_apps_binding apps={0};
     if (!ideck_apps_connect(&apps,GetCurrentThreadId(),"STEAMAPPS_INTERFACE_VERSION009",exchange))
         ExitProcess(70);

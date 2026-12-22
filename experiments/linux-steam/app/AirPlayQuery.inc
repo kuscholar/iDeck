@@ -124,9 +124,21 @@ int ideck_air_exchange(const char *path) {
     struct ideck_play_query frame;
     pthread_mutex_lock(&air.lock);
 #if IDECK_LAB_PLAY_ROUNDS
-    static const char *const queries[]={"x64-query.bin","x64-stats.bin","x64-result.bin","x64-close.bin"};
-    static const char *const temps[]={"linux-reply.tmp","linux-stats.tmp","linux-result.tmp","linux-close.tmp"};
-    static const char *const replies[]={"linux-reply.bin","linux-stats.bin","linux-result.bin","linux-close.bin"};
+    static const char *const queries[]={
+#ifdef IDECK_LAB_FACTORY_CALLS
+        "x64-init.bin","x64-view.bin",
+#endif
+        "x64-query.bin","x64-stats.bin","x64-result.bin","x64-close.bin"};
+    static const char *const temps[]={
+#ifdef IDECK_LAB_FACTORY_CALLS
+        "linux-init.tmp","linux-view.tmp",
+#endif
+        "linux-reply.tmp","linux-stats.tmp","linux-result.tmp","linux-close.tmp"};
+    static const char *const replies[]={
+#ifdef IDECK_LAB_FACTORY_CALLS
+        "linux-init.bin","linux-view.bin",
+#endif
+        "linux-reply.bin","linux-stats.bin","linux-result.bin","linux-close.bin"};
     unsigned idx=air.step-1;
     if (idx>=IDECK_ROUNDS) {
         pthread_mutex_unlock(&air.lock);

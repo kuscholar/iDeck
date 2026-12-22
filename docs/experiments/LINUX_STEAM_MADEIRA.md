@@ -33,6 +33,13 @@ The 193 attempt then expired with no submission. Use a fresh
 attempt only after remote exit is confirmed. The split factory and
 callback controls run offline. See `run83.dec22_air193_split`.
 
+Build 194 is signed and uninstalled. The six-call factory probe
+passed offline controls. A changed Air 193 process had no matching
+startup receipt and CoreDevice failed to allocate the RSD device.
+Re-establish live ownership before deployment. Windows SDK client
+discovery and both game cycles remain open. See
+`run83.dec22_b194_factory_wire`.
+
 Preserve the live session and use fresh exclusive files per attempt.
 
 

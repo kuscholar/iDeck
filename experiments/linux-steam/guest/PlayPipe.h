@@ -2,10 +2,19 @@
 #ifndef IDECK_PLAY_PIPE_H
 #define IDECK_PLAY_PIPE_H
 #include "PlayQuery.h"
-/* Four private calls. An AppID scopes a request, never grants access.
+/* Private calls. An AppID scopes a request, never grants access.
  * The Windows process cannot pass a pipe, user, SDK pointer or version. */
+#ifdef IDECK_LAB_FACTORY_CALLS
+/* Distinct wire kinds even for close. No cross-version replies. */
+enum { IDECK_OPEN=1, IDECK_FACTORY, IDECK_CREATE, IDECK_CONNECT,
+       IDECK_APP_BUILD, IDECK_CLOSE, IDECK_ROUNDS=IDECK_CLOSE };
+#else
 enum { IDECK_OPEN=1, IDECK_CONNECT, IDECK_APP_BUILD, IDECK_CLOSE, IDECK_ROUNDS=4 };
+#endif
 static inline uint32_t round_kind(unsigned i) {
+#ifdef IDECK_LAB_FACTORY_CALLS
+    return i && i<=IDECK_ROUNDS ? 0x47515149u+(i<<24) : 0;
+#else
     /* OPEN requires a retained Linux factory until pipe teardown.
      * Reject earlier receipts that only sampled the module. */
     if (i==IDECK_OPEN) return 0x47515149u;
@@ -16,6 +25,7 @@ static inline uint32_t round_kind(unsigned i) {
     if (i==IDECK_CONNECT) return 0x46515149u;
     if (i==IDECK_APP_BUILD) return 0x45515149u;
     return i && i<=IDECK_ROUNDS ? 0x40515149u+(i<<24) : 0;
+#endif
 }
 static inline bool round_request(const struct ideck_play_query *q,unsigned i) {
     return round_kind(i) && ideck_play_query_matches(q,1,i,round_kind(i),2949320);

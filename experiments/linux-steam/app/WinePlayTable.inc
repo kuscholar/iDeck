@@ -50,6 +50,11 @@ int ideck_wine_round_caller(void) {
     pthread_mutex_unlock(&lock);
     return ok && ideck_air_live() && ideck_title_storage_active();
 }
+#ifdef IDECK_LAB_FACTORY_CALLS
+#define LAB_LAST_STEP 6
+#else
+#define LAB_LAST_STEP 4
+#endif
 static int32_t lab_pump(unsigned step,void *args) {
     pthread_mutex_lock(&lock);
     int allowed=!args && lab_caller_locked() && step==lab_calls.completed+1 &&
@@ -66,7 +71,7 @@ static int32_t lab_pump(unsigned step,void *args) {
     pthread_mutex_lock(&lock);
     if (rc==1) {
         lab_calls.completed=step;
-        lab_calls.done=step==4;
+        lab_calls.done=step==LAB_LAST_STEP;
     } else if (rc<0) lab_calls.done=1;
     pthread_mutex_unlock(&lock);
     return rc<0 ? (int32_t)0xc0000001 : rc ? 0 : 0x103;
@@ -76,10 +81,17 @@ LAB_STEP(1)
 LAB_STEP(2)
 LAB_STEP(3)
 LAB_STEP(4)
+#ifdef IDECK_LAB_FACTORY_CALLS
+LAB_STEP(5)
+LAB_STEP(6)
+#endif
 #undef LAB_STEP
 /* Match the dispatcher's upper bound. All unused slots stay null. */
 int32_t (*const ideck_wine_round_table[4096])(void *)={
-    lab_round_1,lab_round_2,lab_round_3,lab_round_4
+    lab_round_1,lab_round_2,lab_round_3,lab_round_4,
+#ifdef IDECK_LAB_FACTORY_CALLS
+    lab_round_5,lab_round_6,
+#endif
 };
 unsigned ideck_wine_round_counter(unsigned key) {
     pthread_mutex_lock(&lock);
