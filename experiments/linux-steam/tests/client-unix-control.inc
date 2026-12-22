@@ -153,7 +153,7 @@ static void *linux_worker(void *arg) {
         }
         assert(factory_round(&calls,&session,&q,&r));
         if (q.sequence==IDECK_APP_SUBSCRIBED) {
-            if (mode==154 || mode==155) assert(!round_success(&r,q.sequence));
+            if (mode==154 || mode==155 || (mode>=160 && mode<=175)) assert(!round_success(&r,q.sequence));
             else assert(round_success(&r,q.sequence) && r.appid==1);
             for (unsigned i=0;i<4;++i) {
                 struct ideck_play_query invalid={1,q.sequence,q.kind+0x10000u,
@@ -264,6 +264,12 @@ int main(int argc,char **argv) {
     }
     ideck_air_finish();
     assert(!pthread_join(worker,NULL));
+#ifdef IDECK_LAB_CURRENT_VIEWS
+    extern unsigned calls_017(void);
+    if (!step) assert(calls_017()==11);
+    if (mode>=169 && mode<=173) assert(calls_017()==mode-162);
+    if (mode==174 || mode==175) assert(calls_017()==(mode==174 ? 7u : 9u));
+#endif
     assert(!calls.owner && !calls.rounds.next && opened==closed && opened_pipe==closed_pipe);
     assert(!ideck_wine_client_caller());
     selected=NULL;

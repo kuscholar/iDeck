@@ -14,6 +14,7 @@ from client_loader import stage
 parser = argparse.ArgumentParser(description=__doc__)
 for name in ('output', 'upstream', 'paired', 'pe', 'virtual'):
     parser.add_argument(name, type=Path)
+parser.add_argument('--current', action='store_true', help='Use the paired current User and Utils fixtures')
 args = parser.parse_args()
 out = args.output.absolute()
 out.mkdir(mode=0o700)
@@ -52,10 +53,12 @@ flags = ['-Wall', '-Wextra', '-Werror', '-Wno-unused-function',
 defs = ['-DIDECK_LAB_' + k + '=1' for k in
         ('LOADED_FACTORY', 'WINE_ROUND_TABLE', 'GLOBAL_PIPE', 'PLAY_ROUNDS',
          'CLIENT_VIEWS', 'FACTORY_CALLS', 'CLIENT017', 'PAIRED_METHODS', 'CLIENT_UNIX')]
+if args.current:
+    defs.append('-DIDECK_LAB_CURRENT_VIEWS=1')
 subprocess.run(['xcrun', 'clang', *flags, *defs, '-I', out, '-I', guest,
                 '-I', tests, '-I', lab / 'app', '-c', out / 'host.c', '-o', out / 'host.o'],
                check=True, timeout=60)
-subprocess.run(['xcrun', 'clang++', '-std=c++17', *flags, '-I', args.paired,
+subprocess.run(['xcrun', 'clang++', '-std=c++17', *flags, *defs, '-I', args.paired,
                 tests / 'paired-control.cpp', guest / 'PlayPaired.cpp', out / 'host.o',
                 '-o', out / 'control'], check=True, timeout=60)
 cases = {0: 0, 53: 2, 54: 4, 55: 6, 56: 8, 57: 3, 58: 8, 59: 2, 61: 2, 62: 3,
@@ -63,6 +66,8 @@ cases = {0: 0, 53: 2, 54: 4, 55: 6, 56: 8, 57: 3, 58: 8, 59: 2, 61: 2, 62: 3,
          145: 3, 147: 1, 148: 6, 149: 8, 146: 3, 150: 1, 151: 3, 152: 6, 153: 0,
          154: 7, 155: 7, 156: 7, 157: 7, 158: 7, 159: 8}
 cases.update((n, 6) for n in range(101, 125))
+if args.current:
+    cases.update((n, 7) for n in range(160, 176))
 results = {}
 for mode, step in cases.items():
     folder = out / str(mode) / '12345678-1234-1234-1234-123456789abc'

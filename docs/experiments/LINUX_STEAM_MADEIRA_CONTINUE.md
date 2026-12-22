@@ -1,3 +1,70 @@
+## Air 4 Build 199 and Linux current client view checks
+
+The selected iPad13,1 on 27.2 had an idle Build 198 with the
+screensaver visible, six pointer jobs and no Play. Samples 154/155
+and 159/161 agreed with the foreground and owner checks. Revalidated
+the signed app, extension and matching development profiles. The
+in-place installation of Build 199 returned zero. The Ratatan
+manifest matched before, after and at sample 87. No data cleanup,
+credential transfer, cloud choice or second client in this run.
+
+The first post-install check had no owner. A new PID appeared
+before activation and the launch guard stopped. Foregrounding
+the prewarmed 26161 with five arguments left retained_argument=0.
+The screen reported no session. Two matching frames and samples
+5 to 7 confirmed an empty shell with no guest, input or Play.
+Only that shell was ended. A cold launch with the same arguments
+gave 26277 with retained_argument=1 and the 2 GiB hold. Both the
+installed 11,712-byte guest tool and SDK matched the signed app.
+Bootstrap completed the update at 12:25:45 UTC and verification
+at 12:25:55. A fresh Logged On appeared at 12:26:51 with no
+login input. Extraction, a dark frame and the Steam animation
+preceded the populated Big Picture home at sample 49.
+
+The first menu comparison refused changed artwork before input.
+Three guarded iphone-control taps opened the menu, Library and
+the installed Ratatan tile. Samples 56, 62 and 77 showed the
+menu, Installed tab and green Play with Cloud out of sync.
+Intermediate frames still showed the previous page. Sample 87
+confirmed the same PID, six pointer jobs, zero failures and zero
+Play requests. Preserve the other computer's game after the prior
+Steam disconnect warning. No JIT activation or new Wine attempt.
+
+Independent host control based on 84a9ffec4d1059cfa249b782872848c2afb24614.
+Can the existing subscription round check current Linux client views
+without broadening the Wine dispatcher? IDECK_LAB_CURRENT_VIEWS
+adds five pinned Linux-side calls under the existing owner. Check
+Utils011, AppID, User023, logged-on status and Apps009 subscription.
+Bind both returned pointers to the original pipe and recheck between
+calls. The Windows wire, address admission and dispatch limits stay
+unchanged. Inputs use ValveSoftware/Proton lsteamclient revision
+e78e12322b45bb31e95420a98d41e9aa13c2c07f. Keep generated files private.
+Use test-client017.py --paired --current to emit the fixtures, then
+test-client-unix.py --current to exercise them.
+
+Early header generation lacked CGameID, SteamIPAddress_t and a
+pointer declaration for SteamNetworkingIdentity_144. Added the pinned
+types and forward declaration. The first extended host test stopped
+at case 160 because the old fixture expected success. Corrected the
+test expectation. The legacy suite passed 56 cases. The final worktree
+passed 25 paired lifecycle and 72 two-thread ASan/UBSan cases with
+fixture SDK and mapping. All 16 new negative controls stopped at
+step seven and released one pipe, including owner and pointer drift.
+Both positive controls closed seven rounds. The ninth dispatch is a
+refused post-close call. The disabled feature reproduced the Air
+tool exactly. Two enabled AArch64 LTO builds matched at 12,032 bytes
+under the unchanged 12,288-byte bound. This option is absent on 199.
+
+The previous Air 191 Play obtained Linux build 27224151 but original
+Windows InitFlat stopped at install-directory discovery, stage 4,
+status 41. The Lab diagnostic explicitly returns 125 with no title.
+Confirm remote game exit before one Play on 199. Correlate the Wine
+mapping, factory, build, subscription, original Windows SDK result
+and release on that request. Even a good reply leaves supported SDK
+discovery and callback lifetime to verify before title execution.
+No game rendering, game input, normal exit or return. Zero cycles.
+See `run83.dec22_air199_current_views` for exact hashes.
+
 ## Build 199 Windows Apps009 subscription query on the Linux Play pipe
 
 The private Windows caller now asks the Linux Play thread for

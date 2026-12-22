@@ -85,6 +85,13 @@ caller. Signed and uninstalled. Air 198 remains live through sample
 The unmodified title SDK still needs client discovery. See
 `run83.dec22_b199_subscription`.
 
+Air 4 Build 199 is installed. A cold retained launch restored Steam
+login and three taps reached the Ratatan Play page. The previous
+remote-game conflict remains unresolved. No Play was submitted.
+The optional Linux client view checks passed host tests only.
+Windows SDK discovery, title execution and return remain open.
+See `run83.dec22_air199_current_views`.
+
 Preserve the live session and use fresh exclusive files per attempt.
 
 

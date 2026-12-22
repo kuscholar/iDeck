@@ -8,6 +8,9 @@
 struct play_rounds {
     unsigned next;
     void *sdk, *apps009;
+#ifdef IDECK_LAB_CURRENT_VIEWS
+    void *bound_utils, *bound_user;
+#endif
     struct loaded_client_factory factory;
     int32_t owner_pipe, owner_user, pipe, user;
     /* Linux only. A matching user never replaces the game license check. */
@@ -20,6 +23,9 @@ static bool close_pipe(struct play_rounds *s) {
     int32_t p=s->pipe;
     /* Invalidate the borrowed interface before releasing its pipe. */
     s->apps009=NULL;
+#ifdef IDECK_LAB_CURRENT_VIEWS
+    s->bound_utils=s->bound_user=NULL;
+#endif
     s->pipe=0;
     s->user=0;
     /* ConnectToGlobalUser borrows the existing global user. As in Valve's
@@ -84,6 +90,13 @@ static unsigned open_pipe(struct play_rounds *s,struct ideck_play_sdk_scope *sdk
     if (bind_factory(&s->factory,verified)) return 19;
     return allocate_play_pipe(s,sdk,false);
 }
+#ifdef IDECK_LAB_CURRENT_VIEWS
+#if !defined(IDECK_LAB_PAIRED_METHODS) || !defined(IDECK_LAB_CLIENT_UNIX)
+#error Current views require the paired Linux methods and private Wine client
+#endif
+extern unsigned ideck_play_current(struct play_rounds *,void *,void *,void *,void *,
+                                   int32_t,int32_t,uint32_t,uint32_t *);
+#endif
 static unsigned read_pipe_apps(struct play_rounds *s,uint32_t appid,bool bind,uint32_t *result) {
     typedef void *(*view)(void *,int32_t,int32_t,const char *);
     view user=dlsym(s->sdk,"SteamAPI_ISteamClient_GetISteamUser");
@@ -95,14 +108,31 @@ static unsigned read_pipe_apps(struct play_rounds *s,uint32_t appid,bool bind,ui
     if (!user || !apps || !utils || !online || !subscribed || !id) return 6;
     void *v=utils(s->factory.client,s->pipe,"SteamUtils011");
     if (!v || id(v)!=appid) return 7;
+#ifdef IDECK_LAB_CURRENT_VIEWS
+    void *utils_view=v;
+#endif
     v=user(s->factory.client,s->user,s->pipe,"SteamUser023");
     if (!v || !online(v)) return 8;
+#ifdef IDECK_LAB_CURRENT_VIEWS
+    void *user_view=v;
+#endif
     v=apps(s->factory.client,s->user,s->pipe,"STEAMAPPS_INTERFACE_VERSION009");
     if (!v || (bind ? s->apps009!=NULL : v!=s->apps009)) return 18;
     bool active=subscribed(v);
     if (!active) return 9;
     if (bind) s->apps009=v;
+#ifdef IDECK_LAB_CURRENT_VIEWS
+    if (bind) {
+        s->bound_utils=utils_view;
+        s->bound_user=user_view;
+    } else if (s->bound_utils!=utils_view || s->bound_user!=user_view) return 31;
+    /* Only the explicit subscription read collects a result. The
+     * owner checks on either side never recurse into this method. */
+    if (result) return ideck_play_current(s,s->factory.client,utils_view,user_view,v,
+                                         s->user,s->pipe,appid,result);
+#else
     if (result) *result=(uint32_t)active;
+#endif
     return 0;
 }
 static unsigned pipe_apps_view(struct play_rounds *s,uint32_t appid,bool bind) {

@@ -5,11 +5,12 @@ from pathlib import Path
 import argparse
 import subprocess
 from client017_abi import NAMES, declarations, emit
-from paired_methods import emit_methods
+from paired_methods import CURRENT, emit_methods
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('upstream', type=Path)
 parser.add_argument('--paired', action='store_true', help='Also require the pinned Unix method units')
+parser.add_argument('--current', action='store_true', help='Emit current fixtures for test-client-unix.py --current')
 parser.add_argument('output', type=Path)
 args = parser.parse_args()
 out = args.output.resolve()
@@ -19,9 +20,14 @@ guest, tests = lab / 'guest', lab / 'tests'
 emit(args.upstream, out / 'Client017ABI.h')
 types = NAMES
 parts = declarations(args.upstream)[1]
+if args.current and not args.paired:
+    parser.error('--current requires --paired')
 if args.paired:
-    parts.append(emit_methods(args.upstream, out / 'PairedMethods.h'))
+    result = emit_methods(args.upstream, out / 'PairedMethods.h', with_current=args.current)
+    parts.extend(result if args.current else [result])
     types += ('u_ISteamApps_STEAMAPPS_INTERFACE_VERSION009',)
+    if args.current:
+        types += tuple('u_' + n for n in CURRENT)
 # Trap every unexpected virtual method, including methods with similar names.
 with (out / 'Client017Fixtures.h').open('x') as stream:
     for i, block in enumerate(parts):

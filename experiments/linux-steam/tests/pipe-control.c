@@ -28,8 +28,18 @@ static bool release_pipe(void *c,int32_t pipe) {
     assert(c && pipe==33 && !closed_pipe++);
     return mode!=10;
 }
-static int secondary_key, secondary_reads;
-static int failure, scope_key, utils_key, user_key;
+static int secondary_reads, failure, user_key;
+#ifdef IDECK_LAB_CURRENT_VIEWS
+extern void *current_client(void), *current_utils(void), *current_user(void);
+#define TEST_CLIENT current_client()
+#define TEST_UTILS current_utils()
+#define TEST_USER current_user()
+#else
+static int scope_key, utils_key, secondary_key;
+#define TEST_CLIENT (&scope_key)
+#define TEST_UTILS (&utils_key)
+#define TEST_USER (&secondary_key)
+#endif
 #ifdef IDECK_LAB_PAIRED_METHODS
 extern void *test_apps009(void);
 #define APPS_OBJECT test_apps009()
@@ -42,7 +52,7 @@ static bool switched;
 static int initialize(char (*err)[1024]) { assert(!err); ++initialized; return 0; }
 static void stop(void) { ++stopped; }
 static void *get_apps(void) { return APPS_OBJECT; }
-static void *get_utils(void) { return &utils_key; }
+static void *get_utils(void) { return TEST_UTILS; }
 static void *get_user(void) { return mode==41 ? NULL : &user_key; }
 static int32_t pipe_key(void) {return failure==3 ? 0 : 22;}
 static int32_t user_key_fn(void) {return 77;}
@@ -51,20 +61,20 @@ static void *client(const char *version_name) {
     assert(!strcmp(version_name,"SteamClient023"));
     if ((mode==53 && factory_calls) || (mode==60 && factory_calls==3))
         return &other_client;
-    return failure==2 ? NULL : &scope_key;
+    return failure==2 ? NULL : TEST_CLIENT;
 }
 #else
-static void *client(void) {return failure==2 ? NULL : &scope_key;}
+static void *client(void) {return failure==2 ? NULL : TEST_CLIENT;}
 #endif
 static void *utils(void *c,int32_t p,const char *version) {
-    assert(c==&scope_key && (p==22 || p==33) && !strcmp(version,"SteamUtils011"));
-    return failure==4 ? NULL : &utils_key;
+    assert(c==TEST_CLIENT && (p==22 || p==33) && !strcmp(version,"SteamUtils011"));
+    return failure==4 ? NULL : TEST_UTILS;
 }
-static uint32_t observed(void *v) {assert(v==&utils_key); return mode==7 && connected && !closed_pipe ? 1 : 2949320;}
+static uint32_t observed(void *v) {assert(v==TEST_UTILS); return mode==7 && connected && !closed_pipe ? 1 : 2949320;}
 static unsigned app_reads;
 static int changed_view;
 static void *apps(void *c,int32_t u,int32_t p,const char *version) {
-    assert(c==&scope_key && ((u==77 && p==22) || (u==88 && p==33)) && !strcmp(version,"STEAMAPPS_INTERFACE_VERSION009"));
+    assert(c==TEST_CLIENT && ((u==77 && p==22) || (u==88 && p==33)) && !strcmp(version,"STEAMAPPS_INTERFACE_VERSION009"));
     if (p==33) {
         ++app_reads;
         if (mode==50 && app_reads==1) return NULL;
@@ -85,13 +95,13 @@ static bool entitled(void *v) {
     return mode!=45 && (mode!=9 || !connected || closed_pipe);
 }
 static void *user(void *c,int32_t u,int32_t p,const char *version) {
-    assert(c==&scope_key && ((u==77 && p==22) || (u==88 && p==33)) && !strcmp(version,"SteamUser023"));
-    return failure==8 ? NULL : p==33 ? &secondary_key : &user_key;
+    assert(c==TEST_CLIENT && ((u==77 && p==22) || (u==88 && p==33)) && !strcmp(version,"SteamUser023"));
+    return failure==8 ? NULL : p==33 ? TEST_USER : &user_key;
 }
 static uint64_t account_of(void *v) {
-    assert(v==&user_key || v==&secondary_key);
+    assert(v==&user_key || v==TEST_USER);
     if (switched) return 1;
-    if (v==&secondary_key) {
+    if (v==TEST_USER) {
         assert(connected && !closed_pipe);
         ++secondary_reads;
         if (mode==32) return 0;
@@ -111,7 +121,7 @@ static int32_t get_build(void *v) {
     return mode==46 ? 0 : mode==47 ? -1 : 8675309;
 }
 static bool logged_in(void *v) {
-    assert(v==&user_key || v==&secondary_key);
+    assert(v==&user_key || v==TEST_USER);
     return mode!=42 && (mode!=8 || !connected || closed_pipe);
 }
 #ifdef IDECK_LAB_LOADED_FACTORY
@@ -119,14 +129,14 @@ static int module_key,opened,closed,requested;
 void *local_open(const char *path,int flags) {
     if (!strcmp(path,"/ideck-diagnostics/play-sdk/libsteam_api.so")) {
         assert(flags==2);
-        return &scope_key;
+        return TEST_CLIENT;
     }
     assert(!strcmp(path,"/Steam/linuxarm64/steamclient.so") && flags==5);
     ++opened;
     return failure==10 ? NULL : &module_key;
 }
 int local_close(void *module) {
-    if (module==&scope_key) { ++unloaded; return 0; }
+    if (module==TEST_CLIENT) { ++unloaded; return 0; }
     assert(module==&module_key);
     ++closed;
     if (opened_pipe && mode!=4 && mode!=14) assert(closed_pipe==1);
@@ -143,7 +153,7 @@ static void *version(const char *name, int *rc) {
             return &other_client;
         }
         *rc=failure==13 || (mode==57 && opened_pipe);
-        return failure==14 ? &module_key : &scope_key;
+        return failure==14 ? &module_key : TEST_CLIENT;
     }
     assert(!strcmp(name,"SteamClient017"));
     *rc=0;
@@ -163,7 +173,7 @@ void *local_lookup(void *sdk,const char *key) {
         return &module_key;
     }
 #endif
-    assert(sdk==&scope_key);
+    assert(sdk==TEST_CLIENT);
 #define CASE(k,f) if (!strcmp(key,k)) return (void *)(f)
 #ifdef IDECK_LAB_LOADED_FACTORY
     assert(strcmp(key,"SteamClient"));
@@ -218,7 +228,7 @@ int main(void) {
         app_reads=builds=factory_calls=0; switched=false;
         int before=opened;
         struct play_rounds session={.next=1};
-        struct ideck_play_sdk_scope sdk={.library=&scope_key,.shutdown=done,.observed_appid=2949320,
+        struct ideck_play_sdk_scope sdk={.library=TEST_CLIENT,.shutdown=done,.observed_appid=2949320,
             .subscription_owner=UINT64_C(0x100000001)};
         secondary_reads=opened_pipe=connected=closed_pipe=0;
         unsigned error=0;
@@ -238,7 +248,7 @@ int main(void) {
             assert(!round_reply(&r,i+1));
             if (i!=IDECK_CLOSE) {
                 assert(opened==before+1 && closed==before);
-                assert(session.factory.module==&module_key && session.factory.client==&scope_key);
+                assert(session.factory.module==&module_key && session.factory.client==TEST_CLIENT);
             }
         }
         if (mode>=53) {

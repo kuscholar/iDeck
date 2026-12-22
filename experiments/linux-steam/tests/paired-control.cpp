@@ -7,9 +7,54 @@ extern "C" void change_owner();
 static unsigned state,reads,actions;
 static void event(unsigned expected) {
     assert(++actions==expected);
-    if (state==113+expected) change_owner();
+    if (expected<=6 && state==113+expected) change_owner();
+    if (expected>=7 && state==162+expected) change_owner();
 }
+#ifdef IDECK_LAB_CURRENT_VIEWS
+struct ModernUtils final : Fixture6 {
+    uint32_t GetAppID() override {
+        event(8);
+        return state==162 ? 1 : 2949320;
+    }
+};
+struct ModernUser final : Fixture5 {
+    int8_t BLoggedOn() override {
+        event(10);
+        return state==165 ? 0 : state==166 ? -1 : 1;
+    }
+};
+static ModernUtils utils011,other_utils;
+static ModernUser user023,other_user;
+struct ModernClient final : Fixture4 {
+    void *GetISteamUtils(int32_t pipe,const char *v) override {
+        assert(pipe==33 && !strcmp(v,"SteamUtils011"));
+        event(7);
+        return state==160 ? nullptr : state==161 ? &other_utils : &utils011;
+    }
+    void *GetISteamUser(int32_t user,int32_t pipe,const char *v) override {
+        assert(user==88 && pipe==33 && !strcmp(v,"SteamUser023"));
+        event(9);
+        return state==163 ? nullptr : state==164 ? &other_user : &user023;
+    }
+};
+extern "C" void *current_client() {
+    static ModernClient client;
+    return &client;
+}
+extern "C" void *current_utils() {
+    return state==174 && actions==7 ? &other_utils : &utils011;
+}
+extern "C" void *current_user() {
+    return state==175 && actions==9 ? &other_user : &user023;
+}
+#endif
 struct Current final : Fixture3 {
+#ifdef IDECK_LAB_CURRENT_VIEWS
+    int8_t BIsSubscribed() override {
+        event(11);
+        return state==167 ? 0 : state==168 ? -1 : 1;
+    }
+#endif
     int32_t GetAppBuildId() override {
         event(6);
         return state==111 ? 0 : state==112 ? 123 : state==113 ? -1 : 8675309;
