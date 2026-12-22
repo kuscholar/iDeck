@@ -29,12 +29,19 @@ static bool release_pipe(void *c,int32_t pipe) {
     return mode!=10;
 }
 static int secondary_key, secondary_reads;
-static int failure, scope_key, utils_key, user_key, apps_key;
+static int failure, scope_key, utils_key, user_key;
+#ifdef IDECK_LAB_PAIRED_METHODS
+extern void *test_apps009(void);
+#define APPS_OBJECT test_apps009()
+#else
+static int apps_key;
+#define APPS_OBJECT (&apps_key)
+#endif
 static unsigned initialized, stopped, unloaded;
 static bool switched;
 static int initialize(char (*err)[1024]) { assert(!err); ++initialized; return 0; }
 static void stop(void) { ++stopped; }
-static void *get_apps(void) { return &apps_key; }
+static void *get_apps(void) { return APPS_OBJECT; }
 static void *get_utils(void) { return &utils_key; }
 static void *get_user(void) { return mode==41 ? NULL : &user_key; }
 static int32_t pipe_key(void) {return failure==3 ? 0 : 22;}
@@ -64,10 +71,10 @@ static void *apps(void *c,int32_t u,int32_t p,const char *version) {
         if (mode==51 && app_reads==2) return NULL;
         if (mode==52 && app_reads==2) return &changed_view;
     }
-    return failure==6 ? NULL : &apps_key;
+    return failure==6 ? NULL : APPS_OBJECT;
 }
 static bool entitled(void *v) {
-    assert(v==&apps_key);
+    assert(v==APPS_OBJECT);
     if (mode==43) switched=true;
     return mode!=45 && (mode!=9 || !connected || closed_pipe);
 }
@@ -92,7 +99,7 @@ static uint64_t account_of(void *v) {
 }
 static unsigned builds;
 static int32_t get_build(void *v) {
-    assert(v==&apps_key && connected==1 && !closed_pipe);
+    assert(v==APPS_OBJECT && connected==1 && !closed_pipe);
     ++builds;
     if (mode==48) switched=true;
     return mode==46 ? 0 : mode==47 ? -1 : 8675309;

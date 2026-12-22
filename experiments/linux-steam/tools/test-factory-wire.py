@@ -10,7 +10,9 @@ import subprocess
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("output", type=Path)
-out = parser.parse_args().output.absolute()
+parser.add_argument("--paired", type=Path, help="Private header directory from test-paired.py")
+args = parser.parse_args()
+out = args.output.absolute()
 out.mkdir(mode=0o700)
 lab = Path(__file__).resolve().parents[1]
 tools, tests, guest = lab / "tools", lab / "tests", lab / "guest"
@@ -28,13 +30,27 @@ air = (tests / "air-query-close.c").read_text().split("#if IDECK_LAB_PLAY_ROUNDS
 flags = ["-DIDECK_LAB_" + k + "=1" for k in
          ("LOADED_FACTORY", "WINE_ROUND_TABLE", "GLOBAL_PIPE", "PLAY_ROUNDS",
           "CLIENT_VIEWS", "FACTORY_CALLS")]
-subprocess.run(["xcrun", "clang", "-I", out, "-I", guest, "-I", lab / "app", "-I", tests,
-                "-Wall", "-Wextra", "-Werror", "-Wno-unused-function",
-                "-fsanitize=address,undefined", "-fno-sanitize-recover=all",
-                *flags, out / "host.c", "-o", out / "probe"], check=True, timeout=60)
+compile_flags = ["-Wall", "-Wextra", "-Werror", "-Wno-unused-function",
+                 "-fsanitize=address,undefined", "-fno-sanitize-recover=all"]
+includes = ["-I", out, "-I", guest, "-I", lab / "app", "-I", tests]
+modes = [(0,0,6),(53,73,2),(54,70,4),(55,72,5),(56,71,6),
+         (57,73,3),(58,71,6),(59,73,2),(61,73,2),(62,73,3)]
+if args.paired:
+    with (out / "host.c").open("a") as f:
+        f.write("\nvoid change_owner(void) { switched=true; }\n")
+    flags.extend(["-DIDECK_LAB_CLIENT017=1", "-DIDECK_LAB_PAIRED_METHODS=1"])
+    errors = [24,26,26,27,27,27,28,28,29,29,30,30,30] + [29]*11
+    modes.extend((101+i,72,5) for i in range(len(errors)))
+    subprocess.run(["xcrun", "clang", *includes, *compile_flags, *flags,
+                    "-c", out / "host.c", "-o", out / "owner.o"], check=True, timeout=60)
+    subprocess.run(["xcrun", "clang++", "-std=c++17", "-I", args.paired, *compile_flags,
+                    tests / "paired-control.cpp", guest / "PlayPaired.cpp", out / "owner.o",
+                    "-o", out / "probe"], check=True, timeout=60)
+else:
+    subprocess.run(["xcrun", "clang", *includes, *compile_flags, *flags,
+                    out / "host.c", "-o", out / "probe"], check=True, timeout=60)
 results = {}
-for mode, rc, steps in [(0,0,6),(53,73,2),(54,70,4),(55,72,5),(56,71,6),
-                        (57,73,3),(58,71,6),(59,73,2),(61,73,2),(62,73,3)]:
+for mode, rc, steps in modes:
     folder = out / str(mode) / "12345678-1234-1234-1234-123456789abc"
     folder.mkdir(mode=0o700, parents=True)
     p = subprocess.run([out / "probe", str(mode)], cwd=folder, timeout=15, capture_output=True)
@@ -52,6 +68,10 @@ for mode, rc, steps in [(0,0,6),(53,73,2),(54,70,4),(55,72,5),(56,71,6),
             raise RuntimeError((mode, "request", i))
         error = bool(mode and i==steps)
         expected = (21+i if i<4 else 20 if mode==58 else 19) if error else 8675309 if i==5 else 2949320
+        if args.paired and error and mode == 55:
+            expected = 24
+        if args.paired and error and mode >= 101:
+            expected = errors[mode - 101]
         if struct.unpack("<QQII", rep) != (1,i,base|(0x455149 if error else 0x525149),expected):
             raise RuntimeError((mode, "reply", i, struct.unpack("<QQII",rep)))
     results[mode] = dict(rc=rc, frames={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in frames})

@@ -53,6 +53,13 @@ Build 195 then reached the Ratatan details page from Big Picture.
 No Play submitted through sample 78. The wrapper still exits 125.
 See `run83.dec22_b195_ui` for the screen timing and SDK recheck.
 
+Build 196 is installed in place. A cold start after a prewarmed
+empty shell restored the retained argument. Real Air input reached
+Library, Installed and Ratatan details. No new Play. On the host
+the current Wine fallback stopped the upstream factory at its first
+init call in 16 cases. The six generated guest methods still await
+live comparison. See `run83.dec22_b196_paired`.
+
 Preserve the live session and use fresh exclusive files per attempt.
 
 

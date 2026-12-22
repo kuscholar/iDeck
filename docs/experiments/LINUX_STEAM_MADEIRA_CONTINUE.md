@@ -1,3 +1,119 @@
+## Air 4 Build 196 and six generated Linux Steam methods under the Play owner
+
+The question was whether the Wine-compatible method bodies can
+run where the retained Linux objects live without forwarding raw PE
+method indices to the private Madeira table. The pinned x64 compilation
+gave codes 3266, 6452, 3272, 118, 141 and 174 and packed sizes
+28, 12, 32, 9, 12 and 12 bytes. All six return fields start at byte 8.
+6452 cannot index a 4096-entry table. That observation rules out direct
+index reuse. It does not explain the earlier InitFlat error, which
+occurred during client discovery before these calls.
+
+The optional guest build uses six exact generated Unix bodies from
+ValveSoftware/Proton e78e12322b45bb31e95420a98d41e9aa13c2c07f,
+lsteamclient tree 60ba7a0b9eca21d160607cd9f5a0c8ae5c0ffb25.
+The source selection verifies blob identities and pins each input.
+Client017 resolves Utils009 and Apps008 on the dedicated pipe. AppID,
+subscription and both Apps008 and Apps009 build IDs must agree with
+the original Linux checks. Owner and interface identity are checked
+between calls and before accepting the result. Keep objects, handles
+and SDK callbacks inside the original guest. The generated material,
+upstream notices and binaries remain private. Only the existing six
+bounded rounds are linked to native Wine. No client registration,
+new account, approval, native table expansion or guard change.
+
+Host sanitizer tests passed 25 paired cases and 34 joined controls,
+including changed owner, stale Apps009 object, replacement factory,
+bad results and single cleanup. The original 12 and 10 controls passed.
+The first host link included the six definitions twice. Only the
+implementation unit emits them now. The x64 assertion compile passed
+with four upstream packing warnings. The first ARM64 build lacked the
+relative launch header. Restoring the pinned header reproduced 195.
+Two new builds matched at 12192 bytes with the same five dynamic
+imports. Eight upgrade checks permit the newly pinned tool from
+195 with its SDK and reject altered or truncated inputs. Repeating
+the paired tests from the experiment tree reproduced the wire hashes.
+
+Full process inspection found Build 195 PID 24117. A transient capture
+failed on connection change. The bounded retry showed Ratatan, Play
+and cloud out of sync. Later screens showed idle art and Crab Game
+Away. No remote exit was established. An illustration change stopped
+the first upgrade before install. At health 184 and 187 the same
+owner had six pointer jobs, no new input and zero submissions. Two
+reviewed frames and two fresh captures matched. The existing Air Lab
+and helper profiles and signing certificate matched the new signed
+candidate. The in-place upgrade preserved the game manifest and
+previous startup record byte for byte.
+
+After installation the full process list showed PID 24678 while
+SpringBoard was foreground and the latest receipt still belonged
+to 195. Activation with five arguments kept that PID. A new 196
+receipt showed retained_argument=0. The foreground explicitly said
+no Linux session started. Samples 11 and 13 confirmed no guest,
+worker, frame, input or Play. A second two-frame comparison and
+exact PID check allowed one cold start of that empty Lab only.
+PID 24745 matched the new startup, retained_argument=1 and the 2 GiB
+hold. At sample 3 the screen showed Steam extracting its package.
+The installed guest tool and SDK both matched the signed bundle.
+Do not infer a crash or an interactive session from the PID alone.
+In future, match the actual startup argument before interpreting
+an activation and never restart a live Linux test.
+
+The 196 archive member matched the staged virtual.o. Neither loose
+app files nor the 138-entry prefix template contained steamclient.dll,
+steamclient64.dll, lsteamclient.dll, lsteamclient.so or steamclient.so
+by basename. This check excludes nested packages and writable data.
+Tested whether placing the PE alone could work on the current Wine
+fallback. The host control compiled the pinned load_steamclient and
+CreateInterface bodies against the staged iOS fallback with fixtures
+for OS calls and dispatch. The first compile lacked the unused
+WSADATA declaration. With a placeholder for that unreachable local,
+ASan and UBSan passed 16 negative cases across four module name and
+path combinations, both Lab caller states and AppID present or absent.
+Slot 0 returned STATUS_NOT_SUPPORTED (0xc00000bb) on the first call,
+the factory returned NULL, and slot 4 never ran. The Metal control
+remained positive. This is a conditional host result. It does not
+mean the original title SDK on the Air reached the adapter.
+
+The missing service is a paired Wine Unix library for the Windows
+factory backed by the running Linux Play owner. Merely supplying a
+path or copying a DLL cannot implement it. Test supported discovery
+and the paired init call together, then versioned factory, callbacks
+and release. Require the original SDK to confirm an active user and
+subscription on that Play before starting the game. Keep the failure
+response until a real launcher owns normal termination. Changing
+diagnostic 125 to success would hide the absence of a game.
+
+At samples 19 and 22 the updater frame matched. The second wave
+appeared at 24. Sample 31 showed a pointer on black and sample 38
+had an incomplete Big Picture home screen.
+
+Ratatan appeared on Recent Games at 41. On this same Air owner
+iPhone Control reported a menu tap at (112,802) after two frame
+comparisons. The alert check failed after delivery. The next frame
+showed a white sidebar. The tap was not repeated.
+Sample 46 had two pointer jobs and a dark sidebar. Sample 48
+showed the full menu. A single Library tap at (86,288) had the
+same post-delivery alert warning. The pointer reached Library
+and the menu text disappeared.
+At 52 the library showed Installed and the Ratatan cover with
+four pointer jobs. The first cover tap reported input was not sent.
+The next screen matched and the count remained four. After two
+fresh frame checks the tool reported one cover tap at (127,182),
+again with an inconclusive post-tap alert check.
+At 61 Ratatan details showed the green Play control and Steam Cloud
+out of sync. The same PID and startup had six pointer jobs, zero
+failures, no launch submissions and zero SDK sequence. No extra
+login appeared during navigation. No save selection was made.
+
+Preserve this session. Remote exit is unconfirmed. After the other
+game ends normally, verify the Air owner and screen and test one
+fresh Play. Compare the six replies and final release on that same
+attempt. Keep client discovery and the full callback lifetime as
+separate gates. No game rendering, game input or return observed.
+Zero of two full cycles qualify.
+See `run83.dec22_b196_paired` for exact hashes.
+
 ## Air 4 Build 195 reaches Ratatan details and the earlier SDK result is distinct from a Play timeout
 
 Same Air and Build 195 startup at PID 24117. The genuine Steam

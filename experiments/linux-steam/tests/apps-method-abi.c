@@ -42,6 +42,24 @@ _Static_assert(unix_steamclient_callback_message_receive==7 && sizeof(receive_ar
 _Static_assert(unix_steamclient_Steam_FreeLastCallback==8 && sizeof(free_args)==5 &&
                offsetof(free_args,pipe)==1, "release ABI");
 
+/* Only layout checks. These method numbers belong to the pinned upstream
+ * PE and must never index the Lab's private six-round service. */
+#define CHECK_PAIR(name, id, bytes) \
+    _Static_assert(unix_##name == (id) && sizeof(struct name##_params) == (bytes) && \
+                   offsetof(struct name##_params, u_iface.handle) == 0 && \
+                   offsetof(struct name##_params, _ret) == 8, #name)
+CHECK_PAIR(ISteamClient_SteamClient017_GetISteamUtils, 3266, 28);
+CHECK_PAIR(ISteamUtils_SteamUtils009_GetAppID, 6452, 12);
+CHECK_PAIR(ISteamClient_SteamClient017_GetISteamApps, 3272, 32);
+CHECK_PAIR(ISteamApps_STEAMAPPS_INTERFACE_VERSION008_BIsSubscribed, 118, 9);
+CHECK_PAIR(ISteamApps_STEAMAPPS_INTERFACE_VERSION008_GetAppBuildId, 141, 12);
+#undef CHECK_PAIR
+_Static_assert(offsetof(struct ISteamClient_SteamClient017_GetISteamUtils_params, hSteamPipe)==16 &&
+               offsetof(struct ISteamClient_SteamClient017_GetISteamUtils_params, pchVersion)==20 &&
+               offsetof(struct ISteamClient_SteamClient017_GetISteamApps_params, hSteamUser)==16 &&
+               offsetof(struct ISteamClient_SteamClient017_GetISteamApps_params, hSteamPipe)==20 &&
+               offsetof(struct ISteamClient_SteamClient017_GetISteamApps_params, pchVersion)==24,
+               "SteamClient017 packed arguments");
 typedef struct ISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetAppBuildId_params build_args;
 _Static_assert(unix_ISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetAppBuildId ==
                IDECK_APPS009_BUILD_CODE, "method changed");
