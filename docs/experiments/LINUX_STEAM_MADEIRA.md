@@ -13,6 +13,10 @@ tests. Client discovery and the live versioned factory remain open.
 The original wrapper deliberately returned 125 before any game
 launch. See `run83.dec22_apps009_pe_codec`.
 
+Build 192 is installed. One Play reached a concurrent session
+warning in Steam. No 192 compatibility request or game execution
+yet. Preserve both sessions. See `run83.dec22_b192_apps_view`.
+
 Preserve the live session and use fresh exclusive files per attempt.
 
 

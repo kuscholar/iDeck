@@ -25,6 +25,7 @@ def check(source, name):
 
 
 check(control, "lifecycle")
+check(lab / "tests/apps-pipe-control.c", "joined")
 # Exercise the original wrapper's cleanup attribute on all early exits.
 source = (lab / "guest/compatibility.c").read_text()
 start = source.index("static int wait_air_query(")

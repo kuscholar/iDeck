@@ -8,6 +8,9 @@ enum { IDECK_OPEN=1, IDECK_CONNECT, IDECK_APP_BUILD, IDECK_CLOSE, IDECK_ROUNDS=4
 static inline uint32_t round_kind(unsigned i) {
     /* New opcode. A 190 AppID acknowledgement must never be interpreted
      * as the result of ISteamApps::GetAppBuildId. */
+    /* CONNECT now borrows and checks the actual Apps009 view. A
+     * plain pipe connection from an older caller cannot satisfy it. */
+    if (i==IDECK_CONNECT) return 0x46515149u;
     if (i==IDECK_APP_BUILD) return 0x45515149u;
     return i && i<=IDECK_ROUNDS ? 0x40515149u+(i<<24) : 0;
 }

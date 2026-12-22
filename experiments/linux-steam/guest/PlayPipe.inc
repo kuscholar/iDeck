@@ -7,7 +7,7 @@
  * pipe and user are borrowed. Never release or replace them. */
 struct play_rounds {
     unsigned next;
-    void *sdk, *client;
+    void *sdk, *client, *apps009;
     int32_t owner_pipe, owner_user, pipe, user;
     /* Linux only. A matching user never replaces the game license check. */
     uint64_t owner_account;
@@ -17,6 +17,8 @@ struct play_rounds {
 };
 static bool close_pipe(struct play_rounds *s) {
     int32_t p=s->pipe;
+    /* Invalidate the borrowed interface before releasing its pipe. */
+    s->apps009=NULL;
     s->pipe=0;
     s->user=0;
     /* ConnectToGlobalUser borrows the existing global user. As in Valve's
@@ -69,7 +71,7 @@ static unsigned open_pipe(struct play_rounds *s,struct ideck_play_sdk_scope *sdk
     s->pipe=fresh;
     return 0;
 }
-static unsigned pipe_app_build(struct play_rounds *s,uint32_t appid,uint32_t *value) {
+static unsigned pipe_apps_view(struct play_rounds *s,uint32_t appid,bool bind) {
     typedef void *(*view)(void *,int32_t,int32_t,const char *);
     view user=dlsym(s->sdk,"SteamAPI_ISteamClient_GetISteamUser");
     view apps=dlsym(s->sdk,"SteamAPI_ISteamClient_GetISteamApps");
@@ -83,12 +85,19 @@ static unsigned pipe_app_build(struct play_rounds *s,uint32_t appid,uint32_t *va
     v=user(s->client,s->user,s->pipe,"SteamUser023");
     if (!v || !online(v)) return 8;
     v=apps(s->client,s->user,s->pipe,"STEAMAPPS_INTERFACE_VERSION009");
-    if (!v || !subscribed(v)) return 9;
+    if (!v || (bind ? s->apps009!=NULL : v!=s->apps009)) return 18;
+    if (!subscribed(v)) return 9;
+    if (bind) s->apps009=v;
+    return 0;
+}
+static unsigned pipe_app_build(struct play_rounds *s,uint32_t appid,uint32_t *value) {
+    unsigned error=pipe_apps_view(s,appid,false);
+    if (error) return error;
     /* Use the real Apps009 instance from this pipe only. Do not send
      * a client object, account or handle across the Wine boundary. */
     int32_t (*get_build)(void *)=dlsym(s->sdk,"SteamAPI_ISteamApps_GetAppBuildId");
     if (!get_build) return 16;
-    int32_t build=get_build(v);
+    int32_t build=get_build(s->apps009);
     if (build<=0) return 17;
     *value=(uint32_t)build;
     return 0;
@@ -110,6 +119,8 @@ static bool play_round(struct play_rounds *s,struct ideck_play_sdk_scope *sdk,
     else if (i==IDECK_CONNECT) {
         s->user=s->connect(s->client,s->pipe);
         if (s->user<=0) error=5;
+        else if (current_account(s,s->user,s->pipe)!=s->owner_account) error=14;
+        else error=pipe_apps_view(s,q->appid,true);
     } else if (i==IDECK_APP_BUILD) error=s->user>0 ? pipe_app_build(s,q->appid,&value) : 5;
     else if (current_account(s,s->user,s->pipe)!=s->owner_account) error=14;
     else if (!close_pipe(s)) error=10;

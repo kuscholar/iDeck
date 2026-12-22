@@ -43,8 +43,8 @@ static unsigned exchange(unsigned step, uint32_t *out) {
     return 20+step;
 }
 
-#ifdef IDECK_LAB_APPS_METHOD
-#if !defined(IDECK_LAB_GLOBAL_PIPE) || !defined(IDECK_LAB_WINE_ROUND_TABLE)
+#ifdef IDECK_LAB_GLOBAL_PIPE
+#if !defined(IDECK_LAB_WINE_ROUND_TABLE)
 #error Apps009 requires both the original Play pipe and Wine thread gate
 #endif
 #include "PlayAppsMethod.h"
@@ -91,16 +91,19 @@ void mainCRTStartup(void) {
     uint32_t value=0;
     unsigned status=exchange(IDECK_OPEN,&value);
     if (status || value!=2949320) ExitProcess(status ? status : 16);
-    status=exchange(IDECK_CONNECT,&value);
-    if (status || value!=2949320) ExitProcess(status ? status : 16);
+    struct ideck_apps_binding apps={0};
+    if (!ideck_apps_connect(&apps,GetCurrentThreadId(),"STEAMAPPS_INTERFACE_VERSION009",exchange))
+        ExitProcess(70);
+    /* Only this private caller uses the packed x64 method. The title SDK
+     * is still observed independently, without installing a client. */
+    unsigned char args[IDECK_APPS009_BUILD_BYTES]={0};
+    __builtin_memcpy(args,&apps.local_view,sizeof apps.local_view);
+    bool received=ideck_windows_apps_method(&apps,IDECK_APPS009_BUILD_CODE,args,sizeof args);
     uint32_t build=0;
-    status=exchange(IDECK_APP_BUILD,&build);
-    if (status || !build || build>INT32_MAX) ExitProcess(status ? status : 16);
-    /* Record the returned Linux method value independently of InitFlat. */
-    int saved=lab_sdk_observe(build);
-    status=exchange(IDECK_CLOSE,&value);
-    if (status || value!=2949320) ExitProcess(status ? status : 16);
-    if (!saved) ExitProcess(69);
+    __builtin_memcpy(&build,args+sizeof apps.local_view,sizeof build);
+    int saved=received && lab_sdk_observe(build);
+    if (!ideck_apps_close(&apps,GetCurrentThreadId(),exchange)) ExitProcess(71);
+    if (!received || !saved) ExitProcess(72);
     ExitProcess(0);
 #else
     struct player_event event={0};

@@ -46,7 +46,7 @@ def cross(out, lab, tools, client, build, source):
         'LOADED_FACTORY', 'PLAY_ROUNDS', 'CLIENT_VIEWS', 'WINE_ROUND_TABLE', 'GLOBAL_PIPE')]
     binary = out / 'method.exe'
     # Retain the opt-in method for the linker check only. No DLL export.
-    run(*cc, *flags, '-DIDECK_LAB_APPS_METHOD', '-Wall', '-Wextra', '-Werror',
+    run(*cc, *flags, '-Wall', '-Wextra', '-Werror',
         '-ffreestanding', '-fno-stack-protector', '-nostdlib',
         '-Wl,--no-insert-timestamp,-e,mainCRTStartup,--undefined=ideck_windows_apps_method',
         lab / 'guest/windows-play-rounds.c', '-lkernel32', '-o', binary)

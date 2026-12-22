@@ -1,3 +1,76 @@
+## Air 4 Build 192 reaches the Steam concurrent play prompt before Wine
+
+Starting at 83ffc259f211d6c8c1ee8dc68e5395629c91b7f1, test whether
+the same dedicated Linux pipe can retain the actual borrowed
+Apps009 interface across exchanges. CONNECT now requires an exact
+version, a live global user, matching title and subscription.
+The Linux owner invalidates the borrowed reference before releasing
+the dedicated pipe. Before GetAppBuildId it checks that another
+lookup yields that same interface. The original Play owns both
+the account and license checks throughout. The new CONNECT opcode
+0x46515149 rejects a prior pipe-only reply.
+
+Only the owned x64 caller binds a local view after confirmation.
+It uses a packed 12-byte call (174), original thread and one-shot
+exchange. Only the fixed frames cross Wine. No client object or
+user handle leaves Linux. No client is registered in the prefix.
+An earlier size-optimized PE was 8704 bytes. Kept the existing
+8192-byte limit and compiled the PE with -Oz. Two independent
+builds agreed (8192-byte PE and 10184-byte ELF). Rebuilding 191
+reproduced both prior hashes. The first installer test accidentally
+selected a historical pin. Corrected the test inputs and verified
+seven upgrade checks against the actual 191 and 192 payloads.
+
+Sanitizer controls passed 29 pipe lifecycles including a lost or
+changed Apps view, five malformed or obsolete frames, nine owner
+cases, 18 early exits and nine SDK lifetime cases. The method
+control also rejected stale copies, wrong versions, wrong thread,
+reentry and duplicate close. Checked 16 ABI rows offline. The
+host comparison of the previous third exchange is a test input only.
+
+Verified terminal 191 with no new input and AXe showing the
+diagnostic message. Rechecked the candidate and matching Lab and
+JIT Helper profiles, signing identities and ARM64 text. Installed
+192 in place on iPad13,1. The Ratatan manifest, prior terminal and
+ten prior payloads matched across the upgrade. Launched once from
+SpringBoard. PID 22622 held 2 GiB. The observer reached wave 2
+phase 2 at 260 seconds. Steam completed its update at 08:18:12 UTC
+and reported Logged On at 08:19:17 with zero local input. The
+installed Linux wrapper and SDK matched the signed package.
+
+AXe showed Big Picture, then the real Ratatan detail page after
+one title tap. The cloud indicator showed out of sync. No save
+choice was made. Enabled the Lab Wine check and JIT. Confirmed
+prefix status 0, armed, zero launch requests and no terminal yet.
+One AXe Play tap produced Starting launch, then Steam warned that
+proceeding would disconnect an active session on another computer.
+Left both choices untouched. The user has been asked to exit the
+other game normally. Repeat readings at sequences 57 and 66 showed
+four pointer jobs, no local failures, zero SDK sequence, zero
+submissions and no native launch capture. This prompt precedes the
+compatibility tool. It cannot diagnose 192 interface or Wine failure.
+
+During that wait six joined host fixture cases passed, exercising
+the PE binding and Linux dispatcher together, including lost and
+changed views, account change, stale calls and failed release.
+The [upstream helper](https://github.com/ValveSoftware/Proton/blob/e78e12322b45bb31e95420a98d41e9aa13c2c07f/steam_helper/steam.c)
+(blob b81622dd61ffa17784413fa1d6918558516d9700) and
+[Wine loader](https://github.com/ValveSoftware/wine/blob/proton_11.0/dlls/ntdll/loader.c)
+(blob 52b6e70585c2a01b957f5328db6b833121739878) have separate
+initialization and client loading responsibilities. Also checked
+wine.inf.in blob 33896d13ff9d7bc3525ccb6ef9aee376f4bbb2a8 and
+lsteamclient/unixlib.cpp blob 229c96bea75f952488fdf844b1114120bb0ea01c.
+No client metadata was created and no login was transferred.
+
+Re-read screen, owner, arming and counts first. Preserve the pending
+Play and other session. Never force a remote disconnect. Once Steam
+admits this request, check all four exchanges including 0x46 in
+round two, result and title manifest, Windows SDK status and release
+on this same attempt. The live binding remains untested on Air.
+This is still an owned caller. Title SDK discovery and the actual
+game lifecycle remain open. No game frame, game input or return.
+See `run83.dec22_b192_apps_view` for exact hashes.
+
 ## Wine x64 Apps009 method boundary and the Build 191 diagnostic exit
 
 Source 31f9f76b68e96eb724535c42639a50341af8b999 plus the scoped

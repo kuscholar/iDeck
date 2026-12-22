@@ -50,8 +50,16 @@ static void *utils(void *c,int32_t p,const char *version) {
     return failure==4 ? NULL : &utils_key;
 }
 static uint32_t observed(void *v) {assert(v==&utils_key); return mode==7 && connected && !closed_pipe ? 1 : 2949320;}
+static unsigned app_reads;
+static int changed_view;
 static void *apps(void *c,int32_t u,int32_t p,const char *version) {
     assert(c==&scope_key && ((u==77 && p==22) || (u==88 && p==33)) && !strcmp(version,"STEAMAPPS_INTERFACE_VERSION009"));
+    if (p==33) {
+        ++app_reads;
+        if (mode==50 && app_reads==1) return NULL;
+        if (mode==51 && app_reads==2) return NULL;
+        if (mode==52 && app_reads==2) return &changed_view;
+    }
     return failure==6 ? NULL : &apps_key;
 }
 static bool entitled(void *v) {
@@ -167,10 +175,14 @@ int main(void) {
     assert(!round_reply(&prior,3));
     prior.appid=0x80000000u;
     assert(!round_reply(&prior,3));
-    unsigned modes[]={0,46,47,48,49,2,4,5,7,8,9,10,12,14,20,21,22,23,30,31,32,33,34,35,36,37};
+    struct ideck_play_query plain={1,2,0x42515149u,2949320};
+    assert(!round_request(&plain,2));
+    plain.kind+=0x10000u;
+    assert(!round_reply(&plain,2));
+    unsigned modes[]={50,51,52,0,46,47,48,49,2,4,5,7,8,9,10,12,14,20,21,22,23,30,31,32,33,34,35,36,37};
     for (unsigned t=0;t<sizeof(modes)/sizeof(*modes);t++) {
         mode=modes[t];
-        builds=0; switched=false;
+        app_reads=builds=0; switched=false;
         struct play_rounds session={.next=1};
         struct ideck_play_sdk_scope sdk={.library=&scope_key,.shutdown=done,.observed_appid=2949320,
             .subscription_owner=UINT64_C(0x100000001)};
@@ -191,22 +203,24 @@ int main(void) {
             assert(r.appid==(i==IDECK_APP_BUILD ? 8675309 : 2949320));
             assert(!round_reply(&r,i+1));
         }
-        if (mode>=46) {
+        if (mode>=50) {
+            assert(error==18 && !builds && app_reads==(mode==50 ? 1u : 2u));
+        } else if (mode>=46) {
             assert(error==(mode==49 ? 16 : mode==48 ? 15 : 17));
             assert(builds==(mode!=49));
         } else if (mode>=30) {
             assert(error==(mode<=31 ? 13 : mode<=35 ? 14 : 15));
             assert(opened_pipe==(mode>31));
         } else assert(error==(mode==14?4:mode>=20?0:mode));
-        if (!mode) assert(secondary_reads==3 && builds==1);
+        if (!mode) assert(secondary_reads==4 && app_reads==2 && builds==1);
         if (mode==7 || mode==8 || mode==9) assert(!builds);
-        assert(!session.owner_account && !session.account);
+        assert(!session.owner_account && !session.account && !session.apps009);
         assert(!session.next && !session.pipe && !session.user);
         end_play_rounds(&session);
         assert(closed_pipe==(opened_pipe && mode!=4 && mode!=14));
         assert(opened==closed);
     }
-    puts("26 scoped lifecycle cases and 3 malformed replies passed");
+    puts("29 scoped lifecycle cases and 5 malformed or obsolete frames passed");
     /* Same low 32 bits, distinct accounts. Exercise real SDK scope
      * initialization before the first request, including a login change
      * during the subscription call and one while Wine prepares. */

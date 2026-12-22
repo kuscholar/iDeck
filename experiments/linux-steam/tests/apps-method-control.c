@@ -43,7 +43,45 @@ static void read_frame(const char *path, struct ideck_play_query *frame) {
     assert(!fclose(f));
 }
 
+static unsigned connections, releases;
+static unsigned scope_exchange(unsigned step,uint32_t *out) {
+    if (step==IDECK_CONNECT) ++connections;
+    else {
+        assert(step==IDECK_CLOSE && !owner.thread && !owner.local_view && owner.consumed);
+        ++releases;
+    }
+    *out=fault==1 ? 42 : 2949320;
+    return fault==2 ? 14 : 0;
+}
+static void scope_tests(void) {
+    const char *version="STEAMAPPS_INTERFACE_VERSION009";
+    for (fault=0;fault<=2;fault++) {
+        owner=(struct ideck_apps_binding){0};
+        connections=releases=0;
+        assert(!ideck_apps_connect(&owner,5,"STEAMAPPS_INTERFACE_VERSION008",scope_exchange));
+        assert(!ideck_apps_connect(&owner,5,"STEAMAPPS_INTERFACE_VERSION009x",scope_exchange));
+        assert(!ideck_apps_connect(&owner,0,version,scope_exchange));
+        assert(!ideck_apps_connect(&owner,5,NULL,scope_exchange));
+        assert(ideck_apps_connect(&owner,5,version,scope_exchange)==!fault);
+        assert(!ideck_apps_connect(&owner,5,version,scope_exchange));
+        assert(connections==1 && !releases);
+        if (fault) {
+            assert(owner.consumed && !owner.local_view && !owner.thread);
+            continue;
+        }
+        struct ideck_apps_binding copy=owner;
+        assert(!ideck_apps_close(&copy,5,scope_exchange));
+        assert(!ideck_apps_close(&owner,6,scope_exchange));
+        assert(ideck_apps_close(&owner,5,scope_exchange));
+        assert(!ideck_apps_close(&owner,5,scope_exchange));
+        assert(!ideck_apps_connect(&owner,5,version,scope_exchange));
+        assert(releases==1);
+    }
+    fault=0;
+}
+
 int main(int argc, char **argv) {
+    scope_tests();
     assert(argc == 1 || argc == 3);
     if (argc == 3) {
         read_frame(argv[1], &request);
@@ -51,7 +89,7 @@ int main(int argc, char **argv) {
     }
     assert(round_request(&request, 3) && round_success(&reply, 3));
     unsigned char *args = storage + 1;
-    uint64_t view = UINT64_C(0x0102030405060708);
+    uint64_t view = (uintptr_t)&owner;
     storage[0] = storage[13] = 0xaa;
     memcpy(args, &view, sizeof view);
     owner = (struct ideck_apps_binding){view, 5, false};
@@ -70,7 +108,11 @@ int main(int argc, char **argv) {
     args[8] = 0;
     assert(!calls && !owner.consumed);
     for (fault = 0; fault <= 11; ++fault) {
-        owner = (struct ideck_apps_binding){view, 5, false};
+        owner = (struct ideck_apps_binding){0};
+        unsigned failure=fault;
+        fault=0;
+        assert(ideck_apps_connect(&owner,5,"STEAMAPPS_INTERFACE_VERSION009",scope_exchange));
+        fault=failure;
         calls = 0;
         assert(ideck_apps_method(&owner, 5, 174, args, 12, send_frame) == !fault);
         uint32_t value;
@@ -80,6 +122,11 @@ int main(int argc, char **argv) {
         memset(args + 8, 0, 4);
         assert(!ideck_apps_method(&owner, 5, 174, args, 12, send_frame));
         assert(calls == 1 && owner.consumed);
+        if (fault!=8 && fault!=9) {
+            assert(ideck_apps_close(&owner,5,scope_exchange)==(fault!=1 && fault!=2));
+            assert(!ideck_apps_method(&owner,5,174,args,12,send_frame));
+            assert(!ideck_apps_close(&owner,5,scope_exchange));
+        }
     }
     printf("offline Apps009 result %u, 6555 other ordinals refused, 11 failed exchanges closed\n",
            reply.appid);
