@@ -10,9 +10,53 @@
 #include "selector.inc"
 #undef dprintf
 #pragma clang diagnostic pop
+static int readable;
+static int virtual_check_buffer_for_read(const void *p,size_t n) {
+    return p && readable && n==0xe2d16;
+}
+#define STATUS_IMAGE_NOT_AT_BASE 0x40000003U
+#include "WineClientMap.inc"
+static union {
+    struct image image;
+    unsigned char bytes[CLIENT_PE_SIZE];
+} mapping;
 static const void *selected;
+static void map_client(const char *path) {
+    struct stat stamp, stale;
+    int fd=open(path,O_RDONLY);
+    assert(fd>=0 && lseek(fd,19,SEEK_SET)==19);
+    assert(client_pin_file(fd,&stamp) && lseek(fd,0,SEEK_CUR)==19);
+    int tmp=open("wrong",O_CREAT|O_EXCL|O_RDWR,0600);
+    assert(tmp>=0 && !ftruncate(tmp,CLIENT_PE_BYTES));
+    assert(!client_pin_file(tmp,&stale));
+    assert(!close(tmp));
+    tmp=open("wrong",O_RDONLY);
+    assert(tmp>=0 && !client_pin_file(tmp,&stale));
+    assert(!close(tmp) && !unlink("wrong"));
+    assert(!client_pin_file(-1,&stale));
+    void *base=&mapping.image;
+    readable=1;
+    assert(!client_publish_view(base,sizeof mapping,fd,&stamp,0));
+    assert(pread(fd,mapping.bytes+CLIENT_TEXT_RVA,CLIENT_TEXT_BYTES,0x400)==CLIENT_TEXT_BYTES);
+    mapping.image=(struct image){"lsteamclient.dll",{NULL}};
+    assert(!client_publish_view(base,sizeof mapping-1,fd,&stamp,0));
+    readable=0;
+    assert(!client_publish_view(base,sizeof mapping,fd,&stamp,0));
+    readable=1;
+    stale=stamp;
+    ++stale.st_ino;
+    assert(!client_publish_view(base,sizeof mapping,fd,&stale,0));
+    assert(!ideck_client_mapped(base));
+    assert(!client_publish_view(base,sizeof mapping,fd,&stamp,0x4000000eU));
+    assert(client_publish_view(base,sizeof mapping,fd,&stamp,mode%2 ? STATUS_IMAGE_NOT_AT_BASE : 0));
+    assert(!client_publish_view(base,sizeof mapping,fd,&stamp,0));
+    client_unmap(&stamp);
+    assert(ideck_client_mapped(base));
+    assert(!close(fd));
+}
 static _Atomic int ready;
 static int factory_rc=-1;
+static int *allowed_rc=&factory_rc;
 static const char exact_name[]="SteamClient023";
 static const char exact_apps[]="STEAMAPPS_INTERFACE_VERSION009";
 static void *allowed_block;
@@ -20,13 +64,15 @@ static size_t allowed_size;
 int ideck_client_region(const void *p,size_t n,int write) {
     if (mode==144 && write && p==&factory_rc) return 0;
     if (write) return (p==allowed_block && n==allowed_size) ||
-        (p==&factory_rc && n==sizeof factory_rc);
+        (p==allowed_rc && n==sizeof factory_rc);
     return n==8 || n==sizeof exact_name || n==sizeof exact_apps;
 }
 static int32_t status;
 static unsigned dispatched;
 static int dispatch(unsigned code,void *p,size_t n) {
     assert(code<4096 && ideck_wine_client_table[code]);
+    if (code==4 && mode==153)
+        allowed_rc=((struct steamclient_CreateInterface_params *)p)->return_code;
     ++dispatched;
     allowed_block=p;
     allowed_size=n;
@@ -40,8 +86,8 @@ struct w_iface { void *vtable; struct u_iface u_iface; };
 static struct w_iface wclient,wapps;
 static struct w_iface *create_win_interface(const char *version,struct u_iface u) {
     if (!u.handle) return NULL;
-    struct w_iface *w=version==exact_name ? &wclient : &wapps;
-    assert(!w->u_iface.handle && (version==exact_name || version==exact_apps));
+    struct w_iface *w=!strcmp(version,exact_name) ? &wclient : &wapps;
+    assert(!w->u_iface.handle && (!strcmp(version,exact_name) || !strcmp(version,exact_apps)));
     w->u_iface=u;
     return w;
 }
@@ -52,6 +98,28 @@ static char temp_path_buffer[4096];
 #define STEAMCLIENT_CALL(f,p) dispatch(unix_##f,p,sizeof *(p))
 #include "ClientEntryCalls.inc"
 #undef STEAMCLIENT_CALL
+
+#include "WindowsClientView.inc"
+static int seen_build;
+static int probe_observe(uint32_t build) {
+    assert(build==8675309 && !seen_build && views.apps && views.pipe);
+    seen_build=1;
+    return 1;
+}
+static int run_vtable(void) {
+    void *client[16]={[0]=winISteamClient_SteamClient023_CreateSteamPipe,
+        [1]=winISteamClient_SteamClient023_BReleaseSteamPipe,
+        [2]=winISteamClient_SteamClient023_ConnectToGlobalUser,
+        [15]=winISteamClient_SteamClient023_GetISteamApps};
+    void *apps[24]={[23]=winISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetAppBuildId};
+    wclient.vtable=client;
+    wapps.vtable=apps;
+    assert(probe_client(NULL,probe_observe)==80);
+    assert(probe_client(CreateInterface,NULL)==80);
+    assert(probe_client(CreateInterface,probe_observe)==0 && seen_build && dispatched==7);
+    wclient.vtable=wapps.vtable=NULL;
+    return 0;
+}
 
 static void *linux_worker(void *arg) {
     (void)arg;
@@ -92,11 +160,13 @@ static void *linux_worker(void *arg) {
     return NULL;
 }
 static int run_entry(void) {
+    if (mode==150) client_unmap(&mapping.image);
     if (mode==147) ++state.generation;
     const char *name=mode==140 ? "SteamClient017" : exact_name;
     struct w_iface *client=CreateInterface(name,&factory_rc);
     if (!client) {assert(factory_rc==-1 && status!=0);return dispatched;}
     assert(factory_rc==0 && client==&wclient && !status);
+    if (mode==151) client_unmap(&mapping.image);
     int pipe=winISteamClient_SteamClient023_CreateSteamPipe(client);
     if (!pipe) return 3;
     assert(pipe!=33 && !status);
@@ -107,6 +177,7 @@ static int run_entry(void) {
         client,user+(mode==142),pipe,mode==143 ? "STEAMAPPS_INTERFACE_VERSION008" : exact_apps);
     if (!apps) return 5;
     assert(apps==&wapps && !status);
+    if (mode==152) client_unmap(&mapping.image);
     if (mode==148) apps->u_iface.handle=client->u_iface.handle;
     int build=winISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetAppBuildId(apps);
     if (!build) return 6;
@@ -116,7 +187,7 @@ static int run_entry(void) {
     return 0;
 }
 int main(int argc,char **argv) {
-    assert(argc==3);
+    assert(argc==4);
     mode=atoi(argv[1]);
     assert(ideck_air_arm());
     air_bind(&probe,&match);
@@ -128,18 +199,20 @@ int main(int argc,char **argv) {
     state.phase=IDECK_WINE_INITIAL_ACTIVE;
     state.generation=state.initial_created=1;
     assert(!ideck_lab_wine_report_identity(&state.report,1,token));
-    struct image accepted={"lsteamclient.dll",{NULL}}, other=accepted;
+    struct image other={"lsteamclient.dll",{NULL}};
+    mapping.image=other;
+    struct image *accepted=&mapping.image;
     struct image metal={"winemetal.dll",{NULL}};
-    assert(choose(&accepted,0,&selected)==STATUS_ACCESS_DENIED && !selected);
-    assert(!ideck_wine_client_admit(NULL) && ideck_wine_client_admit(&accepted));
-    assert(!ideck_wine_client_admit(&other));
+    assert(choose(accepted,0,&selected)==STATUS_ACCESS_DENIED && !selected);
+    map_client(argv[3]);
+    assert(!ideck_client_mapped(&other));
     assert(choose(&other,0,&selected)==STATUS_ACCESS_DENIED && !selected);
-    assert(choose(&accepted,1,&selected)==STATUS_NOT_SUPPORTED && !selected);
+    assert(choose(accepted,1,&selected)==STATUS_NOT_SUPPORTED && !selected);
     assert(!choose(&metal,0,&selected) && selected==dxmt_winemetal_unix_call_funcs);
-    accepted.builtin.unix_path="other.so";
-    assert(!choose(&accepted,0,&selected) && selected==ios_stub_unix_call_table);
-    accepted.builtin.unix_path=mode%2 ? "lsteamclient.so" : NULL;
-    assert(!choose(&accepted,0,&selected) && selected==ideck_wine_client_table);
+    accepted->builtin.unix_path="other.so";
+    assert(!choose(accepted,0,&selected) && selected==ios_stub_unix_call_table);
+    accepted->builtin.unix_path=mode%2 ? "lsteamclient.so" : NULL;
+    assert(!choose(accepted,0,&selected) && selected==ideck_wine_client_table);
     unsigned used=0;
     for (unsigned i=0;i<4096;i++) used+=!!ideck_wine_client_table[i];
     assert(used==7 && !ideck_wine_client_table[1]);
@@ -147,7 +220,7 @@ int main(int argc,char **argv) {
     pthread_t worker;
     assert(!pthread_create(&worker,NULL,linux_worker,NULL));
     while (!atomic_load(&ready)) usleep(1000);
-    int step=run_entry();
+    int step=mode==153 ? run_vtable() : run_entry();
     assert(step==atoi(argv[2]) && (step ? status!=0 : status==0));
     if (!step) {
         assert(air.phase==AIR_DELIVERED && lab_calls.completed==6 && lab_calls.done);
@@ -160,7 +233,14 @@ int main(int argc,char **argv) {
     assert(!calls.owner && !calls.rounds.next && opened==closed && opened_pipe==closed_pipe);
     assert(!ideck_wine_client_caller());
     selected=NULL;
-    assert(choose(&accepted,0,&selected)==STATUS_ACCESS_DENIED && !selected);
+    assert(choose(accepted,0,&selected)==STATUS_ACCESS_DENIED && !selected);
+    client_unmap(accepted);
+    assert(!ideck_client_mapped(accepted));
+    int fd=open(argv[3],O_RDONLY);
+    struct stat stamp;
+    assert(fd>=0 && !fstat(fd,&stamp) && !client_pin_file(fd,&stamp));
+    assert(!client_publish_view(accepted,sizeof mapping,fd,&stamp,0));
+    assert(!close(fd));
     air_retire(&probe);
     printf("stage=%d calls=%u finished=%u released=%u\n",step,dispatched,lab_calls.completed,closed_pipe);
     return 0;

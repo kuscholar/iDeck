@@ -28,6 +28,16 @@ def generate(root, out):
     codes = re.findall(r'^    unix_(\w+),', types.split('enum unix_funcs\n{')[1], re.M)
     if len(codes) != 6556 or any(codes[v[0]] != k for k, v in METHODS.items()):
         raise ValueError('Review upstream dispatch changes')
+    apps = pinned(root / 'winISteamApps.c',
+                  '9925860d35b29cbf9010a4e092d2b0b1cca66133acfd4e561984bb91a8d71aaf')
+    for source, prefix, slots in [
+        (client, CLIENT, {0: 'CreateSteamPipe', 1: 'BReleaseSteamPipe',
+                          2: 'ConnectToGlobalUser', 15: 'GetISteamApps'}),
+        (apps, 'ISteamApps_STEAMAPPS_INTERFACE_VERSION009_', {23: 'GetAppBuildId'}),
+    ]:
+        entries = re.findall(r'VTABLE_ADD_FUNC\(win' + prefix + r'(\w+)\)', source)
+        if any(entries[index] != method for index, method in slots.items()):
+            raise ValueError('Review upstream Windows vtables')
     emit(root, out)
     entry = (out / 'PrivateEntry.inc').read_text()
     blocks = [entry.split('#pragma pack(push,1)')[1].split('#pragma pack(pop)')[0]]

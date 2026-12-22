@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
 /* Owned x64 PE only. Follow Wine libs/winecrt0/unix_lib.c for module
  * lookup. Only the native gate decides which initial thread may call. */
+#ifndef IDECK_LAB_CLIENT_UNIX
 typedef LONG (WINAPI *lab_query_fn)(HANDLE,void *,int,void *,SIZE_T,SIZE_T *);
 typedef LONG (WINAPI *lab_unix_fn)(uint64_t,unsigned,void *);
 static uint64_t lab_table;
@@ -27,6 +28,9 @@ static unsigned pump(unsigned step) {
     if (rc==(LONG)0xc0000022) return 67;
     return 68;
 }
+#else
+__declspec(dllexport) unsigned ideck_lab_abi(void) { return 1; }
+#endif
 #define DIR L"C:\\SteamLibrary\\steamapps\\common\\Ratatan"
 #define DLL DIR L"\\game_Data\\Plugins\\x86_64\\steam_api64.dll"
 struct sample { uint32_t magic, version, stage, status, loader_error, appid; };

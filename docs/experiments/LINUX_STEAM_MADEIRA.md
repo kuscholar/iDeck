@@ -72,6 +72,13 @@ The private client table passed 46 host cases. The loader and
 original Windows SDK remain unconnected. No new Play or game.
 See `run83.dec22_client_unix`.
 
+Build 198 is installed in place. A fresh retained launch restored
+Big Picture. Three taps reached the installed Ratatan details page.
+The private Wine mapping and typed Windows caller passed host controls.
+The uninstalled 197 candidate had a stale payload pin, fixed in 198.
+No Play submitted through sample 64. Preserve the other game.
+See `run83.dec22_b198_mapping`.
+
 Preserve the live session and use fresh exclusive files per attempt.
 
 

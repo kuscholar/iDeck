@@ -9,21 +9,16 @@
 #error Requires the original six-round Linux factory
 #endif
 
-/* The private loader supplies its own verified module identity once.
- * No implicit registration or PE-facing setter. */
+/* The Wine mapper alone can publish a verified base. The selector
+ * associates it with this initial thread before the first call. */
+extern int ideck_client_mapped(const void *);
 static const void *client_image;
 int ideck_wine_client_image(const void *module) {
-    if (!module || !ideck_wine_client_caller()) return 0;
+    if (!ideck_client_mapped(module) || !ideck_wine_client_caller()) return 0;
     pthread_mutex_lock(&lock);
-    int ok=lab_caller_locked() && module==client_image;
-    pthread_mutex_unlock(&lock);
-    return ok;
-}
-int ideck_wine_client_admit(const void *verified_base) {
-    if (!verified_base || !ideck_wine_client_caller()) return 0;
-    pthread_mutex_lock(&lock);
-    int ok=lab_caller_locked() && !client_image && !lab_calls.calls;
-    if (ok) client_image=verified_base;
+    int ok=lab_caller_locked() && ideck_client_mapped(module) &&
+        (module==client_image || (!client_image && !lab_calls.calls));
+    if (ok) client_image=module;
     pthread_mutex_unlock(&lock);
     return ok;
 }
@@ -49,7 +44,7 @@ static int client_text(const char *s,const char *expected,size_t len) {
 static int client_enter(unsigned previous,void *block,size_t bytes) {
     if (!ideck_wine_client_caller() || !block || !ideck_client_region(block,bytes,1)) return 0;
     pthread_mutex_lock(&lock);
-    int ok=client_image && lab_caller_locked() && !views.busy && lab_calls.completed==previous &&
+    int ok=ideck_client_mapped(client_image) && lab_caller_locked() && !views.busy && lab_calls.completed==previous &&
         lab_calls.calls<8;
     if (ok) { views.busy=1; ++lab_calls.calls; }
     else ++lab_calls.denied;
@@ -59,7 +54,7 @@ static int client_enter(unsigned previous,void *block,size_t bytes) {
 static int32_t client_leave(int ok,unsigned step) {
     pthread_mutex_lock(&lock);
     views.busy=0;
-    if (!lab_caller_locked()) ok=0;
+    if (!lab_caller_locked() || !ideck_client_mapped(client_image)) ok=0;
     if (ok) lab_calls.completed=step;
     if (!ok || step==IDECK_CLOSE) {
         views=(__typeof__(views)){0};
@@ -71,7 +66,8 @@ static int32_t client_leave(int ok,unsigned step) {
     return ok ? 0 : CLIENT_ERROR;
 }
 static int client_send(unsigned step,uint32_t *value) {
-    return ideck_air_client_step(step,value) && ideck_wine_client_caller();
+    return ideck_air_client_step(step,value) && ideck_wine_client_caller() &&
+        ideck_client_mapped(client_image);
 }
 static int32_t client_init(void *block) {
     struct steamclient_init_params *p=block;

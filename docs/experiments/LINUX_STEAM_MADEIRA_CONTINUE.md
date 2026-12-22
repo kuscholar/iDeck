@@ -1,3 +1,72 @@
+## Build 198 pinned Wine mapping and Windows factory caller
+
+One question for Build 198. Can a private Windows test caller reach the
+paired Wine table through the actual mapped upstream module? This
+revision adds the mapping and caller. The Air has yet to run that probe.
+
+The opt-in loader stages the pinned Wine source in a private build.
+It checks a 2,039,296-byte file by descriptor before the Wine lock,
+checks the mapping after server registration and verifies the mapped
+929,046-byte code section. Allow successful registration and Wine's
+relocation notice. Reject a machine type mismatch. Revoke the live
+binding at view deletion. The seven linked entry sites only support
+this control. The Windows caller requests SteamClient023 and Apps009
+through the upstream factory, observes the original SDK separately
+and releases the pipe. It stages the two verified PE files in a fresh
+owned directory under the exclusive prefix. Nothing registers a second
+client or moves login data. No FEX or Valve binary changes.
+
+The initial offline suite had 49 cases. The final sanitizer run had
+50, with real input bytes and host fixtures for image mapping, thread
+state, Windows dispatch and SDK observation. The repeated x64 builds
+matched. Signed linkage checks accounted for 13 controller imports,
+63 DLL imports and 74 exports including 61 stubs. These checks cannot
+establish a live client connection. The linked pin audit found that
+the uninstalled 197 candidate kept the 196 probe hash and would reject
+its own updated payload. Historical 191 through 196 matched. Build 198
+matches across signing. That packaging defect cannot explain a prior
+on-device result.
+
+On the selected Air, 196 still showed a black guest with a cursor.
+The refresh failed with RSD 0xE8000003. Exclude the stale 188 receipt
+from PID 9936. Repeated owner, image and health checks confirmed idle
+196 PID 24745 at samples 364 and 365. Verified both identities and
+installed 198 in place. The Ratatan manifest matched before and after.
+A local exclusive filename collision interrupted the post-install
+check. A fresh read confirmed 198 without reinstalling. The old
+startup receipt survived the upgrade. Activating the prelaunched
+shell PID 25587 left the retained argument absent and no guest.
+After matching the shell twice, cold launch with the complete
+arguments produced a fresh retained startup in PID 25649. Steam
+extracted its update through sample 20 and finished validation at
+11:56:18 UTC. Sample 27 showed a cursor on black.
+The pointer changed at sample 30. Steam's loading animation appeared
+at 33 and 35.
+At samples 39 and 40 the Big Picture home screen had visible news and
+empty Current Game artwork.
+Samples 39, 40 and 43 reported the same frame count of 108. It advanced
+to 112 at 46 with Ratatan visible. Both installed guest files matched
+the signed package. Changing artwork prevented two early menu taps.
+A single guarded tap at (112,802) opened the menu. The first delayed
+image was incomplete. At 55 Library was visible and two pointer jobs
+had arrived. The next tap selected Library at (86,288).
+At 60 the Installed tab showed Ratatan as the only installed game
+among 40 library entries. One cover tap at (127,182) still showed the
+grid after seven seconds. At 64 the Ratatan page showed Play and a
+cloud sync warning. Six pointer jobs, zero failures. No new sign-in
+prompt observed. This demonstrates Library interaction only.
+
+No Play submitted through sample 64. Preserve the other computer's
+game until normal exit is confirmed. Then compare one fresh Play
+with the previous direct Wine control. Check mapping, init and
+factory, the typed method replies, unmodified SDK discovery and
+release in the same attempt. The direct factory path alone cannot
+establish SDK discovery, callback coverage or ownership. The Lab
+still deliberately returns diagnostic status 125 and never starts
+the game. No render, gameplay input, normal game exit or return.
+Zero of two qualifying cycles.
+See `run83.dec22_b198_mapping` for exact hashes.
+
 ## Retained Air USB listener and the private Wine client table
 
 Air 4 stayed on 196, PID 24745. The startup hash, installed
