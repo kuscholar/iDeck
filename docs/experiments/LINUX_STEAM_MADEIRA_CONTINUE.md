@@ -1,3 +1,44 @@
+## Air 4 Build 195 reaches Ratatan details and the earlier SDK result is distinct from a Play timeout
+
+Same Air and Build 195 startup at PID 24117. The genuine Steam
+loading animation progressed through an incomplete home view to
+Recent Games with Ratatan. One menu touch had an inconclusive alert
+readback. Steam drew a delayed overlay and returned home after the
+next touch. A changed banner stopped one planned tap before input.
+The next attempt reported input was not sent. The pointer count
+remained four and a new screen matched. After two frame checks,
+iPhone Control tapped the loaded Ratatan cover once. The home view
+was still visible 22.9 s after the tap receipt. A details view with
+Play was visible at 37.4 s, and identifiable Ratatan art with Steam
+Cloud out of sync at 108.3 s. These are sample times from private
+file timestamps. They bound visual observations, not input latency.
+Health 45 through 78 shows zero to six local pointer jobs, zero
+failures, no Play submission and no SDK sequence. No new login
+was required to navigate there. No save decision or remote action.
+
+The direct cause of a return from the diagnostic is explicit.
+LabBridge.c lines 550–551 set the response to 125. The compatibility
+wrapper returns the validated response at compatibility.c line 247.
+No title runs on that path. Separately, the reread of the Build 191
+V3 record shows Linux build 27224151, Windows stage 4, status 41
+and category 1. WindowsWineDispatch.inc lines 88–93 map that to
+InitFlat returning 1 at Steam client install directory discovery.
+No steamclient64 module was present in the subsequent observation.
+All three metadata checks returned 2. This cannot identify the
+private lookup order. The earlier 193 terminal shows zero native
+rounds and play_wait_expired before handoff. Cloud status alone
+cannot explain the Windows result.
+
+Preserve the session and the other computer. After remote play ends,
+verify the dedicated 017 comparison on one new Play. A passing check
+still requires a supported Wine client binding that routes the original
+SDK to the live Linux owner, including callback and release lifetime.
+Require real InitFlat success, owner and subscription checks before
+connecting the launcher to game.exe and awaiting its normal exit.
+Retain failure handling until those prerequisites pass. No game or
+verified return in this observation.
+See `run83.dec22_b195_ui` for exact hashes.
+
 ## Air 4 Build 195 in place and a retained SteamClient017 interface check
 
 Build 195 supersedes the uninstalled 194. The Air ran the newly

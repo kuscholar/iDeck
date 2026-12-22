@@ -9865,3 +9865,103 @@ rendering, input and both return cycles open.
 | Running view-lrllwb3l/current-health.json | 2840721c2c22b2eeb1dadb8555b58df91594d3312c8935c42ec400841666b2b5 |
 | Running view-lrllwb3l/before.jpg | a3e8b8f3fa06fc1156f5ea0d2610fb0ba91b268600a76669be901c76adb655a4 |
 | Running view-lrllwb3l/digests.json | 09790577e36e54b2dafe7da3c0eaec135eb0a2ef9b96e7840aee3991f12c6ead |
+
+#### Air 4 Build 195 reaches Ratatan details and the earlier SDK result is distinct from a Play timeout
+
+Same Air and Build 195 startup at PID 24117. The genuine Steam
+loading animation progressed through an incomplete home view to
+Recent Games with Ratatan. One menu touch had an inconclusive alert
+readback. Steam drew a delayed overlay and returned home after the
+next touch. A changed banner stopped one planned tap before input.
+The next attempt reported input was not sent. The pointer count
+remained four and a new screen matched. After two frame checks,
+iPhone Control tapped the loaded Ratatan cover once. The home view
+was still visible 22.9 s after the tap receipt. A details view with
+Play was visible at 37.4 s, and identifiable Ratatan art with Steam
+Cloud out of sync at 108.3 s. These are sample times from private
+file timestamps. They bound visual observations, not input latency.
+Health 45 through 78 shows zero to six local pointer jobs, zero
+failures, no Play submission and no SDK sequence. No new login
+was required to navigate there. No save decision or remote action.
+
+The direct cause of a return from the diagnostic is explicit.
+LabBridge.c lines 550–551 set the response to 125. The compatibility
+wrapper returns the validated response at compatibility.c line 247.
+No title runs on that path. Separately, the reread of the Build 191
+V3 record shows Linux build 27224151, Windows stage 4, status 41
+and category 1. WindowsWineDispatch.inc lines 88–93 map that to
+InitFlat returning 1 at Steam client install directory discovery.
+No steamclient64 module was present in the subsequent observation.
+All three metadata checks returned 2. This cannot identify the
+private lookup order. The earlier 193 terminal shows zero native
+rounds and play_wait_expired before handoff. Cloud status alone
+cannot explain the Windows result.
+
+Preserve the session and the other computer. After remote play ends,
+verify the dedicated 017 comparison on one new Play. A passing check
+still requires a supported Wine client binding that routes the original
+SDK to the live Linux owner, including callback and release lifetime.
+Require real InitFlat success, owner and subscription checks before
+connecting the launcher to game.exe and awaiting its normal exit.
+Retain failure handling until those prerequisites pass. No game or
+verified return in this observation.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| 191 readback.json | 69e62bcab98f201c1e1dc10bcdd31948d7662dc576c9da0736eff25da34a6a82 |
+| 191 owned-startup.json | 5c8764f977eecfc080e7da218fb1fcef3ab811f7a18614f6163787d3ebf3055b |
+| 191 owned-terminal.json | 598b9ab96c267e9cf97429f09ac44d8871cc0e753fc0c81462a6b1f8c3c79b66 |
+| 191 sdk-check.bin | 56f3053e228e5a090639bd636df840cd2359227e1d51c778551d3ef853fd543f |
+| 191 linux-result.bin | b328e17a4d8712c14f0a20b8fcef651479949c52ac3231835b96c683caf3d891 |
+| 191 x64-result.bin | 70e2910f3583c3c6e55b4f1bf736fee9d722de31d1d3016f0d33a8f411129666 |
+| 193 terminal.json | 07af0c1bbeca648cfdb7179fa5444dc619a05aa6ec17104232575b3fad931067 |
+| 195 control.py | d530ff3a484c78c5b6a272796d0dcb51d50a37debdadbb724790c8af8bcfece6 |
+| 195 live.py | 079a8db2984966936b7234642dd5ed9e3457b7c6fdfad1a6311aa90dd3c7590b |
+| 195 match.swift | 3d63f89bed5f2bd59328541e11481c08e72ede3d01db2ffb4d4c09d96796b28f |
+| 195 guest/compatibility.c | 4d99b9365c2e8db52c16b17eda5ed301a2dda54d74957b617e9021d94e7af3a0 |
+| 195 app/LabBridge.c | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| 195 guest/WindowsWineDispatch.inc | 90847f10426b3eddb8175a05471c610bbe85af13d356480c052e61f19b7e3828 |
+| bnudx4e2 before.jpg | 16517a600c0e4fd94e0528e8540cdf6d390e72199a4f591442a18544d11a81df |
+| bnudx4e2 current-health.json | 3dd368f67cec9dc41bb30d201591709aed418c9c7832d1dfa81b5846ae3c2f36 |
+| see0ar_t before.jpg | 19508fd9de6ade382d7d9b37c1bbb5b6588ca359c2810e61618b325166288046 |
+| see0ar_t current-health.json | 61d884651262b8a53cc4270cfec3b488ceac35a9f12a2189113b5d950b243762 |
+| ev5g3291 before.jpg | 0c0f220b4bbc8672148c425980af12d696b34bcf60d3225ee4960e1616fa946c |
+| ev5g3291 current-health.json | ac1d207724e63a37907eaf24a0339b13805a34e7166d5cf8bdf8672cee232dee |
+| ev5g3291 second.jpg | 0c0f220b4bbc8672148c425980af12d696b34bcf60d3225ee4960e1616fa946c |
+| ev5g3291 tap.txt | 724438015803e923f792baa69090e47794ff8344fbd2fd147ab9ebd5bd19e3de |
+| ev5g3291 after.jpg | 269b120163ffaebe65eafcf079703bfe4984767cd1bddef3b4d13159b3dee906 |
+| 5enexheg before.jpg | 423603386df8ac4ff35ced772b8a4c8a7c8351905d59d2f316a1051bdd8d8976 |
+| 5enexheg current-health.json | 0475e3ddb20a34a447e45643ccbc505732484b004c9707bf5a40b801cc4c63e4 |
+| 3etp3q98 before.jpg | a600e419521d032f5a1cd573c38f2eb2d054f83e9eefb8a11e3758a3add243e4 |
+| 3etp3q98 current-health.json | 6cbe5c1de44226a8afda7333c1d83230697450d16657b6ae565dbb4889fd7000 |
+| 3etp3q98 second.jpg | a600e419521d032f5a1cd573c38f2eb2d054f83e9eefb8a11e3758a3add243e4 |
+| 3etp3q98 tap.txt | 8c7bc0dda95097e0b10b583fe7e1a75431d53f26777e518f4c5f21c7bbfb1a62 |
+| 3etp3q98 after.jpg | 7a0af7b6c7ab0d1df01002ec16b33b232d8a38d65f301d09d55ee1e4116adc2f |
+| nw8ye99o before.jpg | 909b7957711b41580e04920613b8248a2a098e0cc5c5007b3370d380806eff54 |
+| nw8ye99o current-health.json | 45138b1d911e833a4de4b83d17a5e02172d5378dd6779a1a108fbdea61d8b89b |
+| gma50flo before.jpg | 5fbabb8f5e296cf572711fccb98e98912453cc426a5de3a7f90d693d90f5769c |
+| gma50flo current-health.json | 6ddb81c9b6c63815646237264a01e5611329d6d5161f1adfb2baf52a7f570820 |
+| yeg2lmdo before.jpg | f293892ce26bf6a8f2179939ab14bdd7386180da989767dad250e50f8db66cb0 |
+| yeg2lmdo current-health.json | 7889f1dde5dbc6d942f6f8f25714e6067ec7cacbe885f54794ed34a437783b85 |
+| glr55hn5 before.jpg | 94c2a3d6548174d2526c58c343f2d633d06ef7c64d9158ab028e767acaa1de56 |
+| glr55hn5 current-health.json | 1f6297467a449fc4306b2431a0d3ee2220389aaebf1310ed4c30f31b9254109a |
+| glr55hn5 second.jpg | 94c2a3d6548174d2526c58c343f2d633d06ef7c64d9158ab028e767acaa1de56 |
+| glr55hn5 tap.txt | 4c5a54fc54f901fe7d10235b86baa74042f69c95a8edbab2692f11104c4fa9d3 |
+| glr55hn5 after.jpg | 94c2a3d6548174d2526c58c343f2d633d06ef7c64d9158ab028e767acaa1de56 |
+| tt6s91f9 before.jpg | 94c2a3d6548174d2526c58c343f2d633d06ef7c64d9158ab028e767acaa1de56 |
+| tt6s91f9 current-health.json | 0d375b5a726031b024708543879bcdcff26dc4fcf525a5f5515b7b94e9f014f7 |
+| 9ooire0q before.jpg | 94c2a3d6548174d2526c58c343f2d633d06ef7c64d9158ab028e767acaa1de56 |
+| 9ooire0q current-health.json | 78624bf2b69335f86240cf84b0f4ba1f962b7332c3a4f69c132a99a4a7e6bb3a |
+| 9ooire0q second.jpg | 94c2a3d6548174d2526c58c343f2d633d06ef7c64d9158ab028e767acaa1de56 |
+| 9ooire0q tap.txt | 16f575b1504d22d296db17c7b6e6a6d62e80f5f409aa9a2796b1fb597d189b40 |
+| 9ooire0q after.jpg | 19d3122d45d3aa24bebc004817595fe4584d699be425312436382ee5eb574c5a |
+| egbohuiu before.jpg | 19d3122d45d3aa24bebc004817595fe4584d699be425312436382ee5eb574c5a |
+| egbohuiu current-health.json | ff9d7ad58a105250c04e5deea8fa925ad93c625130dd27da0c25ac6829193202 |
+| ka081di7 before.jpg | ab31c718d8b7bf24588ab39861b2fe5912228c2cd454d580fbab0568fdcc76df |
+| ka081di7 current-health.json | 8ded8129638c03c070e2fc3feb1a37e221cf4086adba913b43e1829ba098b6b4 |
+| mditdq3j before.jpg | ab31c718d8b7bf24588ab39861b2fe5912228c2cd454d580fbab0568fdcc76df |
+| mditdq3j current-health.json | ca8857548adb9c85cb97572840c086e606dedd74ab311a468f954b409e1d8b90 |
+| lc57ppcj before.jpg | 3a6a367269ec32cf59b1697061533cbce43823c48b4cf0e8c349312f22467b79 |
+| lc57ppcj current-health.json | 7694a8bbdcd747a179f241af89ae1dfe2894263879179977683f2d1791fa7079 |
+| 8t_2mn1j before.jpg | 6a72a0792ac4efed558852e119a13b3b9d2519778a35a8981b5eba9dc0d29d42 |
+| 8t_2mn1j current-health.json | 97b73ed79535bc7eba3543aca9033f814d6610c2b9f6545dc980cc3f24339548 |

@@ -49,6 +49,10 @@ Steam loading on the Air. The installed guest wrapper and SDK hashes
 match. The 017 method comparison awaits a fresh attempt after the
 other game ends. See `run83.dec22_b195_017`.
 
+Build 195 then reached the Ratatan details page from Big Picture.
+No Play submitted through sample 78. The wrapper still exits 125.
+See `run83.dec22_b195_ui` for the screen timing and SDK recheck.
+
 Preserve the live session and use fresh exclusive files per attempt.
 
 
