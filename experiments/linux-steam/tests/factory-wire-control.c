@@ -48,6 +48,20 @@ static unsigned pump(unsigned step) {
 }
 static void Sleep(int ms){(void)ms;abort();}
 static void cleanup(void) {
+#ifdef IDECK_LAB_PE_ENTRY
+    /* Early PE failures stop requesting frames. Retire an interrupted
+     * transaction explicitly, as the original owner must on disconnect. */
+    if (mode>=130 && mode<=134) {
+        assert(!opened_pipe && !connected && !calls.rounds.factory.module);
+        assert(ideck_wine_round_counter(0)==(mode==134 ? 1 : 0));
+        assert(mode==134 ? calls.phase==CALLS_INITIALIZED : calls.phase==CALLS_EMPTY);
+        end_factory_calls(&calls);
+        ideck_play_sdk_end(&session);
+        assert(!session.library && !session.subscription_owner);
+        air_retire(&probe);
+        return;
+    }
+#endif
     assert(air.phase==AIR_DELIVERED && !calls.rounds.next && !calls.owner);
     assert(closed_pipe==opened_pipe && !calls.rounds.factory.module && opened==closed);
     assert(ideck_wine_round_counter(0)==air.step && ideck_wine_round_counter(1)==air.step*2);
@@ -58,7 +72,18 @@ static void cleanup(void) {
     assert(!session.library && !session.subscription_owner);
     air_retire(&probe);
 }
+#ifdef IDECK_LAB_PE_ENTRY
+#include "entry-file.h"
+#endif
 #include "factory-entry.inc"
+#ifdef IDECK_LAB_PE_ENTRY
+static void entry_cleanup(void) {
+    int sockets=mode<130 || mode>=134;
+    assert(starts==sockets && stops==(sockets && mode!=134));
+    assert(!entry.next && !entry.apps.local_view);
+    assert(entry_run()==73 && starts==sockets && stops==(sockets && mode!=134));
+}
+#endif
 int main(int argc,char **argv) {
     assert(argc==2);
     mode=atoi(argv[1]);
@@ -78,5 +103,8 @@ int main(int argc,char **argv) {
     assert(!ideck_lab_wine_report_identity(&state.report,1,token));
     for (unsigned i=6;i<4096;i++) assert(!ideck_wine_round_table[i]);
     assert(!atexit(cleanup));
+#ifdef IDECK_LAB_PE_ENTRY
+    assert(!atexit(entry_cleanup));
+#endif
     mainCRTStartup();
 }

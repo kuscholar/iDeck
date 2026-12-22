@@ -11,6 +11,7 @@ import subprocess
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("output", type=Path)
 parser.add_argument("--paired", type=Path, help="Private header directory from test-paired.py")
+parser.add_argument("--entry", type=Path, help="Private PE sites from pe_entry.py")
 args = parser.parse_args()
 out = args.output.absolute()
 out.mkdir(mode=0o700)
@@ -33,6 +34,11 @@ flags = ["-DIDECK_LAB_" + k + "=1" for k in
 compile_flags = ["-Wall", "-Wextra", "-Werror", "-Wno-unused-function",
                  "-fsanitize=address,undefined", "-fno-sanitize-recover=all"]
 includes = ["-I", out, "-I", guest, "-I", lab / "app", "-I", tests]
+if args.entry:
+    if not args.paired:
+        parser.error("--entry requires --paired")
+    flags.append("-DIDECK_LAB_PE_ENTRY=1")
+    includes.extend(["-I", args.entry])
 modes = [(0,0,6),(53,73,2),(54,70,4),(55,72,5),(56,71,6),
          (57,73,3),(58,71,6),(59,73,2),(61,73,2),(62,73,3)]
 if args.paired:
@@ -49,6 +55,8 @@ if args.paired:
 else:
     subprocess.run(["xcrun", "clang", *includes, *compile_flags, *flags,
                     out / "host.c", "-o", out / "probe"], check=True, timeout=60)
+if args.entry:
+    modes.extend([(130,73,0), (131,73,0), (132,73,0), (133,73,0), (134,73,1), (135,74,6)])
 results = {}
 for mode, rc, steps in modes:
     folder = out / str(mode) / "12345678-1234-1234-1234-123456789abc"
@@ -66,7 +74,7 @@ for mode, rc, steps in modes:
         base = (0x47+i)<<24
         if struct.unpack("<QQII", req) != (1,i,base|0x515149,2949320):
             raise RuntimeError((mode, "request", i))
-        error = bool(mode and i==steps)
+        error = bool(mode and mode not in (134,135) and i==steps)
         expected = (21+i if i<4 else 20 if mode==58 else 19) if error else 8675309 if i==5 else 2949320
         if args.paired and error and mode == 55:
             expected = 24

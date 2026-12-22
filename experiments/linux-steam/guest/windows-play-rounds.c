@@ -11,8 +11,24 @@
 
 /* Exercise the real Linux SDK from one owned x64 process. Nothing here
  * registers as a Steam client or implements a replacement game API. */
+#ifdef IDECK_LAB_PE_ENTRY
+#define ENTRY_FILE CreateFileA
+#define ENTRY_MOVE MoveFileA
+#else
+#define ENTRY_FILE CreateFileW
+#define ENTRY_MOVE MoveFileW
+#endif
 static unsigned exchange(unsigned step, uint32_t *out) {
-#ifdef IDECK_LAB_FACTORY_CALLS
+#ifdef IDECK_LAB_PE_ENTRY
+    /* Only fixed ASCII basenames in the owned transaction directory.
+     * Preserve wide character checks on user, SDK and installation paths. */
+    static const char temps[IDECK_ROUNDS][15]={"x64-init.tmp","x64-view.tmp",
+        "x64-query.tmp","x64-stats.tmp","x64-result.tmp","x64-close.tmp"};
+    static const char queries[IDECK_ROUNDS][15]={"x64-init.bin","x64-view.bin",
+        "x64-query.bin","x64-stats.bin","x64-result.bin","x64-close.bin"};
+    static const char replies[IDECK_ROUNDS][17]={"linux-init.bin","linux-view.bin",
+        "linux-reply.bin","linux-stats.bin","linux-result.bin","linux-close.bin"};
+#elif defined(IDECK_LAB_FACTORY_CALLS)
     static const WCHAR temps[IDECK_ROUNDS][15]={L"x64-init.tmp",L"x64-view.tmp",
         L"x64-query.tmp",L"x64-stats.tmp",L"x64-result.tmp",L"x64-close.tmp"};
     static const WCHAR queries[IDECK_ROUNDS][15]={L"x64-init.bin",L"x64-view.bin",
@@ -27,17 +43,17 @@ static unsigned exchange(unsigned step, uint32_t *out) {
     struct ideck_play_query q={1,step,round_kind(step),2949320}, r={0};
     if (!round_request(&q,step)) return 11;
     unsigned i=step-1;
-    HANDLE h=CreateFileW(temps[i],GENERIC_WRITE,0,NULL,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,NULL);
+    HANDLE h=ENTRY_FILE(temps[i],GENERIC_WRITE,0,NULL,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,NULL);
     if (h==INVALID_HANDLE_VALUE) return 12;
     DWORD n=0;
     BOOL ok=WriteFile(h,&q,sizeof q,&n,NULL);
-    if (!CloseHandle(h) || !ok || n!=sizeof q || !MoveFileW(temps[i],queries[i])) return 13;
+    if (!CloseHandle(h) || !ok || n!=sizeof q || !ENTRY_MOVE(temps[i],queries[i])) return 13;
     for (unsigned j=0;j<500;++j) {
 #ifdef IDECK_LAB_WINE_ROUND_TABLE
         unsigned status=pump(step);
         if (status) return status;
 #endif
-        h=CreateFileW(replies[i],GENERIC_READ,FILE_SHARE_READ,NULL,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,NULL);
+        h=ENTRY_FILE(replies[i],GENERIC_READ,FILE_SHARE_READ,NULL,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,NULL);
         if (h!=INVALID_HANDLE_VALUE) {
             LARGE_INTEGER size;
             ok=GetFileSizeEx(h,&size) && size.QuadPart==sizeof r && ReadFile(h,&r,sizeof r,&n,NULL);
@@ -51,12 +67,17 @@ static unsigned exchange(unsigned step, uint32_t *out) {
     }
     return 20+step;
 }
+#undef ENTRY_FILE
+#undef ENTRY_MOVE
 
 #ifdef IDECK_LAB_GLOBAL_PIPE
 #if !defined(IDECK_LAB_WINE_ROUND_TABLE)
 #error Apps009 requires both the original Play pipe and Wine thread gate
 #endif
 #include "PlayAppsMethod.h"
+#ifdef IDECK_LAB_PE_ENTRY
+#include "WindowsPlayEntry.inc"
+#else
 #ifdef IDECK_LAB_FACTORY_CALLS
 #include "WindowsFactoryInput.inc"
 #endif
@@ -66,6 +87,7 @@ bool ideck_windows_apps_method(struct ideck_apps_binding *binding, unsigned code
                                void *params, size_t bytes) {
     return ideck_apps_method(binding,GetCurrentThreadId(),code,params,bytes,exchange);
 }
+#endif
 #endif
 
 #ifndef IDECK_LAB_GLOBAL_PIPE
@@ -97,7 +119,9 @@ void mainCRTStartup(void) {
     unsigned attach=lab_attach();
     if (attach) ExitProcess(attach);
 #endif
-#ifdef IDECK_LAB_GLOBAL_PIPE
+#if defined(IDECK_LAB_PE_ENTRY)
+    ExitProcess(entry_run());
+#elif defined(IDECK_LAB_GLOBAL_PIPE)
     /* This calls the versioned Linux views through Wine while the new
      * pipe is live. Never provide an artificial discovery path or PID. */
 #ifdef IDECK_LAB_FACTORY_CALLS

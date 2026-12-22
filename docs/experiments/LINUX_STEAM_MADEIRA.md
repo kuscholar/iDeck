@@ -60,6 +60,12 @@ the current Wine fallback stopped the upstream factory at its first
 init call in 16 cases. The six generated guest methods still await
 live comparison. See `run83.dec22_b196_paired`.
 
+Build 197 is signed, uninstalled. Its private Windows probe uses
+pinned upstream entry sites. Forty host cases passed. Air 196
+remained on the same startup without a new Play. Wait for normal
+remote game exit. The original Windows SDK still lacks an attached
+client. See `run83.dec22_b197_entry`.
+
 Preserve the live session and use fresh exclusive files per attempt.
 
 

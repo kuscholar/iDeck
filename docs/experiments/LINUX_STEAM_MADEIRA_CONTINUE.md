@@ -1,3 +1,64 @@
+## Build 197 private Windows entry sites and the retained Linux owner
+
+Question for the private diagnostic caller. Can the original
+Windows entry sites drive the bounded Play exchanges without public
+Steam exports, a second login or a change to the Linux owner?
+
+The 196 caller assembled the init and factory argument blocks itself.
+The optional 197 caller compiles pinned get_env_win, load_steamclient,
+CreateInterface and the Windows Apps009 build getter from
+[Valve lsteamclient](https://github.com/ValveSoftware/Proton/tree/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient).
+Upstream texts, generated include, notice, source snapshot and PE
+remain private. This selects call sites only. The call macro, transport
+and local reference consumer belong to the diagnostic. No client
+vtable is created or supplied to the title. Only the original thread
+can open the one-shot reference. The Linux side verifies the interface
+and owns pipe creation, user connection and release. The PE checks
+the original wide AppID, rejects an unexpected child-process option,
+uses the generated packed build getter and checks the unmodified
+title SDK separately. It never handles credentials.
+
+The first candidate was 9216 bytes, over the existing 8192-byte
+limit. Keep the guard. Omit the unused manual method entry and use
+fixed ASCII basenames for the six private exchanges, retaining wide
+installation and SDK path checks. The default PE reproduced 196.
+Two final x64 cross builds matched at 8192 bytes. The first host
+test used an incomplete fixture directory. With the generated test
+headers the initial 34 comparisons passed. The final ASan and UBSan
+run matched every frame and exit status in the 34 baseline cases.
+Six more covered a different or missing AppID, an oversized or
+changed child-process option and socket startup and cleanup failures.
+All entry runs refused reuse. The host fixture explicitly retires
+an interrupted attempt. This does not prove device recovery.
+
+Build 197 was signed privately with the existing Air Lab and helper
+profiles. Strict verification and both profile checks passed. Static
+inspection resolved all 23 named PE imports plus two ntdll lookups
+in the signed Wine package. The only export was ideck_lab_abi.
+The six Wine rounds, exact guest tool, Valve Linux SDK, prefix
+template and FEX module stayed unchanged. The diagnostic 125
+response remains. No game execution or client discovery is implied.
+
+The selected Air still ran Build 196 PID 24745. At 72 Ratatan
+details showed Play and cloud out of sync. At 134 and 137 two
+different idle illustrations appeared. The full process check
+matched one Lab, the original startup hash and the Ratatan manifest.
+All three samples had six pointer jobs, zero failures, no submission
+and zero SDK sequence. No input or save decision this round. Rotating
+art cannot establish whether a remote game has exited. Preserve
+the live session until the next Play can test the changed caller.
+
+After confirming normal remote exit and rechecking the idle Air,
+signatures and manifest, install 197 in place. Use a fresh bounded
+Play and check the first failed step, socket startup, the build
+reply, the original SDK result and release under that same owner.
+The private call sites do not register a Steam client. A supported
+Wine binding must still supply the Windows versioned interfaces and
+callback lifetime to the actual SDK under the living Linux owner.
+Keep all checks and require successful title InitFlat before game
+launch. Zero of two qualifying runs.
+See `run83.dec22_b197_entry` for exact hashes.
+
 ## Air 4 Build 196 and six generated Linux Steam methods under the Play owner
 
 The question was whether the Wine-compatible method bodies can
