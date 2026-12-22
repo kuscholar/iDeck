@@ -103,6 +103,17 @@ static unsigned pipe_apps_view(struct play_rounds *s,uint32_t appid,bool bind) {
     if (bind) s->apps009=v;
     return 0;
 }
+#ifdef IDECK_LAB_CLIENT017
+#if !defined(IDECK_LAB_FACTORY_CALLS) || !defined(IDECK_LAB_LOADED_FACTORY)
+#error Requires the retained factory for the current Play
+#endif
+extern unsigned ideck_play_check_017(void *,int32_t,int32_t,uint32_t,int32_t);
+static bool retained_017(struct play_rounds *s) {
+    int rc=-1;
+    return s->factory.client017 && s->factory.create &&
+        s->factory.create("SteamClient017",&rc)==s->factory.client017 && !rc;
+}
+#endif
 static unsigned pipe_app_build(struct play_rounds *s,uint32_t appid,uint32_t *value) {
     unsigned error=pipe_apps_view(s,appid,false);
     if (error) return error;
@@ -112,6 +123,16 @@ static unsigned pipe_app_build(struct play_rounds *s,uint32_t appid,uint32_t *va
     if (!get_build) return 16;
     int32_t build=get_build(s->apps009);
     if (build<=0) return 17;
+#ifdef IDECK_LAB_CLIENT017
+    /* Both interface versions belong to this already loaded client.
+     * A changed owner invalidates the result before it can reach Wine. */
+    if (s->pipe<=0 || s->pipe==s->owner_pipe || !owner_live(s) ||
+        !same_factory(&s->factory,s->sdk) || !retained_017(s) ||
+        current_account(s,s->user,s->pipe)!=s->owner_account) return 24;
+    error=ideck_play_check_017(s->factory.client017,s->user,s->pipe,appid,build);
+    if (error) return error;
+    if (!retained_017(s)) return 29;
+#endif
     *value=(uint32_t)build;
     return 0;
 }

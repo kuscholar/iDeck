@@ -1,3 +1,70 @@
+## Air 4 Build 195 in place and a retained SteamClient017 interface check
+
+Build 195 supersedes the uninstalled 194. The Air ran the newly
+signed Lab in place. The Linux control tests a narrow hypothesis.
+Can the original SteamClient017 view return the expected AppID,
+subscription flag and matching build through Utils009 and Apps008
+on the dedicated pipe already owned by the Play wrapper? It verifies
+the current owner and versioned object again before use. No handles
+or credentials are exported. This is a diagnostic. The existing
+Windows SDK still needs a supported client discovery and ABI path.
+
+Build 191 reached the Linux Apps009 build read but the original
+Windows InitFlat stopped at installation directory discovery.
+The reference path uses a pre-game Steam helper and lsteamclient.
+See ValveSoftware/Proton e78e12322b45bb31e95420a98d41e9aa13c2c07f,
+steam_helper/steam.c lines 206–220, blob b81622dd61ffa17784413fa1d6918558516d9700,
+and lsteamclient/unixlib.cpp lines 491–543 and 705–726. The Wine
+submodule 957ac7cfa4f533fe995b3cccdddf9646b25f16f0 supplies prefix and
+loader integration in loader/wine.inf.in lines 1396–1409 and
+dlls/ntdll/loader.c lines 2378–2386. The embedded Madeira path has
+no verified equivalent connecting this game's original Windows SDK
+to the live Linux client. A factory pointer alone cannot establish it.
+Keep the client alive. Do not manufacture registry state or start a
+second client. Cross-version use of this dedicated pipe remains
+experimental. Keep all derived headers and combined binaries private.
+
+Host controls passed 12 lifecycle, 20 joined Wine and PE and 10
+upgrade checks. Restoring the missing relative header fixed a host
+fixture error. A changed owner now fails earlier at 24, replacing the
+old fixture's expectation of 19. Default linking exceeded the
+12,288-byte ceiling at 12,560. Two -Oz links yielded identical
+11,744-byte tools. The added memset import resolved against the
+pinned ARM64 libc. Six private calls are registered with 4090 unused
+entries. These checks provide no physical Steamworks result.
+
+A fresh foreground read identified the idle 193 shell at PID 23656,
+wave and phase zero. The previous timed-out attempt stayed terminal.
+A signing check timed out and a 2x capture comparator rejected 1x input
+before deployment. The iPhone Control installation tool declined
+while disabled. A partial foreground read also stopped safely. After
+checking two matching frames, startup, health, signed identities and
+development profiles, the wired go-ios installation upgraded the same
+Lab from 193 to 195. The Ratatan manifest for build 27224151 and the
+prior terminal matched byte for byte across the upgrade. No uninstall,
+session transfer, save inspection or security change occurred.
+
+One launch through a temporary device-scoped userspace tunnel matched
+the Build 195 startup at PID 24117. Filtered ps --apps omitted this
+process even while running. Full ps showed Madeira with IsApplication
+false. Use the full list and match the startup PID. The kernel reported
+the retained argument and successful 2 GiB hold. The updater showed
+package extraction. One capture reported a changed connection. A
+new read showed phase 2, wave 2 and a black X11 surface with a cursor.
+The retained frontend had submitted zero requests by sample 28.
+
+Two later frames showed Steam's loading animation. At sample 40
+the Linux compatibility tool and API library read back from the
+installed guest matched the signed package. No Play or title launch
+has occurred. Preserve the live owner and check the actual Library
+and Ratatan screen. The previous concurrent game warning is unresolved.
+Do not interrupt the other computer. Once remote exit is confirmed,
+observe a fresh bounded Play and check the first failed stage, including
+017 identity and AppID, subscription and build comparison. A successful
+comparison would still leave original Windows SDK discovery, game
+rendering, input and both return cycles open.
+See `run83.dec22_b195_017` for exact hashes.
+
 ## Air 193 USB manifest matches while CoreDevice returns partial details as success
 
 A longer read on the selected wired Air returned exit zero and JSON

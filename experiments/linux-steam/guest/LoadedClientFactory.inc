@@ -6,6 +6,9 @@ extern int dlclose(void *);
 
 struct loaded_client_factory {
     void *module;
+#ifdef IDECK_LAB_CLIENT017
+    void *client017;
+#endif
     void *client;
     void *(*create)(const char *,int *);
 };
@@ -40,7 +43,12 @@ static unsigned bind_factory(struct loaded_client_factory *f,void *sdk_client) {
         else if (current!=sdk_client) status=14;
         else {
             rc=-1;
+#ifdef IDECK_LAB_CLIENT017
+            f->client017=f->create("SteamClient017",&rc);
+            if (!f->client017 || rc) status=15;
+#else
             if (!f->create("SteamClient017",&rc) || rc) status=15;
+#endif
             else f->client=current;
         }
     }

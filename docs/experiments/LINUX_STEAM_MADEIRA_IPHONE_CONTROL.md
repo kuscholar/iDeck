@@ -9697,3 +9697,171 @@ before a new attempt. Zero qualifying cycles.
 | Control device-details.json | 35c4275757fdb0ea6c6971fe7f9c7c88234d8cf7651c72c5128105061744b5c9 |
 | Control details.stderr | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 |
 | Control details.stdout | f5105e5fa45faebddc5bef1202c199ee37f491fa98c039e6d0946e533a7dcfe4 |
+
+#### Air 4 Build 195 in place and a retained SteamClient017 interface check
+
+Build 195 supersedes the uninstalled 194. The Air ran the newly
+signed Lab in place. The Linux control tests a narrow hypothesis.
+Can the original SteamClient017 view return the expected AppID,
+subscription flag and matching build through Utils009 and Apps008
+on the dedicated pipe already owned by the Play wrapper? It verifies
+the current owner and versioned object again before use. No handles
+or credentials are exported. This is a diagnostic. The existing
+Windows SDK still needs a supported client discovery and ABI path.
+
+Build 191 reached the Linux Apps009 build read but the original
+Windows InitFlat stopped at installation directory discovery.
+The reference path uses a pre-game Steam helper and lsteamclient.
+See ValveSoftware/Proton e78e12322b45bb31e95420a98d41e9aa13c2c07f,
+steam_helper/steam.c lines 206–220, blob b81622dd61ffa17784413fa1d6918558516d9700,
+and lsteamclient/unixlib.cpp lines 491–543 and 705–726. The Wine
+submodule 957ac7cfa4f533fe995b3cccdddf9646b25f16f0 supplies prefix and
+loader integration in loader/wine.inf.in lines 1396–1409 and
+dlls/ntdll/loader.c lines 2378–2386. The embedded Madeira path has
+no verified equivalent connecting this game's original Windows SDK
+to the live Linux client. A factory pointer alone cannot establish it.
+Keep the client alive. Do not manufacture registry state or start a
+second client. Cross-version use of this dedicated pipe remains
+experimental. Keep all derived headers and combined binaries private.
+
+Host controls passed 12 lifecycle, 20 joined Wine and PE and 10
+upgrade checks. Restoring the missing relative header fixed a host
+fixture error. A changed owner now fails earlier at 24, replacing the
+old fixture's expectation of 19. Default linking exceeded the
+12,288-byte ceiling at 12,560. Two -Oz links yielded identical
+11,744-byte tools. The added memset import resolved against the
+pinned ARM64 libc. Six private calls are registered with 4090 unused
+entries. These checks provide no physical Steamworks result.
+
+A fresh foreground read identified the idle 193 shell at PID 23656,
+wave and phase zero. The previous timed-out attempt stayed terminal.
+A signing check timed out and a 2x capture comparator rejected 1x input
+before deployment. The iPhone Control installation tool declined
+while disabled. A partial foreground read also stopped safely. After
+checking two matching frames, startup, health, signed identities and
+development profiles, the wired go-ios installation upgraded the same
+Lab from 193 to 195. The Ratatan manifest for build 27224151 and the
+prior terminal matched byte for byte across the upgrade. No uninstall,
+session transfer, save inspection or security change occurred.
+
+One launch through a temporary device-scoped userspace tunnel matched
+the Build 195 startup at PID 24117. Filtered ps --apps omitted this
+process even while running. Full ps showed Madeira with IsApplication
+false. Use the full list and match the startup PID. The kernel reported
+the retained argument and successful 2 GiB hold. The updater showed
+package extraction. One capture reported a changed connection. A
+new read showed phase 2, wave 2 and a black X11 surface with a cursor.
+The retained frontend had submitted zero requests by sample 28.
+
+Two later frames showed Steam's loading animation. At sample 40
+the Linux compatibility tool and API library read back from the
+installed guest matched the signed package. No Play or title launch
+has occurred. Preserve the live owner and check the actual Library
+and Ratatan screen. The previous concurrent game warning is unresolved.
+Do not interrupt the other computer. Once remote exit is confirmed,
+observe a fresh bounded Play and check the first failed stage, including
+017 identity and AppID, subscription and build comparison. A successful
+comparison would still leave original Windows SDK discovery, game
+rendering, input and both return cycles open.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| guest/LoadedClientFactory.inc | 623db383320fc9c2b3583231ab65991970092adbbe974df4e1893754ec7a90a1 |
+| guest/PlayPipe.inc | 4b66e540baedac628628d1307729f50353be171edd338ff240c1ba8570491097 |
+| guest/PlayClient017.cpp | cd42b4bdcf077c5c4e76df547040ee16493c594a262e85063f31962acac80b47 |
+| tools/client017_abi.py | dea694e48c8e5bcc46217c76f2a1a501873445353c980828f87679992ace2cec |
+| tools/test-client017.py | 18631b375285e88f1439a060834c91ac0219de801beceb7be4b611a7a0f407a8 |
+| tests/client017-control.c | 0a62cd12d57b6685fabf060a6d15123ae6acb6185db9dbd051810e1ebb22a7ac |
+| tests/client017-control.cpp | 00ce3d577e8fe7922fe5b980a57fd4712527d6b4151aa726213373633c766816 |
+| tests/pipe-control.c | f114a4a1f53b290c5f6492eb1fe118e0591c23a3df81a730277d3ea193b2179f |
+| app/ToolInstall.c | 62188d6ce489e02b0114168f9db14bce1ae8dc4d801b4bb2b69c904a12b276dc |
+| tools/verify-hybrid-package.py | 965a5f080aa2179e6459a1d791e9d2b69038de8ec7c2dfea34bd100bff561bf1 |
+| Control source.patch | ae2b8b5f5bbda13e789bfe8f5ceeb49a135918155fca20295d92508386f540c7 |
+| Control stage.py | 3035d23866bbdb40ffc26297f877b46fa80f9afa8aac2f6104899a67da4c667d |
+| Control build.py | fe0eb169fb01520c996c7a60c322e15d1da17960746c9bf3815668c05a7ce1f2 |
+| Control Client017ABI.h | d276e913804b98799da10b8e90dc79461507a2f18de24c47e6c58562ea6eddf9 |
+| Control objects.py | e46956b2c8f65286c6d00a57b4c55f81946d99618a6148b3e41d7ccc0923de58 |
+| Control ToolInstall.o | e5fbe0691e70064bf4243b18607a431bde6bebe701763efec0fe07857d5c3789 |
+| Control LabBridge.o | 0000e45be6794b620829183fdd2fe69f32de59f507adcab73210aa91686077b2 |
+| Control sign.py | ce551131acba53b675b3b0aaee6e60b0dc38097c8f0cfda5f9d1c7e36c5e5a8e |
+| Control admission/predicate.c | 2530515be7735373313d6139304c0a10fa686aaed9f48f07ff5560141a308640 |
+| Control admission/admission-result.txt | 3f027fed76b1bf32ba3b96dcc4d573692de862f185fbc585a62ced5cc4ff1adf |
+| Control trial2.log | 368efb458ed26879d0d3c8062b308933320fde1a9c8336e42980410a7320d832 |
+| Control repo-control/check | 0e902298f78a4be6d63b13e7101ae779bd78ea34d4364a5b04f834659ff7ed35 |
+| Control wire.py | 3afb174fa678cf38c827b61200b661d0f43354c3a7f5da550999730a84043c3f |
+| Control wire-check2.txt | 0768519621bb6ddca04ad43611403972ef4e90ab9d37b1f9f85aceccf0d938bf |
+| Control joined-0insbtqi/results.json | 1754cafa4727e3a37e587795e6ca62090b927a6f1d3d9ae3403f1172ef210de3 |
+| Control cross-l43oti0w/baseline | ed2d9cdbc70726c5961de466982b9973765019797ea3f71801d8324edc096578 |
+| Control cross-l43oti0w/default | 2b9216f9595b25ae56e0967070dd377f6ef6fc7a432514e8d01ce12393585656 |
+| Control cross-l43oti0w/size | 79e78cd383bce5cc8002e98613c7dec03e7f7a1ecc0c08861b8c6ca3871ac117 |
+| Control cross-l43oti0w/again | 79e78cd383bce5cc8002e98613c7dec03e7f7a1ecc0c08861b8c6ca3871ac117 |
+| Control reference.txt | b09f8f4e85ea4fc74f67997f6733aac4da081a2b91a618c65e941d71933b480d |
+| Control tables.json | 73779b4a3570a4d04972c54899ac8486d619f8ad098074b1e7e86a775702352f |
+| Control linked.py | e60380428af928aba6481982125a6b66f6da5fe7ddf1091379c11120ae2142b8 |
+| Control preflight.py | cdb44891ceae3cc3f3e0ffd3278492b9384f1871095aefd3abab201135905302 |
+| Upstream unix_private_generated.h | 7e5e6798fe54f649d35b000903436b77e8ff5ad2deae214a66ca0bf64a2c1cd0 |
+| Upstream steamclient_structs.h | 8a8a761d5c5ace2e041043ba8756875e50ab63af16fa3410da36e678d659e688 |
+| Upstream unixlib.cpp | f911d83bf6b161cb77154a90fb97c1e6863fc2c5f2467bf4c9cb98ce26f5ce8b |
+| Upstream steamclient_main.c | b8b621ef50defc545113a6f81236fff7bbf5ae430b7f62828a2d79eaabd35da9 |
+| Package preparation.json | 28b27e8a6ca06b8472043ee49558b3cdb3db6f39c77e4df86248978109cef49a |
+| Package prepare-evidence.json | 45862b60467fd62d5bceea37973bc5da4885added22a2e92eda69751ab21eef5 |
+| Package build-result.json | f161ea85c2a3a8ac2f901fcee4235eacb2f9c526983f6e0518d89efff7133286 |
+| Package package-validation.json | 6199ffd43c3ded0465dd5ab35b1a812017ada0d160fa199a6b5c44bfea75b9fc |
+| Package linked-text.private.json | 6c9ec3ed23fd6c23182b8138038ad57c99ce1e85248a06b8350c2b81fa09bb1e |
+| Package libideck_linux_frontend.a | a89bf502a1e21d3bc076042df403972a63c57e9ed185e16786db6171135a760a |
+| Package signed-owned-control/receipt.json | edf52b6bb1eccea64e38f9ce9216b39deb3011134f63bdee0b6c40f1e0817362 |
+| Package source/app/Madeira/HybridLinuxMain.m | 63eda4586eb36e44bd804eb75759f9a7c882d874fdb63d2809db4348afa0a465 |
+| Signed Madeira | 6293a6cc6ae5b2e666fa996629e2cdf2f24c22d9e8dafe24b75a6e78954c0044 |
+| Signed PlugIns/MadeiraJITHelper.appex/MadeiraJITHelper | 7a918ebf3fa78731d86ba83d284789b6258da6c1adfcfb57f5038c4b784954ea |
+| Signed LabCompatibility/ideck-madeira | 79e78cd383bce5cc8002e98613c7dec03e7f7a1ecc0c08861b8c6ca3871ac117 |
+| Signed LabCompatibility/libsteam_api.so | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Signed owned-title-path.exe | 321a58c094419ff150bc8c9061b05dd58180ee808e43f650cc3a840b03256ad6 |
+| Signed arm64ec-windows/ntdll.dll | db85a43627162de1bc17d35cf3a4bb6a56af90e05afe37a368efa2350ce12410 |
+| Signed arm64ec-windows/xtajit64.dll | a3365a0d47f02efab8b31f4ae178e742769bcb827fd87c41c5db49de25ee590c |
+| Signed prefix-template.tar.gz | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| USB CLI | 0b841d42da8d98141efcb0a63f0abab90c86b36e7b90011b1b68eee2c2d1c234 |
+| iPhone Control | 614426ff51a6b2de8b56b64465160ce23d541bed0f7af3bed0f148bafa5dc196 |
+| Air front-ukj66yf5/after.jpg | 666a33c9285b6342896f53bb55be19713e9652eef0124ddd1cef6b593c881882 |
+| Air front-ukj66yf5/after-startup.json | db14dbf9a487f019c198742dacf4889c512806326721d08d99c65bee2b67bebd |
+| Air upgrade-_kdx9uzy/install.txt | 08dd13e37f9a93d8a548bf1698d68b7d9686058ef92bc6732a45addf5b130ecc |
+| Air usb-guard.py | 7504a8ddb1cfabb87738e4a755ee35ff91a8fb52705c81ced306a7592d6b44b0 |
+| Air channel.py.first | 5d6b8040750673c2cd0f9df8412a50d1907fc4d430f99601da0e1c446275084e |
+| Air boot.py.first | 0b7ad42483a19f00d40451fb0b179694a013f7a1be438fd780066a5f10011ddd |
+| Air channel.py | 5b3c576343f2611037e7e5236c7035e45b1e376546755b96e277108292cb9cbf |
+| Air boot.py | 1b20e5713836f5b3056b6b44c7360a151cee3528e4fc2c596b01b23efc0c2151 |
+| Air observe.py | 2bebb130eabc51201d091575ae4e1822197625aebf286eab9e8520864c1494c1 |
+| Air progress.py | af728897796fa002489d233bdda35dea1e577283df48595a775a1556b2539bdd |
+| Air boot-wggz83dg/launch.private | 37a839112e85e906813d5eac35392eccebff4d32f3e4dffbe2c5339109ebf9fa |
+| Air boot-wggz83dg/first-startup.json | fd1f4837716748cf89475ddd62bc575d4722c55ad5badb55e08b2ab4f1c1e142 |
+| Air verify-3ex2l5ie/pid.private | 1cb3c9e74ffda6cee2d224004a36c7081f93ef50fe368edf36e11795c059261a |
+| Air verify-3ex2l5ie/now-health.json | a9c711298f80bde0192ab5958df1afc875ee10176a81e59a0a8be18a473b3899 |
+| Air verify-3ex2l5ie/kernel.private | afb455593851e7188befa9644ee037600ea5a246df0e9c6dee5c554251435459 |
+| Air capture-r2o3rwii/before.jpg | 8a5ea70dd8c1cafbedcc3e8ade7581f70264822d414189889ce80e6934516f30 |
+| Air live-jm_sf1rv/before.jpg | 877a60154991c817d1d1f8fc014330c83103aa137e4f2a426b0624491ccb9f70 |
+| Air live-jm_sf1rv/owner.private | 1cb3c9e74ffda6cee2d224004a36c7081f93ef50fe368edf36e11795c059261a |
+| Air live-xq72b5xd/current-health.json | 04025450db63bfd9f59640ce773e3b0bd87405f5f299225e1289c712213f5bc1 |
+| Air live-xq72b5xd/before.txt | 4b5543a9250c354c4bb6fc333d254af77edf17caf80e3a1c3b75ae5c88c7f20e |
+| Air update-2ivcaj3i/kernel.private | 614df74ab6d8ac43985e1ff5761091d8858e5e50f30e502e0250e590791df67f |
+| Air update-2ivcaj3i/current-health.json | 0a4251fcccbc40c1ad5bd3fa10545581d97f2aba758230daa3db60a91c6abf65 |
+| Air update-2ivcaj3i/before.jpg | d689689e992aedb672f2082b9383207d1ab9f5dd65c484a0b8aa7fc849602f58 |
+| Air update-vue62amt/current-health.json | d2c13a8cb08d92d087bea934914424c9eaf3ca151b299021737a89c2bad2389b |
+| Air update-vue62amt/before.jpg | c43017bf1d7060c966d305552f16ad1134e00cc466d23de17d9054c4ff3af814 |
+| Upgrade last-health.json | 6ca93abc00e9248f645c5967918cc65c01eaa4b77b9929ee7df7248f0df3144b |
+| Upgrade last-startup.json | db14dbf9a487f019c198742dacf4889c512806326721d08d99c65bee2b67bebd |
+| Upgrade one.jpg | 666a33c9285b6342896f53bb55be19713e9652eef0124ddd1cef6b593c881882 |
+| Upgrade two.jpg | 666a33c9285b6342896f53bb55be19713e9652eef0124ddd1cef6b593c881882 |
+| Upgrade before.private | 2d7da5955cdfff798c18f231437d1773de6b7b79db61dc25be1b1697c7de3e9b |
+| Upgrade after.private | 2d7da5955cdfff798c18f231437d1773de6b7b79db61dc25be1b1697c7de3e9b |
+| Upgrade terminal.json | 07af0c1bbeca648cfdb7179fa5444dc619a05aa6ec17104232575b3fad931067 |
+| Upgrade terminal-after.json | 07af0c1bbeca648cfdb7179fa5444dc619a05aa6ec17104232575b3fad931067 |
+| Upgrade usb-install.private | a124a7638cc3a1706e7ab4c54390d425169e1626eaa5669f4591c39576824096 |
+| Upgrade version.json | 25e74eb7627645de4e262b1f480236e56ba848cb0f3ba3e15f84094ca79aa4f8 |
+| Running update-8_vyp3zf/current-health.json | 5f0cd55cc90e6b82fd9e05d860500a79cc66cac7f673aaf392eee72615abc7d5 |
+| Running update-8_vyp3zf/before.txt | 4b5543a9250c354c4bb6fc333d254af77edf17caf80e3a1c3b75ae5c88c7f20e |
+| Running match.swift | 3d63f89bed5f2bd59328541e11481c08e72ede3d01db2ffb4d4c09d96796b28f |
+| Running control.py | d530ff3a484c78c5b6a272796d0dcb51d50a37debdadbb724790c8af8bcfece6 |
+| Running installed.py | 5068e7f4bc636815e28bec677c0ea4123fdaede31fcfd91493e9e984dbfdb4cd |
+| Running view-o6xdjfqo/before.jpg | 9a5f350e4cda959f5d786d7f6c880637009d5c8c1262304df51e2f4742f603f1 |
+| Running view-lrllwb3l/current-health.json | 2840721c2c22b2eeb1dadb8555b58df91594d3312c8935c42ec400841666b2b5 |
+| Running view-lrllwb3l/before.jpg | a3e8b8f3fa06fc1156f5ea0d2610fb0ba91b268600a76669be901c76adb655a4 |
+| Running view-lrllwb3l/digests.json | 09790577e36e54b2dafe7da3c0eaec135eb0a2ef9b96e7840aee3991f12c6ead |

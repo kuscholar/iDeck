@@ -134,7 +134,12 @@ static void *version(const char *name, int *rc) {
     }
     assert(!strcmp(name,"SteamClient017"));
     *rc=0;
+#ifdef IDECK_LAB_CLIENT017
+    extern void *test_client017(unsigned);
+    return failure==15 ? NULL : test_client017(mode);
+#else
     return failure==15 ? NULL : &module_key;
+#endif
 }
 #endif
 void *local_lookup(void *sdk,const char *key) {

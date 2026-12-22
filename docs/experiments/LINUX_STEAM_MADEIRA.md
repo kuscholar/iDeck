@@ -44,6 +44,11 @@ CoreDevice can report success with partial details. Both private CLI
 helpers reject that response. USB verified the unchanged Ratatan
 manifest. See `run83.dec22_air193_partial_details`.
 
+Build 195 superseded 194 and is installed in place. PID 24117 reached
+Steam loading on the Air. The installed guest wrapper and SDK hashes
+match. The 017 method comparison awaits a fresh attempt after the
+other game ends. See `run83.dec22_b195_017`.
+
 Preserve the live session and use fresh exclusive files per attempt.
 
 
