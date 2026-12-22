@@ -18,6 +18,7 @@ static unsigned send_frame(unsigned step, uint32_t *out) {
     assert(step == IDECK_APP_BUILD && round_request(q, step));
     assert(++calls == 1 && !memcmp(q, &request, sizeof request));
     assert(!ideck_apps_method(&owner, 5, 174, storage + 1, 12, send_frame));
+    assert(!ideck_apps_close(&owner, 5, send_frame));
     switch (fault) {
     case 1: return 14;
     case 2: r->generation++; break;
@@ -47,7 +48,7 @@ static unsigned connections, releases;
 static unsigned scope_exchange(unsigned step,uint32_t *out) {
     if (step==IDECK_CONNECT) ++connections;
     else {
-        assert(step==IDECK_CLOSE && !owner.thread && !owner.local_view && owner.consumed);
+        assert(step==IDECK_CLOSE && !owner.thread && !owner.local_view && owner.phase==IDECK_APPS_CLOSED);
         ++releases;
     }
     *out=fault==1 ? 42 : 2949320;
@@ -66,16 +67,14 @@ static void scope_tests(void) {
         assert(!ideck_apps_connect(&owner,5,version,scope_exchange));
         assert(connections==1 && !releases);
         if (fault) {
-            assert(owner.consumed && !owner.local_view && !owner.thread);
+            assert(owner.phase==IDECK_APPS_CLOSED && !owner.local_view && !owner.thread);
             continue;
         }
         struct ideck_apps_binding copy=owner;
         assert(!ideck_apps_close(&copy,5,scope_exchange));
         assert(!ideck_apps_close(&owner,6,scope_exchange));
-        assert(ideck_apps_close(&owner,5,scope_exchange));
         assert(!ideck_apps_close(&owner,5,scope_exchange));
-        assert(!ideck_apps_connect(&owner,5,version,scope_exchange));
-        assert(releases==1);
+        assert(!releases && owner.phase==IDECK_APPS_BOUND);
     }
     fault=0;
 }
@@ -92,7 +91,7 @@ int main(int argc, char **argv) {
     uint64_t view = (uintptr_t)&owner;
     storage[0] = storage[13] = 0xaa;
     memcpy(args, &view, sizeof view);
-    owner = (struct ideck_apps_binding){view, 5, false};
+    owner = (struct ideck_apps_binding){view, 5, IDECK_APPS_BOUND};
     for (unsigned i = 0; i < 6556; ++i)
         if (i != 174) assert(!ideck_apps_method(&owner, 5, i, args, 12, send_frame));
     assert(!ideck_apps_method(&owner, 5, UINT32_MAX, args, 12, send_frame));
@@ -106,28 +105,40 @@ int main(int argc, char **argv) {
     args[8] = 1;
     assert(!ideck_apps_method(&owner, 5, 174, args, 12, send_frame));
     args[8] = 0;
-    assert(!calls && !owner.consumed);
-    for (fault = 0; fault <= 11; ++fault) {
+    assert(!calls && owner.phase==IDECK_APPS_BOUND);
+    /* Fail the method in 1..11. In 12 and 13 fail only the close. */
+    for (fault = 0; fault <= 13; ++fault) {
+        releases=0;
         owner = (struct ideck_apps_binding){0};
         unsigned failure=fault;
         fault=0;
         assert(ideck_apps_connect(&owner,5,"STEAMAPPS_INTERFACE_VERSION009",scope_exchange));
         fault=failure;
         calls = 0;
-        assert(ideck_apps_method(&owner, 5, 174, args, 12, send_frame) == !fault);
+        bool success=!fault || fault>11;
+        assert(ideck_apps_method(&owner, 5, 174, args, 12, send_frame) == success);
         uint32_t value;
         memcpy(&value, args + 8, sizeof value);
-        assert(value == (fault ? 0 : reply.appid));
+        assert(value == (success ? reply.appid : 0));
         assert(storage[0] == 0xaa && storage[13] == 0xaa && !memcmp(args, &view, 8));
         memset(args + 8, 0, 4);
         assert(!ideck_apps_method(&owner, 5, 174, args, 12, send_frame));
-        assert(calls == 1 && owner.consumed);
-        if (fault!=8 && fault!=9) {
-            assert(ideck_apps_close(&owner,5,scope_exchange)==(fault!=1 && fault!=2));
-            assert(!ideck_apps_method(&owner,5,174,args,12,send_frame));
-            assert(!ideck_apps_close(&owner,5,scope_exchange));
+        assert(calls == 1);
+        if (success) {
+            struct ideck_apps_binding copy=owner;
+            assert(!ideck_apps_close(&copy,5,scope_exchange));
+            assert(!ideck_apps_close(&owner,6,scope_exchange));
+            assert(!releases && owner.phase==IDECK_APPS_RESULT);
+            fault=failure ? failure-11 : 0;
+            assert(ideck_apps_close(&owner,5,scope_exchange)==!fault);
+            fault=failure;
         }
+        assert(owner.phase==IDECK_APPS_CLOSED && !owner.thread && !owner.local_view);
+        assert(!ideck_apps_close(&owner,5,scope_exchange));
+        assert(!ideck_apps_method(&owner,5,174,args,12,send_frame));
+        assert(!ideck_apps_connect(&owner,5,"STEAMAPPS_INTERFACE_VERSION009",scope_exchange));
+        assert(releases==(unsigned)success);
     }
-    printf("offline Apps009 result %u, 6555 other ordinals refused, 11 failed exchanges closed\n",
+    printf("offline Apps009 result %u, 6555 other ordinals refused, 11 failed methods, 2 failed closes\n",
            reply.appid);
 }

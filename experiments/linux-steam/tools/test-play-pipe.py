@@ -15,7 +15,7 @@ control = lab / "tests/pipe-control.c"
 
 def check(source, name):
     target = d / name
-    args = ["xcrun", "clang", "-I" + str(lab / "guest"), "-I" + str(lab / "app"),
+    args = ["xcrun", "clang", "-I" + str(lab / "tests"), "-I" + str(lab / "guest"), "-I" + str(lab / "app"),
             "-Wall", "-Wextra", "-Werror", "-fsanitize=address,undefined",
             "-fno-sanitize-recover=all", "-DIDECK_LAB_LOADED_FACTORY=1",
             "-DIDECK_LAB_CLIENT_VIEWS=1", "-DIDECK_LAB_GLOBAL_PIPE=1",
@@ -76,3 +76,58 @@ int main(void) {
 }
 """)
 check(waiter, "waiter")
+
+# Compile the actual PE entry path against the joined fixture too. Testing
+# the codec alone cannot detect a caller obscuring method failure with 71.
+pe = (lab / "guest/windows-play-rounds.c").read_text()
+entry = pe[pe.index("#ifdef IDECK_LAB_GLOBAL_PIPE\n#if !defined"):]
+entry = entry.replace("void mainCRTStartup(void)", "static unsigned start(void)")
+caller = d / "caller.c"
+fixture = (lab / "tests/apps-pipe-control.c").read_text().split("int main(void)")[0]
+caller.write_text(fixture + r"""
+#define IDECK_LAB_WINE_ROUND_TABLE 1
+#define exchange transfer
+#define GetCurrentThreadId() 7
+#include <wchar.h>
+#define WCHAR wchar_t
+#define lstrcmpW wcscmp
+static unsigned GetEnvironmentVariableW(const wchar_t *k, wchar_t *buf, unsigned n) {
+    assert(!wcscmp(k,L"SteamAppId") && n>=8);
+    wcscpy(buf,L"2949320");
+    return 7;
+}
+#define ExitProcess(code) return (code)
+static unsigned lab_attach(void) { return 0; }
+static unsigned sdk_observations, save_failure;
+static int lab_sdk_observe(uint32_t build) {
+    assert(build==8675309 && ++sdk_observations==1 && sent==3);
+    return !save_failure;
+}
+""" + entry + r"""
+int main(void) {
+    const unsigned cases[][4]={
+        /* mode, save failure, exit, sent */
+        {0,0,0,4}, {50,0,70,2}, {51,0,72,3}, {52,0,72,3},
+        {48,0,72,3}, {10,0,71,4}, {0,1,72,4}
+    };
+    for (unsigned i=0; i<sizeof cases/sizeof *cases; ++i) {
+        mode=cases[i][0];
+        save_failure=cases[i][1];
+        switched=false;
+        connected=opened_pipe=closed_pipe=secondary_reads=0;
+        sdk_observations=sent=app_reads=builds=0;
+        peer=(struct play_rounds){.next=IDECK_OPEN};
+        struct ideck_play_sdk_receipt r={IDECK_PLAY_SDK_MAGIC,2949320,0,-1};
+        ideck_play_sdk_begin(&scope,&r,2949320);
+        assert(r.stage==IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED);
+        assert(start()==cases[i][2] && sent==cases[i][3]);
+        assert(sdk_observations==(sent==4) && closed_pipe==1 && !peer.next);
+        end_play_rounds(&peer);
+        ideck_play_sdk_end(&scope);
+        assert(closed_pipe==1 && !scope.subscription_owner);
+    }
+    puts("7 PE entry path cases passed");
+    return 0;
+}
+""")
+check(caller, "entry")

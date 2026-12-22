@@ -1,3 +1,47 @@
+## Air 4 Build 192 wait expired before submission and PE close regression
+
+Rechecked the prior single Play on the same Air and signed 192
+package as dec22_b192_apps_view. CoreDevice could list the attempt
+but file copies timed out. The app-scoped USB read recovered the
+matching startup digest, owner 22622 and terminal with the original
+attempt identifier. At 08:22:29 UTC the diagnostic armed. At 08:34:29
+it finished with play_wait_expired. Both files remain on disk.
+Sequence 124 still shows four pointer jobs, no failed input jobs,
+zero submissions, SDK sequence zero and zero native rounds. Steam
+had warned about another active computer. AXe later showed idle
+art with Crab Game marked Away. That does not confirm remote exit.
+No additional input, disconnection, save choice or installation.
+The 192 binding has no physical result. Never replay the old request.
+
+Separate host finding on 0b0bf9a23c94679a7eca5b4cddf42347d0d960a0.
+After a failed third round the Linux owner already released its
+pipe. The prior PE entry path sent CLOSE anyway in modes 51, 52 and
+48. Rejecting that fourth send produced 71 and hid method failure.
+The local view now permits CLOSE only after a validated result and
+revokes itself before releasing. The entry path stops at 72 after
+method failure. It still closes on observation write failure.
+This cannot explain the 192 timeout or the earlier SDK discovery
+failure. Re-decoding the 191 title sample confirmed build 27224151
+and stage 4 status 41, installation directory unavailable.
+
+The first host entry harness collided with a fixture symbol. A
+rename also changed a field in the test source. Corrected both
+before collecting results. Seven entry cases passed with ASan and
+UBSan, including three method failures with three sends each, true
+close failure, and failed observation storage. Six joined cases,
+29 scoped cases, five malformed frames, nine ownership cases,
+18 early exits, nine SDK cases and the offline packed method checks
+passed. Two clean cross builds agreed on the 8192-byte PE and
+unchanged 10184-byte Linux executable. No iOS upgrade from this fix.
+
+After the other game exits normally, re-read Steam and Lab state.
+Use a fresh armed attempt and one new Play. Verify original pipe,
+Apps009 binding and release on the same request. The owned call
+still cannot supply the Windows SDK with a discoverable supported
+client backed by the live Linux owner. Keep login and checks intact.
+No game frame, input, normal exit or interactive return qualifies.
+See `run83.dec22_b192_expired_apps_close` for exact hashes.
+
 ## Air 4 Build 192 reaches the Steam concurrent play prompt before Wine
 
 Starting at 83ffc259f211d6c8c1ee8dc68e5395629c91b7f1, test whether

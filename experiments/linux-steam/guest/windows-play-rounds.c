@@ -98,12 +98,13 @@ void mainCRTStartup(void) {
      * is still observed independently, without installing a client. */
     unsigned char args[IDECK_APPS009_BUILD_BYTES]={0};
     __builtin_memcpy(args,&apps.local_view,sizeof apps.local_view);
-    bool received=ideck_windows_apps_method(&apps,IDECK_APPS009_BUILD_CODE,args,sizeof args);
+    if (!ideck_windows_apps_method(&apps,IDECK_APPS009_BUILD_CODE,args,sizeof args))
+        ExitProcess(72);
     uint32_t build=0;
     __builtin_memcpy(&build,args+sizeof apps.local_view,sizeof build);
-    int saved=received && lab_sdk_observe(build);
+    int saved=lab_sdk_observe(build);
     if (!ideck_apps_close(&apps,GetCurrentThreadId(),exchange)) ExitProcess(71);
-    if (!received || !saved) ExitProcess(72);
+    if (!saved) ExitProcess(72);
     ExitProcess(0);
 #else
     struct player_event event={0};

@@ -8887,3 +8887,110 @@ game lifecycle remain open. No game frame, game input or return.
 | Host joined tools/test-play-pipe.py | 814a51159a146e007df206ad7ce99ea3708f9c5bf68208e7b05b8270cbb2415e |
 | Host joined tests/apps-pipe-control.c | 831f24a1aa490644faabe10a6053091bb3f2556fc9b152d9c5df5a7f6573d0b5 |
 | Host joined control joined/regression/joined | 007d7bc922f1518c19c973d9299355c096ec9473b4f7e014fd59d1ff2e30d139 |
+
+#### Air 4 Build 192 wait expired before submission and PE close regression
+
+Rechecked the prior single Play on the same Air and signed 192
+package as dec22_b192_apps_view. CoreDevice could list the attempt
+but file copies timed out. The app-scoped USB read recovered the
+matching startup digest, owner 22622 and terminal with the original
+attempt identifier. At 08:22:29 UTC the diagnostic armed. At 08:34:29
+it finished with play_wait_expired. Both files remain on disk.
+Sequence 124 still shows four pointer jobs, no failed input jobs,
+zero submissions, SDK sequence zero and zero native rounds. Steam
+had warned about another active computer. AXe later showed idle
+art with Crab Game marked Away. That does not confirm remote exit.
+No additional input, disconnection, save choice or installation.
+The 192 binding has no physical result. Never replay the old request.
+
+Separate host finding on 0b0bf9a23c94679a7eca5b4cddf42347d0d960a0.
+After a failed third round the Linux owner already released its
+pipe. The prior PE entry path sent CLOSE anyway in modes 51, 52 and
+48. Rejecting that fourth send produced 71 and hid method failure.
+The local view now permits CLOSE only after a validated result and
+revokes itself before releasing. The entry path stops at 72 after
+method failure. It still closes on observation write failure.
+This cannot explain the 192 timeout or the earlier SDK discovery
+failure. Re-decoding the 191 title sample confirmed build 27224151
+and stage 4 status 41, installation directory unavailable.
+
+The first host entry harness collided with a fixture symbol. A
+rename also changed a field in the test source. Corrected both
+before collecting results. Seven entry cases passed with ASan and
+UBSan, including three method failures with three sends each, true
+close failure, and failed observation storage. Six joined cases,
+29 scoped cases, five malformed frames, nine ownership cases,
+18 early exits, nine SDK cases and the offline packed method checks
+passed. Two clean cross builds agreed on the 8192-byte PE and
+unchanged 10184-byte Linux executable. No iOS upgrade from this fix.
+
+After the other game exits normally, re-read Steam and Lab state.
+Use a fresh armed attempt and one new Play. Verify original pipe,
+Apps009 binding and release on the same request. The owned call
+still cannot supply the Windows SDK with a discoverable supported
+client backed by the live Linux owner. Keep login and checks intact.
+No game frame, input, normal exit or interactive return qualifies.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| guest/PlayAppsMethod.h | 00d86f4caf18f2af8f15725d87c0d28819940b759aef578cb90d6f4581aee3a1 |
+| guest/windows-play-rounds.c | 9315f1e62d03b94205cdc8e395d93c97ced2fb187c7c10e3a8cc0b6121b945ff |
+| tests/apps-method-control.c | 7fccc17701bc5c785aead2e0b426bf777ec56d7b85867aa717f53cfd26708427 |
+| tests/apps-pipe-control.c | 39aa646acc777ecd72fcbe4498f770ed55aa776490617ea329d035382ac13d4e |
+| tools/test-play-pipe.py | e5eabae87a930708f4ea41b4f8d00e179a1e00392ea7ae2214c0fecfef0b6f45 |
+| Air 192 attempt-dir.json | 702ec899dd35ecb54e58c197939cac971df65fa076ee518dc7665c46ab5d5b28 |
+| Air 192 usb-health.json | 799c8cc35ddc74e1a2865f0ba55e8ad22b5b8c844251714052e447410f20ec42 |
+| Air 192 usb-startup.json | fbee85319e51a8d670c21493600dc41bb6fe4a30cc636cedf04f15029063dd6a |
+| Air 192 terminal.json | 6a5a1be568224067c0959f308534f8869df1f5df34a6ff5308441fdf76c69ef7 |
+| Air 192 before-processes.json | a73e5cd93220dc04591c2aeb1519ec3667a1d422d1dc1194e379fad0d5c7d01c |
+| Air 192 last-processes.json | d389f055513694dfce4a597dabbbcaca9107204c60982f14c02b89133cf269ac |
+| Armed armed.json | f404619c8053f2ebf0d53e7d396595a92ef37808fb0e425f8bd570e6e45fded5 |
+| Armed arm-check.json | f903e8e943dbdf0ffdc1c9086ccc1885954c51307bb9a66ed1e516ebb580ea16 |
+| Air 191 sdk-check.bin | 56f3053e228e5a090639bd636df840cd2359227e1d51c778551d3ef853fd543f |
+| Air 191 readback.json | 69e62bcab98f201c1e1dc10bcdd31948d7662dc576c9da0736eff25da34a6a82 |
+| Air 191 x64-result.bin | 70e2910f3583c3c6e55b4f1bf736fee9d722de31d1d3016f0d33a8f411129666 |
+| Air 191 linux-result.bin | b328e17a4d8712c14f0a20b8fcef651479949c52ac3231835b96c683caf3d891 |
+| Source guest/PlayPipe.inc | 3cf40707f646217bccc775567b7db24c6aa773887c3ad9720f650ef6bc6e5f64 |
+| Source guest/PlayPipe.h | cf9a4905c72020226213a0215139e1857fdca1b5065b52e2c442ea19b92c97f3 |
+| Source guest/WindowsWineDispatch.inc | 90847f10426b3eddb8175a05471c610bbe85af13d356480c052e61f19b7e3828 |
+| Source guest/compatibility.c | 69defebccfdc6d7356b1db884b4552d442da3e05eb3cb564f5e1548f54b703b9 |
+| Source tests/apps-method-abi.c | b742f7f8aa499ce14a6d5a956dc64f74ffd146ce1ab0f45e412ee11b62bb5630 |
+| Source tests/pipe-control.c | c50857fd94bbe1ee171f1c1d1338f9be6ca925344fbec6455fb02bf00a8c608a |
+| Source tools/test-apps-method.py | 70ab26288d9f320107d86f0ccd6c27e10e4123ce92faa3853c2299db8ba241cb |
+| Source tools/test-play-sdk-lifetime.py | a61d6f1f243e4b136196954e546c5b8eb40b786817887fe6818d8a6935d36261 |
+| Source source-checkpoint.patch | ea632e52683c87429be7a5e65dbda9b7d3007f2c3a0a831576675cea96c0e9ba |
+| Source compile.py | 7ebeda75a66dd0f2cb092cab71b296d56de2d31a88de93266411954c5adf06c5 |
+| Source verify.py | 80e95b1212155da68f7029fe3ebba10f849e1439a735e20fd9c30e008d6790fa |
+| Controls apps-method.txt | 9be5c70ae2b9323e3158c68426c3754d150ad998e24b92900bc51f64deddb9d2 |
+| Controls apps-method/abi.o | 25f7c4ad36454de853522c300966e735e2a80d6c82c51d77b0f1cd8310dd687f |
+| Controls apps-method/method.exe | 1610b143e1988b1187d1d00a4bc86507f45dd67fa56d35bae43ee294f062e20f |
+| Controls previous.c | a2316e5c05b57663db271564fed2c1b16ee56b2e3f3fc76e34e0f3640e5f9c57 |
+| Controls previous | a661ee494a6d1153a39fba45c710ec032c7b0e123b10acc7fe6beb7b0c5bd6d8 |
+| Controls previous.txt | 264ba2179a9bce2c93024a1efbfa169079b0073ab208217b9418db16c67a961c |
+| Controls play-pipe.txt | 7b70ea100cc309e0e16fe3776728c30e86cdbd0620bf552cafd9a9697c5fd512 |
+| Controls play-pipe/entry | 85dd8fa30f5d1325ebc8981a2c0b932838693bd9454f3d0fcd3c9212238c9b55 |
+| Controls play-pipe/joined | 27ec1ce72d6359a4e6c10f916971da9c69f9c203cf2d012998b86eea93dc330c |
+| Controls play-sdk-lifetime.txt | 8cb0920d0b73c967d656da59bdd12ddd70b7e00bf4dbd45d7b998f4e38385b48 |
+| Original LabTitleClient.swift | 0516900f2d2719c602466862551396e5c8b92016a3f51fb08ff2e25bca4b664b |
+| Original guest/PlayAppsMethod.h | 290ff56a5e2d55f94f60b5e6ba818275c218b23450a965c3b01bd7b5057786f3 |
+| Original guest/windows-play-rounds.c | 81594d3f99ac3dbf68135109116308794d35f11ed3322879dcb4a8104a6747ef |
+| Original sdk_report.py | bf45f6028485d8ac2ee5766680b9da67501d890ed0f090f90f41b70f5fe89b33 |
+| Dependencies revision186/compile.py | 26f2042b41f403ac6b1c3c651c45ab0c80bfa52fc3e67dc1985db5c75572b047 |
+| Dependencies revision192/upstream/unixlib_generated.h | eced0e9a6bdaf4ad11b4f575b0e60a7a54f6a31c2ca7a8a61992cca11f779e15 |
+| Installed package Madeira | e8b72cc91795e6c68f708724f1762954214e41c77536d0aef7e3693b8ba62dd1 |
+| Installed package PlugIns/MadeiraJITHelper.appex/MadeiraJITHelper | c440ce0c416ffe4155d3ca9bd73d98506b9769e47790768f30af4a85045863c6 |
+| Installed package LabCompatibility/ideck-madeira | 0362ddd6157a0af1cf667e78df464ff9a13c251ccedf70144982d32582e09da0 |
+| Installed package LabCompatibility/libsteam_api.so | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Installed package owned-title-path.exe | 681320cd5a1a59ba6d2abce8f47d07c1b4e5cd9669571001c807d9a7a21bf182 |
+| Compiler x64 | c9b86311ade81d53235c93fafabdf98328d094de344ea9a9038e0dab6695ee9f |
+| ARM64 glibc | 70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13 |
+| Linux linker | 117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa |
+| control ideck-lab-rounds.exe | 681320cd5a1a59ba6d2abce8f47d07c1b4e5cd9669571001c807d9a7a21bf182 |
+| control ideck-madeira | 0362ddd6157a0af1cf667e78df464ff9a13c251ccedf70144982d32582e09da0 |
+| first ideck-lab-rounds.exe | 238bb0f9d502dfe2822a518785c54f21db4b2c797802124a51daea6152903648 |
+| first ideck-madeira | 0362ddd6157a0af1cf667e78df464ff9a13c251ccedf70144982d32582e09da0 |
+| repeat ideck-lab-rounds.exe | 238bb0f9d502dfe2822a518785c54f21db4b2c797802124a51daea6152903648 |
+| repeat ideck-madeira | 0362ddd6157a0af1cf667e78df464ff9a13c251ccedf70144982d32582e09da0 |
+| Concurrent prompt | de37cb1d1c067b55f9311826faab925a79079a5375a1949c6745a70df37ad4fe |
+| During wait | 63f8b2d3f1dc6f8c1b28ea5816765d76a36167ad9bfb45d263874fdaf524d6a9 |
+| After expiration | c6966476820125cca97a0c7d525652709964e4e34a639e0b7c1f1af15be5a0da |

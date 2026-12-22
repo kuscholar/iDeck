@@ -46,6 +46,7 @@ int main(void) {
             memcpy(args,&binding.local_view,8);
             assert(!ideck_apps_method(&binding,8,174,args,sizeof args,transfer));
             assert(!ideck_apps_method(&binding,7,174+4096,args,sizeof args,transfer));
+            assert(!ideck_apps_close(&binding,7,transfer));
             assert(sent==2);
             bool ok=ideck_apps_method(&binding,7,174,args,sizeof args,transfer);
             assert(ok==(!mode || mode==10) && sent==3);
@@ -59,7 +60,10 @@ int main(void) {
                 assert(!ideck_apps_close(&binding,7,transfer));
                 assert(!ideck_apps_method(&binding,7,174,args,sizeof args,transfer));
                 assert(sent==4);
-            } else assert(sent==3);
+            } else {
+                assert(!ideck_apps_close(&binding,7,transfer));
+                assert(!binding.thread && !binding.local_view && sent==3);
+            }
         }
         assert(!peer.next && !peer.pipe && !peer.apps009 && closed_pipe==1);
         end_play_rounds(&peer);
