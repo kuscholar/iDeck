@@ -92,6 +92,11 @@ The optional Linux client view checks passed host tests only.
 Windows SDK discovery, title execution and return remain open.
 See `run83.dec22_air199_current_views`.
 
+A repeated Windows lookup can now revalidate the original Linux owner
+in a private opt-in control. The 88 host cases include actual upstream
+cache code. Air 199 recovered Ratatan details from the screensaver
+with one tap. No Play or game return. See `run83.dec22_repeat_factory`.
+
 Preserve the live session and use fresh exclusive files per attempt.
 
 

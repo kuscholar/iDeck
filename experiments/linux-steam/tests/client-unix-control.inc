@@ -71,8 +71,14 @@ static int32_t status;
 static unsigned dispatched;
 static int dispatch(unsigned code,void *p,size_t n) {
     assert(code<4096 && ideck_wine_client_table[code]);
-    if (code==4 && mode==153)
+    if (code==4 && (mode==153 || mode==192))
         allowed_rc=((struct steamclient_CreateInterface_params *)p)->return_code;
+#ifdef IDECK_LAB_REPEAT_FACTORY
+    if (dispatched==7 && code==0 && mode==185)
+        ((struct steamclient_init_params *)p)->steam_app_id="2949321";
+    if (dispatched==8 && code==4 && mode==195) views.pipe=0;
+    if (dispatched==8 && code==4 && mode==190) client_unmap(&mapping.image);
+#endif
     ++dispatched;
     allowed_block=p;
     allowed_size=n;
@@ -84,6 +90,11 @@ static int dispatch(unsigned code,void *p,size_t n) {
 }
 struct w_iface { void *vtable; struct u_iface u_iface; };
 static struct w_iface wclient,wapps;
+#ifdef IDECK_LAB_REPEAT_FACTORY
+#define TRACE(...) ((void)0)
+#include "client-cache-host.inc"
+#undef TRACE
+#else
 static struct w_iface *create_win_interface(const char *version,struct u_iface u) {
     if (!u.handle) return NULL;
     struct w_iface *w=!strcmp(version,exact_name) ? &wclient : &wapps;
@@ -91,6 +102,7 @@ static struct w_iface *create_win_interface(const char *version,struct u_iface u
     w->u_iface=u;
     return w;
 }
+#endif
 static BOOL wsa_initialized;
 static char temp_path_buffer[4096];
 #define TRACE(...) ((void)0)
@@ -117,7 +129,14 @@ static int run_vtable(void) {
     wapps.vtable=apps;
     assert(probe_client(NULL,probe_observe)==80);
     assert(probe_client(CreateInterface,NULL)==80);
-    assert(probe_client(CreateInterface,probe_observe)==0 && seen_build && dispatched==8);
+    unsigned result=probe_client(CreateInterface,probe_observe);
+#ifdef IDECK_LAB_REPEAT_FACTORY
+    if (mode==192) {
+        assert(result==91 && !seen_build && dispatched==9 && client_constructions==2);
+        return 91;
+    }
+#endif
+    assert(result==0 && seen_build && dispatched==IDECK_ROUNDS+1);
     wclient.vtable=wapps.vtable=NULL;
     return 0;
 }
@@ -151,7 +170,24 @@ static void *linux_worker(void *arg) {
             if (mode==155) deny_subscription=true;
             if (mode==156) client_unmap(&mapping.image);
         }
+#ifdef IDECK_LAB_REPEAT_FACTORY
+        if (q.sequence==IDECK_RECHECK || q.sequence==IDECK_RESELECT) {
+            assert(connected==1 && opened_pipe==1 && !closed_pipe);
+            if (q.sequence==IDECK_RECHECK && mode==180) switched=true;
+            if (q.sequence==IDECK_RECHECK && mode==181) deny_subscription=true;
+            if (q.sequence==IDECK_RESELECT && mode==182) switched=true;
+            if (q.sequence==IDECK_RESELECT && mode==183) deny_subscription=true;
+            if (q.sequence==IDECK_RESELECT && mode==191) calls.rounds.factory.client=&other_client;
+        }
+        unsigned lookups=factory_calls;
+#endif
         assert(factory_round(&calls,&session,&q,&r));
+#ifdef IDECK_LAB_REPEAT_FACTORY
+        if ((q.sequence==IDECK_RECHECK || q.sequence==IDECK_RESELECT) && round_success(&r,q.sequence)) {
+            assert(factory_calls>lookups && calls.rounds.factory.client==TEST_CLIENT);
+            assert(calls.rounds.user==88 && calls.rounds.pipe==33 && opened_pipe==1 && connected==1);
+        }
+#endif
         if (q.sequence==IDECK_APP_SUBSCRIBED) {
             if (mode==154 || mode==155 || (mode>=160 && mode<=175)) assert(!round_success(&r,q.sequence));
             else assert(round_success(&r,q.sequence) && r.appid==1);
@@ -210,8 +246,29 @@ static int run_entry(void) {
         assert(status==CLIENT_DENIED);
         return 8;
     }
-    if (!winISteamClient_SteamClient023_BReleaseSteamPipe(client,pipe+(mode==149))) return 8;
-    assert(!status && dispatched==8);
+#ifdef IDECK_LAB_REPEAT_FACTORY
+    if (mode==188) {
+        assert(!winISteamClient_SteamClient023_BReleaseSteamPipe(client,pipe));
+        return 8;
+    }
+    if (mode==189) {
+        assert(!winISteamClient_SteamClient023_CreateSteamPipe(client));
+        return 8;
+    }
+    if (mode==186) client_unmap(&mapping.image);
+    if (mode==193) views.user=IDECK_CREATE;
+    if (mode==194) views.apps=0;
+    factory_rc=-1;
+    struct w_iface *again=CreateInterface(mode==184 ? "SteamClient017" : exact_name,&factory_rc);
+    if (!again) {assert(factory_rc==-1 && status!=0); return dispatched;}
+    assert(again==client && factory_rc==0 && !status && dispatched==9);
+    if (mode==187) {
+        assert(!CreateInterface(exact_name,NULL));
+        return 10;
+    }
+#endif
+    if (!winISteamClient_SteamClient023_BReleaseSteamPipe(client,pipe+(mode==149))) return IDECK_ROUNDS+1;
+    assert(!status && dispatched==IDECK_ROUNDS+1);
     return 0;
 }
 int main(int argc,char **argv) {
@@ -249,13 +306,21 @@ int main(int argc,char **argv) {
         old.kind+=0x10000u;
         assert(!round_reply(&old,i));
     }
+#ifdef IDECK_LAB_REPEAT_FACTORY
+    for (unsigned i=1;i<=7;i++) {
+        struct ideck_play_query old={1,i,0x50515149u+(i<<24),2949320};
+        assert(!round_request(&old,i));
+        old.kind+=0x10000u;
+        assert(!round_reply(&old,i));
+    }
+#endif
     assert(used==8 && !ideck_wine_client_table[1]);
     assert(ideck_air_exchange(dir)<0);
     pthread_t worker;
     assert(!pthread_create(&worker,NULL,linux_worker,NULL));
     while (!atomic_load(&ready)) usleep(1000);
-    int step=mode==153 ? run_vtable() : run_entry();
-    assert(step==atoi(argv[2]) && (step ? status!=0 : status==0));
+    int step=(mode==153 || mode==192) ? run_vtable() : run_entry();
+    assert(step==atoi(argv[2]) && (step && step!=91 ? status!=0 : status==0));
     if (!step) {
         assert(air.phase==AIR_DELIVERED && lab_calls.completed==IDECK_CLOSE && lab_calls.done);
         assert(!views.client && !views.apps && !views.pipe && !views.user);
@@ -269,6 +334,14 @@ int main(int argc,char **argv) {
     if (!step) assert(calls_017()==11);
     if (mode>=169 && mode<=173) assert(calls_017()==mode-162);
     if (mode==174 || mode==175) assert(calls_017()==(mode==174 ? 7u : 9u));
+#endif
+#ifdef IDECK_LAB_REPEAT_FACTORY
+    if (!step) assert(client_constructions==1 && app_constructions==1);
+    free_fixture_cache();
+    if (!step || (mode>=180 && mode<=195)) {
+        assert(connected==1 && opened_pipe==1 && closed_pipe==1 && starts==1);
+        assert(initialized==1 && stopped==1);
+    }
 #endif
     assert(!calls.owner && !calls.rounds.next && opened==closed && opened_pipe==closed_pipe);
     assert(!ideck_wine_client_caller());

@@ -2,6 +2,9 @@
 #ifndef IDECK_PLAY_PIPE_H
 #define IDECK_PLAY_PIPE_H
 #include "PlayQuery.h"
+#if defined(IDECK_LAB_REPEAT_FACTORY) && !defined(IDECK_LAB_CLIENT_UNIX)
+#error Repeated factory lookup requires the private Unix client transport
+#endif
 /* Private calls. An AppID scopes a request, never grants access.
  * The Windows process cannot pass a pipe, user, SDK pointer or version. */
 #ifdef IDECK_LAB_FACTORY_CALLS
@@ -10,6 +13,9 @@ enum { IDECK_OPEN=1, IDECK_FACTORY, IDECK_CREATE, IDECK_CONNECT,
        IDECK_APP_BUILD,
 #ifdef IDECK_LAB_CLIENT_UNIX
        IDECK_APP_SUBSCRIBED,
+#ifdef IDECK_LAB_REPEAT_FACTORY
+       IDECK_RECHECK, IDECK_RESELECT,
+#endif
 #endif
        IDECK_CLOSE, IDECK_ROUNDS=IDECK_CLOSE };
 #else
@@ -20,9 +26,14 @@ static inline uint32_t round_kind(unsigned i) {
 #ifndef IDECK_LAB_FACTORY_CALLS
 #error The private Wine client requires the factory transport
 #endif
+#ifdef IDECK_LAB_REPEAT_FACTORY
+    /* A seven-step CLOSE cannot stand in for the revalidation. */
+    return i && i<=IDECK_ROUNDS ? 0x60515149u+(i<<24) : 0;
+#else
     /* A six-step client must fail on OPEN, before it can treat a
      * subscription request as CLOSE or a title ID as a method result. */
     return i && i<=IDECK_ROUNDS ? 0x50515149u+(i<<24) : 0;
+#endif
 #elif defined(IDECK_LAB_FACTORY_CALLS)
     return i && i<=IDECK_ROUNDS ? 0x47515149u+(i<<24) : 0;
 #else

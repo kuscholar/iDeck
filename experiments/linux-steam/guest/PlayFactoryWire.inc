@@ -14,6 +14,22 @@ static bool factory_round(struct play_factory_calls *s,struct ideck_play_sdk_sco
             *r=(struct ideck_play_query){1,i,q->kind-0xc0000u,21};
             return true;
         }
+#ifdef IDECK_LAB_REPEAT_FACTORY
+        /* factory_owner_matches just required the original SDK and an
+         * actual CreateInterface("SteamClient023") on the retained module.
+         * No new SDK initialization, user connection or pipe on re-entry. */
+        if (i==IDECK_RECHECK || i==IDECK_RESELECT) {
+            if (s->rounds.user<=0 || !s->rounds.apps009 ||
+                s->rounds.factory.client!=s->client) {
+                end_factory_calls(s);
+                *r=(struct ideck_play_query){1,i,q->kind-0xc0000u,22};
+            } else {
+                ++s->rounds.next;
+                *r=(struct ideck_play_query){1,i,q->kind+0x10000u,q->appid};
+            }
+            return round_reply(r,i);
+        }
+#endif
         bool sent=play_round(&s->rounds,sdk,q,r);
         if (!s->rounds.next) end_factory_calls(s);
         return sent;

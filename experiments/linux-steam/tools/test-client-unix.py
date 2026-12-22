@@ -8,6 +8,7 @@ import runpy
 import struct
 import subprocess
 from pathlib import Path
+from client017_abi import pinned
 from client_unix import generate
 from client_loader import stage
 
@@ -15,10 +16,17 @@ parser = argparse.ArgumentParser(description=__doc__)
 for name in ('output', 'upstream', 'paired', 'pe', 'virtual'):
     parser.add_argument(name, type=Path)
 parser.add_argument('--current', action='store_true', help='Use the paired current User and Utils fixtures')
+parser.add_argument('--repeat-factory', action='store_true', help='Require the same client on a second PE lookup')
 args = parser.parse_args()
 out = args.output.absolute()
 out.mkdir(mode=0o700)
 generate(args.upstream, out)
+if args.repeat_factory:
+    main = pinned(args.upstream / 'steamclient_main.c',
+                  'b8b621ef50defc545113a6f81236fff7bbf5ae430b7f62828a2d79eaabd35da9')
+    start = main.index('\nstruct steamclient_interface\n{')
+    end = main.index('\nvoid *get_unix_buffer(', start)
+    (out / 'PinnedClientCache.inc').write_text(main[start:end])
 lab = Path(__file__).resolve().parents[1]
 tests, guest = lab / 'tests', lab / 'guest'
 # Real descriptor, simulated Wine mapping. Verify the upstream code
@@ -53,6 +61,8 @@ flags = ['-Wall', '-Wextra', '-Werror', '-Wno-unused-function',
 defs = ['-DIDECK_LAB_' + k + '=1' for k in
         ('LOADED_FACTORY', 'WINE_ROUND_TABLE', 'GLOBAL_PIPE', 'PLAY_ROUNDS',
          'CLIENT_VIEWS', 'FACTORY_CALLS', 'CLIENT017', 'PAIRED_METHODS', 'CLIENT_UNIX')]
+if args.repeat_factory:
+    defs.append('-DIDECK_LAB_REPEAT_FACTORY=1')
 if args.current:
     defs.append('-DIDECK_LAB_CURRENT_VIEWS=1')
 subprocess.run(['xcrun', 'clang', *flags, *defs, '-I', out, '-I', guest,
@@ -68,6 +78,10 @@ cases = {0: 0, 53: 2, 54: 4, 55: 6, 56: 8, 57: 3, 58: 8, 59: 2, 61: 2, 62: 3,
 cases.update((n, 6) for n in range(101, 125))
 if args.current:
     cases.update((n, 7) for n in range(160, 176))
+if args.repeat_factory:
+    cases.update({56: 10, 58: 10, 149: 10, 180: 8, 181: 8, 182: 9, 183: 9,
+                  184: 9, 185: 8, 186: 8, 187: 10, 188: 8, 189: 8, 190: 9, 191: 9, 192: 91,
+                  193: 8, 194: 8, 195: 9})
 results = {}
 for mode, step in cases.items():
     folder = out / str(mode) / '12345678-1234-1234-1234-123456789abc'

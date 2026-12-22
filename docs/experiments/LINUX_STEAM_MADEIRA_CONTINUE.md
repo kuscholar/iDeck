@@ -1,3 +1,65 @@
+## Single Play client factory re-entry and Air 199 screensaver recovery
+
+The prior Windows probe obtained SteamClient023 once. The pinned
+[PE implementation](https://github.com/ValveSoftware/Proton/blob/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient/steamclient_main.c#L278-L326)
+can cache by interface name and handle. Its
+[factory](https://github.com/ValveSoftware/Proton/blob/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient/steamclient_main.c#L359-L396)
+calls load_steamclient on each lookup. The previous Wine table
+only admitted init at step zero. A second request after subscription
+would be denied. This is a separate limitation from the Windows
+SDK installation discovery failure on Air 191.
+
+Base 9875af6f0ab945ef850ed7baa63ef9dc9cd0381e. The opt-in
+IDECK_LAB_REPEAT_FACTORY path accepts a single repeated init and
+factory pair after the live subscription result. Each goes through
+the original descriptor and owner. Linux repeats the real factory
+and SDK view checks, retains the same pipe and checks the account
+and subscription. Windows requires the cached object before SDK
+observation. Refuse drift, early release, third lookup and any
+six or seven message protocol. Nine bounded messages and ten
+admitted calls, using the same eight Unix slots. No change to
+the 4096 slot limit, private PE pin, timeouts or login handling.
+
+The initial 84 host cases used a cache fixture. Replaced that fixture
+with the pinned upstream create_win_interface body and exercised its
+non-caching branch. That 85th case returned 91 before SDK observation
+when the second Windows object changed. Added three stale local
+view cases. Both final ASan/UBSan runs of test-client-unix.py
+--current --repeat-factory passed all 88 cases. Both positive paths
+created and released one pipe and initialized the SDK fixture once.
+The eleventh call was refused after close. All 16 new negatives
+released one pipe. The disabled configuration reproduced all 56
+legacy results byte for byte. Mapped image, OS, constructors and
+Linux SDK were fixtures. No title or live client in these controls.
+
+The prior ARM64 and x64 controls matched Build 199. Two private
+AArch64 LTO builds with current views and repeat lookup matched at
+12,128 bytes. Repeated x64 probes matched at 6,144 bytes. The
+iPhoneOS Wine selector, Lab bridge and owner objects compiled.
+This control is uninstalled. No new app was signed in this run.
+
+The selected iPad13,1 still ran Build 199 PID 26277 at sample 111.
+Startup and Ratatan manifest matched. Steam logged on at 12:26:51
+UTC. At samples 150 and 153 the Lab had a black Steam area and
+pointer. The screensaver became visible at 12:37:50. Two fresh
+frames matched before one guarded tap on blank space at sample
+155. Artwork appeared first. Sample 158 still showed Crab Game
+Away. Steam hid the screensaver at 12:48:36. Sample 161 showed
+Ratatan details, green Play and Cloud out of sync. Pointer jobs
+rose from six to eight with zero failures. No Play, save action,
+JIT activation or restart. This verifies recovery from the idle
+screen only. No game input, normal exit or return. Zero cycles.
+
+Preserve the other computer's game until normal exit is confirmed.
+On one fresh Play on 199, correlate module admission, factory,
+subscription, original Windows InitFlat and release. The separate
+[Wine prefix setup](https://github.com/ValveSoftware/wine/blob/957ac7cfa4f533fe995b3cccdddf9646b25f16f0/loader/wine.inf.in#L1333-L1346)
+and [Wine loader](https://github.com/ValveSoftware/wine/blob/957ac7cfa4f533fe995b3cccdddf9646b25f16f0/dlls/ntdll/unix/loader.c#L1175-L1277)
+are outside the private PE probe. Re-entry alone cannot supply
+SDK discovery or callbacks. Keep the original client and all
+checks intact. The diagnostic still returns 125.
+See `run83.dec22_repeat_factory` for exact hashes.
+
 ## Air 4 Build 199 and Linux current client view checks
 
 The selected iPad13,1 on 27.2 had an idle Build 198 with the

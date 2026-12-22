@@ -1,10 +1,10 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
 /* Native half of the private Wine client. The Linux owner reads and
- * writes only the original descriptor, with seven bounded messages.
+ * writes only the original descriptor, with IDECK_ROUNDS bounded messages.
  * Never wait with the descriptor lock held. */
 #include <time.h>
 #ifndef IDECK_LAB_FACTORY_CALLS
-#error The native client needs the six-round factory protocol
+#error The native client needs the factory protocol
 #endif
 int ideck_air_client_step(unsigned step, uint32_t *value) {
     struct ideck_play_query request={1,step,round_kind(step),2949320};

@@ -41,15 +41,27 @@ static struct {
 static int client_text(const char *s,const char *expected,size_t len) {
     return s && ideck_client_region(s,len,0) && !memcmp(s,expected,len);
 }
-static int client_enter(unsigned previous,void *block,size_t bytes) {
+enum client_entry { ENTRY_REFUSED, ENTRY_FIRST, ENTRY_REPEAT };
+static enum client_entry client_enter(unsigned previous,void *block,size_t bytes) {
     if (!ideck_wine_client_caller() || !block || !ideck_client_region(block,bytes,1)) return 0;
     pthread_mutex_lock(&lock);
-    int ok=ideck_client_mapped(client_image) && lab_caller_locked() && !views.busy && lab_calls.completed==previous &&
-        lab_calls.calls<8;
+    enum client_entry entry=ENTRY_FIRST;
+#ifdef IDECK_LAB_REPEAT_FACTORY
+    /* Permit one more init/factory pair after the subscription read.
+     * Select the transition while holding the same lock as admission. */
+    if ((previous==0 && lab_calls.completed==IDECK_APP_SUBSCRIBED) ||
+        (previous==IDECK_OPEN && lab_calls.completed==IDECK_RECHECK)) {
+        previous=lab_calls.completed;
+        entry=ENTRY_REPEAT;
+    }
+#endif
+    /* One local GetISteamApps call in addition to the wire steps. */
+    int ok=ideck_client_mapped(client_image) && lab_caller_locked() && !views.busy &&
+        lab_calls.completed==previous && lab_calls.calls<IDECK_ROUNDS+1;
     if (ok) { views.busy=1; ++lab_calls.calls; }
     else ++lab_calls.denied;
     pthread_mutex_unlock(&lock);
-    return ok;
+    return ok ? entry : ENTRY_REFUSED;
 }
 static int32_t client_leave(int ok,unsigned step) {
     pthread_mutex_lock(&lock);
@@ -69,29 +81,46 @@ static int client_send(unsigned step,uint32_t *value) {
     return ideck_air_client_step(step,value) && ideck_wine_client_caller() &&
         ideck_client_mapped(client_image);
 }
+static int retained_client_views(void) {
+    return views.client==IDECK_FACTORY && views.pipe==IDECK_CREATE &&
+        views.user==IDECK_CONNECT && views.apps==IDECK_APP_BUILD;
+}
 static int32_t client_init(void *block) {
     struct steamclient_init_params *p=block;
-    if (!client_enter(0,p,sizeof *p)) return CLIENT_DENIED;
+    enum client_entry entry=client_enter(0,p,sizeof *p);
+    if (!entry) return CLIENT_DENIED;
+    unsigned step=IDECK_OPEN;
+#ifdef IDECK_LAB_REPEAT_FACTORY
+    if (entry==ENTRY_REPEAT) step=IDECK_RECHECK;
+#endif
     uint32_t result;
-    int ok=p->g_tmppath && !p->steam_app_id_unset &&
+    int ok=(entry==ENTRY_FIRST || retained_client_views()) &&
+        p->g_tmppath && !p->steam_app_id_unset &&
         client_text(p->steam_app_id,"2949320",8) &&
         p->ignore_child_processes_unset==1 && !p->ignore_child_processes &&
-        client_send(IDECK_OPEN,&result);
-    return client_leave(ok,IDECK_OPEN);
+        client_send(step,&result);
+    return client_leave(ok,step);
 }
 static int32_t client_factory(void *block) {
     struct steamclient_CreateInterface_params *p=block;
-    if (!client_enter(IDECK_OPEN,p,sizeof *p)) return CLIENT_DENIED;
+    enum client_entry entry=client_enter(IDECK_OPEN,p,sizeof *p);
+    if (!entry) return CLIENT_DENIED;
+    unsigned step=IDECK_FACTORY;
+#ifdef IDECK_LAB_REPEAT_FACTORY
+    if (entry==ENTRY_REPEAT) step=IDECK_RESELECT;
+#endif
     uint32_t result;
-    int ok=!p->_ret.handle && client_text(p->name,"SteamClient023",sizeof "SteamClient023") &&
+    int ok=(entry==ENTRY_FIRST || retained_client_views()) &&
+        !p->_ret.handle && client_text(p->name,"SteamClient023",sizeof "SteamClient023") &&
         (!p->return_code || ideck_client_region(p->return_code,sizeof(int),1)) &&
-        client_send(IDECK_FACTORY,&result);
+        client_send(step,&result);
     if (ok) {
         /* Linux's bind_factory already requires CreateInterface rc==0. */
         if (p->return_code) *p->return_code=0;
-        p->_ret.handle=views.client=IDECK_FACTORY;
+        if (entry==ENTRY_FIRST) views.client=IDECK_FACTORY;
+        p->_ret.handle=views.client;
     }
-    return client_leave(ok,IDECK_FACTORY);
+    return client_leave(ok,step);
 }
 static int32_t client_create(void *block) {
     struct ISteamClient_SteamClient023_CreateSteamPipe_params *p=block;
@@ -144,7 +173,11 @@ static int32_t client_subscribed(void *block) {
 }
 static int32_t client_release(void *block) {
     struct ISteamClient_SteamClient023_BReleaseSteamPipe_params *p=block;
+#ifdef IDECK_LAB_REPEAT_FACTORY
+    if (!client_enter(IDECK_RESELECT,p,sizeof *p)) return CLIENT_DENIED;
+#else
     if (!client_enter(IDECK_APP_SUBSCRIBED,p,sizeof *p)) return CLIENT_DENIED;
+#endif
     uint32_t result;
     int ok=views.client && p->u_iface.handle==views.client && views.pipe &&
         p->hSteamPipe==views.pipe && !p->_ret && client_send(IDECK_CLOSE,&result);

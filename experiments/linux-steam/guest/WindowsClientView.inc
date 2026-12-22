@@ -31,6 +31,12 @@ static unsigned probe_client(client_factory_fn factory, int (*observe)(uint32_t)
     int32_t build=((apps_build_fn)methods[23])(apps);
     if (build<=0) return 87;
     if (((apps_subscribed_fn)methods[0])(apps)!=1) return 90;
+#ifdef IDECK_LAB_REPEAT_FACTORY
+    /* Go back through the Windows export, including load_steamclient.
+     * Require the cached view and keep the original pipe for release. */
+    result=-1;
+    if (factory("SteamClient023",&result)!=client || result!=0) return 91;
+#endif
     int saved=observe((uint32_t)build);
     if (!((client_release_fn)table[1])(client,pipe)) return 88;
     /* The probe result says the receipt was written. Only the receipt
