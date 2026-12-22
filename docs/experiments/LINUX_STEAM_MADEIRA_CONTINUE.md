@@ -1,3 +1,32 @@
+## Air 193 USB manifest matches while CoreDevice returns partial details as success
+
+A longer read on the selected wired Air returned exit zero and JSON
+success after 20.2 seconds. The accompanying warning said the device
+information was incomplete. The route to the listed tunnel address
+remained present across a registration change. Local peer listings
+before, during and after the read showed only an NCM entry for
+iPad13,1. No CoreDevice peer for that model was visible in these
+samples. This narrows the failed operation to the developer service
+path. It does not explain why the peer was missing or establish
+a faulty cable, trust failure, device lock, Linux crash or SDK result.
+
+Both private CLI helpers now reject the partial information warning
+on either stream even for a successful JSON response. The AXe helper
+also checks for wired transport. Ten offline assertions covered a
+prior complete result, the captured warning, stderr, nonzero exit and
+partial fallback text in each helper. A fresh guarded 32-second read
+timed out before capture. No touch, restart, pairing change or install.
+
+USB independently verified the Lab 193 bundle. The last startup and
+expired terminal match the earlier hashes. The Ratatan manifest is
+byte-identical to the one after the 193 upgrade. No save or login data
+was read to make this comparison. Recheck on a fresh wired connection
+with a live developer service, matching foreground and process evidence.
+Preserve the current installation and any live test until then.
+Build 194 remains staged. The remote game warning must clear normally
+before a new attempt. Zero qualifying cycles.
+See `run83.dec22_air193_partial_details` for exact hashes.
+
 ## Build 194 signed with six bounded Wine calls, Air 193 owner mismatch and RSD failure
 
 The earlier Ratatan SDK failure and the latest Play stopped at

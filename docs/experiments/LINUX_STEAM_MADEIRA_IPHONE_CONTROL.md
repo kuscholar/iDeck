@@ -9642,3 +9642,58 @@ was observed in this run.
 | Air air-nshj8qfd/visible.json | 21163cd94faa5617cbbd26d6488fed8fff176a37a579e68d5b23d674bd97240a |
 | Screen axe-air4-session.uayhs1yy/axe.png | 5243e0a3bb8dabcf112730f43ea9e827d430368dbbb7535691bb51b728e8aeba |
 | Screen axe-air4-session.7wk8z5jz/axe-screenshot.stdout | 960595ac0c61cef79e4bc729a985188f9a637bfdcace3a8669d04107066ef010 |
+
+#### Air 193 USB manifest matches while CoreDevice returns partial details as success
+
+A longer read on the selected wired Air returned exit zero and JSON
+success after 20.2 seconds. The accompanying warning said the device
+information was incomplete. The route to the listed tunnel address
+remained present across a registration change. Local peer listings
+before, during and after the read showed only an NCM entry for
+iPad13,1. No CoreDevice peer for that model was visible in these
+samples. This narrows the failed operation to the developer service
+path. It does not explain why the peer was missing or establish
+a faulty cable, trust failure, device lock, Linux crash or SDK result.
+
+Both private CLI helpers now reject the partial information warning
+on either stream even for a successful JSON response. The AXe helper
+also checks for wired transport. Ten offline assertions covered a
+prior complete result, the captured warning, stderr, nonzero exit and
+partial fallback text in each helper. A fresh guarded 32-second read
+timed out before capture. No touch, restart, pairing change or install.
+
+USB independently verified the Lab 193 bundle. The last startup and
+expired terminal match the earlier hashes. The Ratatan manifest is
+byte-identical to the one after the 193 upgrade. No save or login data
+was read to make this comparison. Recheck on a fresh wired connection
+with a live developer service, matching foreground and process evidence.
+Preserve the current installation and any live test until then.
+Build 194 remains staged. The remote game warning must clear normally
+before a new attempt. Zero qualifying cycles.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Transport before.json | 22cbbd2167d8aaedca3efc2255372b29d40127d6949d3005b2efec9d16f023dc |
+| Transport after.json | abf46526e29a5731d7d6786de28da813331c6d0f424ae09818b596bac0e1db3b |
+| Transport details.json | dd90575bb2baa6b95b602134d0a5e4212482f8c578081115f5158a770c4b0567 |
+| Transport details.private.txt | 765980a71c83f7b2449866c5292d3028b696bc3a566dcfcd15d3390594648c5f |
+| Transport summary.json | 8190413bf6082947a3e7113709096288ded43c99a406cd6046e7f9838b95b6f7 |
+| Transport peer-types.json | 0d5d8612ed9f83de88dd9d2b3b307088974aa726efbfc3e1dabd18ae1fe36919 |
+| USB boot.json | 1c0066e4aadb6791910fb08e29085f91cf23c22d509b67ee7c98d9015dc43098 |
+| USB terminal.json | 07af0c1bbeca648cfdb7179fa5444dc619a05aa6ec17104232575b3fad931067 |
+| USB manifest.private | 2d7da5955cdfff798c18f231437d1773de6b7b79db61dc25be1b1697c7de3e9b |
+| USB summary.json | 81e6bcced2bf88352fc2948b591a3eb368e069311ebeb69140cce0d84b0c6228 |
+| Reference after.acf | 2d7da5955cdfff798c18f231437d1773de6b7b79db61dc25be1b1697c7de3e9b |
+| Tool routecheck.py | 2c8272f79c6686e2a1a3148c3e5d0b8f6aba35784fac999657751d5c8b28e92f |
+| Tool preserve.py | db4d68a3775e9242eddacacab2f3af5508611011a15eb6298f00736456488ec4 |
+| Tool defend.py | beaecb74cf496a9e8e5fba7a96447b62311c5766d92e9b440b439c5207d7f323 |
+| Tool guards-i62qky10/air4-axe-session.py.previous | f1e22752ed4aa5898eb11dc5e4028f18dd63e4c3523751c481777035b497e655 |
+| Tool guards-i62qky10/air-lab.py.previous | f13220d512f80de050389c6ffb5cff47b2c29a858b93d41da31d8686fd635dea |
+| Helper air4-axe-session.py | d43df2cfbd9e70d7946521086878ecfcf9d2546b01a80901a9ebf0f9b9d3ae95 |
+| Helper air141-iphone-control.GUyW6fKk/air-lab.py | b58d9775a763c26643dca94323e49c928ced6bb68533f6db35d1dd061d0124cb |
+| Guarded read device-details.json | 3e977c61f474dafef80eb6afe475daed4bf54d0a8ee4d89e3a999715b3fc13cb |
+| Guarded read details.stderr | 23a0dd621d54ca7fae66e210387c0b964e5bd358bead1f4d2b8ad84fc6130145 |
+| Guarded read hold.log | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 |
+| Control device-details.json | 35c4275757fdb0ea6c6971fe7f9c7c88234d8cf7651c72c5128105061744b5c9 |
+| Control details.stderr | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 |
+| Control details.stdout | f5105e5fa45faebddc5bef1202c199ee37f491fa98c039e6d0946e533a7dcfe4 |

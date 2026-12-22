@@ -40,6 +40,10 @@ Re-establish live ownership before deployment. Windows SDK client
 discovery and both game cycles remain open. See
 `run83.dec22_b194_factory_wire`.
 
+CoreDevice can report success with partial details. Both private CLI
+helpers reject that response. USB verified the unchanged Ratatan
+manifest. See `run83.dec22_air193_partial_details`.
+
 Preserve the live session and use fresh exclusive files per attempt.
 
 
