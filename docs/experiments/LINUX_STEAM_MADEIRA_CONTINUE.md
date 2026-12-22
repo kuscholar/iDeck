@@ -1,3 +1,61 @@
+## Wine x64 Apps009 method boundary and the Build 191 diagnostic exit
+
+Source 31f9f76b68e96eb724535c42639a50341af8b999 plus the scoped
+method and control changes below. Rechecked the same Air 4 owner
+22118, launch receipt and installed SDK and wrapper hashes. Sequence
+82 still showed wave 2 phase 2, 205 frames and eight pointer jobs
+with no local failure. AXe showed Ratatan achievements. No new Play,
+installation, client login or device input in this check.
+
+The prior 191 Play had prefix status and bind 0. Linux SDK stage 9
+succeeded and all four rounds completed. The x64 diagnostic loaded
+the title SDK. Its InitFlat returned 1 with install-directory error
+category 1 (local stage 4, status 41). The post-call client module
+was absent and three read-only metadata probes returned 2. These
+probes do not identify which keys the SDK read. The owned PE observes
+the failure and closes its pipe. LabBridge.c records game_started=0
+and a diagnostic result of 125. The original wrapper exited 125
+(wait status 32000). This explains the return to Steam. There is no
+evidence of a game process crashing. Making discovery succeed alone
+would still leave a diagnostic caller, with no title launch.
+
+Compared the [upstream PE side](https://github.com/ValveSoftware/Proton/tree/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient)
+with Madeira's build/ntdll-unix/signal_arm64_ios.c. Compiled six
+unmodified compatibility C units privately against Wine headers
+after enabling Wine source declarations. The full Apps unit alone
+also needs Wine and interface helpers to link. No upstream object
+is linked into the Lab. A separate x64 COFF section verified 16
+method numbers and packed argument sizes. The upstream call family
+has 6556 entries. BLoggedOn 6277 and GetAppID 6524 exceed the current
+4096-slot guard. This is a prospective direct-port issue. The 191
+SDK stopped earlier. Never mask indices or widen the dispatcher.
+
+The opt-in IDECK_LAB_APPS_METHOD entry only translates the verified
+12-byte Apps009 GetAppBuildId call 174 to the existing third exchange.
+The binding is local to the original PE thread, consumed before I/O.
+No client factory, raw pointer transfer, registry changes, login or
+new authority. A first transport refactor changed the default PE
+and was dropped. Reusing exchange preserved the signed run's caller
+bytes. Explicit compiler copies resolved the freestanding memcpy
+dependency. Retained the new function in a separate private PE link
+check and verified calls to GetCurrentThreadId and exchange. No
+execution of that PE on the Air.
+
+ASan and UBSan passed with a fixture and the two original 24-byte
+frames offline, reproducing 27224151. All 6555 other ordinals and
+11 failure cases were rejected, plus wrong thread, size, view,
+reentry and reuse. Pipe regressions passed 26 lifecycle, 3 malformed
+reply, 9 subscription and 18 early-exit cases. The file harness
+passed 8 cases and 12 exit checks.
+
+Next validate that the same live Linux Play can supply an Apps009
+binding through the versioned client factory, release it on close,
+and reject stale calls. Then establish supported client discovery
+with callback ownership and keep the original wrapper waiting for
+real game exit. Never advertise a partial client to the title. The
+opt-in method has no live factory yet. No new game or return evidence.
+See `run83.dec22_apps009_pe_codec` for exact hashes.
+
 ## Air 4 returns the installed Ratatan build through the Wine caller
 
 On iPad13,1 the signed 190 diagnostic had previously completed

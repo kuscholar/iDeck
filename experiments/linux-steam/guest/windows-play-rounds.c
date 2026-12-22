@@ -43,6 +43,19 @@ static unsigned exchange(unsigned step, uint32_t *out) {
     return 20+step;
 }
 
+#ifdef IDECK_LAB_APPS_METHOD
+#if !defined(IDECK_LAB_GLOBAL_PIPE) || !defined(IDECK_LAB_WINE_ROUND_TABLE)
+#error Apps009 requires both the original Play pipe and Wine thread gate
+#endif
+#include "PlayAppsMethod.h"
+/* PE-local entry only. No binding exists until the versioned client
+ * factory has produced an Apps009 view on the connected Play pipe. */
+bool ideck_windows_apps_method(struct ideck_apps_binding *binding, unsigned code,
+                               void *params, size_t bytes) {
+    return ideck_apps_method(binding,GetCurrentThreadId(),code,params,bytes,exchange);
+}
+#endif
+
 #ifndef IDECK_LAB_GLOBAL_PIPE
 /* Lab-only, one borrowed completion. Its payload may be read exactly
  * once. Close asks the Linux owner to release before rechecking Steam. */

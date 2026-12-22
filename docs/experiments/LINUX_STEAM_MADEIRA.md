@@ -8,6 +8,11 @@ failed at install-directory discovery. Big Picture responded to
 input after diagnostic exit with a delay. No game started. See
 `run83.dec22_b191_apps_build`. Zero of two cycles qualify.
 
+The opt-in PE adapter now translates one Apps009 method in offline
+tests. Client discovery and the live versioned factory remain open.
+The original wrapper deliberately returned 125 before any game
+launch. See `run83.dec22_apps009_pe_codec`.
+
 Preserve the live session and use fresh exclusive files per attempt.
 
 

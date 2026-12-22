@@ -8553,3 +8553,117 @@ No game rendering, input, normal exit or verified game return.
 | After navigation now-health.json | 59dd422e1d7fe7485946cc2a626319fad7ecd2f02dc98df4672d41b9d315ec02 |
 | After navigation summary.json | e37b19927ec27bbfa5ad3987daca1d6a31cefa8b6ef131a0de80e7fca084223c |
 | After navigation kernel.private | e4af50f15a0e71b0428d946da654ac46500b841429a166a393840c6f28d4a70e |
+
+#### Wine x64 Apps009 method boundary and the Build 191 diagnostic exit
+
+Source 31f9f76b68e96eb724535c42639a50341af8b999 plus the scoped
+method and control changes below. Rechecked the same Air 4 owner
+22118, launch receipt and installed SDK and wrapper hashes. Sequence
+82 still showed wave 2 phase 2, 205 frames and eight pointer jobs
+with no local failure. AXe showed Ratatan achievements. No new Play,
+installation, client login or device input in this check.
+
+The prior 191 Play had prefix status and bind 0. Linux SDK stage 9
+succeeded and all four rounds completed. The x64 diagnostic loaded
+the title SDK. Its InitFlat returned 1 with install-directory error
+category 1 (local stage 4, status 41). The post-call client module
+was absent and three read-only metadata probes returned 2. These
+probes do not identify which keys the SDK read. The owned PE observes
+the failure and closes its pipe. LabBridge.c records game_started=0
+and a diagnostic result of 125. The original wrapper exited 125
+(wait status 32000). This explains the return to Steam. There is no
+evidence of a game process crashing. Making discovery succeed alone
+would still leave a diagnostic caller, with no title launch.
+
+Compared the [upstream PE side](https://github.com/ValveSoftware/Proton/tree/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient)
+with Madeira's build/ntdll-unix/signal_arm64_ios.c. Compiled six
+unmodified compatibility C units privately against Wine headers
+after enabling Wine source declarations. The full Apps unit alone
+also needs Wine and interface helpers to link. No upstream object
+is linked into the Lab. A separate x64 COFF section verified 16
+method numbers and packed argument sizes. The upstream call family
+has 6556 entries. BLoggedOn 6277 and GetAppID 6524 exceed the current
+4096-slot guard. This is a prospective direct-port issue. The 191
+SDK stopped earlier. Never mask indices or widen the dispatcher.
+
+The opt-in IDECK_LAB_APPS_METHOD entry only translates the verified
+12-byte Apps009 GetAppBuildId call 174 to the existing third exchange.
+The binding is local to the original PE thread, consumed before I/O.
+No client factory, raw pointer transfer, registry changes, login or
+new authority. A first transport refactor changed the default PE
+and was dropped. Reusing exchange preserved the signed run's caller
+bytes. Explicit compiler copies resolved the freestanding memcpy
+dependency. Retained the new function in a separate private PE link
+check and verified calls to GetCurrentThreadId and exchange. No
+execution of that PE on the Air.
+
+ASan and UBSan passed with a fixture and the two original 24-byte
+frames offline, reproducing 27224151. All 6555 other ordinals and
+11 failure cases were rejected, plus wrong thread, size, view,
+reentry and reuse. Pipe regressions passed 26 lifecycle, 3 malformed
+reply, 9 subscription and 18 early-exit cases. The file harness
+passed 8 cases and 12 exit checks.
+
+Next validate that the same live Linux Play can supply an Apps009
+binding through the versioned client factory, release it on close,
+and reject stale calls. Then establish supported client discovery
+with callback ownership and keep the original wrapper waiting for
+real game exit. Never advertise a partial client to the title. The
+opt-in method has no live factory yet. No new game or return evidence.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| guest/PlayAppsMethod.h | fc4ad9eb9b3b8a2c400cc0c67c7e10570e46cac8bf8666ed72dba8d81e80e23d |
+| guest/windows-play-rounds.c | 00d5edf9f93e12859e52ec162cf080875f78dfa8fdeb09970d0d11e217070d21 |
+| tests/apps-method-abi.c | b742f7f8aa499ce14a6d5a956dc64f74ffd146ce1ab0f45e412ee11b62bb5630 |
+| tests/apps-method-control.c | bcfec0d44f2742671d4f8ba939311c399ec028bb36def52f2a06b84e2636a15f |
+| tools/test-apps-method.py | f6c78d6c844d2655ecec59bc7215435f3679f1c6251bba9d4b3ca81cd81fda00 |
+| app/LabBridge.c | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| app/WinePlayTable.inc | ef90d3f690f77593ddf0c328e7793b0c44f77a881f024c1594d48e18373f820c |
+| guest/PlayPipe.h | fef38f5b12244789fbc4d88aeb23ef937b21171bcd2ea6572f1230e3ec654be3 |
+| guest/PlayPipe.inc | 77c99d6f04ae7c43d7cb768155e1f08b88e756ada117d3b9ed6f99ad6202f947 |
+| guest/WindowsWineDispatch.inc | 90847f10426b3eddb8175a05471c610bbe85af13d356480c052e61f19b7e3828 |
+| guest/compatibility.c | 69defebccfdc6d7356b1db884b4552d442da3e05eb3cb564f5e1548f54b703b9 |
+| tools/test-play-pipe.py | c72b9ba744eb961d9873d65da13ad0b376f5f3a3e0daeb593f1e8382c2021b40 |
+| tools/test-play-rounds.py | f8bf2882718077b6cbf1d034146c5377642d621585ea97441775ed4d3e3b3792 |
+| dispatcher source | eda949b14df7a297c8ecc1bbd5b09edbed8e0c20af5cb9cce97693e8187f5929 |
+| reference cxx.h | 48ce885f88448e8a8e6c58a595de9035a5e7249880ca0ac4ac124feee175fe45 |
+| reference steamclient_generated.c | 3b06a32fb66e8dcc10c4e02135fe3775a59b39951d3c8ccd5f97b9f50a69adfa |
+| reference steamclient_generated.h | 10d38ce432beb9207bf931402a875623ae4706a5a921dc696780ee217a27b4d0 |
+| reference steamclient_main.c | b8b621ef50defc545113a6f81236fff7bbf5ae430b7f62828a2d79eaabd35da9 |
+| reference steamclient_private.h | fe753c4ca0d929ed6c17fdac12c194ec5e2357bc70587587d3add1eb171130dd |
+| reference steamclient_structs.h | 8a8a761d5c5ace2e041043ba8756875e50ab63af16fa3410da36e678d659e688 |
+| reference steamclient_structs_generated.h | b193d004f55886175079931683c072e676245e98353ad524a3078ffb97185633 |
+| reference unixlib.h | 38c2e08e098694ea8a76e949b950a9c9b91fb379172470fd089497871e174787 |
+| reference unixlib_generated.h | eced0e9a6bdaf4ad11b4f575b0e60a7a54f6a31c2ca7a8a61992cca11f779e15 |
+| reference winISteamApps.c | 9925860d35b29cbf9010a4e092d2b0b1cca66133acfd4e561984bb91a8d71aaf |
+| reference winISteamClient.c | 36a267e4bb3e290eee5f29f0fbbee3cec6bb344681edcb6091a3e62be186be50 |
+| reference winISteamUser.c | 726b16c9d8427dfc33b076c379ecad2862897fcb64b151760221d14ad8b630fc |
+| reference winISteamUtils.c | 3d780dc345a9bad9ed35c535b1877a0b78d917168c745efe8f69d71c7689db87 |
+| reference steamclient_generated.o | 8ad6b419aa1c3ae960799b3f84c62befd092bc8c1b0e090978e165280e5bad4a |
+| reference steamclient_main.o | 0305d004e65ad7e47b48e6115eb8ab24118606c43a0e829a3f143db03b58ccca |
+| reference winISteamApps.o | d96b8a7a75da546c485f339f24efc019dc033d3bf421d8c65423448747fff337 |
+| reference winISteamClient.o | 6ee434cef4d1c0501c77b3f12035ee51e2cfd423c9d1fef3fc9efb648c049747 |
+| reference winISteamUser.o | 12db01b60d8775d37b9557a69d36ea00b81f74a9bc6232da29e24930273eb8d0 |
+| reference winISteamUtils.o | 61eedebe2dcc70b337dbd94ccd046e8e1831838977ea89f6e01079f241348647 |
+| offline abi.o | 0df6b444f9cd794ab577c8da46d2d95af56fc77ad6cea1d396a675ca58d37791 |
+| offline control | 1e4cd3c7f2af143cc44ab5cf24f4d9efb92670d4bcd47d76b519b453a68b31a9 |
+| offline method.exe | e885f497ff20e035ff1ecdc3d3d6c248dc6f812d862fb1c1789ae4027f8bf67e |
+| test summary.txt | fff7236ff2eae7672f6d686fa1f56bc16e910afda16d78d3faa9e9d773a1a749 |
+| test lifecycle | 0f7912f71b079995fa8460488f129d5df4cc3dbcf59eadfb2634e8f789dac7c5 |
+| test waiter | 4f1e2c981b8b04a46b35188cbd7a6910d74514793c34eaf9ad5fa0969f8fba8a |
+| test results.json | ed1dd7ce9dc11180e52d73d6021a9d8b02ddcd7b4940fa968b7cc99734c7303a |
+| 191 x64-result.bin | 70e2910f3583c3c6e55b4f1bf736fee9d722de31d1d3016f0d33a8f411129666 |
+| 191 linux-result.bin | b328e17a4d8712c14f0a20b8fcef651479949c52ac3231835b96c683caf3d891 |
+| 191 sdk-check.bin | 56f3053e228e5a090639bd636df840cd2359227e1d51c778551d3ef853fd543f |
+| 191 owned-terminal.json | 598b9ab96c267e9cf97429f09ac44d8871cc0e753fc0c81462a6b1f8c3c79b66 |
+| 191 owned-native.private.log | 5830dd71e8cc6db27d5693e2db25931c77863e38b7d3e86a7c7ab3b3f6ff3ea2 |
+| 191 readback.json | 69e62bcab98f201c1e1dc10bcdd31948d7662dc576c9da0736eff25da34a6a82 |
+| 191 client.exe | 4bc6835c0513036694237a0e11adbc1312b20c7283441111e26be62f7fa2714a |
+| retained now-startup.json | 5c8764f977eecfc080e7da218fb1fcef3ab811f7a18614f6163787d3ebf3055b |
+| retained summary.json | 564ff17eaa5ceb048130b709972275fbe3c5ef5be23612eb44d6d52f45b9b693 |
+| retained sdk.private | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| retained wrapper.private | b432f5d67b01e2b4b2109ad3b0396f79ea774b39fb6fe618b0f50ef248b50c9d |
+| Air screen | 7439d9754df304458c2318f17c41b6c0a490d380aa7b6e5662c8a92791a6fa69 |
+| compiler | c9b86311ade81d53235c93fafabdf98328d094de344ea9a9038e0dab6695ee9f |
+| 191 unchanged PE | 4bc6835c0513036694237a0e11adbc1312b20c7283441111e26be62f7fa2714a |
