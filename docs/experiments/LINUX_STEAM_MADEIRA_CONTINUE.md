@@ -1,3 +1,48 @@
+## Build 192 Wine selection and upstream Windows client interface link
+
+Starting at 23b5daf72313a1dd9e12dc9fd19c6244ceed1484, tested
+whether the unmodified upstream Windows side can link against the
+Madeira Wine headers and reach a paired implementation in the Lab.
+
+Verified the [upstream source tree](https://github.com/ValveSoftware/Proton/tree/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient)
+60ba7a0b9eca21d160607cd9f5a0c8ae5c0ffb25. Pinned all 44 C units,
+headers, specification, Makefile and license. The offline control
+rejects an extra header. A .def alone left Wine spec symbols unresolved.
+Winebuild --dll required winecrt0/stub.c for the normal unimplemented
+exceptions. Three builds then produced the same x64 PE, 2039296 bytes.
+The upstream headers produced pack and PATH_MAX warnings. Of 74 named
+exports, 61 are specified as stubs. Static inspection resolved 63 named
+imports through the package API set schema and ARM64EC export tables,
+including six kernel32 forwards to ntdll first missed by direct lookup.
+No PE loading or runtime behavior follows from this check.
+
+Verified the staged selector against the exact virtual.o archive
+member used by Build 192. ASan and UBSan selector controls passed for
+both caller states. Only the owned probe selects its private table.
+With no paired Unix library, all four Steam module cases select the
+4096-entry unsupported table, including slot 0. The upstream PE calls
+steamclient_init before CreateInterface. The upstream Unix implementation
+loads a platform-specific native client. On this device the Linux ELF
+and its lifetime belong to the guest. The existing guest checks the
+seven required exports. Copying the PE or changing an install path
+alone cannot provide that guest service. Never expose the diagnostic
+table as a client. No module registration, credentials, prefix change,
+binary distribution or guard change.
+
+USB and AXe retained Build 192 PID 22622. Health 160 through 215
+still had four pointer jobs and no submission. The matching expired
+terminal remained. The idle art changed and the Steam overlay still
+showed Crab Game Away. Two frame comparisons refused a tap and one
+bounded series had no reviewed match. No new tap or Play. Preserve
+both sessions until remote exit is confirmed.
+
+Next isolate the init and factory calls against the live guest
+owner using a typed, bounded interface. Verify real callback and
+release lifetimes separately before trying client discovery in a
+title. Keep out-of-range Unix calls refused. A fresh Play will need
+a new attempt. No qualifying gameplay or return.
+See `run83.dec22_client_pe_link` for exact hashes.
+
 ## Air 4 Build 192 wait expired before submission and PE close regression
 
 Rechecked the prior single Play on the same Air and signed 192

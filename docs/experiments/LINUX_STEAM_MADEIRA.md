@@ -19,6 +19,10 @@ is terminal. Preserve both sessions. The host PE caller now stops
 after a failed method without sending CLOSE on a released pipe.
 See `run83.dec22_b192_apps_view` and `run83.dec22_b192_expired_apps_close`.
 
+The upstream Windows interface links offline. Build 192 has no
+paired Wine service for its initialization call. The owned probe
+remains separate. See `run83.dec22_client_pe_link`.
+
 Preserve the live session and use fresh exclusive files per attempt.
 
 

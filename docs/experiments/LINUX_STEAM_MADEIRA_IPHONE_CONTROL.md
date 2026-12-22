@@ -8994,3 +8994,103 @@ No game frame, input, normal exit or interactive return qualifies.
 | Concurrent prompt | de37cb1d1c067b55f9311826faab925a79079a5375a1949c6745a70df37ad4fe |
 | During wait | 63f8b2d3f1dc6f8c1b28ea5816765d76a36167ad9bfb45d263874fdaf524d6a9 |
 | After expiration | c6966476820125cca97a0c7d525652709964e4e34a639e0b7c1f1af15be5a0da |
+
+#### Build 192 Wine selection and upstream Windows client interface link
+
+Starting at 23b5daf72313a1dd9e12dc9fd19c6244ceed1484, tested
+whether the unmodified upstream Windows side can link against the
+Madeira Wine headers and reach a paired implementation in the Lab.
+
+Verified the [upstream source tree](https://github.com/ValveSoftware/Proton/tree/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient)
+60ba7a0b9eca21d160607cd9f5a0c8ae5c0ffb25. Pinned all 44 C units,
+headers, specification, Makefile and license. The offline control
+rejects an extra header. A .def alone left Wine spec symbols unresolved.
+Winebuild --dll required winecrt0/stub.c for the normal unimplemented
+exceptions. Three builds then produced the same x64 PE, 2039296 bytes.
+The upstream headers produced pack and PATH_MAX warnings. Of 74 named
+exports, 61 are specified as stubs. Static inspection resolved 63 named
+imports through the package API set schema and ARM64EC export tables,
+including six kernel32 forwards to ntdll first missed by direct lookup.
+No PE loading or runtime behavior follows from this check.
+
+Verified the staged selector against the exact virtual.o archive
+member used by Build 192. ASan and UBSan selector controls passed for
+both caller states. Only the owned probe selects its private table.
+With no paired Unix library, all four Steam module cases select the
+4096-entry unsupported table, including slot 0. The upstream PE calls
+steamclient_init before CreateInterface. The upstream Unix implementation
+loads a platform-specific native client. On this device the Linux ELF
+and its lifetime belong to the guest. The existing guest checks the
+seven required exports. Copying the PE or changing an install path
+alone cannot provide that guest service. Never expose the diagnostic
+table as a client. No module registration, credentials, prefix change,
+binary distribution or guard change.
+
+USB and AXe retained Build 192 PID 22622. Health 160 through 215
+still had four pointer jobs and no submission. The matching expired
+terminal remained. The idle art changed and the Steam overlay still
+showed Crab Game Away. Two frame comparisons refused a tap and one
+bounded series had no reviewed match. No new tap or Play. Preserve
+both sessions until remote exit is confirmed.
+
+Next isolate the init and factory calls against the live guest
+owner using a typed, bounded interface. Verify real callback and
+release lifetimes separately before trying client discovery in a
+title. Keep out-of-range Unix calls refused. A fresh Play will need
+a new attempt. No qualifying gameplay or return.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Control build-client-pe-control.py | ad92eb367dcd884d2dabb614be3c6471be0f544a38a8a695cd4dc264ea31a8c9 |
+| Control test-steam-unixlib.py | d4ba31615a7f8e67f52b9b9d3482b6d2cbf5ea78e1ca9ffe27091b5ad90e46d6 |
+| Control validate.py | 098f3f7c1ec3c8e3fce684d41c86b57404b0376ad35d790434f25bb1f02b8562 |
+| Control paired.py | 9dca00770a220b391162d07e528e4dd8c3a6d4b2d0b01fdcae1c52368a8ebdd5 |
+| Control audit.py | 408f06050d1a074ce98a5cf5ddd5672e0bce7137c4dc6ae86609e9232befb406 |
+| Control importcheck.py | 9553d354e559ca499bc06d6776448bbe2e1bfedcad8a6aecf573f57b4d69c269 |
+| Control sources.json | fe82684099252151bd1be9caa92c60691ef30a8fcf741662432f7427817387c2 |
+| Control resolved.json | 62459ed32e0da561990efc06343b99732d84bf48df17272cb15d8869a14b1df1 |
+| Inputs Makefile.in | 94035e57becedf8d982dd5b39c8e77647230e63e25284d94681740bee2abd757 |
+| Inputs LICENSE | 80fda9147f8ee707cd18d1d6d71b307063fa3a02057a7c789de47f7c003510f1 |
+| Inputs lsteamclient.spec | b50dfa66485c9aa99018915e16401c350da68a315580adcd226efe9146ca6cc3 |
+| Inputs steamclient_main.c | b8b621ef50defc545113a6f81236fff7bbf5ae430b7f62828a2d79eaabd35da9 |
+| Inputs unixlib.h | 38c2e08e098694ea8a76e949b950a9c9b91fb379172470fd089497871e174787 |
+| Inputs unixlib_generated.h | eced0e9a6bdaf4ad11b4f575b0e60a7a54f6a31c2ca7a8a61992cca11f779e15 |
+| Inputs unixlib.cpp | f911d83bf6b161cb77154a90fb97c1e6863fc2c5f2467bf4c9cb98ce26f5ce8b |
+| Wine CRT unix_lib.c | 1626e51eaaa8841cc6a034afd868581efe2ee2f8357ecc96128d0120a2e02f81 |
+| Wine CRT debug.c | 0066aa351d4f60875a712a0ef82ec9b9ad0c8b3c6bfa07b2510f68d6f2fc675e |
+| Wine CRT stub.c | 76db5b78e8a6fc3eb2c1ad27d5f31154cc842cc4bb0a4f1955acc2f1e0a33a3f |
+| Wine tool winebuild | 5d23840947cbb10e987e14a36f5429524c3604eb647e574301c0ec67a2b49f83 |
+| Tools x86_64-w64-mingw32-clang | c9b86311ade81d53235c93fafabdf98328d094de344ea9a9038e0dab6695ee9f |
+| Tools llvm-readobj | e7991d37d5188a4952ceb7947b81c32acc598a50512ddc72c5369720edbaba2d |
+| First errors link-qx5x0f4c/first/link.txt | de5f9eb76ee03899e09b921fbb7947e425bfdafa10c39409c77b2c575801cc6e |
+| First errors native-ejr_tahk/link.txt | b8035928b0109a134dd180ba30216697b7639a460afe749b34bcdb02c7b9467e |
+| First lsteamclient.dll | e6d14fbe42db9ff1a19e5e2659afee5da12315a53d2d82de25cee998c3d2dc6c |
+| Repeat lsteamclient.dll | e6d14fbe42db9ff1a19e5e2659afee5da12315a53d2d82de25cee998c3d2dc6c |
+| Script lsteamclient.dll | e6d14fbe42db9ff1a19e5e2659afee5da12315a53d2d82de25cee998c3d2dc6c |
+| Wine apisetschema.dll | 515f37514dd996b39deb86393ea5fd0c93bcf411e7d591351cc448d6221334b4 |
+| Wine kernel32.dll | 91ff5ec8cf5b72ef081f93ee7f16069be15101c9f39b6c3d65b5445e10f5c69b |
+| Wine ntdll.dll | db85a43627162de1bc17d35cf3a4bb6a56af90e05afe37a368efa2350ce12410 |
+| Wine ws2_32.dll | 0d92b310a2c9726fc56aedc506c049ab43280bd7ec3e2a44dc8b023707858590 |
+| Wine user32.dll | a5d21cb52c40c093d35f096573dde0f46672613e4c922874ce8b826ad485a367 |
+| Wine ucrtbase.dll | f43f7110434978853c83ba4d66a6d8d718b8ecd544eae2b4063767675eb83e59 |
+| Package source/app/Madeira/libntdll_unix.a | a7e1261c75f01b0602b171ebe1e14c59ad428868b5ceb915a727d00db33f29b9 |
+| Package source/build/ntdll-unix/virtual_ios.c | 8f58806a4f753b7fab24e697f1b1a95cbc24edd13228587404ec652d03d7312b |
+| Package source/build/ntdll-unix/signal_arm64_ios.c | eda949b14df7a297c8ecc1bbd5b09edbed8e0c20af5cb9cce97693e8187f5929 |
+| Package signed-owned-control/Madeira.app/Madeira | e8b72cc91795e6c68f708724f1762954214e41c77536d0aef7e3693b8ba62dd1 |
+| Staged virtual.o | 382979943f16675d7b472ca0b35321e52b297545f75faa9add64a18b042ee6f8 |
+| Staged virtual_ios.c | de8661a3784502caed8627c08a563b6d71b6394ab8d75a2649c8dc2d9dbeec97 |
+| Guest guest/LoadedClientFactory.inc | 195738206a513c665143b360bf25743b3002c2bba46e345a37594b1cbe427127 |
+| Guest app/WineRoundSelector.inc | 191eb0e5bd36a4b4daab11f956e9f9776b23ecfffda14e79d2ff142af6f23661 |
+| Host verify-fa358eci/stock.txt | c3906b8f6d3acc2ac1cc62f77c27409d4813f5d615fa997fdfd8f976f8a2dd5b |
+| Host verify-fa358eci/staged.txt | 2ba0e46910d7604e10e4e2087e8cfd303a4f671e86852556aea95f02cd3683b6 |
+| Host control-nxb03vei/summary.txt | e8006decf42f63a3ada80c880d22b116e8205cdd6cd53fd5059edfd5ac76726b |
+| Air now-startup.json | fbee85319e51a8d670c21493600dc41bb6fe4a30cc636cedf04f15029063dd6a |
+| Air now-health.json | 884918ae8e37c0042e1f5d75f61d1f13c1ddd292186fc964607aa30c7a51f03f |
+| Air terminal.json | 6a5a1be568224067c0959f308534f8869df1f5df34a6ff5308441fdf76c69ef7 |
+| Air pre/axe.png | d3fab8513d89fd689b38655ff867dd58bc67de33edcaecfd932e86e73ba558d5 |
+| Air verify/axe.png | 2a91d308df0ab707e44b485aa7029bec7b9fc5759e6e6804f55543a35d03dd8b |
+| USB usb-health.json | 1e84af9dacdc912e652c0fd5dc390119fb4f8021c1be29f72d63dae7e307d114 |
+| USB terminal.json | 6a5a1be568224067c0959f308534f8869df1f5df34a6ff5308441fdf76c69ef7 |
+| AXe idle-c6r02mj2/check7/axe.png | 985cee306180f0e661ce3963e3e905024ddd360ec012a3ea829543da80561377 |
+| AXe idle-q6isyv6a/pre/axe.png | e68b902d6f1b9fd78b7eae9fa0b19645ec0acb5016b6828be9e3ce2218ece0cf |
+| AXe idle-q6isyv6a/verify/axe.png | e7f51e294e857b833d6923b712a88279b9d862ca0be6c3676a30bc04e7409b76 |

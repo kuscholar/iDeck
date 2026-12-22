@@ -6,6 +6,7 @@ Host only. Other linked libraries are represented by distinct addresses.
 No app, prefix, Steam client or game is opened. A change to the expected
 fallback should trigger a new capability test before using the adapter.
 """
+import argparse
 import re
 import subprocess
 import tempfile
@@ -87,14 +88,51 @@ int main(void)
 """
 
 
+def lab_harness(source):
+    """Exercise the staged Lab selector with both caller states."""
+    case = harness(source)
+    if 'strcmp(modname,"ideck-lab-rounds.exe")' not in case:
+        raise ValueError("Expected an already staged Lab selector")
+    # Only the identity gate is a fixture. Never invoke the real Wine service.
+    case = case.replace("static NTSTATUS choose(", r"""
+#define STATUS_ACCESS_DENIED 0xc0000022U
+static int admitted, checks;
+int ideck_wine_round_caller(void) { ++checks; return admitted; }
+int32_t (*const ideck_wine_round_table[4096])(void *) = {0};
+static NTSTATUS choose(""")
+    case = case.replace("int main(void)", "static int fallback_cases(void)")
+    return case + r"""
+int main(void) {
+    struct image probe = {"ideck-lab-rounds.exe", {"ideck-lab-rounds.so"}};
+    for (admitted = 0; admitted <= 1; admitted++) {
+        const void *table = NULL;
+        checks = 0;
+        if (fallback_cases() || checks) return 5;
+        NTSTATUS rc = choose(&probe, 0, &table);
+        if (checks != 1) return 6;
+        if (admitted ? rc || table != ideck_wine_round_table
+                     : rc != STATUS_ACCESS_DENIED || table) return 7;
+    }
+    puts("Lab selector gated only the owned probe, never a Steam library");
+    return 0;
+}
+"""
+
+
 def main():
     root = Path(__file__).resolve().parents[3]
-    source = (root / "build/ntdll-unix/virtual_ios.c").read_text()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--staged", type=Path, help="Private staged virtual_ios.c")
+    args = parser.parse_args()
+    if args.staged:
+        code = lab_harness(args.staged.read_text())
+    else:
+        code = harness((root / "build/ntdll-unix/virtual_ios.c").read_text())
     with tempfile.TemporaryDirectory() as temp:
         exe = Path(temp) / "selection"
         subprocess.run(["cc", "-std=gnu11", "-fsanitize=address,undefined",
                         "-fno-sanitize-recover=all", "-pthread", "-x", "c", "-",
-                        "-o", str(exe)], input=harness(source), text=True, check=True)
+                        "-o", str(exe)], input=code, text=True, check=True)
         result = subprocess.run([str(exe)], stderr=subprocess.PIPE, text=True, timeout=10)
         if result.returncode:
             raise SystemExit(result.stderr or f"selector failed at check {result.returncode}")
