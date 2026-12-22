@@ -10,7 +10,14 @@ typedef void *(*client_apps_fn)(struct w_iface *,int32_t,int32_t,const char *);
 typedef int8_t (*apps_subscribed_fn)(struct w_iface *);
 typedef int32_t (*apps_build_fn)(struct w_iface *);
 
-static unsigned probe_client(client_factory_fn factory, int (*observe)(uint32_t)) {
+typedef int8_t (*known_interface_fn)(const char *);
+static unsigned probe_client(client_factory_fn factory, int (*observe)(uint32_t),
+                             known_interface_fn known) {
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+    if (!known) return 92;
+#else
+    (void)known;
+#endif
     int result=-1;
     if (!factory || !observe) return 80;
     struct w_iface *client=factory("SteamClient023",&result);
@@ -36,6 +43,9 @@ static unsigned probe_client(client_factory_fn factory, int (*observe)(uint32_t)
      * Require the cached view and keep the original pipe for release. */
     result=-1;
     if (factory("SteamClient023",&result)!=client || result!=0) return 91;
+#endif
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+    if (known("STEAMAPPS_INTERFACE_VERSION009")!=1) return 93;
 #endif
     int saved=observe((uint32_t)build);
     if (!((client_release_fn)table[1])(client,pipe)) return 88;

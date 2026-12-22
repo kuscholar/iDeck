@@ -11595,3 +11595,129 @@ checks intact. The diagnostic still returns 125.
 | Air 161 before.jpg | b75e86996065c76996776f79e6f27029b8d78158b1c7d963718cd01327f5000c |
 | Air 161 after.jpg | 454ac772ea59abcdfc81933049c6bb5417e02a3c3b4c3019be8dd9771bbc745d |
 | Air 161 web.private | df7f333cfab0bde59002a6dea252932d37e84dc3d89f3b6be17286dbd1e924d9 |
+
+#### Ask the retained Linux client about the Windows Apps009 interface
+
+The signed 199 lsteamclient PE exports Steam_IsKnownInterface.
+The pinned [Windows entry](https://github.com/ValveSoftware/Proton/blob/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient/steamclient_main.c#L613-L620)
+calls load_steamclient before the Unix query. The companion
+[Unix entry](https://github.com/ValveSoftware/Proton/blob/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient/unixlib.cpp#L852-L856)
+returns the native client's answer. The previous table had no slot
+10 handler. The presence of an export cannot establish connectivity.
+
+Base 02f58d4809e82b3871ce52732dc4b7606edad1de. The optional
+IDECK_LAB_KNOWN_INTERFACE control requires the repeat factory
+and asks only about the already-bound Apps009 interface. A new
+wire version requires fresh validation of the same live Linux
+owner and pipe. Linux calls the retained module on the Play
+thread and rechecks the subscription and owner before replying.
+Reject a negative result, stale view, absent symbol, changed
+account, wrong version, early close and old nine-message frames.
+No arbitrary string travels across the wire. The interface check
+does not establish a license or perform Windows SDK discovery.
+
+The initial AArch64 result of 12,336 bytes exceeded the 12,288
+limit. Sharing the revalidation and response logic yielded two
+matching 12,256-byte builds. The two x64 probes matched at 6,144
+bytes. Both legacy controls reproduced the 199 inputs. Private
+iPhoneOS Wine, owner and bridge objects compiled. Host ASan and
+UBSan runs of test-client-unix.py --current --repeat-factory
+--known-interface passed 99 cases before and after sharing.
+Both positives completed eleven messages and released one pipe.
+The thirteenth dispatch was refused after close. The eleven
+new negatives each released once. The old 88 results matched
+with this option off. The PE call site is pinned upstream code.
+SDK, mapping and OS state used fixtures. No new app installation.
+
+On the selected iPad13,1 Build 199 PID 26277 remained at phase 2
+sample 191 with the same startup and game manifest, eight pointer
+jobs and zero failures. The latest connection event was Logged On
+at 12:26:51 UTC. No Play, SDK attempt, JIT activation, save choice
+or restart here. Preserve the other game. After confirmed normal
+remote exit, test the installed 199 mapping and original InitFlat
+on a single request. Version recognition still requires its own
+physical evidence. Windows client discovery, callbacks, gameplay
+and return remain open. Zero qualifying cycles.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| guest/PlayPipe.h | 4f3872599abbd8593022d73f548e915d2c21b9681a0d5ad13faec11a0a555cdf |
+| guest/PlayFactoryWire.inc | f477788dd9839dbe146896eb0f4442a0fb8d1cfc1105b799f1cad4afa38e098c |
+| guest/WindowsClientView.inc | bb62f550af9a8930701eb3dbc26d752e8d9bfa478bdb008822661a47b6cdf704 |
+| guest/windows-client-probe.c | b038d2814dd6262cf5cc30c4709627877fd782401244f7b90ac8f415f6f5121d |
+| app/WineClientUnix.inc | 4503d544dab9fb4a579c279869fb805f15bbb8074e58b3db449976aaba9d66c9 |
+| tests/pipe-control.c | 6ad754ee05b63f841bd5118dbe67fa1e0c828840b95fdde8cae9b69d5f50746c |
+| tests/client-unix-control.inc | b83224b2abc63e13473882bc619b5e859a72ec4c3ec79c4f6edaf341ea6ec897 |
+| tools/client_unix.py | da02adf4aba33dd018815f9aa64653949ca1bd6685e45462e348239209fd3ad4 |
+| tools/test-client-unix.py | 927621de921ae2361945e1a527719bb763661b61cd7959ef08e6c0bd1dc359ba |
+| Input entry.patch | 588f82671f661678641814353c9b594c22b7293fb289f9419223950367de9d07 |
+| Input scale.py | d6a2357307730a66c01902abc5144ce78f6019221c298b7fc659de5379c9a821 |
+| Input pecross.py | e6fd26af36bab31014f18a3743a907282a5ed089b1f9f30fd162b28d6d46ffe0 |
+| Input native.py | 1da33520ab31f7bc18882bb4b826959b1aa7dc48488d1e9a87c5ff83d88ab4fc |
+| Input guest/PlayFactoryCalls.inc | a8afaf0bcd9a26f6fbe37bfb664fabc794680a350d95294b944928d4130619ea |
+| Input guest/LoadedClientFactory.inc | 623db383320fc9c2b3583231ab65991970092adbbe974df4e1893754ec7a90a1 |
+| Input guest/PlayPipe.inc | 310b5f8be4dde25699cb8f84a9223aab00bb24009a748cfe60a98de420b91f67 |
+| Input guest/PlayPaired.cpp | 1ae97d0d275fd9745ad4161a0e7984b2bfe83c603acb5ed6c4e6164e0d35ff54 |
+| Input guest/windows-client-probe.c | b038d2814dd6262cf5cc30c4709627877fd782401244f7b90ac8f415f6f5121d |
+| Input guest/compatibility.c | 4d99b9365c2e8db52c16b17eda5ed301a2dda54d74957b617e9021d94e7af3a0 |
+| Input guest/steam-launch-sdk-observer.c | 3f915b350dccf43bf50b3eb4cc87a828ff6229b8ea0875270190212633ca3f47 |
+| Input guest/glibc-start.S | 8aa4011f978a02769f5f647b99783bfabe6df0dd80415060eb88bf27bd9f5b10 |
+| Input app/AirPlayQuery.inc | 45c2740af62613c3d54e82135a0b569fed4d411817a2564002a28f71acbb08f0 |
+| Input app/WinePlayTable.inc | a6d9f107ebf40b8754b3388986694a63e90427d4f6d5023833dbd8ca958e1960 |
+| Input app/WineClientSelector.inc | 51b68e9b1b61578ea24d8d638cd562b57146635bccea6010c4d6c9fa4e527e77 |
+| Input tools/pe_entry.py | d3944ded690562c3b57ea447095ed3db71cacf3f734cd158581f7ebf46068911 |
+| Input tools/client_unix.py | da02adf4aba33dd018815f9aa64653949ca1bd6685e45462e348239209fd3ad4 |
+| Input tools/client_loader.py | 336eeb7789ad4f887fa5030fc57df5f9961d2d22af55d61bef856ae8676f2eb0 |
+| Input tests/entry-host.h | bb51fb5f84d3112db3561dd0b57b2b2d027044083f4bab250e551ddc933629b6 |
+| Input tests/pipe-control.c | 6ad754ee05b63f841bd5118dbe67fa1e0c828840b95fdde8cae9b69d5f50746c |
+| Input tests/paired-control.cpp | cd6170703a08375218c234ee9f1f47cd701a2a0081848a839d5b214e975fed44 |
+| Upstream LICENSE | 80fda9147f8ee707cd18d1d6d71b307063fa3a02057a7c789de47f7c003510f1 |
+| Upstream steamclient_main.c | b8b621ef50defc545113a6f81236fff7bbf5ae430b7f62828a2d79eaabd35da9 |
+| Upstream unixlib.h | 38c2e08e098694ea8a76e949b950a9c9b91fb379172470fd089497871e174787 |
+| Upstream unixlib_generated.h | eced0e9a6bdaf4ad11b4f575b0e60a7a54f6a31c2ca7a8a61992cca11f779e15 |
+| Upstream winISteamApps.c | 9925860d35b29cbf9010a4e092d2b0b1cca66133acfd4e561984bb91a8d71aaf |
+| Upstream winISteamClient.c | 36a267e4bb3e290eee5f29f0fbbee3cec6bb344681edcb6091a3e62be186be50 |
+| Upstream steamclient_structs.h | 8a8a761d5c5ace2e041043ba8756875e50ab63af16fa3410da36e678d659e688 |
+| Host PE | e6d14fbe42db9ff1a19e5e2659afee5da12315a53d2d82de25cee998c3d2dc6c |
+| Linux libc | 70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13 |
+| Paired Client017ABI.h | d276e913804b98799da10b8e90dc79461507a2f18de24c47e6c58562ea6eddf9 |
+| Paired Client017Fixtures.h | 7d7abc65b9364b16440b9b3c1efdb6549818ec80cd8bd2aff453fc8083a03438 |
+| Paired PairedMethods.h | 8e946ba1f912d4b775a4c3e2d2b9a3d5c35f0dac13625bdd3bf8e61c7699ebff |
+| Host host.c | 744efd1a3947b759ca698a321f9e38a613b4fb985cd9b0574d1d7e3eddebd86f |
+| Host host.o | e24c922e8e8506e497eaa6e019009f6dbdebc006fb36ba623998aabc9de5294f |
+| Host control | 8fcff021a373cb795f591a951b11ec91b943f1d0cbacca52a0835a1bb34afa8e |
+| Host selector.inc | f567ffc05fc07801bae322d7dea1bc74b8a4a5fe4c7482bdfb3a99722af0542c |
+| Host ClientUnixTypes.h | 3eb82621bd1918abd257dc2f56e3d9f7c7d0570c5bd10cf62a6858de9c36860d |
+| Host ClientEntryCalls.inc | deee39a20f114076ee46217bd83b375d75d8a2f2880b61f1c0a0e82fa388bf63 |
+| Host PinnedClientCache.inc | 4e176e5ec7cc7f30a7864a1cc2f3725572a80a09ed83069847157825ca5c7e55 |
+| Host lsteamclient.LICENSE | 80fda9147f8ee707cd18d1d6d71b307063fa3a02057a7c789de47f7c003510f1 |
+| Host results.json | 960bfaea5f57b0398ddede4f1153f204547dbad9aec17ec41cf2d7fd9ee0ccac |
+| Previous checks host1/results.json | 960bfaea5f57b0398ddede4f1153f204547dbad9aec17ec41cf2d7fd9ee0ccac |
+| Previous checks prior88/results.json | b827a7ba6593bb6e0a2457280f8050bbcb5f9363eb5ace7f12cbbfbe26ee7bde |
+| Previous checks cross-bo4dyx6d/new | 7efe915961a09692a11beb7c1ecc09e9c18bf3196c49fe4d48925b0c2579fa80 |
+| Previous Air inputs signed-map.json | d0faaed9c54db76b11b1e756aeb508a06523e89d77e9c4ac130386c236a45350 |
+| Previous Air inputs owned-title-path.exe | 56ae482113f53f74df41ad9fc04272ffa14247b7806afd2813e4dea7f0c2c9d0 |
+| Previous Air inputs ideck-madeira | 9f86d49bfe41f967751a24e701b9b2dd0222604cd0786b9f0a7c868cabcda35f |
+| Previous Air inputs lsteamclient.dll | e6d14fbe42db9ff1a19e5e2659afee5da12315a53d2d82de25cee998c3d2dc6c |
+| ARM64 previous | 9f86d49bfe41f967751a24e701b9b2dd0222604cd0786b9f0a7c868cabcda35f |
+| ARM64 new | d0a61c1ff4b5794075fb10359f6bc3d813776d20e4051c97126a5731bd0d5da1 |
+| ARM64 again | d0a61c1ff4b5794075fb10359f6bc3d813776d20e4051c97126a5731bd0d5da1 |
+| x64 control ideck-lab-rounds.exe | 56ae482113f53f74df41ad9fc04272ffa14247b7806afd2813e4dea7f0c2c9d0 |
+| x64 candidate ideck-lab-rounds.exe | 340562fa3138fe0b92cda544abe802f4a392b5f4321bdce18197455f3becdf8c |
+| x64 repeat ideck-lab-rounds.exe | 340562fa3138fe0b92cda544abe802f4a392b5f4321bdce18197455f3becdf8c |
+| Wine virtual_ios.c | 8f58806a4f753b7fab24e697f1b1a95cbc24edd13228587404ec652d03d7312b |
+| Native virtual_ios.c | c7fa34e5b676bcf3bf44a01e6b1b3476858c5ef94d79be0c27169e5207024284 |
+| Native virtual.o | 0a5898ed313c9c685fe9c83a2a1ec6a32c91fa573b5c5abed46ed69d583daa02 |
+| Native LabBridge.c | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| Native LabBridge.o | 3e297ccce04e4ff1ca5a4470912b3f66422c2bebe627d695c7cbdc261e80c25b |
+| Native WineInitialJoin.c | 141df59dba149200ce346f4b8e0840ab38ba3245dee33e3074dd12c32157f3ab |
+| Native join.o | e6250d03ef26fee8af5a2df200298a7fda1df77123afbdedd7f2410921a1788f |
+| CLI owner199.py | 882a7e9b7402dd972e9bf69fdbabe769f78f9a59dfb29305feefdba6a86b6efd |
+| Air 191 current-startup.json | 9bd00d307b3c2ef425d5c6ab6cc9110588956d31eac8788e53e682e8f736a505 |
+| Air 191 current-health.json | 044aed437e2da9975e0ad961a91c92a4eb24c87b8bb3262d6e4d7e37f8efb2c8 |
+| Air 191 owner.private | 8a1081b5cc3526a26fdbb1c67510bcd4f4532d3567290a2a27ec6e10555d4f4f |
+| Air 191 final.private | 2d7da5955cdfff798c18f231437d1773de6b7b79db61dc25be1b1697c7de3e9b |
+| Air 191 connection.private | 7fd5d5be97e7fe98454c9c8d881f7babb9594fc8112ac57ab42ef71d701a462c |
+| Client exports unixlib.cpp | f911d83bf6b161cb77154a90fb97c1e6863fc2c5f2467bf4c9cb98ce26f5ce8b |
+| Client exports lsteamclient.spec | b50dfa66485c9aa99018915e16401c350da68a315580adcd226efe9146ca6cc3 |
+| Signed PE | e6d14fbe42db9ff1a19e5e2659afee5da12315a53d2d82de25cee998c3d2dc6c |

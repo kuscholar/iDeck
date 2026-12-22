@@ -5,6 +5,9 @@
 #if defined(IDECK_LAB_REPEAT_FACTORY) && !defined(IDECK_LAB_CLIENT_UNIX)
 #error Repeated factory lookup requires the private Unix client transport
 #endif
+#if defined(IDECK_LAB_KNOWN_INTERFACE) && !defined(IDECK_LAB_REPEAT_FACTORY)
+#error Version lookup requires the retained client factory
+#endif
 /* Private calls. An AppID scopes a request, never grants access.
  * The Windows process cannot pass a pipe, user, SDK pointer or version. */
 #ifdef IDECK_LAB_FACTORY_CALLS
@@ -15,6 +18,9 @@ enum { IDECK_OPEN=1, IDECK_FACTORY, IDECK_CREATE, IDECK_CONNECT,
        IDECK_APP_SUBSCRIBED,
 #ifdef IDECK_LAB_REPEAT_FACTORY
        IDECK_RECHECK, IDECK_RESELECT,
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+       IDECK_VERSION_OPEN, IDECK_KNOWN_APPS,
+#endif
 #endif
 #endif
        IDECK_CLOSE, IDECK_ROUNDS=IDECK_CLOSE };
@@ -26,7 +32,9 @@ static inline uint32_t round_kind(unsigned i) {
 #ifndef IDECK_LAB_FACTORY_CALLS
 #error The private Wine client requires the factory transport
 #endif
-#ifdef IDECK_LAB_REPEAT_FACTORY
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+    return i && i<=IDECK_ROUNDS ? 0x70515149u+(i<<24) : 0;
+#elif defined(IDECK_LAB_REPEAT_FACTORY)
     /* A seven-step CLOSE cannot stand in for the revalidation. */
     return i && i<=IDECK_ROUNDS ? 0x60515149u+(i<<24) : 0;
 #else
@@ -56,6 +64,10 @@ static inline bool round_success(const struct ideck_play_query *r,unsigned i) {
 #ifdef IDECK_LAB_CLIENT_UNIX
     /* Revocation is terminal. Only a live positive SDK result can
      * continue. Never accept a generic AppID acknowledgement. */
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+    if (i==IDECK_KNOWN_APPS)
+        return ideck_play_query_matches(r,1,i,round_kind(i)+0x10000u,1);
+#endif
     if (i==IDECK_APP_SUBSCRIBED)
         return ideck_play_query_matches(r,1,i,round_kind(i)+0x10000u,1);
 #endif

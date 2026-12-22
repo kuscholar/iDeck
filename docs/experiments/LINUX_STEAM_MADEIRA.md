@@ -97,6 +97,10 @@ in a private opt-in control. The 88 host cases include actual upstream
 cache code. Air 199 recovered Ratatan details from the screensaver
 with one tap. No Play or game return. See `run83.dec22_repeat_factory`.
 
+The bound Apps009 version query passed 99 host cases. Air 199
+remained in its prior session at sample 191. No Play or title
+execution. See `run83.dec22_known_interface`.
+
 Preserve the live session and use fresh exclusive files per attempt.
 
 

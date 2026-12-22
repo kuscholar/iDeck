@@ -1,3 +1,47 @@
+## Ask the retained Linux client about the Windows Apps009 interface
+
+The signed 199 lsteamclient PE exports Steam_IsKnownInterface.
+The pinned [Windows entry](https://github.com/ValveSoftware/Proton/blob/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient/steamclient_main.c#L613-L620)
+calls load_steamclient before the Unix query. The companion
+[Unix entry](https://github.com/ValveSoftware/Proton/blob/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient/unixlib.cpp#L852-L856)
+returns the native client's answer. The previous table had no slot
+10 handler. The presence of an export cannot establish connectivity.
+
+Base 02f58d4809e82b3871ce52732dc4b7606edad1de. The optional
+IDECK_LAB_KNOWN_INTERFACE control requires the repeat factory
+and asks only about the already-bound Apps009 interface. A new
+wire version requires fresh validation of the same live Linux
+owner and pipe. Linux calls the retained module on the Play
+thread and rechecks the subscription and owner before replying.
+Reject a negative result, stale view, absent symbol, changed
+account, wrong version, early close and old nine-message frames.
+No arbitrary string travels across the wire. The interface check
+does not establish a license or perform Windows SDK discovery.
+
+The initial AArch64 result of 12,336 bytes exceeded the 12,288
+limit. Sharing the revalidation and response logic yielded two
+matching 12,256-byte builds. The two x64 probes matched at 6,144
+bytes. Both legacy controls reproduced the 199 inputs. Private
+iPhoneOS Wine, owner and bridge objects compiled. Host ASan and
+UBSan runs of test-client-unix.py --current --repeat-factory
+--known-interface passed 99 cases before and after sharing.
+Both positives completed eleven messages and released one pipe.
+The thirteenth dispatch was refused after close. The eleven
+new negatives each released once. The old 88 results matched
+with this option off. The PE call site is pinned upstream code.
+SDK, mapping and OS state used fixtures. No new app installation.
+
+On the selected iPad13,1 Build 199 PID 26277 remained at phase 2
+sample 191 with the same startup and game manifest, eight pointer
+jobs and zero failures. The latest connection event was Logged On
+at 12:26:51 UTC. No Play, SDK attempt, JIT activation, save choice
+or restart here. Preserve the other game. After confirmed normal
+remote exit, test the installed 199 mapping and original InitFlat
+on a single request. Version recognition still requires its own
+physical evidence. Windows client discovery, callbacks, gameplay
+and return remain open. Zero qualifying cycles.
+See `run83.dec22_known_interface` for exact hashes.
+
 ## Single Play client factory re-entry and Air 199 screensaver recovery
 
 The prior Windows probe obtained SteamClient023 once. The pinned

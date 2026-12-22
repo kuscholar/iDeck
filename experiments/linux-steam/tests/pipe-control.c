@@ -165,9 +165,23 @@ static void *version(const char *name, int *rc) {
 #endif
 }
 #endif
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+static unsigned known_queries,known_resolves;
+static bool known_apps(const char *name) {
+    assert(!strcmp(name,"STEAMAPPS_INTERFACE_VERSION009"));
+    assert(connected && !closed_pipe && !known_queries++);
+    if (mode==201) switched=true;
+    if (mode==202) deny_subscription=true;
+    return mode!=200;
+}
+#endif
 void *local_lookup(void *sdk,const char *key) {
 #ifdef IDECK_LAB_LOADED_FACTORY
     if (sdk==&module_key) {
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+        if (!strcmp(key,"Steam_IsKnownInterface"))
+            return ++known_resolves==2 && mode==203 ? NULL : (void *)known_apps;
+#endif
         if (!strcmp(key,"CreateInterface")) return failure==11 ? NULL : (void *)version;
         if (!strcmp(key,"Steam_FreeLastCallback") && (failure==12 || mode==59)) return NULL;
         return &module_key;

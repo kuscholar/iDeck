@@ -79,6 +79,11 @@ static int dispatch(unsigned code,void *p,size_t n) {
     if (dispatched==8 && code==4 && mode==195) views.pipe=0;
     if (dispatched==8 && code==4 && mode==190) client_unmap(&mapping.image);
 #endif
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+    if (code==10 && mode==205) client_unmap(&mapping.image);
+    if (code==10 && mode==206) views.user=0;
+    if (code==0 && dispatched==9 && mode==208) views.apps=0;
+#endif
     ++dispatched;
     allowed_block=p;
     allowed_size=n;
@@ -127,9 +132,14 @@ static int run_vtable(void) {
         [23]=winISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetAppBuildId};
     wclient.vtable=client;
     wapps.vtable=apps;
-    assert(probe_client(NULL,probe_observe)==80);
-    assert(probe_client(CreateInterface,NULL)==80);
-    unsigned result=probe_client(CreateInterface,probe_observe);
+    known_interface_fn known=NULL;
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+    assert(probe_client(CreateInterface,probe_observe,NULL)==92);
+    known=Steam_IsKnownInterface;
+#endif
+    assert(probe_client(NULL,probe_observe,known)==80);
+    assert(probe_client(CreateInterface,NULL,known)==80);
+    unsigned result=probe_client(CreateInterface,probe_observe,known);
 #ifdef IDECK_LAB_REPEAT_FACTORY
     if (mode==192) {
         assert(result==91 && !seen_build && dispatched==9 && client_constructions==2);
@@ -179,6 +189,10 @@ static void *linux_worker(void *arg) {
             if (q.sequence==IDECK_RESELECT && mode==183) deny_subscription=true;
             if (q.sequence==IDECK_RESELECT && mode==191) calls.rounds.factory.client=&other_client;
         }
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+        if (q.sequence==IDECK_KNOWN_APPS && mode==209) switched=true;
+        if (q.sequence==IDECK_VERSION_OPEN && mode==210) deny_subscription=true;
+#endif
         unsigned lookups=factory_calls;
 #endif
         assert(factory_round(&calls,&session,&q,&r));
@@ -267,6 +281,14 @@ static int run_entry(void) {
         return 10;
     }
 #endif
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+    if (mode==207) {
+        assert(!winISteamClient_SteamClient023_BReleaseSteamPipe(client,pipe));
+        return 10;
+    }
+    if (!Steam_IsKnownInterface(mode==204 ? "STEAMAPPS_INTERFACE_VERSION008" : exact_apps)) return 11;
+    assert(!status);
+#endif
     if (!winISteamClient_SteamClient023_BReleaseSteamPipe(client,pipe+(mode==149))) return IDECK_ROUNDS+1;
     assert(!status && dispatched==IDECK_ROUNDS+1);
     return 0;
@@ -314,7 +336,17 @@ int main(int argc,char **argv) {
         assert(!round_reply(&old,i));
     }
 #endif
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+    for (unsigned i=1;i<=9;i++) {
+        struct ideck_play_query old={1,i,0x60515149u+(i<<24),2949320};
+        assert(!round_request(&old,i));
+        old.kind+=0x10000u;
+        assert(!round_reply(&old,i));
+    }
+    assert(used==9 && ideck_wine_client_table[10] && !ideck_wine_client_table[1]);
+#else
     assert(used==8 && !ideck_wine_client_table[1]);
+#endif
     assert(ideck_air_exchange(dir)<0);
     pthread_t worker;
     assert(!pthread_create(&worker,NULL,linux_worker,NULL));
@@ -336,9 +368,13 @@ int main(int argc,char **argv) {
     if (mode==174 || mode==175) assert(calls_017()==(mode==174 ? 7u : 9u));
 #endif
 #ifdef IDECK_LAB_REPEAT_FACTORY
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+    if (!step || (mode>=200 && mode<=202)) assert(known_queries==1);
+    else if (mode>=203 && mode<=210) assert(!known_queries);
+#endif
     if (!step) assert(client_constructions==1 && app_constructions==1);
     free_fixture_cache();
-    if (!step || (mode>=180 && mode<=195)) {
+    if (!step || (mode>=180 && mode<=195) || (mode>=200 && mode<=210)) {
         assert(connected==1 && opened_pipe==1 && closed_pipe==1 && starts==1);
         assert(initialized==1 && stopped==1);
     }

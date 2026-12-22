@@ -41,7 +41,7 @@ static struct {
 static int client_text(const char *s,const char *expected,size_t len) {
     return s && ideck_client_region(s,len,0) && !memcmp(s,expected,len);
 }
-enum client_entry { ENTRY_REFUSED, ENTRY_FIRST, ENTRY_REPEAT };
+enum client_entry { ENTRY_REFUSED, ENTRY_FIRST, ENTRY_REPEAT, ENTRY_VERSION };
 static enum client_entry client_enter(unsigned previous,void *block,size_t bytes) {
     if (!ideck_wine_client_caller() || !block || !ideck_client_region(block,bytes,1)) return 0;
     pthread_mutex_lock(&lock);
@@ -53,6 +53,12 @@ static enum client_entry client_enter(unsigned previous,void *block,size_t bytes
         (previous==IDECK_OPEN && lab_calls.completed==IDECK_RECHECK)) {
         previous=lab_calls.completed;
         entry=ENTRY_REPEAT;
+    }
+#endif
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+    if (previous==0 && lab_calls.completed==IDECK_RESELECT) {
+        previous=IDECK_RESELECT;
+        entry=ENTRY_VERSION;
     }
 #endif
     /* One local GetISteamApps call in addition to the wire steps. */
@@ -92,6 +98,9 @@ static int32_t client_init(void *block) {
     unsigned step=IDECK_OPEN;
 #ifdef IDECK_LAB_REPEAT_FACTORY
     if (entry==ENTRY_REPEAT) step=IDECK_RECHECK;
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+    if (entry==ENTRY_VERSION) step=IDECK_VERSION_OPEN;
+#endif
 #endif
     uint32_t result;
     int ok=(entry==ENTRY_FIRST || retained_client_views()) &&
@@ -171,9 +180,24 @@ static int32_t client_subscribed(void *block) {
     if (ok) p->_ret=(int8_t)result;
     return client_leave(ok,IDECK_APP_SUBSCRIBED);
 }
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+static int32_t client_known_apps(void *block) {
+    struct steamclient_Steam_IsKnownInterface_params *p=block;
+    if (!client_enter(IDECK_VERSION_OPEN,p,sizeof *p)) return CLIENT_DENIED;
+    uint32_t result=0;
+    int ok=retained_client_views() && !p->_ret &&
+        client_text(p->version,"STEAMAPPS_INTERFACE_VERSION009",sizeof "STEAMAPPS_INTERFACE_VERSION009") &&
+        client_send(IDECK_KNOWN_APPS,&result);
+    int32_t status=client_leave(ok,IDECK_KNOWN_APPS);
+    p->_ret=status ? 0 : (int8_t)result;
+    return status;
+}
+#endif
 static int32_t client_release(void *block) {
     struct ISteamClient_SteamClient023_BReleaseSteamPipe_params *p=block;
-#ifdef IDECK_LAB_REPEAT_FACTORY
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+    if (!client_enter(IDECK_KNOWN_APPS,p,sizeof *p)) return CLIENT_DENIED;
+#elif defined(IDECK_LAB_REPEAT_FACTORY)
     if (!client_enter(IDECK_RESELECT,p,sizeof *p)) return CLIENT_DENIED;
 #else
     if (!client_enter(IDECK_APP_SUBSCRIBED,p,sizeof *p)) return CLIENT_DENIED;
@@ -187,6 +211,9 @@ static int32_t client_release(void *block) {
 /* Unused calls retain Madeira's unsupported result. Never truncate
  * indices, widen the Wine guard, or route a Steam module to lab_pump. */
 int32_t (*const ideck_wine_client_table[4096])(void *)={
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+    [10]=client_known_apps,
+#endif
     [0]=client_init, [4]=client_factory, [151]=client_subscribed, [174]=client_build,
     [3457]=client_create, [3458]=client_release, [3459]=client_connect,
     [3472]=client_apps

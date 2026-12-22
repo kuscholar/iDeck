@@ -17,10 +17,13 @@ for name in ('output', 'upstream', 'paired', 'pe', 'virtual'):
     parser.add_argument(name, type=Path)
 parser.add_argument('--current', action='store_true', help='Use the paired current User and Utils fixtures')
 parser.add_argument('--repeat-factory', action='store_true', help='Require the same client on a second PE lookup')
+parser.add_argument('--known-interface', action='store_true', help='Ask the Linux client to recognize Apps009')
 args = parser.parse_args()
+if args.known_interface and not args.repeat_factory:
+    parser.error('--known-interface requires --repeat-factory')
 out = args.output.absolute()
 out.mkdir(mode=0o700)
-generate(args.upstream, out)
+generate(args.upstream, out, known_interface=args.known_interface)
 if args.repeat_factory:
     main = pinned(args.upstream / 'steamclient_main.c',
                   'b8b621ef50defc545113a6f81236fff7bbf5ae430b7f62828a2d79eaabd35da9')
@@ -63,6 +66,8 @@ defs = ['-DIDECK_LAB_' + k + '=1' for k in
          'CLIENT_VIEWS', 'FACTORY_CALLS', 'CLIENT017', 'PAIRED_METHODS', 'CLIENT_UNIX')]
 if args.repeat_factory:
     defs.append('-DIDECK_LAB_REPEAT_FACTORY=1')
+if args.known_interface:
+    defs.append('-DIDECK_LAB_KNOWN_INTERFACE=1')
 if args.current:
     defs.append('-DIDECK_LAB_CURRENT_VIEWS=1')
 subprocess.run(['xcrun', 'clang', *flags, *defs, '-I', out, '-I', guest,
@@ -82,6 +87,9 @@ if args.repeat_factory:
     cases.update({56: 10, 58: 10, 149: 10, 180: 8, 181: 8, 182: 9, 183: 9,
                   184: 9, 185: 8, 186: 8, 187: 10, 188: 8, 189: 8, 190: 9, 191: 9, 192: 91,
                   193: 8, 194: 8, 195: 9})
+if args.known_interface:
+    cases.update({56: 12, 58: 12, 149: 12, 200: 11, 201: 11, 202: 11, 203: 11,
+                  204: 11, 205: 11, 206: 11, 207: 10, 208: 11, 209: 11, 210: 11})
 results = {}
 for mode, step in cases.items():
     folder = out / str(mode) / '12345678-1234-1234-1234-123456789abc'

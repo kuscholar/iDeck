@@ -35,7 +35,11 @@ static unsigned run_client(void) {
     DWORD n=GetModuleFileNameW(module,found,128);
     if (n && n<128 && equals(found,path)) {
         client_factory_fn factory=(client_factory_fn)GetProcAddress(module,"CreateInterface");
-        status=probe_client(factory,lab_sdk_observe);
+        known_interface_fn known=NULL;
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+        known=(known_interface_fn)GetProcAddress(module,"Steam_IsKnownInterface");
+#endif
+        status=probe_client(factory,lab_sdk_observe,known);
     }
     return FreeLibrary(module) ? status : 78;
 }

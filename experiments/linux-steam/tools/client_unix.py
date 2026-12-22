@@ -22,13 +22,16 @@ METHODS = {
 }
 
 
-def generate(root, out):
+def generate(root, out, *, known_interface=False):
+    methods = dict(METHODS)
+    if known_interface:
+        methods['steamclient_Steam_IsKnownInterface'] = (10, 9)
     client = pinned(root / 'winISteamClient.c',
                     '36a267e4bb3e290eee5f29f0fbbee3cec6bb344681edcb6091a3e62be186be50')
     types = pinned(root / 'unixlib_generated.h',
                    'eced0e9a6bdaf4ad11b4f575b0e60a7a54f6a31c2ca7a8a61992cca11f779e15')
     codes = re.findall(r'^    unix_(\w+),', types.split('enum unix_funcs\n{')[1], re.M)
-    if len(codes) != 6556 or any(codes[v[0]] != k for k, v in METHODS.items()):
+    if len(codes) != 6556 or any(codes[v[0]] != k for k, v in methods.items()):
         raise ValueError('Review upstream dispatch changes')
     apps = pinned(root / 'winISteamApps.c',
                   '9925860d35b29cbf9010a4e092d2b0b1cca66133acfd4e561984bb91a8d71aaf')
@@ -44,7 +47,14 @@ def generate(root, out):
     entry = (out / 'PrivateEntry.inc').read_text()
     blocks = [entry.split('#pragma pack(push,1)')[1].split('#pragma pack(pop)')[0]]
     sites = [entry.split('#else\n')[-1].rsplit('#endif', 1)[0]]
-    for name in METHODS:
+    if known_interface:
+        unix = pinned(root / 'unixlib.h',
+                      '38c2e08e098694ea8a76e949b950a9c9b91fb379172470fd089497871e174787')
+        main = pinned(root / 'steamclient_main.c',
+                      'b8b621ef50defc545113a6f81236fff7bbf5ae430b7f62828a2d79eaabd35da9')
+        blocks.append(part(unix, '\nstruct steamclient_Steam_IsKnownInterface_params\n', '\n};'))
+        sites.append('static ' + part(main, '\nint8_t CDECL Steam_IsKnownInterface(', '\n}'))
+    for name in methods:
         if name.startswith(CLIENT) or name == SUB:
             blocks.append(part(types, '\nstruct ' + name + '_params\n', '\n};'))
             start = re.findall(r'^.*__thiscall win' + name + r'\(', apps if name == SUB else client, re.M)
@@ -52,8 +62,8 @@ def generate(root, out):
                 raise ValueError(name)
             sites.append('static ' + part(apps if name == SUB else client, start[0], '\n}'))
     checks = [f'_Static_assert(sizeof(struct {k}_params)=={v[1]},"{k}");'
-              for k, v in METHODS.items()]
-    enum = [f'    unix_{k}={v[0]},' for k, v in METHODS.items()]
+              for k, v in methods.items()]
+    enum = [f'    unix_{k}={v[0]},' for k, v in methods.items()]
     header = ['// Private lsteamclient declarations. Retain lsteamclient.LICENSE.',
               '#pragma once', '#include <stdint.h>', 'typedef uint64_t UINT64;',
               '#pragma pack(push,1)', *blocks, '#pragma pack(pop)',

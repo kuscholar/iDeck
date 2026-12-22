@@ -18,15 +18,26 @@ static bool factory_round(struct play_factory_calls *s,struct ideck_play_sdk_sco
         /* factory_owner_matches just required the original SDK and an
          * actual CreateInterface("SteamClient023") on the retained module.
          * No new SDK initialization, user connection or pipe on re-entry. */
-        if (i==IDECK_RECHECK || i==IDECK_RESELECT) {
-            if (s->rounds.user<=0 || !s->rounds.apps009 ||
-                s->rounds.factory.client!=s->client) {
-                end_factory_calls(s);
-                *r=(struct ideck_play_query){1,i,q->kind-0xc0000u,22};
-            } else {
-                ++s->rounds.next;
-                *r=(struct ideck_play_query){1,i,q->kind+0x10000u,q->appid};
+        bool recheck=i==IDECK_RECHECK || i==IDECK_RESELECT;
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+        recheck=recheck || i==IDECK_VERSION_OPEN || i==IDECK_KNOWN_APPS;
+#endif
+        if (recheck) {
+            bool ok=s->rounds.user>0 && s->rounds.apps009 &&
+                s->rounds.factory.client==s->client;
+            uint32_t value=q->appid;
+#ifdef IDECK_LAB_KNOWN_INTERFACE
+            /* The original factory owns the version query. Never pass a
+             * caller's string or a client pointer across the wire. */
+            if (ok && i==IDECK_KNOWN_APPS) {
+                bool (*known)(const char *)=dlsym(s->rounds.factory.module,"Steam_IsKnownInterface");
+                value=known && known("STEAMAPPS_INTERFACE_VERSION009");
+                ok=value && factory_owner_matches(s,sdk);
             }
+#endif
+            if (ok) ++s->rounds.next;
+            else end_factory_calls(s);
+            *r=(struct ideck_play_query){1,i,ok ? q->kind+0x10000u : q->kind-0xc0000u,ok ? value : 22u};
             return round_reply(r,i);
         }
 #endif
