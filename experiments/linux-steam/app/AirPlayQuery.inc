@@ -114,6 +114,11 @@ static ssize_t air_io(struct transaction *t, void *out, const void *in) {
     return result;
 }
 
+#ifdef IDECK_LAB_CLIENT_UNIX
+/* One transport per build. The file pump cannot consume a native ACK. */
+#include "AirClientService.inc"
+int ideck_air_exchange(const char *path) { (void)path; return -1; }
+#else
 /* Only the native caller knows this fresh owned prefix. No game paths,
  * save data or client credentials are accepted as transport. */
 int ideck_air_exchange(const char *path) {
@@ -186,6 +191,7 @@ int ideck_air_exchange(const char *path) {
     return status;
 }
 
+#endif
 #ifdef IDECK_LAB_WINE_ROUND_TABLE
 #include "WineRoundService.inc"
 #endif

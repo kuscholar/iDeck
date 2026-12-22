@@ -50,6 +50,9 @@ int ideck_wine_round_caller(void) {
     pthread_mutex_unlock(&lock);
     return ok && ideck_air_live() && ideck_title_storage_active();
 }
+#ifdef IDECK_LAB_CLIENT_UNIX
+#include "WineClientUnix.inc"
+#else
 #ifdef IDECK_LAB_FACTORY_CALLS
 #define LAB_LAST_STEP 6
 #else
@@ -93,6 +96,7 @@ int32_t (*const ideck_wine_round_table[4096])(void *)={
     lab_round_5,lab_round_6,
 #endif
 };
+#endif
 unsigned ideck_wine_round_counter(unsigned key) {
     pthread_mutex_lock(&lock);
     unsigned value=key==0 ? lab_calls.completed : key==1 ? lab_calls.calls : lab_calls.denied;

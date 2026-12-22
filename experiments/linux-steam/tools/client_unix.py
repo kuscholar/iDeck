@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception
+"""Private lsteamclient ABI selection for the Wine client transport.
+Use the same upstream source pin and notice as pe_entry.py.
+"""
+from pathlib import Path
+import re
+from client017_abi import pinned
+from paired_methods import part
+from pe_entry import emit
+
+CLIENT = 'ISteamClient_SteamClient023_'
+METHODS = {
+    'steamclient_init': (0, 26),
+    'steamclient_CreateInterface': (4, 24),
+    'ISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetAppBuildId': (174, 12),
+    CLIENT + 'CreateSteamPipe': (3457, 12),
+    CLIENT + 'BReleaseSteamPipe': (3458, 13),
+    CLIENT + 'ConnectToGlobalUser': (3459, 16),
+    CLIENT + 'GetISteamApps': (3472, 32),
+}
+
+
+def generate(root, out):
+    client = pinned(root / 'winISteamClient.c',
+                    '36a267e4bb3e290eee5f29f0fbbee3cec6bb344681edcb6091a3e62be186be50')
+    types = pinned(root / 'unixlib_generated.h',
+                   'eced0e9a6bdaf4ad11b4f575b0e60a7a54f6a31c2ca7a8a61992cca11f779e15')
+    codes = re.findall(r'^    unix_(\w+),', types.split('enum unix_funcs\n{')[1], re.M)
+    if len(codes) != 6556 or any(codes[v[0]] != k for k, v in METHODS.items()):
+        raise ValueError('Review upstream dispatch changes')
+    emit(root, out)
+    entry = (out / 'PrivateEntry.inc').read_text()
+    blocks = [entry.split('#pragma pack(push,1)')[1].split('#pragma pack(pop)')[0]]
+    sites = [entry.split('#else\n')[-1].rsplit('#endif', 1)[0]]
+    for name in METHODS:
+        if name.startswith(CLIENT):
+            blocks.append(part(types, '\nstruct ' + name + '_params\n', '\n};'))
+            start = re.findall(r'^.*__thiscall win' + name + r'\(', client, re.M)
+            if len(start) != 1:
+                raise ValueError(name)
+            sites.append('static ' + part(client, start[0], '\n}'))
+    checks = [f'_Static_assert(sizeof(struct {k}_params)=={v[1]},"{k}");'
+              for k, v in METHODS.items()]
+    enum = [f'    unix_{k}={v[0]},' for k, v in METHODS.items()]
+    header = ['// Private lsteamclient declarations. Retain lsteamclient.LICENSE.',
+              '#pragma once', '#include <stdint.h>', 'typedef uint64_t UINT64;',
+              '#pragma pack(push,1)', *blocks, '#pragma pack(pop)',
+              'enum {', *enum, '};', *checks]
+    for n, lines in [('ClientUnixTypes.h', header), ('ClientEntryCalls.inc', sites)]:
+        with (out / n).open('x') as f:
+            f.write('\n'.join(lines) + '\n')
+
+
+if __name__ == '__main__':
+    import sys
+    generate(Path(sys.argv[1]), Path(sys.argv[2]))

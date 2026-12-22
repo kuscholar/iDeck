@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception
+"""Bounded host control. No client installation, prefix, game or credentials."""
+import argparse
+import json
+import hashlib
+import runpy
+import subprocess
+from pathlib import Path
+from client_unix import generate
+
+parser = argparse.ArgumentParser(description=__doc__)
+for name in ('output', 'upstream', 'paired', 'pe', 'virtual'):
+    parser.add_argument(name, type=Path)
+args = parser.parse_args()
+out = args.output.absolute()
+out.mkdir(mode=0o700)
+generate(args.upstream, out)
+lab = Path(__file__).resolve().parents[1]
+tests, guest = lab / 'tests', lab / 'guest'
+# File provenance control only. The host selector below uses a fixture
+# module identity. It does not verify a live Wine mapping.
+def matches(data):
+    return hashlib.sha256(data).hexdigest() == (
+        'e6d14fbe42db9ff1a19e5e2659afee5da12315a53d2d82de25cee998c3d2dc6c')
+
+
+image = args.pe.read_bytes()
+if args.pe.name != 'lsteamclient.dll' or not matches(image) or matches(image[:-1]):
+    raise ValueError('Unexpected private x64 client')
+stock = args.virtual.read_bytes()
+if hashlib.sha256(stock).hexdigest() != (
+        '8f58806a4f753b7fab24e697f1b1a95cbc24edd13228587404ec652d03d7312b'):
+    raise ValueError('Review Wine selector changes')
+anchor = '        if (match && strstr(match, "winemetal")) {'
+selector = (lab / 'app/WineClientSelector.inc').read_text()
+if stock.decode().count(anchor) != 1:
+    raise ValueError('Wine selector anchor')
+stage = stock.decode().replace(anchor, selector + anchor)
+harness = runpy.run_path(str(lab / 'tools/test-steam-unixlib.py'))['harness']
+code = harness(stage).split('int main(void)')[0]
+(out / 'selector.inc').write_text('#define STATUS_ACCESS_DENIED 0xc0000022U\n' + code)
+sdk = (tests / 'pipe-control.c').read_text().split('int main(void)')[0]
+air = (tests / 'air-query-close.c').read_text().split('#if IDECK_LAB_PLAY_ROUNDS')[0]
+owner = (tests / 'factory-wire-control.c').read_text().split('static int lab_attach')[0]
+owner = owner.replace('#include <windows.h>', 'typedef unsigned DWORD; typedef int BOOL;')
+(out / 'host.c').write_text(sdk + """
+#undef CASE
+#undef dlopen
+#undef dlclose
+""" + air + owner + '\n#include "client-unix-control.inc"\nvoid change_owner(void) { switched=true; }\n')
+flags = ['-Wall', '-Wextra', '-Werror', '-Wno-unused-function',
+         '-fsanitize=address,undefined', '-fno-sanitize-recover=all']
+defs = ['-DIDECK_LAB_' + k + '=1' for k in
+        ('LOADED_FACTORY', 'WINE_ROUND_TABLE', 'GLOBAL_PIPE', 'PLAY_ROUNDS',
+         'CLIENT_VIEWS', 'FACTORY_CALLS', 'CLIENT017', 'PAIRED_METHODS', 'CLIENT_UNIX')]
+subprocess.run(['xcrun', 'clang', *flags, *defs, '-I', out, '-I', guest,
+                '-I', tests, '-I', lab / 'app', '-c', out / 'host.c', '-o', out / 'host.o'],
+               check=True, timeout=60)
+subprocess.run(['xcrun', 'clang++', '-std=c++17', *flags, '-I', args.paired,
+                tests / 'paired-control.cpp', guest / 'PlayPaired.cpp', out / 'host.o',
+                '-o', out / 'control'], check=True, timeout=60)
+cases = {0: 0, 53: 2, 54: 4, 55: 6, 56: 7, 57: 3, 58: 7, 59: 2, 61: 2, 62: 3,
+         130: 1, 133: 1, 140: 2, 141: 4, 142: 5, 143: 5, 144: 2,
+         145: 3, 147: 1, 148: 6, 149: 7, 146: 3}
+cases.update((n, 6) for n in range(101, 125))
+results = {}
+for mode, step in cases.items():
+    folder = out / str(mode) / '12345678-1234-1234-1234-123456789abc'
+    folder.mkdir(mode=0o700, parents=True)
+    p = subprocess.run([out / 'control', str(mode), str(step)], cwd=folder, timeout=15,
+                       capture_output=True, text=True)
+    if p.returncode or p.stderr or list(folder.iterdir()):
+        raise RuntimeError((mode, p.returncode, p.stderr[:250]))
+    results[mode] = p.stdout.strip()
+(out / 'results.json').write_text(json.dumps(results, indent=2))
+print(len(results), 'two-thread Unix client cases passed')

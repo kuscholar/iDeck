@@ -1,3 +1,74 @@
+## Retained Air USB listener and the private Wine client table
+
+Air 4 stayed on 196, PID 24745. The startup hash, installed
+Ratatan manifest, compatibility executable and Linux SDK matched.
+At sample 152 Steam showed idle art and Crab Game Away. At 224
+the guest surface was black with a pointer. Neither screen proves
+the other computer has quit. Preserve the session. No Play sent.
+
+Two attempts on a blank area returned attachment unavailable and
+input unsent. Neither increased the six local pointer writes. Eleven
+filtered enumerations saw one selected Air and no detach was observed.
+The old harness recorded a tap file even for an error. Inspect its
+contents. A matching read-only comparison showed three destroyed
+pending scope tasks, four Listen subscriptions and six reconnects
+with the same USB connection id. The pinned iphone-control
+[watcher](https://github.com/Derrors/iphone-control/blob/d4c72219e7d0aae7b886983ad5c34e9d4fddb757/crates/ictl-daemon/src/watch.rs)
+advances the mux generation on listener loss and reconnection.
+Retaining a strong reference to each existing scoped handler until
+completion and cancelling outstanding tasks at shutdown reduced
+that to one subscription and zero reconnects. The filter, real
+disconnects and device policy stay unchanged. The host test holds
+a waiting task over five collection passes and verifies cleanup.
+
+The retained harness delivered two separate blank-area taps. The
+pointer moved to (143,164) then (851,144). Local pointer writes
+went from 6 to 8 to 10 with no failures. No reconnect on either
+attempt. The Steam webhelper log recorded Screensaver WasHidden 1
+at 11:31:13 and browser shutdown workaround at 11:31:28 UTC.
+The subsequent display was still black. A separate CoreDevice
+Back command timed out at 16 seconds. Sample 265 had no navigation
+or key writes, frame count 652 and no Play. The render log was
+unavailable. This establishes a relay lifetime problem and a separate
+unresolved repaint problem. It does not establish an unplug or crash.
+
+The Play handler still reports 125 before title launch. The last
+original Windows SDK failure was installation discovery, stage 4,
+status 41. The 197 diagnostic uses its own PE entry sites. Neither
+build provides the Windows client to the game. The opt-in
+IDECK_LAB_CLIENT_UNIX path stages a separate x64 Wine table for
+one retained Linux owner. Seven pinned entries cover initialization,
+factory, pipe, user connection, Apps009 view, build read and release.
+The Linux side retains its existing owner and subscription checks.
+The native side waits at most 500 polls with a five-second deadline
+per exchange and disables file exchange in this mode. Local view
+indices have no authorization value. No Steam credentials or client
+objects are serialized. The default build stays unchanged.
+
+Two private full module builds matched. A truncated byte sequence
+failed the offline pin. The host compiled the selected upstream
+call bodies and actual Wine fallback branch with fixture image
+identity, Win32 calls, thread state, pointer checks and SDK.
+An initial compile lacked fixture declarations. The first selector
+test rejected normal binder stderr. Scope the test log suppression
+to the binder. All 46 ASan and UBSan cases passed. An unadmitted
+or different same-name module was denied, wow64 refused and Metal
+preserved. The positive case selected the table, completed six
+Linux exchanges in seven calls, released the pipe once and denied
+an eighth call after close. Owner loss, wrong argument versions,
+stale replies and timeout failed closed. Three iOS ARM64 objects
+compiled. No live image was admitted and no new app was installed.
+
+Next verify a trusted Wine loader binding from the exact file to the
+mapped module before using these slots. Verify the original Windows
+SDK can discover and initialize the client in the same Play. Resolve
+remaining typed methods and callback lifetime without widening the
+4096-slot guard. Keep the diagnostic unavailable to titles in the
+meantime. For the display compare a full RFB request and current
+Steam window visibility in the same process. Only resume Play after
+ordinary remote game exit. Zero of two qualifying cycles.
+See `run83.dec22_client_unix` for exact hashes.
+
 ## Build 197 private Windows entry sites and the retained Linux owner
 
 Question for the private diagnostic caller. Can the original

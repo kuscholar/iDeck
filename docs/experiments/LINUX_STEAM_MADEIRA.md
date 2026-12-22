@@ -66,6 +66,12 @@ remained on the same startup without a new Play. Wait for normal
 remote game exit. The original Windows SDK still lacks an attached
 client. See `run83.dec22_b197_entry`.
 
+Air 196 recovered physical pointer delivery after retaining USB
+listener tasks. The guest stayed black after the screensaver hid.
+The private client table passed 46 host cases. The loader and
+original Windows SDK remain unconnected. No new Play or game.
+See `run83.dec22_client_unix`.
+
 Preserve the live session and use fresh exclusive files per attempt.
 
 

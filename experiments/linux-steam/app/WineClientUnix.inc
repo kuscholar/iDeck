@@ -1,0 +1,155 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
+/* Private Wine Unix library for a single retained Play. Only the admitted
+ * initial thread may touch the local views. Linux owns the real factory,
+ * dedicated pipe, global-user connection and Apps009. Local references
+ * index those objects for this one lifetime. No account data on the wire. */
+#include "PlayPipe.h"
+#include "ClientUnixTypes.h"
+#if !defined(IDECK_LAB_FACTORY_CALLS) || !defined(IDECK_LAB_GLOBAL_PIPE)
+#error Requires the original six-round Linux factory
+#endif
+
+/* The private loader supplies its own verified module identity once.
+ * No implicit registration or PE-facing setter. */
+static const void *client_image;
+int ideck_wine_client_image(const void *module) {
+    if (!module || !ideck_wine_client_caller()) return 0;
+    pthread_mutex_lock(&lock);
+    int ok=lab_caller_locked() && module==client_image;
+    pthread_mutex_unlock(&lock);
+    return ok;
+}
+int ideck_wine_client_admit(const void *verified_base) {
+    if (!verified_base || !ideck_wine_client_caller()) return 0;
+    pthread_mutex_lock(&lock);
+    int ok=lab_caller_locked() && !client_image && !lab_calls.calls;
+    if (ok) client_image=verified_base;
+    pthread_mutex_unlock(&lock);
+    return ok;
+}
+int ideck_wine_client_caller(void) {
+    struct stat st;
+    return ideck_wine_round_caller() && !lstat(lab_calls.path,&st) &&
+        S_ISDIR(st.st_mode) && st.st_dev==lab_calls.dev && st.st_ino==lab_calls.ino &&
+        st.st_uid==geteuid() && !(st.st_mode&077);
+}
+
+/* No PE arguments are accepted without a caller-provided region check.
+ * A module name, thread ID or AppID alone does not admit a call. */
+extern int ideck_client_region(const void *,size_t,int);
+enum { CLIENT_DENIED=(int32_t)0xc0000022, CLIENT_ERROR=(int32_t)0xc0000001 };
+static struct {
+    uint64_t client,apps;
+    int32_t pipe,user;
+    int busy;
+} views;
+static int client_text(const char *s,const char *expected,size_t len) {
+    return s && ideck_client_region(s,len,0) && !memcmp(s,expected,len);
+}
+static int client_enter(unsigned previous,void *block,size_t bytes) {
+    if (!ideck_wine_client_caller() || !block || !ideck_client_region(block,bytes,1)) return 0;
+    pthread_mutex_lock(&lock);
+    int ok=client_image && lab_caller_locked() && !views.busy && lab_calls.completed==previous &&
+        lab_calls.calls<8;
+    if (ok) { views.busy=1; ++lab_calls.calls; }
+    else ++lab_calls.denied;
+    pthread_mutex_unlock(&lock);
+    return ok;
+}
+static int32_t client_leave(int ok,unsigned step) {
+    pthread_mutex_lock(&lock);
+    views.busy=0;
+    if (!lab_caller_locked()) ok=0;
+    if (ok) lab_calls.completed=step;
+    if (!ok || step==IDECK_CLOSE) {
+        views=(__typeof__(views)){0};
+        client_image=NULL;
+        lab_calls.done=1;
+    }
+    pthread_mutex_unlock(&lock);
+    if (!ok) ideck_air_finish();
+    return ok ? 0 : CLIENT_ERROR;
+}
+static int client_send(unsigned step,uint32_t *value) {
+    return ideck_air_client_step(step,value) && ideck_wine_client_caller();
+}
+static int32_t client_init(void *block) {
+    struct steamclient_init_params *p=block;
+    if (!client_enter(0,p,sizeof *p)) return CLIENT_DENIED;
+    uint32_t result;
+    int ok=p->g_tmppath && !p->steam_app_id_unset &&
+        client_text(p->steam_app_id,"2949320",8) &&
+        p->ignore_child_processes_unset==1 && !p->ignore_child_processes &&
+        client_send(IDECK_OPEN,&result);
+    return client_leave(ok,IDECK_OPEN);
+}
+static int32_t client_factory(void *block) {
+    struct steamclient_CreateInterface_params *p=block;
+    if (!client_enter(IDECK_OPEN,p,sizeof *p)) return CLIENT_DENIED;
+    uint32_t result;
+    int ok=!p->_ret.handle && client_text(p->name,"SteamClient023",sizeof "SteamClient023") &&
+        (!p->return_code || ideck_client_region(p->return_code,sizeof(int),1)) &&
+        client_send(IDECK_FACTORY,&result);
+    if (ok) {
+        /* Linux's bind_factory already requires CreateInterface rc==0. */
+        if (p->return_code) *p->return_code=0;
+        p->_ret.handle=views.client=IDECK_FACTORY;
+    }
+    return client_leave(ok,IDECK_FACTORY);
+}
+static int32_t client_create(void *block) {
+    struct ISteamClient_SteamClient023_CreateSteamPipe_params *p=block;
+    if (!client_enter(IDECK_FACTORY,p,sizeof *p)) return CLIENT_DENIED;
+    uint32_t result;
+    int ok=views.client && p->u_iface.handle==views.client && !p->_ret &&
+        client_send(IDECK_CREATE,&result);
+    if (ok) p->_ret=views.pipe=IDECK_CREATE;
+    return client_leave(ok,IDECK_CREATE);
+}
+static int32_t client_connect(void *block) {
+    struct ISteamClient_SteamClient023_ConnectToGlobalUser_params *p=block;
+    if (!client_enter(IDECK_CREATE,p,sizeof *p)) return CLIENT_DENIED;
+    uint32_t result;
+    int ok=views.client && p->u_iface.handle==views.client && views.pipe &&
+        p->hSteamPipe==views.pipe && !p->_ret && client_send(IDECK_CONNECT,&result);
+    if (ok) p->_ret=views.user=IDECK_CONNECT;
+    return client_leave(ok,IDECK_CONNECT);
+}
+static int32_t client_apps(void *block) {
+    struct ISteamClient_SteamClient023_GetISteamApps_params *p=block;
+    if (!client_enter(IDECK_CONNECT,p,sizeof *p)) return CLIENT_DENIED;
+    /* CONNECT resolved Apps009 on the dedicated pipe. Only expose that
+     * view once. Its identity is rechecked by the next Linux method. */
+    int ok=views.client && p->u_iface.handle==views.client && views.pipe && views.user &&
+        p->hSteamPipe==views.pipe && p->hSteamUser==views.user && !p->_ret.handle &&
+        !views.apps && client_text(p->pchVersion,"STEAMAPPS_INTERFACE_VERSION009",
+                                    sizeof "STEAMAPPS_INTERFACE_VERSION009") &&
+        ideck_wine_client_caller();
+    if (ok) p->_ret.handle=views.apps=IDECK_APP_BUILD;
+    return client_leave(ok,IDECK_CONNECT);
+}
+static int32_t client_build(void *block) {
+    struct ISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetAppBuildId_params *p=block;
+    if (!client_enter(IDECK_CONNECT,p,sizeof *p)) return CLIENT_DENIED;
+    uint32_t result;
+    int ok=views.apps && p->u_iface.handle==views.apps && !p->_ret &&
+        client_send(IDECK_APP_BUILD,&result);
+    if (ok) p->_ret=(int32_t)result;
+    return client_leave(ok,IDECK_APP_BUILD);
+}
+static int32_t client_release(void *block) {
+    struct ISteamClient_SteamClient023_BReleaseSteamPipe_params *p=block;
+    if (!client_enter(IDECK_APP_BUILD,p,sizeof *p)) return CLIENT_DENIED;
+    uint32_t result;
+    int ok=views.client && p->u_iface.handle==views.client && views.pipe &&
+        p->hSteamPipe==views.pipe && !p->_ret && client_send(IDECK_CLOSE,&result);
+    if (ok) p->_ret=1;
+    return client_leave(ok,IDECK_CLOSE);
+}
+/* Unused calls retain Madeira's unsupported result. Never truncate
+ * indices, widen the Wine guard, or route a Steam module to lab_pump. */
+int32_t (*const ideck_wine_client_table[4096])(void *)={
+    [0]=client_init, [4]=client_factory, [174]=client_build,
+    [3457]=client_create, [3458]=client_release, [3459]=client_connect,
+    [3472]=client_apps
+};
