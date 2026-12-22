@@ -1,3 +1,52 @@
+## Build 199 Windows Apps009 subscription query on the Linux Play pipe
+
+The private Windows caller now asks the Linux Play thread for
+ISteamApps009 BIsSubscribed after GetAppBuildId. The pinned Windows
+vtable uses slot 0, Unix ordinal 151 and a packed nine-byte block.
+The original Wine wrapper, factory and dedicated Linux pipe remain
+bound to the same SDK owner. The Linux SDK result travels only after
+the title, view, login, owner and pipe checks. An invalid view or
+lost subscription ends the diagnostic. The new wire kinds reject
+all old six-step messages, including the old CLOSE. There are now
+seven messages and eight Wine calls. The file-based control keeps
+its old protocol. See [Valve's method notes](https://partner.steamgames.com/doc/api/ISteamApps#BIsSubscribed).
+This method alone cannot authorize Play or prove SDK discovery.
+
+Two-thread ASan and UBSan tests used pinned upstream entry sites,
+the transport implementation, and fixtures for the SDK and mapped
+Windows views. All 56 cases passed, including the final worktree
+rerun. Changes of owner, subscription denial, unmapping, a wrong
+interface, early close and a second read were rejected. Successful
+fixtures finished seven messages and released one pipe. The reported
+ninth dispatch is a deliberately refused post-close call. Eight
+upgrade predicate checks passed. The only new upgrade edge accepts
+the pinned paired probe to subscription probe with SDK mode enabled.
+
+The legacy ARM64 control reproduced the 12,192-byte installed tool.
+The first new ELF was 12,400 bytes. Sharing the checked Apps009
+read reduced it to 12,336. Both exceed the 12,288-byte limit.
+Full LTO produced matching 11,712-byte AArch64 files with the same
+five imported symbols and libc dependency. Two Windows builds
+matched at 6,144 bytes. The signed and unsigned iPhoneOS binaries
+both link the same eight entry sites. Package checks verified
+the app and helper identities, original device profiles, bundled
+hash pins, unchanged SDK, FEX and template. Build 199 is signed
+and uninstalled. No upstream binaries were changed.
+
+On the selected Air the live owner remained Build 198 PID 25649.
+The startup and game manifest hashes matched across samples 81 and
+132. The Ratatan details page with a cloud sync warning gave way to
+idle artwork showing Crab Game Away. Six pointer jobs from prior
+navigation, zero failures, zero Play submissions. No new input or
+installation here. Preserve both sessions. Confirm normal remote
+game exit before the next Play. Recheck signed pins, owner and screen
+before any in-place change. On one original request compare module
+admission, factory, app build, subscription, original Windows InitFlat
+and release. Client discovery, callbacks and title launch still
+need independent evidence. Status 125 remains diagnostic. No game
+render, in-game input, normal exit or return. Zero qualifying cycles.
+See `run83.dec22_b199_subscription` for exact hashes.
+
 ## Build 198 pinned Wine mapping and Windows factory caller
 
 One question for Build 198. Can a private Windows test caller reach the

@@ -27,6 +27,7 @@ if e.get('play_probe_enabled'):
  names.add('libsteam_api.so')
  assert expected['libsteam_api.so']=='6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508'
  assert expected['ideck-madeira'] in (
+     '9f86d49bfe41f967751a24e701b9b2dd0222604cd0786b9f0a7c868cabcda35f',
      '14e6cde43d905f7eb0b26488ee977ed80ebed439767808b933781423464b3bb1',
      '79e78cd383bce5cc8002e98613c7dec03e7f7a1ecc0c08861b8c6ca3871ac117',
      'ed2d9cdbc70726c5961de466982b9973765019797ea3f71801d8324edc096578',

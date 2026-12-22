@@ -84,7 +84,7 @@ static unsigned open_pipe(struct play_rounds *s,struct ideck_play_sdk_scope *sdk
     if (bind_factory(&s->factory,verified)) return 19;
     return allocate_play_pipe(s,sdk,false);
 }
-static unsigned pipe_apps_view(struct play_rounds *s,uint32_t appid,bool bind) {
+static unsigned read_pipe_apps(struct play_rounds *s,uint32_t appid,bool bind,uint32_t *result) {
     typedef void *(*view)(void *,int32_t,int32_t,const char *);
     view user=dlsym(s->sdk,"SteamAPI_ISteamClient_GetISteamUser");
     view apps=dlsym(s->sdk,"SteamAPI_ISteamClient_GetISteamApps");
@@ -99,9 +99,14 @@ static unsigned pipe_apps_view(struct play_rounds *s,uint32_t appid,bool bind) {
     if (!v || !online(v)) return 8;
     v=apps(s->factory.client,s->user,s->pipe,"STEAMAPPS_INTERFACE_VERSION009");
     if (!v || (bind ? s->apps009!=NULL : v!=s->apps009)) return 18;
-    if (!subscribed(v)) return 9;
+    bool active=subscribed(v);
+    if (!active) return 9;
     if (bind) s->apps009=v;
+    if (result) *result=(uint32_t)active;
     return 0;
+}
+static unsigned pipe_apps_view(struct play_rounds *s,uint32_t appid,bool bind) {
+    return read_pipe_apps(s,appid,bind,NULL);
 }
 #ifdef IDECK_LAB_CLIENT017
 #if !defined(IDECK_LAB_FACTORY_CALLS) || !defined(IDECK_LAB_LOADED_FACTORY)
@@ -176,6 +181,12 @@ static bool play_round(struct play_rounds *s,struct ideck_play_sdk_scope *sdk,
         else if (current_account(s,s->user,s->pipe)!=s->owner_account) error=14;
         else error=pipe_apps_view(s,q->appid,true);
     } else if (i==IDECK_APP_BUILD) error=s->user>0 ? pipe_app_build(s,q->appid,&value) : 5;
+#ifdef IDECK_LAB_CLIENT_UNIX
+    /* Repeat the SDK query on this dedicated pipe for the Windows call.
+     * Return its value only after the normal post-call owner checks. */
+    else if (i==IDECK_APP_SUBSCRIBED)
+        error=s->user>0 ? read_pipe_apps(s,q->appid,false,&value) : 5;
+#endif
     else if (current_account(s,s->user,s->pipe)!=s->owner_account) error=14;
     else if (!close_pipe(s)) error=10;
     else {

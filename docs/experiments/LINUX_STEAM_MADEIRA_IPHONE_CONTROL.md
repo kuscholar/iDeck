@@ -10999,3 +10999,197 @@ Zero of two qualifying cycles.
 | view-9gq06_qr current-health.json | a0dfde9bfbcd4e9a653c1b08f37f7a592c9a7ec0c25a428affaace0dab203a75 |
 | view-9gq06_qr before.jpg | 29daf5fb094d0b3b9b290d46616dd0d0f675becf32ddbdb254578e2e4674a99a |
 | view-9gq06_qr after.jpg | 7dfc51f548625cab4e263fa012eb29b8675c336fc616119e97060fe02596a030 |
+
+#### Build 199 Windows Apps009 subscription query on the Linux Play pipe
+
+The private Windows caller now asks the Linux Play thread for
+ISteamApps009 BIsSubscribed after GetAppBuildId. The pinned Windows
+vtable uses slot 0, Unix ordinal 151 and a packed nine-byte block.
+The original Wine wrapper, factory and dedicated Linux pipe remain
+bound to the same SDK owner. The Linux SDK result travels only after
+the title, view, login, owner and pipe checks. An invalid view or
+lost subscription ends the diagnostic. The new wire kinds reject
+all old six-step messages, including the old CLOSE. There are now
+seven messages and eight Wine calls. The file-based control keeps
+its old protocol. See [Valve's method notes](https://partner.steamgames.com/doc/api/ISteamApps#BIsSubscribed).
+This method alone cannot authorize Play or prove SDK discovery.
+
+Two-thread ASan and UBSan tests used pinned upstream entry sites,
+the transport implementation, and fixtures for the SDK and mapped
+Windows views. All 56 cases passed, including the final worktree
+rerun. Changes of owner, subscription denial, unmapping, a wrong
+interface, early close and a second read were rejected. Successful
+fixtures finished seven messages and released one pipe. The reported
+ninth dispatch is a deliberately refused post-close call. Eight
+upgrade predicate checks passed. The only new upgrade edge accepts
+the pinned paired probe to subscription probe with SDK mode enabled.
+
+The legacy ARM64 control reproduced the 12,192-byte installed tool.
+The first new ELF was 12,400 bytes. Sharing the checked Apps009
+read reduced it to 12,336. Both exceed the 12,288-byte limit.
+Full LTO produced matching 11,712-byte AArch64 files with the same
+five imported symbols and libc dependency. Two Windows builds
+matched at 6,144 bytes. The signed and unsigned iPhoneOS binaries
+both link the same eight entry sites. Package checks verified
+the app and helper identities, original device profiles, bundled
+hash pins, unchanged SDK, FEX and template. Build 199 is signed
+and uninstalled. No upstream binaries were changed.
+
+On the selected Air the live owner remained Build 198 PID 25649.
+The startup and game manifest hashes matched across samples 81 and
+132. The Ratatan details page with a cloud sync warning gave way to
+idle artwork showing Crab Game Away. Six pointer jobs from prior
+navigation, zero failures, zero Play submissions. No new input or
+installation here. Preserve both sessions. Confirm normal remote
+game exit before the next Play. Recheck signed pins, owner and screen
+before any in-place change. On one original request compare module
+admission, factory, app build, subscription, original Windows InitFlat
+and release. Client discovery, callbacks and title launch still
+need independent evidence. Status 125 remains diagnostic. No game
+render, in-game input, normal exit or return. Zero qualifying cycles.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| app/AirClientService.inc | 586033179878b1c01325d3b4c5d06b6e8bd45c7797d77919879397e89e29df83 |
+| app/WineClientUnix.inc | 568077295e7366450d027d5f507be3a2a098fe99f28c5e133f9eecb220979684 |
+| guest/PlayPipe.h | bd47de5274619d823b6491479b7ca7af3b29d99be6de4044f795e90e02c2fd21 |
+| guest/PlayPipe.inc | d6957268c539e908a476db0a3f61ce4ccc76a10bb60d8dd0dd42f7a68dd0bef7 |
+| guest/WindowsClientView.inc | 8660a9ad47f8c5baa316fa110f96b1144b25a540bc9848dcd9d1341bfe1a3af7 |
+| tools/client_unix.py | aaa56d9a989df88b201218afe72ec073556b1bb9aae8b2d6e45cd9855907c022 |
+| tools/test-client-unix.py | 1873a0cd0c02dd6158364832e609ed61811715ba15ff115b85a30f942912f9f9 |
+| tests/client-unix-control.inc | 7204d367a73cdac183d06ade5022a10e91a10da36e7d78df94fa9b9d43012a2c |
+| tests/pipe-control.c | a9db3f037422da693f2b0431b9ff183ec6b5b8a3d311c8dc61eca684d31a829b |
+| tests/LabWineClient.swift | 0ac14eec3996b935d586cf51f71cabd78f52b67d0d4653759069555c8b32559e |
+| app/ToolInstall.c | d4fd3373a965f72ab6f4937a9c5b45c99449f11ce4d657b473948f1f4468aece |
+| tools/verify-hybrid-package.py | 3702164d65413f1a1ad402d91b0c06f53abb95ad062ef033e2c191886fecec2a |
+| Input entry.patch | 46a760c1a5a6ef379730fce325236ac1867a06cf614e4ed256046c9932d698f7 |
+| Input local.patch | dce457efecaf180e18735b040edf5a11e1e96d1532029fc8643aefd725eb7c12 |
+| Input run.py | e56f32b976a8dc20f23af4203f67693a845afe3c43af2d9e47aa78f02ada39b3 |
+| Input retest.py | 6cf920db1b14dfa76fa557aea765b4c315d55bfc3e0e4cd68705308d8122828b |
+| Input linux.py | 78e3651a36f855bd770b963f65cf2f886dbbcbacf0596f46ba50821375a28c66 |
+| Input lto.py | 8e8e171c35b32f8ec4dd6554f4a2b241e9699ae8cfa34c2a5f9391d3205e3d35 |
+| Input method.py | 8973e41503e538c81b892dfe3f164b39524d0c85dd1807a3b4f4c9bffc9a9e60 |
+| Input reuse.py | 09d2765618534ab3db07991d0caaab2f46afebd9e4ea4af07c2bef23f185d72d |
+| Input native.py | 2c63f446c747471beb9bee1d34eb54c8d0ba8a908f73be24314204b9209bb922 |
+| Input cross.py | 17a9b6763c990dd0017d91b72616186aa3f8e57bf957fda4eeaab4099a4e51ac |
+| Input stage.py | 22cbe3b7ced78a4aed3dbd0d6c4d07694dfc2f9741acc6fcc62e23b36f57c0a5 |
+| Input pins.py | d8b47e00492462823aef56fdb1b5ef2f9a5f3780d973e1bd9cb682bf3114a26e |
+| Input admission.py | 040d067a85a67d87bce4972a90228f836bae75bc97872526f66f63a6cec828e0 |
+| Input Client017ABI.h | d276e913804b98799da10b8e90dc79461507a2f18de24c47e6c58562ea6eddf9 |
+| Input PairedMethods.h | d553554fe5d6f379a572d37297e7e9841d1e34c6ee816a3b052f1d8188c11a38 |
+| Toolchain revision186/compile.py | 26f2042b41f403ac6b1c3c651c45ab0c80bfa52fc3e67dc1985db5c75572b047 |
+| Toolchain paired195/cross.py | 29555894af4cc2590f00db207477a16f5e86cabb328f2e84af82bfe34028f59b |
+| Toolchain revision154/check-ntdll-rebuild.py | 44db5895722d3be44c59966e9cfbf4972a0aafed62a05a29f4a394af3ba1611f |
+| Reference winISteamApps.c | 9925860d35b29cbf9010a4e092d2b0b1cca66133acfd4e561984bb91a8d71aaf |
+| Reference winISteamClient.c | 36a267e4bb3e290eee5f29f0fbbee3cec6bb344681edcb6091a3e62be186be50 |
+| Reference unixlib_generated.h | eced0e9a6bdaf4ad11b4f575b0e60a7a54f6a31c2ca7a8a61992cca11f779e15 |
+| Reference steamclient_main.c | b8b621ef50defc545113a6f81236fff7bbf5ae430b7f62828a2d79eaabd35da9 |
+| Reference LICENSE | 80fda9147f8ee707cd18d1d6d71b307063fa3a02057a7c789de47f7c003510f1 |
+| Reference sources.json | fe82684099252151bd1be9caa92c60691ef30a8fcf741662432f7427817387c2 |
+| Wine source virtual_ios.c | 8f58806a4f753b7fab24e697f1b1a95cbc24edd13228587404ec652d03d7312b |
+| Native virtual_ios.c | c7fa34e5b676bcf3bf44a01e6b1b3476858c5ef94d79be0c27169e5207024284 |
+| Native virtual.o | 0a5898ed313c9c685fe9c83a2a1ec6a32c91fa573b5c5abed46ed69d583daa02 |
+| Native LabBridge.c | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| Native LabBridge.o | b92b62ea1e631e2e57879580e0f035bda6ca56b0d65fb8c538eb719c954e7786 |
+| Native WineInitialJoin.c | d08202f1fef793502d47064d1197ebe5abd4141e830be20f17e203d1c95c33db |
+| Native join.o | 1bd0e557e78cfb7d6812100929b0b745a81b3f2db9f08e17036a5dbbac25d2d9 |
+| Host admission predicate.c | 281c2dc6dbb5df663e03a8ebbe21cfc7b424b2fa7741eba36024f0e9b9e21420 |
+| Host admission predicate | 5560c24c68d89b672836ae97a5e461411ab007a6c1e94f31aad3cd6d78a813fa |
+| Host admission admission-result.txt | eca26f76450ebb0f07e6a9e61adbd171b73a434bd8ddd65119790e4b4639b635 |
+| check-6r6x76cp ClientUnixTypes.h | a7f8501b15dafbf23ed272d9b9516f1c0deeee8c2146fe6cafd327e286583937 |
+| check-6r6x76cp ClientEntryCalls.inc | ed01eccea15a303a5415251a10fe5ef2681d6d5cc61add58b8305464866c2ead |
+| check-6r6x76cp selector.inc | f567ffc05fc07801bae322d7dea1bc74b8a4a5fe4c7482bdfb3a99722af0542c |
+| check-6r6x76cp host.c | 002822667cefc3ed41b9b9d5697d383a8fe5e7d71b00b1976f51b64c9dfee4ab |
+| check-6r6x76cp host.o | 8259ea96a907a5bb8dc2f4bffc86b174c428994b2ebd25ac853ee3148caa475a |
+| check-6r6x76cp control | 64d9249dfdd21afde1ceaa587ccbbff60e2242a1bf5afcef6c9929f626b35851 |
+| check-6r6x76cp results.json | 03e7d2fcf0376ed6ee90180a5efd16a1afbb057eee3c142d4dfa03c54ded3e51 |
+| check-tvke5g9o ClientUnixTypes.h | a7f8501b15dafbf23ed272d9b9516f1c0deeee8c2146fe6cafd327e286583937 |
+| check-tvke5g9o ClientEntryCalls.inc | ed01eccea15a303a5415251a10fe5ef2681d6d5cc61add58b8305464866c2ead |
+| check-tvke5g9o selector.inc | f567ffc05fc07801bae322d7dea1bc74b8a4a5fe4c7482bdfb3a99722af0542c |
+| check-tvke5g9o host.c | 002822667cefc3ed41b9b9d5697d383a8fe5e7d71b00b1976f51b64c9dfee4ab |
+| check-tvke5g9o host.o | 94183b3a27ef34056a6ae7d0b495dab388de6cf8a5c3498b3b98d71241b474cb |
+| check-tvke5g9o control | b2075e4ba8b86d00a52c47320c26371de707133b7eec26e5be2bd94e02d25276 |
+| check-tvke5g9o results.json | 03e7d2fcf0376ed6ee90180a5efd16a1afbb057eee3c142d4dfa03c54ded3e51 |
+| check-3x_mh1_f ClientUnixTypes.h | a7f8501b15dafbf23ed272d9b9516f1c0deeee8c2146fe6cafd327e286583937 |
+| check-3x_mh1_f ClientEntryCalls.inc | ed01eccea15a303a5415251a10fe5ef2681d6d5cc61add58b8305464866c2ead |
+| check-3x_mh1_f selector.inc | f567ffc05fc07801bae322d7dea1bc74b8a4a5fe4c7482bdfb3a99722af0542c |
+| check-3x_mh1_f host.c | 002822667cefc3ed41b9b9d5697d383a8fe5e7d71b00b1976f51b64c9dfee4ab |
+| check-3x_mh1_f host.o | db54b73868cfc20569bc57db9ddc91805e34cd54be05a96b47324ccefc54e277 |
+| check-3x_mh1_f control | ad7c34fd7fad88603998809e742311a782d250357309482d0e96a8443ef73b98 |
+| check-3x_mh1_f results.json | 03e7d2fcf0376ed6ee90180a5efd16a1afbb057eee3c142d4dfa03c54ded3e51 |
+| cross-yhkpdd2y pair | 14e6cde43d905f7eb0b26488ee977ed80ebed439767808b933781423464b3bb1 |
+| cross-yhkpdd2y new | af80fb867c9e6afbb27c6273b9ee91d4199d66293bc0608d61ea6641875b6127 |
+| cross-yhkpdd2y again | af80fb867c9e6afbb27c6273b9ee91d4199d66293bc0608d61ea6641875b6127 |
+| cross-yhkpdd2y new.o | 4c03446cd62d2d0ad90439f92a6f2264e6691108aca12ea7975c1cdc6544e7ec |
+| cross-1h5njgbf pair | 14e6cde43d905f7eb0b26488ee977ed80ebed439767808b933781423464b3bb1 |
+| cross-1h5njgbf new | f4659a2c71597cfd2731c6061ea1b26ea03ddd85508d63439720ff1d4f703d48 |
+| cross-1h5njgbf again | f4659a2c71597cfd2731c6061ea1b26ea03ddd85508d63439720ff1d4f703d48 |
+| cross-1h5njgbf new.o | 4c03446cd62d2d0ad90439f92a6f2264e6691108aca12ea7975c1cdc6544e7ec |
+| cross-sjs7quvo pair | 14e6cde43d905f7eb0b26488ee977ed80ebed439767808b933781423464b3bb1 |
+| cross-sjs7quvo new | 9f86d49bfe41f967751a24e701b9b2dd0222604cd0786b9f0a7c868cabcda35f |
+| cross-sjs7quvo again | 9f86d49bfe41f967751a24e701b9b2dd0222604cd0786b9f0a7c868cabcda35f |
+| cross-sjs7quvo new.o | 50a0529c2661ef379c56cdda6e45e88da014bea104175ef45264b78dde8de20b |
+| PE control/ideck-lab-rounds.exe | 4a642502917e4a4e65f7a987d98f37f13b51e5a1c2e5314b4553c7cc54ccd71e |
+| PE candidate/ideck-lab-rounds.exe | 56ae482113f53f74df41ad9fc04272ffa14247b7806afd2813e4dea7f0c2c9d0 |
+| PE repeat/ideck-lab-rounds.exe | 56ae482113f53f74df41ad9fc04272ffa14247b7806afd2813e4dea7f0c2c9d0 |
+| Stage build.py | f6cc86687cb54f0cd6197d7656d8bd8fadf69c2393f21d472d4d26bd1e111d78 |
+| Stage sign.py | cc6a8deed6e278ef40e80d5af7439a8212561cc6fce9379a91ad83fa37b1302d |
+| Stage preflight.py | d394539b74d830867a55ca2b354e980eb1c0081f4683e87b7179c026e4bae869 |
+| Stage linkage.py | 905d9a458bbe3337d9b21899f71d7d987205afddc8b67adcc5488ca0fb8d7611 |
+| Stage unsigned-map.json | c9ce46ef6d6305e54f20932df456a13b5930d5bf9ba0f5e54e3d3dff460896cd |
+| Stage signed-map.json | d0faaed9c54db76b11b1e756aeb508a06523e89d77e9c4ac130386c236a45350 |
+| Stage app/ToolInstall.c | 85523ef77f1eb988996d5641876b9ee3d55994b79e4f85ab9e3bcf6c7462eba5 |
+| Stage verify-hybrid-package.py | eea499a2691e0f962e6a1541852294bca31ad3e6fe77e000898e09b094525f0b |
+| Stage LabBridge.o | b92b62ea1e631e2e57879580e0f035bda6ca56b0d65fb8c538eb719c954e7786 |
+| Stage ToolInstall.o | 4cc587110a92420e97601a2f09547f40c989c5747dfca2c5b63de5d8e7c6285e |
+| Stage WineInitialJoin.c | 141df59dba149200ce346f4b8e0840ab38ba3245dee33e3074dd12c32157f3ab |
+| Stage WinePlayTable.inc | a6d9f107ebf40b8754b3388986694a63e90427d4f6d5023833dbd8ca958e1960 |
+| Stage native/libntdll_unix.a | 9ecf146bbbbfb323521a019ea02c52dbf471811c03998ff0e5c1578970926db6 |
+| Stage GameFilePolicy.o | a6b90f39b826d1b38a07bd630dd36074007b5b00d6c944d692461e45af8ef8ca |
+| Stage GameFiles.o | 39ed5825c8472dc181d89cdc60dcc441214ce8b3d78f65677b26466eaa44c661 |
+| Stage SharedSteamLibrary.o | c8ea02413a8c0faaebada210ef0fb1eb10eb831056d2327eb137a858ae9d0564 |
+| Stage LabTitleClient.c | c1a29fef79ed8e5e719e1a7544f5868d0e2e9d533893b0e000b7e2a38c19990d |
+| Stage TitleClient.inc | ddcf25fd2e88e21a1522d049801540d89f57f9bd823a6f28ea62c788b2ac8828 |
+| Checks admit-199.py | 83cb0045582d4719601db18d4a842fc073615d6e07802c97d03ee2d760b1aaac |
+| Checks verify-signed-199.py | 1b23cc235e6d1acd81def289072e970178514acb25964d78bdf8b56ec3d55bfa |
+| Checks sign-199.py | 2b2732b3f0d8e8fe24c787e14f86be0c34b3a4f14ed6c304f93c7964c3a91d0b |
+| Guest PlayPaired.cpp | c78d8eb473f44490ee7bb28dd8f3216f7bbde9ff520a1ff712ab13ebbf2be256 |
+| Guest PlayFactoryWire.inc | 8e57884cfc9387fc59a0d408693c43edf2c4ed5314e3be80064e5642edb83a81 |
+| Guest PlayFactoryCalls.inc | a8afaf0bcd9a26f6fbe37bfb664fabc794680a350d95294b944928d4130619ea |
+| Guest compatibility.c | 4d99b9365c2e8db52c16b17eda5ed301a2dda54d74957b617e9021d94e7af3a0 |
+| Guest steam-launch-sdk-observer.c | 3f915b350dccf43bf50b3eb4cc87a828ff6229b8ea0875270190212633ca3f47 |
+| Guest glibc-start.S | 8aa4011f978a02769f5f647b99783bfabe6df0dd80415060eb88bf27bd9f5b10 |
+| Guest PlayQuery.h | 5d0eee5c529f94a15eefa83860fc6cd4ac95728315cc38d1b221dffed8d3a83b |
+| Guest windows-client-probe.c | e37535ec54b1beacd08da1f5b2a1f566b4ee5c611e867ce3b42891f97aed0bd2 |
+| Guest WindowsWineDispatch.inc | 94c261c930cc046960dc65d969007d88f82d4f2c017dab820d6edb8c745d1061 |
+| Package preparation.json | 48d6be7955416926cc45637ca4429558050a9fa6c9a3d0c63b1434636275da74 |
+| Package prepare-evidence.json | 50818773f9445b061aa973f307b035ebd7e768fb7362e24a1551e2d4757088fd |
+| Package libideck_linux_frontend.a | 076e415d47093f2b07187a39fa39b9602af9220b46bd68ea1388bc25790dcd0b |
+| Package package-validation.json | 3d344a224b271c2579af148cf39e941511b422bbd5538e7484ab9bde91e33cfc |
+| Package build-result.json | f161ea85c2a3a8ac2f901fcee4235eacb2f9c526983f6e0518d89efff7133286 |
+| Package linked-text.private.json | 6cb8aadce965d8db613b9d928b075c818e888822fe1363cbf3b9d28d6e960a1b |
+| Package signed-owned-control/receipt.json | c1cfdd43cffcb656ce85b1cec639bd33ae7e5eb402f82b867979cfa5fd678b40 |
+| Signed Madeira | b485d11dae981c443fe64edbd003d7004ff397d572a183a3cfff2122407fb383 |
+| Signed PlugIns/MadeiraJITHelper.appex/MadeiraJITHelper | 2a34cc7c138c75c621c6dbd8c976b63a59232994d103d2372d9aca204de85cf5 |
+| Signed LabCompatibility/ideck-madeira | 9f86d49bfe41f967751a24e701b9b2dd0222604cd0786b9f0a7c868cabcda35f |
+| Signed LabCompatibility/libsteam_api.so | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| Signed owned-title-path.exe | 56ae482113f53f74df41ad9fc04272ffa14247b7806afd2813e4dea7f0c2c9d0 |
+| Signed lsteamclient.dll | e6d14fbe42db9ff1a19e5e2659afee5da12315a53d2d82de25cee998c3d2dc6c |
+| Signed lsteamclient.LICENSE | 80fda9147f8ee707cd18d1d6d71b307063fa3a02057a7c789de47f7c003510f1 |
+| Signed arm64ec-windows/xtajit64.dll | a3365a0d47f02efab8b31f4ae178e742769bcb827fd87c41c5db49de25ee590c |
+| Signed arm64ec-windows/ntdll.dll | db85a43627162de1bc17d35cf3a4bb6a56af90e05afe37a368efa2350ce12410 |
+| Signed prefix-template.tar.gz | 7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f |
+| Readback inspect198.py | 60cf672a3e3aab7c33c63fa99b0825d708306b7b41e6155736465232454279f0 |
+| Readback boot198.py | 5eb19c18b0b5fb75cb324482b671559d9b4d8b8aa13c506aad3c1d4eb796b74c |
+| Readback retain.py | c829959f5f34728ad9a3bc4ac9ad295bc499dd079ef67282c4e07843c3fc46f1 |
+| Controller iphone-control | 614426ff51a6b2de8b56b64465160ce23d541bed0f7af3bed0f148bafa5dc196 |
+| check198-udlageu_ owner.private | aff7ef9601a06e6d2dcdf750f919c43f4fe68f12237c6fb16925d6d2eaa54502 |
+| check198-udlageu_ current-startup.json | cd29f58bfcceba6516e3f975760a6ca7bbf434ece0d971657a5add853991814a |
+| check198-udlageu_ current-health.json | 4b7100953a8d0e30dccc37f8d4f5a2b0fbe29fc27c653b7d1154e4810fa0db6f |
+| check198-udlageu_ game.private | 2d7da5955cdfff798c18f231437d1773de6b7b79db61dc25be1b1697c7de3e9b |
+| check198-udlageu_ before.jpg | 1817426187832b73c6d81d35c365f310757df38cef570c86701bc989245c6ab8 |
+| check198-5x0q2jgx owner.private | aff7ef9601a06e6d2dcdf750f919c43f4fe68f12237c6fb16925d6d2eaa54502 |
+| check198-5x0q2jgx current-startup.json | cd29f58bfcceba6516e3f975760a6ca7bbf434ece0d971657a5add853991814a |
+| check198-5x0q2jgx current-health.json | dadb36e8e802e0c3171b5b0fb363832717c7faee7a705798f8505d0a156ec296 |
+| check198-5x0q2jgx game.private | 2d7da5955cdfff798c18f231437d1773de6b7b79db61dc25be1b1697c7de3e9b |
+| check198-5x0q2jgx before.jpg | d44ee45ba5bda12e37daab0fc4141c807ad392a492d8eac05c004ae2472d63b6 |

@@ -9,7 +9,9 @@ from paired_methods import part
 from pe_entry import emit
 
 CLIENT = 'ISteamClient_SteamClient023_'
+SUB = 'ISteamApps_STEAMAPPS_INTERFACE_VERSION009_BIsSubscribed'
 METHODS = {
+    SUB: (151, 9),
     'steamclient_init': (0, 26),
     'steamclient_CreateInterface': (4, 24),
     'ISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetAppBuildId': (174, 12),
@@ -33,7 +35,7 @@ def generate(root, out):
     for source, prefix, slots in [
         (client, CLIENT, {0: 'CreateSteamPipe', 1: 'BReleaseSteamPipe',
                           2: 'ConnectToGlobalUser', 15: 'GetISteamApps'}),
-        (apps, 'ISteamApps_STEAMAPPS_INTERFACE_VERSION009_', {23: 'GetAppBuildId'}),
+        (apps, 'ISteamApps_STEAMAPPS_INTERFACE_VERSION009_', {0: 'BIsSubscribed', 23: 'GetAppBuildId'}),
     ]:
         entries = re.findall(r'VTABLE_ADD_FUNC\(win' + prefix + r'(\w+)\)', source)
         if any(entries[index] != method for index, method in slots.items()):
@@ -43,12 +45,12 @@ def generate(root, out):
     blocks = [entry.split('#pragma pack(push,1)')[1].split('#pragma pack(pop)')[0]]
     sites = [entry.split('#else\n')[-1].rsplit('#endif', 1)[0]]
     for name in METHODS:
-        if name.startswith(CLIENT):
+        if name.startswith(CLIENT) or name == SUB:
             blocks.append(part(types, '\nstruct ' + name + '_params\n', '\n};'))
-            start = re.findall(r'^.*__thiscall win' + name + r'\(', client, re.M)
+            start = re.findall(r'^.*__thiscall win' + name + r'\(', apps if name == SUB else client, re.M)
             if len(start) != 1:
                 raise ValueError(name)
-            sites.append('static ' + part(client, start[0], '\n}'))
+            sites.append('static ' + part(apps if name == SUB else client, start[0], '\n}'))
     checks = [f'_Static_assert(sizeof(struct {k}_params)=={v[1]},"{k}");'
               for k, v in METHODS.items()]
     enum = [f'    unix_{k}={v[0]},' for k, v in METHODS.items()]

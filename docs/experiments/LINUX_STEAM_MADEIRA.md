@@ -79,6 +79,12 @@ The uninstalled 197 candidate had a stale payload pin, fixed in 198.
 No Play submitted through sample 64. Preserve the other game.
 See `run83.dec22_b198_mapping`.
 
+Build 199 adds a bounded Apps009 subscription read for the Windows
+caller. Signed and uninstalled. Air 198 remains live through sample
+132 with no new Play. The last screen shows Crab Game Away.
+The unmodified title SDK still needs client discovery. See
+`run83.dec22_b199_subscription`.
+
 Preserve the live session and use fresh exclusive files per attempt.
 
 

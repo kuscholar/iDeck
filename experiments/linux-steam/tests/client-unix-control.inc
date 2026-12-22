@@ -111,12 +111,13 @@ static int run_vtable(void) {
         [1]=winISteamClient_SteamClient023_BReleaseSteamPipe,
         [2]=winISteamClient_SteamClient023_ConnectToGlobalUser,
         [15]=winISteamClient_SteamClient023_GetISteamApps};
-    void *apps[24]={[23]=winISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetAppBuildId};
+    void *apps[24]={[0]=winISteamApps_STEAMAPPS_INTERFACE_VERSION009_BIsSubscribed,
+        [23]=winISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetAppBuildId};
     wclient.vtable=client;
     wapps.vtable=apps;
     assert(probe_client(NULL,probe_observe)==80);
     assert(probe_client(CreateInterface,NULL)==80);
-    assert(probe_client(CreateInterface,probe_observe)==0 && seen_build && dispatched==7);
+    assert(probe_client(CreateInterface,probe_observe)==0 && seen_build && dispatched==8);
     wclient.vtable=wapps.vtable=NULL;
     return 0;
 }
@@ -145,7 +146,21 @@ static void *linux_worker(void *arg) {
             break;
         }
         if ((mode==61 && q.sequence==1) || (mode==62 && q.sequence==3)) switched=true;
+        if (q.sequence==IDECK_APP_SUBSCRIBED) {
+            if (mode==154) switched=true;
+            if (mode==155) deny_subscription=true;
+            if (mode==156) client_unmap(&mapping.image);
+        }
         assert(factory_round(&calls,&session,&q,&r));
+        if (q.sequence==IDECK_APP_SUBSCRIBED) {
+            if (mode==154 || mode==155) assert(!round_success(&r,q.sequence));
+            else assert(round_success(&r,q.sequence) && r.appid==1);
+            for (unsigned i=0;i<4;++i) {
+                struct ideck_play_query invalid={1,q.sequence,q.kind+0x10000u,
+                    (uint32_t[]){0,2,2949320,UINT32_MAX}[i]};
+                assert(air_io(&probe,NULL,&invalid)==_EINVAL);
+            }
+        }
         struct transaction other={1,1};
         assert(air_io(&other,NULL,&r)==_EINVAL);
         struct ideck_play_query stale=r;
@@ -182,8 +197,21 @@ static int run_entry(void) {
     int build=winISteamApps_STEAMAPPS_INTERFACE_VERSION009_GetAppBuildId(apps);
     if (!build) return 6;
     assert(build==8675309 && !status);
-    if (!winISteamClient_SteamClient023_BReleaseSteamPipe(client,pipe+(mode==149))) return 7;
-    assert(!status && dispatched==7);
+    if (mode==157) apps->u_iface.handle=client->u_iface.handle;
+    if (mode==158) {
+        assert(!winISteamClient_SteamClient023_BReleaseSteamPipe(client,pipe));
+        assert(status==CLIENT_DENIED);
+        return 7;
+    }
+    if (!winISteamApps_STEAMAPPS_INTERFACE_VERSION009_BIsSubscribed(apps)) return 7;
+    assert(!status);
+    if (mode==159) {
+        assert(!winISteamApps_STEAMAPPS_INTERFACE_VERSION009_BIsSubscribed(apps));
+        assert(status==CLIENT_DENIED);
+        return 8;
+    }
+    if (!winISteamClient_SteamClient023_BReleaseSteamPipe(client,pipe+(mode==149))) return 8;
+    assert(!status && dispatched==8);
     return 0;
 }
 int main(int argc,char **argv) {
@@ -215,7 +243,13 @@ int main(int argc,char **argv) {
     assert(!choose(accepted,0,&selected) && selected==ideck_wine_client_table);
     unsigned used=0;
     for (unsigned i=0;i<4096;i++) used+=!!ideck_wine_client_table[i];
-    assert(used==7 && !ideck_wine_client_table[1]);
+    for (unsigned i=1;i<=6;i++) {
+        struct ideck_play_query old={1,i,0x47515149u+(i<<24),2949320};
+        assert(!round_request(&old,i));
+        old.kind+=0x10000u;
+        assert(!round_reply(&old,i));
+    }
+    assert(used==8 && !ideck_wine_client_table[1]);
     assert(ideck_air_exchange(dir)<0);
     pthread_t worker;
     assert(!pthread_create(&worker,NULL,linux_worker,NULL));
@@ -223,7 +257,7 @@ int main(int argc,char **argv) {
     int step=mode==153 ? run_vtable() : run_entry();
     assert(step==atoi(argv[2]) && (step ? status!=0 : status==0));
     if (!step) {
-        assert(air.phase==AIR_DELIVERED && lab_calls.completed==6 && lab_calls.done);
+        assert(air.phase==AIR_DELIVERED && lab_calls.completed==IDECK_CLOSE && lab_calls.done);
         assert(!views.client && !views.apps && !views.pipe && !views.user);
         assert(!winISteamClient_SteamClient023_CreateSteamPipe(&wclient));
         assert(status==CLIENT_DENIED);

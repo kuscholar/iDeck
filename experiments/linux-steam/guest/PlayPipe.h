@@ -7,12 +7,23 @@
 #ifdef IDECK_LAB_FACTORY_CALLS
 /* Distinct wire kinds even for close. No cross-version replies. */
 enum { IDECK_OPEN=1, IDECK_FACTORY, IDECK_CREATE, IDECK_CONNECT,
-       IDECK_APP_BUILD, IDECK_CLOSE, IDECK_ROUNDS=IDECK_CLOSE };
+       IDECK_APP_BUILD,
+#ifdef IDECK_LAB_CLIENT_UNIX
+       IDECK_APP_SUBSCRIBED,
+#endif
+       IDECK_CLOSE, IDECK_ROUNDS=IDECK_CLOSE };
 #else
 enum { IDECK_OPEN=1, IDECK_CONNECT, IDECK_APP_BUILD, IDECK_CLOSE, IDECK_ROUNDS=4 };
 #endif
 static inline uint32_t round_kind(unsigned i) {
-#ifdef IDECK_LAB_FACTORY_CALLS
+#ifdef IDECK_LAB_CLIENT_UNIX
+#ifndef IDECK_LAB_FACTORY_CALLS
+#error The private Wine client requires the factory transport
+#endif
+    /* A six-step client must fail on OPEN, before it can treat a
+     * subscription request as CLOSE or a title ID as a method result. */
+    return i && i<=IDECK_ROUNDS ? 0x50515149u+(i<<24) : 0;
+#elif defined(IDECK_LAB_FACTORY_CALLS)
     return i && i<=IDECK_ROUNDS ? 0x47515149u+(i<<24) : 0;
 #else
     /* OPEN requires a retained Linux factory until pipe teardown.
@@ -31,7 +42,13 @@ static inline bool round_request(const struct ideck_play_query *q,unsigned i) {
     return round_kind(i) && ideck_play_query_matches(q,1,i,round_kind(i),2949320);
 }
 static inline bool round_success(const struct ideck_play_query *r,unsigned i) {
-    /* In this response alone the payload is a signed positive build ID.
+#ifdef IDECK_LAB_CLIENT_UNIX
+    /* Revocation is terminal. Only a live positive SDK result can
+     * continue. Never accept a generic AppID acknowledgement. */
+    if (i==IDECK_APP_SUBSCRIBED)
+        return ideck_play_query_matches(r,1,i,round_kind(i)+0x10000u,1);
+#endif
+    /* In the build response alone the payload is a signed positive build ID.
      * The request still pins the title. The value grants no permission. */
     if (i==IDECK_APP_BUILD)
         return r && r->appid && r->appid<=INT32_MAX &&

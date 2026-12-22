@@ -21,7 +21,7 @@ private final class LabOwnedTitlePath {
     private let root: URL
     private let wave: UInt32
     private let templateHash = "7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f"
-    private let fixtureHash = "ffebd7df322bc7ed13e024815f3160876cc5e13d41d63c2dd0d37a8a42ef618e"
+    private let fixtureHash = "56ae482113f53f74df41ad9fc04272ffa14247b7806afd2813e4dea7f0c2c9d0"
     private let clientHash = "e6d14fbe42db9ff1a19e5e2659afee5da12315a53d2d82de25cee998c3d2dc6c"
     @MainActor private var awaitingJIT = false
     @MainActor private var holdsInput = false
@@ -309,7 +309,7 @@ private final class LabOwnedTitlePath {
                     state.server_join_state == IDECK_WINE_SERVER_JOINED.rawValue && state.server_join_error == 0 &&
                     state.server_main_outcome == IDECK_WINE_SERVER_MAIN_RETURNED_ZERO.rawValue
                 let result = !joined ? "runtime_join_unverified" :
-                    ideck_wine_round_counter(0) == 6 && ideck_wine_round_counter(1) == 7 && ideck_wine_round_counter(2) == 0 && state.body_exit_code == 0 && ideck_air_live() == 1 ?
+                    ideck_wine_round_counter(0) == 7 && ideck_wine_round_counter(1) == 8 && ideck_wine_round_counter(2) == 0 && state.body_exit_code == 0 && ideck_air_live() == 1 ?
                     "owned_client_table_received" : "owned_client_table_incomplete"
                 finish(result, status: Int32(bitPattern: state.body_exit_code), safeToResume: joined)
                 return

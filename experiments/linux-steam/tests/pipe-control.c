@@ -73,7 +73,13 @@ static void *apps(void *c,int32_t u,int32_t p,const char *version) {
     }
     return failure==6 ? NULL : APPS_OBJECT;
 }
+#ifdef IDECK_LAB_CLIENT_UNIX
+static bool deny_subscription;
+#endif
 static bool entitled(void *v) {
+#ifdef IDECK_LAB_CLIENT_UNIX
+    if (deny_subscription) return false;
+#endif
     assert(v==APPS_OBJECT);
     if (mode==43) switched=true;
     return mode!=45 && (mode!=9 || !connected || closed_pipe);

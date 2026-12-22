@@ -6,7 +6,7 @@
 #include "PlayPipe.h"
 #include "ClientUnixTypes.h"
 #if !defined(IDECK_LAB_FACTORY_CALLS) || !defined(IDECK_LAB_GLOBAL_PIPE)
-#error Requires the original six-round Linux factory
+#error Requires the retained Linux factory
 #endif
 
 /* The Wine mapper alone can publish a verified base. The selector
@@ -133,9 +133,18 @@ static int32_t client_build(void *block) {
     if (ok) p->_ret=(int32_t)result;
     return client_leave(ok,IDECK_APP_BUILD);
 }
+static int32_t client_subscribed(void *block) {
+    struct ISteamApps_STEAMAPPS_INTERFACE_VERSION009_BIsSubscribed_params *p=block;
+    if (!client_enter(IDECK_APP_BUILD,p,sizeof *p)) return CLIENT_DENIED;
+    uint32_t result;
+    int ok=views.apps && p->u_iface.handle==views.apps && !p->_ret &&
+        client_send(IDECK_APP_SUBSCRIBED,&result);
+    if (ok) p->_ret=(int8_t)result;
+    return client_leave(ok,IDECK_APP_SUBSCRIBED);
+}
 static int32_t client_release(void *block) {
     struct ISteamClient_SteamClient023_BReleaseSteamPipe_params *p=block;
-    if (!client_enter(IDECK_APP_BUILD,p,sizeof *p)) return CLIENT_DENIED;
+    if (!client_enter(IDECK_APP_SUBSCRIBED,p,sizeof *p)) return CLIENT_DENIED;
     uint32_t result;
     int ok=views.client && p->u_iface.handle==views.client && views.pipe &&
         p->hSteamPipe==views.pipe && !p->_ret && client_send(IDECK_CLOSE,&result);
@@ -145,7 +154,7 @@ static int32_t client_release(void *block) {
 /* Unused calls retain Madeira's unsupported result. Never truncate
  * indices, widen the Wine guard, or route a Steam module to lab_pump. */
 int32_t (*const ideck_wine_client_table[4096])(void *)={
-    [0]=client_init, [4]=client_factory, [174]=client_build,
+    [0]=client_init, [4]=client_factory, [151]=client_subscribed, [174]=client_build,
     [3457]=client_create, [3458]=client_release, [3459]=client_connect,
     [3472]=client_apps
 };

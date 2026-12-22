@@ -58,9 +58,10 @@ subprocess.run(['xcrun', 'clang', *flags, *defs, '-I', out, '-I', guest,
 subprocess.run(['xcrun', 'clang++', '-std=c++17', *flags, '-I', args.paired,
                 tests / 'paired-control.cpp', guest / 'PlayPaired.cpp', out / 'host.o',
                 '-o', out / 'control'], check=True, timeout=60)
-cases = {0: 0, 53: 2, 54: 4, 55: 6, 56: 7, 57: 3, 58: 7, 59: 2, 61: 2, 62: 3,
+cases = {0: 0, 53: 2, 54: 4, 55: 6, 56: 8, 57: 3, 58: 8, 59: 2, 61: 2, 62: 3,
          130: 1, 133: 1, 140: 2, 141: 4, 142: 5, 143: 5, 144: 2,
-         145: 3, 147: 1, 148: 6, 149: 7, 146: 3, 150: 1, 151: 3, 152: 6, 153: 0}
+         145: 3, 147: 1, 148: 6, 149: 8, 146: 3, 150: 1, 151: 3, 152: 6, 153: 0,
+         154: 7, 155: 7, 156: 7, 157: 7, 158: 7, 159: 8}
 cases.update((n, 6) for n in range(101, 125))
 results = {}
 for mode, step in cases.items():

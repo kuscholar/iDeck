@@ -7,6 +7,7 @@ typedef int32_t (*client_pipe_fn)(struct w_iface *);
 typedef int8_t (*client_release_fn)(struct w_iface *,int32_t);
 typedef int32_t (*client_connect_fn)(struct w_iface *,int32_t);
 typedef void *(*client_apps_fn)(struct w_iface *,int32_t,int32_t,const char *);
+typedef int8_t (*apps_subscribed_fn)(struct w_iface *);
 typedef int32_t (*apps_build_fn)(struct w_iface *);
 
 static unsigned probe_client(client_factory_fn factory, int (*observe)(uint32_t)) {
@@ -26,9 +27,10 @@ static unsigned probe_client(client_factory_fn factory, int (*observe)(uint32_t)
     if (!apps) return 85;
     void **methods;
     __builtin_memcpy(&methods,apps,sizeof methods);
-    if (!methods || !methods[23]) return 86;
+    if (!methods || !methods[0] || !methods[23]) return 86;
     int32_t build=((apps_build_fn)methods[23])(apps);
     if (build<=0) return 87;
+    if (((apps_subscribed_fn)methods[0])(apps)!=1) return 90;
     int saved=observe((uint32_t)build);
     if (!((client_release_fn)table[1])(client,pipe)) return 88;
     /* The probe result says the receipt was written. Only the receipt

@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
 /* Native half of the private Wine client. The Linux owner reads and
- * writes only the original descriptor, with the existing six messages.
+ * writes only the original descriptor, with seven bounded messages.
  * Never wait with the descriptor lock held. */
 #include <time.h>
 #ifndef IDECK_LAB_FACTORY_CALLS
