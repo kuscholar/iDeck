@@ -8,7 +8,7 @@ extern void *dlsym(void *, const char *);
 
 /* Borrow the original wrapper's initialized Steamworks interfaces on the
  * SDK thread. SteamAPI_Shutdown owns release of its existing pipe and user. */
-static unsigned client_views(void *sdk,uint32_t expected) {
+static unsigned checked_views(void *sdk,uint32_t expected,void **verified) {
 #ifdef IDECK_LAB_LOADED_FACTORY
     /* The SDK's inline SteamClient accessor requests the named version.
      * A bare symbol of the same name need not implement that accessor. */
@@ -44,6 +44,15 @@ static unsigned client_views(void *sdk,uint32_t expected) {
     v=user(c,u,p,"SteamUser023");
     if (!v) return 8;
     if (!online(v)) return 9;
+    *verified=c;
+    return 0;
+}
+
+#ifndef IDECK_LAB_GLOBAL_PIPE
+static unsigned client_views(void *sdk,uint32_t expected) {
+    void *c=NULL;
+    unsigned error=checked_views(sdk,expected,&c);
+    if (error) return error;
 #ifdef IDECK_LAB_LOADED_FACTORY
     return check_loaded_factory(c);
 #else
@@ -63,3 +72,4 @@ static bool query_views(struct ideck_play_sdk_scope *sdk, const struct ideck_pla
     if (status) reply->appid=status;
     return true;
 }
+#endif

@@ -4,13 +4,29 @@
 extern void *dlopen(const char *, int);
 extern int dlclose(void *);
 
-static unsigned check_loaded_factory(void *sdk_client) {
+struct loaded_client_factory {
+    void *module;
+    void *client;
+    void *(*create)(const char *,int *);
+};
+
+/* The module reference outlives all borrowed interfaces and the dedicated
+ * pipe. It never owns the original SDK user, pipe, or login. */
+static bool release_factory(struct loaded_client_factory *f) {
+    void *module=f->module;
+    *f=(struct loaded_client_factory){0};
+    return !module || !dlclose(module);
+}
+
+static unsigned bind_factory(struct loaded_client_factory *f,void *sdk_client) {
     enum { linux_lazy = 1, linux_noload = 4 };
+    if (f->module || !sdk_client) return 10;
     void *module=dlopen("/Steam/linuxarm64/steamclient.so",linux_lazy|linux_noload);
     if (!module) return 10;
-    void *(*factory)(const char *,int *)=dlsym(module,"CreateInterface");
+    f->module=module;
+    f->create=dlsym(module,"CreateInterface");
     unsigned status=0;
-    if (!factory) status=11;
+    if (!f->create) status=11;
     else if (!dlsym(module,"Steam_BGetCallback") ||
              !dlsym(module,"Steam_FreeLastCallback") ||
              !dlsym(module,"Steam_GetAPICallResult") ||
@@ -19,15 +35,30 @@ static unsigned check_loaded_factory(void *sdk_client) {
              !dlsym(module,"Steam_ReleaseThreadLocalMemory")) status=12;
     else {
         int rc=-1;
-        void *current=factory("SteamClient023",&rc);
+        void *current=f->create("SteamClient023",&rc);
         if (!current || rc) status=13;
         else if (current!=sdk_client) status=14;
         else {
             rc=-1;
-            if (!factory("SteamClient017",&rc) || rc) status=15;
+            if (!f->create("SteamClient017",&rc) || rc) status=15;
+            else f->client=current;
         }
     }
-    /* SDK shutdown remains the sole owner of the original user and pipe. */
-    if (dlclose(module)) return 16;
+    if (status && !release_factory(f)) return 16;
     return status;
 }
+
+#ifdef IDECK_LAB_GLOBAL_PIPE
+static bool same_factory(const struct loaded_client_factory *f,void *sdk) {
+    void *(*view)(const char *)=dlsym(sdk,"SteamInternal_CreateInterface");
+    int rc=-1;
+    return f->module && f->create && f->client && view &&
+        view("SteamClient023")==f->client && f->create("SteamClient023",&rc)==f->client && !rc;
+}
+#else
+static unsigned check_loaded_factory(void *sdk_client) {
+    struct loaded_client_factory f={0};
+    unsigned status=bind_factory(&f,sdk_client);
+    return release_factory(&f) ? status : 16;
+}
+#endif

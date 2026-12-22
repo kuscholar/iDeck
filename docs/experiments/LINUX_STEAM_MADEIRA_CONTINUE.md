@@ -1,3 +1,63 @@
+## Build 193 retains the Linux factory and reaches the concurrent play warning on Air 4
+
+On Build 191 a Wine probe could read a Linux build ID, yet the title
+SDK failed install-directory discovery. This run tests a narrower
+prerequisite. Previously the guest released its RTLD_NOLOAD reference
+immediately after checking CreateInterface and fetched another client
+from the SDK for the dedicated pipe. Retain the already loaded module,
+bind SteamClient023 to the exact SDK object and check SteamClient017
+and the required exports. Use that same client from the subscribed
+original Play thread through connect, Apps009 and release. Recheck
+the SDK and factory views and fail closed on mismatch. Release only the
+dedicated pipe before dropping the module reference. No client object,
+credentials or login data cross the diagnostic wire. OPEN 0x47515149
+rejects the older request. This change does not supply a Windows
+Steamworks client service or start the title.
+
+Host controls passed 36 lifecycle cases, seven bad frames, nine
+subscription cases, six joined cases, 18 early exits, seven PE paths,
+nine SDK cases and the prior file and exit controls. The method test
+covered 16 ABI pairs, 11 method failures and two close failures. The
+joined file harness checked the eight 24-byte frames and seven injected
+failures. A post-release identity mismatch returned 19 with the module
+still valid. The expected value 11 in the early fixture was corrected.
+Two cross-builds reproduced the same ARM64 wrapper and x64 probe.
+
+Build 192 timed out without submission on a concurrent play warning.
+A changed frame stopped the initial AXe action. A fresh screen check
+and Cancel on the expired request restored the Ratatan detail page.
+No other game was disconnected. After repeated idle checks, matched
+profiles, certificate and signature verification, the selected Air
+received Build 193 in place. The Ratatan manifest was byte-identical.
+
+The first guard found a new owner after installation and refused to
+replace it. Activation of that existing process exposed a blank Lab
+with a missing linux-steam-retained-frontend argument, no Linux
+session and no audit field. This also explained the observer's missing
+key. After confirming the empty shell twice, a single cold launch with
+the argument produced PID 23280, a 2 GiB hold and the expected deployed
+wrapper and SDK hashes. Steam finished updating at 09:11:30 UTC,
+verified files and logged on at 09:12:39 without another user login.
+
+On Big Picture, one AXe touch from Recent Games reached Ratatan.
+The Play button turned green with Out of sync visible. Preparation
+and the in-app JIT request produced a matching stage 1 prefix check
+and armed receipt. One Play led from Starting launch to Steam's
+warning about Crab Game running elsewhere. At sample 54 the pointer
+write count went from two to four with zero failures. No submission,
+SDK sequence, launch capture or Wine initial marker. The block is
+upstream of the compatibility invocation. No save choice was made.
+Leave the prompt alone until the other game exits normally. Recheck
+the owner and terminal before any further action. An expired attempt
+cannot be resumed or counted as an invocation.
+
+A paired Wine Unix service for the upstream PE is still missing.
+Test initialization and versioned factory binding separately before
+pipe allocation, then check the lifetime of callbacks and release.
+Only a fresh admitted attempt can test the retained factory on Air.
+The owned control ends before gameplay. Zero qualifying cycles.
+See `run83.dec22_air193_factory` for exact hashes.
+
 ## Build 192 Wine selection and upstream Windows client interface link
 
 Starting at 23b5daf72313a1dd9e12dc9fd19c6244ceed1484, tested

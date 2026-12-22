@@ -7,7 +7,8 @@
  * pipe and user are borrowed. Never release or replace them. */
 struct play_rounds {
     unsigned next;
-    void *sdk, *client, *apps009;
+    void *sdk, *apps009;
+    struct loaded_client_factory factory;
     int32_t owner_pipe, owner_user, pipe, user;
     /* Linux only. A matching user never replaces the game license check. */
     uint64_t owner_account;
@@ -23,10 +24,11 @@ static bool close_pipe(struct play_rounds *s) {
     s->user=0;
     /* ConnectToGlobalUser borrows the existing global user. As in Valve's
      * lsteamclient initialization, close just the new communication pipe. */
-    return !p || (p!=s->owner_pipe && s->release && s->release(s->client,p));
+    return !p || (p!=s->owner_pipe && s->release && s->release(s->factory.client,p));
 }
 static void end_play_rounds(struct play_rounds *s) {
     close_pipe(s);
+    release_factory(&s->factory);
     *s=(struct play_rounds){0};
 }
 static bool owner_live(struct play_rounds *s) {
@@ -40,33 +42,38 @@ static uint64_t current_account(struct play_rounds *s,int32_t user,int32_t pipe)
     void *(*view)(void *,int32_t,int32_t,const char *)=
         dlsym(s->sdk,"SteamAPI_ISteamClient_GetISteamUser");
     if (!view || !s->account || user<=0 || pipe<=0) return 0;
-    void *v=view(s->client,user,pipe,"SteamUser023");
+    void *v=view(s->factory.client,user,pipe,"SteamUser023");
     return v ? s->account(v) : 0;
 }
 static unsigned open_pipe(struct play_rounds *s,struct ideck_play_sdk_scope *sdk,
                           const struct ideck_play_query *q) {
     struct ideck_play_query original=*q, reply={0};
-    original.kind=IDECK_QUERY_VIEWS;
-    if (!query_views(sdk,&original,&reply) || reply.kind!=IDECK_REPLY_VIEWS ||
-        reply.appid!=q->appid) return 1;
+    original.kind=IDECK_QUERY_APP_ID;
+    if (!ideck_play_sdk_query(sdk,1,1,&original,sizeof original,&reply) ||
+        !ideck_play_query_matches(&reply,1,1,IDECK_REPLY_APP_ID,q->appid)) return 1;
     s->sdk=sdk->library;
-    void *(*client)(const char *)=dlsym(s->sdk,"SteamInternal_CreateInterface");
+    void *verified=NULL;
+    if (checked_views(s->sdk,q->appid,&verified)) return 1;
+    /* Keep the exact factory result that matched the initialized SDK.
+     * Never reacquire a different client to allocate the pipe. */
+    if (bind_factory(&s->factory,verified)) return 19;
     int32_t (*p)(void)=dlsym(s->sdk,"SteamAPI_GetHSteamPipe");
     int32_t (*u)(void)=dlsym(s->sdk,"SteamAPI_GetHSteamUser");
     int32_t (*create)(void *)=dlsym(s->sdk,"SteamAPI_ISteamClient_CreateSteamPipe");
     s->release=dlsym(s->sdk,"SteamAPI_ISteamClient_BReleaseSteamPipe");
     s->connect=dlsym(s->sdk,"SteamAPI_ISteamClient_ConnectToGlobalUser");
-    if (!client || !p || !u || !create || !s->release || !s->connect) return 2;
+    if (!p || !u || !create || !s->release || !s->connect) return 2;
     s->owner_pipe=p();
     s->owner_user=u();
-    if (!(s->client=client("SteamClient023")) || !owner_live(s)) return 3;
+    if (!owner_live(s)) return 3;
+    if (!same_factory(&s->factory,s->sdk)) return 19;
     s->account=dlsym(s->sdk,"SteamAPI_ISteamUser_GetSteamID");
     s->owner_account=current_account(s,s->owner_user,s->owner_pipe);
     if (!s->owner_account) return 13;
     /* Wine setup may have taken place since the original subscription.
      * Never rebase this attempt onto a newly logged-in user. */
     if (s->owner_account!=sdk->subscription_owner) return 15;
-    int32_t fresh=create(s->client);
+    int32_t fresh=create(s->factory.client);
     if (fresh<=0 || fresh==s->owner_pipe) return 4;
     s->pipe=fresh;
     return 0;
@@ -80,11 +87,11 @@ static unsigned pipe_apps_view(struct play_rounds *s,uint32_t appid,bool bind) {
     bool (*subscribed)(void *)=dlsym(s->sdk,"SteamAPI_ISteamApps_BIsSubscribed");
     uint32_t (*id)(void *)=dlsym(s->sdk,"SteamAPI_ISteamUtils_GetAppID");
     if (!user || !apps || !utils || !online || !subscribed || !id) return 6;
-    void *v=utils(s->client,s->pipe,"SteamUtils011");
+    void *v=utils(s->factory.client,s->pipe,"SteamUtils011");
     if (!v || id(v)!=appid) return 7;
-    v=user(s->client,s->user,s->pipe,"SteamUser023");
+    v=user(s->factory.client,s->user,s->pipe,"SteamUser023");
     if (!v || !online(v)) return 8;
-    v=apps(s->client,s->user,s->pipe,"STEAMAPPS_INTERFACE_VERSION009");
+    v=apps(s->factory.client,s->user,s->pipe,"STEAMAPPS_INTERFACE_VERSION009");
     if (!v || (bind ? s->apps009!=NULL : v!=s->apps009)) return 18;
     if (!subscribed(v)) return 9;
     if (bind) s->apps009=v;
@@ -116,15 +123,20 @@ static bool play_round(struct play_rounds *s,struct ideck_play_sdk_scope *sdk,
     unsigned error=0;
     uint32_t value=q->appid;
     if (i==IDECK_OPEN) error=open_pipe(s,sdk,q);
+    else if (!same_factory(&s->factory,s->sdk)) error=19;
     else if (i==IDECK_CONNECT) {
-        s->user=s->connect(s->client,s->pipe);
+        s->user=s->connect(s->factory.client,s->pipe);
         if (s->user<=0) error=5;
         else if (current_account(s,s->user,s->pipe)!=s->owner_account) error=14;
         else error=pipe_apps_view(s,q->appid,true);
     } else if (i==IDECK_APP_BUILD) error=s->user>0 ? pipe_app_build(s,q->appid,&value) : 5;
     else if (current_account(s,s->user,s->pipe)!=s->owner_account) error=14;
     else if (!close_pipe(s)) error=10;
-    else if (client_views(s->sdk,q->appid)) error=11;
+    else {
+        void *verified=NULL;
+        if (checked_views(s->sdk,q->appid,&verified) || verified!=s->factory.client) error=11;
+    }
+    if (!error && !same_factory(&s->factory,s->sdk)) error=19;
     if (!error && !owner_live(s)) error=12;
     /* Handles can be stable while the account changes. Recheck the
      * original login even after releasing our dedicated pipe. */
@@ -132,6 +144,7 @@ static bool play_round(struct play_rounds *s,struct ideck_play_sdk_scope *sdk,
     if (!error && s->user && current_account(s,s->user,s->pipe)!=s->owner_account) error=14;
     if (error || i==IDECK_CLOSE) {
         if (!close_pipe(s)) error=10;
+        if (!release_factory(&s->factory) && !error) error=20;
         end_play_rounds(s);
     } else s->next=i+1;
     *r=(struct ideck_play_query){1,i,error?q->kind-0xc0000u:q->kind+0x10000u,

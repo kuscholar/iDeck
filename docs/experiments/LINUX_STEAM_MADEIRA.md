@@ -13,7 +13,7 @@ tests. Client discovery and the live versioned factory remain open.
 The original wrapper deliberately returned 125 before any game
 launch. See `run83.dec22_apps009_pe_codec`.
 
-Build 192 remains installed. Steam showed a concurrent play warning
+Build 192 was superseded by 193. Steam showed a concurrent play warning
 and the 720-second wait expired with no submission. This attempt
 is terminal. Preserve both sessions. The host PE caller now stops
 after a failed method without sending CLOSE on a released pipe.
@@ -22,6 +22,12 @@ See `run83.dec22_b192_apps_view` and `run83.dec22_b192_expired_apps_close`.
 The upstream Windows interface links offline. Build 192 has no
 paired Wine service for its initialization call. The owned probe
 remains separate. See `run83.dec22_client_pe_link`.
+
+Build 193 was installed in place. A cold launch with the retained
+frontend argument restored Steam after an empty shell. Linux Steam
+logged in and one Play reached the concurrent game warning. At
+sample 54 no request reached the new factory control. Preserve the
+other game. See `run83.dec22_air193_factory`.
 
 Preserve the live session and use fresh exclusive files per attempt.
 

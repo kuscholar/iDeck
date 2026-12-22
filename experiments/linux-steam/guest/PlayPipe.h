@@ -6,6 +6,9 @@
  * The Windows process cannot pass a pipe, user, SDK pointer or version. */
 enum { IDECK_OPEN=1, IDECK_CONNECT, IDECK_APP_BUILD, IDECK_CLOSE, IDECK_ROUNDS=4 };
 static inline uint32_t round_kind(unsigned i) {
+    /* OPEN requires a retained Linux factory until pipe teardown.
+     * Reject earlier receipts that only sampled the module. */
+    if (i==IDECK_OPEN) return 0x47515149u;
     /* New opcode. A 190 AppID acknowledgement must never be interpreted
      * as the result of ISteamApps::GetAppBuildId. */
     /* CONNECT now borrows and checks the actual Apps009 view. A

@@ -13,6 +13,8 @@
 #endif
 #include "PlayPipe.inc"
 static unsigned mode,opened_pipe,connected,closed_pipe;
+static unsigned factory_calls;
+static int other_client;
 static bool running(void){return !(mode==12 && opened_pipe);}
 static int32_t create(void *c) {
     assert(c && !opened_pipe++);
@@ -40,6 +42,7 @@ static int32_t user_key_fn(void) {return 77;}
 #ifdef IDECK_LAB_LOADED_FACTORY
 static void *client(const char *version_name) {
     assert(!strcmp(version_name,"SteamClient023"));
+    if (mode==53 && factory_calls) return &other_client;
     return failure==2 ? NULL : &scope_key;
 }
 #else
@@ -112,13 +115,20 @@ int local_close(void *module) {
     if (module==&scope_key) { ++unloaded; return 0; }
     assert(module==&module_key);
     ++closed;
-    return failure==16;
+    if (opened_pipe && mode!=4 && mode!=14) assert(closed_pipe==1);
+    return failure==16 || mode==58;
 }
 static void *version(const char *name, int *rc) {
     assert(*rc==-1);
     ++requested;
     if (!strcmp(name,"SteamClient023")) {
-        *rc=failure==13;
+        ++factory_calls;
+        if ((mode==54 && connected && !builds) || (mode==55 && builds) ||
+            (mode==56 && closed_pipe)) {
+            *rc=0;
+            return &other_client;
+        }
+        *rc=failure==13 || (mode==57 && opened_pipe);
         return failure==14 ? &module_key : &scope_key;
     }
     assert(!strcmp(name,"SteamClient017"));
@@ -130,7 +140,7 @@ void *local_lookup(void *sdk,const char *key) {
 #ifdef IDECK_LAB_LOADED_FACTORY
     if (sdk==&module_key) {
         if (!strcmp(key,"CreateInterface")) return failure==11 ? NULL : (void *)version;
-        if (!strcmp(key,"Steam_FreeLastCallback") && failure==12) return NULL;
+        if (!strcmp(key,"Steam_FreeLastCallback") && (failure==12 || mode==59)) return NULL;
         return &module_key;
     }
 #endif
@@ -179,10 +189,15 @@ int main(void) {
     assert(!round_request(&plain,2));
     plain.kind+=0x10000u;
     assert(!round_reply(&plain,2));
-    unsigned modes[]={50,51,52,0,46,47,48,49,2,4,5,7,8,9,10,12,14,20,21,22,23,30,31,32,33,34,35,36,37};
+    struct ideck_play_query old={1,1,0x41515149u,2949320};
+    assert(!round_request(&old,1));
+    old.kind+=0x10000u;
+    assert(!round_reply(&old,1));
+    unsigned modes[]={53,54,55,56,57,58,59,50,51,52,0,46,47,48,49,2,4,5,7,8,9,10,12,14,20,21,22,23,30,31,32,33,34,35,36,37};
     for (unsigned t=0;t<sizeof(modes)/sizeof(*modes);t++) {
         mode=modes[t];
-        app_reads=builds=0; switched=false;
+        app_reads=builds=factory_calls=0; switched=false;
+        int before=opened;
         struct play_rounds session={.next=1};
         struct ideck_play_sdk_scope sdk={.library=&scope_key,.shutdown=done,.observed_appid=2949320,
             .subscription_owner=UINT64_C(0x100000001)};
@@ -202,8 +217,17 @@ int main(void) {
             if (!round_success(&r,i)) {error=r.appid;break;}
             assert(r.appid==(i==IDECK_APP_BUILD ? 8675309 : 2949320));
             assert(!round_reply(&r,i+1));
+            if (i!=IDECK_CLOSE) {
+                assert(opened==before+1 && closed==before);
+                assert(session.factory.module==&module_key && session.factory.client==&scope_key);
+            }
         }
-        if (mode>=50) {
+        if (mode>=53) {
+            assert(error==(mode==58 ? 20u : 19u));
+            assert(opened_pipe==(mode!=53 && mode!=59));
+            assert(builds==(mode==55 || mode==56 || mode==58));
+            assert(opened==before+1);
+        } else if (mode>=50) {
             assert(error==18 && !builds && app_reads==(mode==50 ? 1u : 2u));
         } else if (mode>=46) {
             assert(error==(mode==49 ? 16 : mode==48 ? 15 : 17));
@@ -216,11 +240,12 @@ int main(void) {
         if (mode==7 || mode==8 || mode==9) assert(!builds);
         assert(!session.owner_account && !session.account && !session.apps009);
         assert(!session.next && !session.pipe && !session.user);
+        assert(!session.factory.module && !session.factory.create && !session.factory.client);
         end_play_rounds(&session);
         assert(closed_pipe==(opened_pipe && mode!=4 && mode!=14));
         assert(opened==closed);
     }
-    puts("29 scoped lifecycle cases and 5 malformed or obsolete frames passed");
+    puts("36 scoped lifecycle cases and 7 malformed or obsolete frames passed");
     /* Same low 32 bits, distinct accounts. Exercise real SDK scope
      * initialization before the first request, including a login change
      * during the subscription call and one while Wine prepares. */
