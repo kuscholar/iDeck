@@ -42,7 +42,8 @@ static int32_t user_key_fn(void) {return 77;}
 #ifdef IDECK_LAB_LOADED_FACTORY
 static void *client(const char *version_name) {
     assert(!strcmp(version_name,"SteamClient023"));
-    if (mode==53 && factory_calls) return &other_client;
+    if ((mode==53 && factory_calls) || (mode==60 && factory_calls==3))
+        return &other_client;
     return failure==2 ? NULL : &scope_key;
 }
 #else

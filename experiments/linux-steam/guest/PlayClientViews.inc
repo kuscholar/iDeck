@@ -8,7 +8,8 @@ extern void *dlsym(void *, const char *);
 
 /* Borrow the original wrapper's initialized Steamworks interfaces on the
  * SDK thread. SteamAPI_Shutdown owns release of its existing pipe and user. */
-static unsigned checked_views(void *sdk,uint32_t expected,void **verified) {
+static inline unsigned checked_views_for(void *sdk,uint32_t expected,
+                                         void *retained,void **verified) {
 #ifdef IDECK_LAB_LOADED_FACTORY
     /* The SDK's inline SteamClient accessor requests the named version.
      * A bare symbol of the same name need not implement that accessor. */
@@ -32,7 +33,9 @@ static unsigned checked_views(void *sdk,uint32_t expected,void **verified) {
 #else
     void *c=client();
 #endif
-    if (!c) return 2;
+    /* A caller that already retained a view must reject a different
+     * client before invoking methods through the replacement. */
+    if (!c || (retained && retained!=c)) return 2;
     int32_t p=pipe_id(), u=user_id();
     if (p<=0 || u<=0) return 3;
     void *v=utils(c,p,"SteamUtils011");
@@ -46,6 +49,10 @@ static unsigned checked_views(void *sdk,uint32_t expected,void **verified) {
     if (!online(v)) return 9;
     *verified=c;
     return 0;
+}
+
+static inline unsigned checked_views(void *sdk,uint32_t expected,void **verified) {
+    return checked_views_for(sdk,expected,NULL,verified);
 }
 
 #ifndef IDECK_LAB_GLOBAL_PIPE

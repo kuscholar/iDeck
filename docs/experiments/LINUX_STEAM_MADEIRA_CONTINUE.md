@@ -1,3 +1,59 @@
+## Air 193 wait expires before submission and separate Linux client calls pass offline
+
+The single Play in dec22_air193_factory is terminal. The same
+Air, signed package, PID 23280, startup hash and attempt matched.
+AXe showed the concurrent game warning and later Crab Game Away.
+No follow-up tap, save selection, account change or disconnect.
+At sample 101 the wait was still open. Steam had submitted nothing.
+The attempt armed at 09:15:24 UTC, then recorded
+play_wait_expired at 09:27:24 UTC after 720 seconds.
+At sample 119 there were still four pointer writes, no
+submission, SDK sequence zero and zero native rounds. Preserve both
+sessions. After confirmed remote exit, read the screen and receipts.
+Cancel a stale prompt only on a fresh match and start a new bounded
+attempt before another Play. Never reuse the expired request.
+
+Independent offline work on 472b5704085005c520413160327330df8e8bc393 used the pinned
+upstream lsteamclient tree 60ba7a0b9eca21d160607cd9f5a0c8ae5c0ffb25.
+The PE calls load_steamclient before CreateInterface and again for
+callback polling and release. Separate initialization, SteamClient023
+resolution and dedicated pipe allocation on the original SDK thread.
+After binding, repeat initialization can only recheck the same scope,
+client, login and subscription. The initial control asserted when a
+changed client was used for a view lookup. Check the retained identity
+before invoking any accessor, including a change between lookups.
+A first refactor changed the pinned ARM64 wrapper to 10392 bytes.
+An explicit retained argument isolated the new check. Two final builds
+reproduced the exact 10376-byte wrapper and 8192-byte x64 probe.
+No new deployment.
+
+ASan and UBSan passed 29 separate lifecycle and 15 dedicated callback
+controls using local fixtures, plus the existing pipe, PE, SDK and
+file suites. Both older view suites passed with nine and sixteen
+failure categories. The callback control polls only the new connected pipe,
+never dereferences payloads, and pairs every successful acquisition
+with one release before pipe teardown even on owner loss. The x64
+header check covers packed initialization, factory, pipe and callback
+offsets. The ARM64 object is compile evidence only. No real callback
+was polled. The upstream helper's return type alone does not establish
+runtime release semantics on the device.
+
+Matched the virtual.o archive member to the staged iOS selector
+and the archive to the signed build inputs. Two offline selector runs
+each covered both caller states. All four missing Unix library cases
+for x64 Steam modules reached unsupported entries, including init
+slot zero. Only the owned probe can get the private table. No loose
+steamclient PE DLL was found in the app bundle. This cannot establish
+what Windows loaded from a live prefix or explain the concurrent
+Steam prompt that prevented dispatch.
+
+Next validate typed copies of the pinned Wine input blocks into the
+Linux-only operations, including refused stale calls. No paired Wine
+Unix service, Windows client discovery or callback payload conversion
+was installed. The original SDK discovery failure remains open.
+No qualifying gameplay or return.
+See `run83.dec22_air193_split` for exact hashes.
+
 ## Build 193 retains the Linux factory and reaches the concurrent play warning on Air 4
 
 On Build 191 a Wine probe could read a Linux build ID, yet the title

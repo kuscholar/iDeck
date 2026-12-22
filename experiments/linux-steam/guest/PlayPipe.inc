@@ -45,26 +45,18 @@ static uint64_t current_account(struct play_rounds *s,int32_t user,int32_t pipe)
     void *v=view(s->factory.client,user,pipe,"SteamUser023");
     return v ? s->account(v) : 0;
 }
-static unsigned open_pipe(struct play_rounds *s,struct ideck_play_sdk_scope *sdk,
-                          const struct ideck_play_query *q) {
-    struct ideck_play_query original=*q, reply={0};
-    original.kind=IDECK_QUERY_APP_ID;
-    if (!ideck_play_sdk_query(sdk,1,1,&original,sizeof original,&reply) ||
-        !ideck_play_query_matches(&reply,1,1,IDECK_REPLY_APP_ID,q->appid)) return 1;
-    s->sdk=sdk->library;
-    void *verified=NULL;
-    if (checked_views(s->sdk,q->appid,&verified)) return 1;
-    /* Keep the exact factory result that matched the initialized SDK.
-     * Never reacquire a different client to allocate the pipe. */
-    if (bind_factory(&s->factory,verified)) return 19;
+static inline unsigned allocate_play_pipe(struct play_rounds *s,
+                                          struct ideck_play_sdk_scope *sdk,bool pinned) {
     int32_t (*p)(void)=dlsym(s->sdk,"SteamAPI_GetHSteamPipe");
     int32_t (*u)(void)=dlsym(s->sdk,"SteamAPI_GetHSteamUser");
     int32_t (*create)(void *)=dlsym(s->sdk,"SteamAPI_ISteamClient_CreateSteamPipe");
     s->release=dlsym(s->sdk,"SteamAPI_ISteamClient_BReleaseSteamPipe");
     s->connect=dlsym(s->sdk,"SteamAPI_ISteamClient_ConnectToGlobalUser");
     if (!p || !u || !create || !s->release || !s->connect) return 2;
-    s->owner_pipe=p();
-    s->owner_user=u();
+    if (!pinned) {
+        s->owner_pipe=p();
+        s->owner_user=u();
+    }
     if (!owner_live(s)) return 3;
     if (!same_factory(&s->factory,s->sdk)) return 19;
     s->account=dlsym(s->sdk,"SteamAPI_ISteamUser_GetSteamID");
@@ -77,6 +69,20 @@ static unsigned open_pipe(struct play_rounds *s,struct ideck_play_sdk_scope *sdk
     if (fresh<=0 || fresh==s->owner_pipe) return 4;
     s->pipe=fresh;
     return 0;
+}
+static unsigned open_pipe(struct play_rounds *s,struct ideck_play_sdk_scope *sdk,
+                          const struct ideck_play_query *q) {
+    struct ideck_play_query original=*q, reply={0};
+    original.kind=IDECK_QUERY_APP_ID;
+    if (!ideck_play_sdk_query(sdk,1,1,&original,sizeof original,&reply) ||
+        !ideck_play_query_matches(&reply,1,1,IDECK_REPLY_APP_ID,q->appid)) return 1;
+    s->sdk=sdk->library;
+    void *verified=NULL;
+    if (checked_views(s->sdk,q->appid,&verified)) return 1;
+    /* Keep the exact factory result that matched the initialized SDK.
+     * Never reacquire a different client to allocate the pipe. */
+    if (bind_factory(&s->factory,verified)) return 19;
+    return allocate_play_pipe(s,sdk,false);
 }
 static unsigned pipe_apps_view(struct play_rounds *s,uint32_t appid,bool bind) {
     typedef void *(*view)(void *,int32_t,int32_t,const char *);

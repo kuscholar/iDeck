@@ -25,7 +25,9 @@ def check(source, name):
 
 
 check(control, "lifecycle")
+check(lab / "tests/factory-calls-control.c", "factory-calls")
 check(lab / "tests/apps-pipe-control.c", "joined")
+check(lab / "tests/callback-scope-control.c", "callback-scope")
 # Exercise the original wrapper's cleanup attribute on all early exits.
 source = (lab / "guest/compatibility.c").read_text()
 start = source.index("static int wait_air_query(")

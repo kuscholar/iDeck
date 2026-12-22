@@ -29,6 +29,10 @@ logged in and one Play reached the concurrent game warning. At
 sample 54 no request reached the new factory control. Preserve the
 other game. See `run83.dec22_air193_factory`.
 
+The 193 attempt then expired with no submission. Use a fresh
+attempt only after remote exit is confirmed. The split factory and
+callback controls run offline. See `run83.dec22_air193_split`.
+
 Preserve the live session and use fresh exclusive files per attempt.
 
 
