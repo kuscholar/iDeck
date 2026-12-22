@@ -21,7 +21,7 @@ observer = guest / "steam-launch-sdk-observer.c"
 # The production wrapper source and syscall implementation are untouched.
 source = wrapper.read_text()
 start = source.index("static long call(")
-end = source.index("#ifdef IDECK_COMPAT_TEST_WAIT", start)
+end = source.index("\n}\n", start) + 3
 host_wrapper = out / "host-wrapper.c"
 host_wrapper.write_text(source[:start] +
     "extern long call(long,long,long,long,long);\n" + source[end:])

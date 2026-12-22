@@ -63,7 +63,8 @@ static long transport(long op,long fd,long data,long size,long extra) {
 """ + loop + r"""
 int main(void) {
     for (stop_at=1;stop_at<=3;stop_at++) for (fault=0;fault<=5;fault++) {
-        struct ideck_play_sdk_scope sdk={.library=&scope_key,.shutdown=done,.observed_appid=2949320};
+        struct ideck_play_sdk_scope sdk={.library=&scope_key,.shutdown=done,.observed_appid=2949320,
+            .subscription_owner=UINT64_C(0x100000001)};
         ticks=sent=opened_pipe=connected=closed_pipe=0;
         assert(wait_air_query(17,&sdk)==(fault ? -1 : 0));
         assert(opened_pipe==1 && closed_pipe==1 && sent==stop_at);

@@ -61,12 +61,15 @@ static unsigned open_pipe(struct play_rounds *s,struct ideck_play_sdk_scope *sdk
     s->account=dlsym(s->sdk,"SteamAPI_ISteamUser_GetSteamID");
     s->owner_account=current_account(s,s->owner_user,s->owner_pipe);
     if (!s->owner_account) return 13;
+    /* Wine setup may have taken place since the original subscription.
+     * Never rebase this attempt onto a newly logged-in user. */
+    if (s->owner_account!=sdk->subscription_owner) return 15;
     int32_t fresh=create(s->client);
     if (fresh<=0 || fresh==s->owner_pipe) return 4;
     s->pipe=fresh;
     return 0;
 }
-static unsigned pipe_views(struct play_rounds *s,uint32_t appid) {
+static unsigned pipe_app_build(struct play_rounds *s,uint32_t appid,uint32_t *value) {
     typedef void *(*view)(void *,int32_t,int32_t,const char *);
     view user=dlsym(s->sdk,"SteamAPI_ISteamClient_GetISteamUser");
     view apps=dlsym(s->sdk,"SteamAPI_ISteamClient_GetISteamApps");
@@ -81,6 +84,13 @@ static unsigned pipe_views(struct play_rounds *s,uint32_t appid) {
     if (!v || !online(v)) return 8;
     v=apps(s->client,s->user,s->pipe,"STEAMAPPS_INTERFACE_VERSION009");
     if (!v || !subscribed(v)) return 9;
+    /* Use the real Apps009 instance from this pipe only. Do not send
+     * a client object, account or handle across the Wine boundary. */
+    int32_t (*get_build)(void *)=dlsym(s->sdk,"SteamAPI_ISteamApps_GetAppBuildId");
+    if (!get_build) return 16;
+    int32_t build=get_build(v);
+    if (build<=0) return 17;
+    *value=(uint32_t)build;
     return 0;
 }
 static bool play_round(struct play_rounds *s,struct ideck_play_sdk_scope *sdk,
@@ -95,11 +105,12 @@ static bool play_round(struct play_rounds *s,struct ideck_play_sdk_scope *sdk,
         return false;
     }
     unsigned error=0;
+    uint32_t value=q->appid;
     if (i==IDECK_OPEN) error=open_pipe(s,sdk,q);
     else if (i==IDECK_CONNECT) {
         s->user=s->connect(s->client,s->pipe);
         if (s->user<=0) error=5;
-    } else if (i==IDECK_VIEWS) error=s->user>0 ? pipe_views(s,q->appid) : 5;
+    } else if (i==IDECK_APP_BUILD) error=s->user>0 ? pipe_app_build(s,q->appid,&value) : 5;
     else if (current_account(s,s->user,s->pipe)!=s->owner_account) error=14;
     else if (!close_pipe(s)) error=10;
     else if (client_views(s->sdk,q->appid)) error=11;
@@ -113,6 +124,6 @@ static bool play_round(struct play_rounds *s,struct ideck_play_sdk_scope *sdk,
         end_play_rounds(s);
     } else s->next=i+1;
     *r=(struct ideck_play_query){1,i,error?q->kind-0xc0000u:q->kind+0x10000u,
-                                  error?error:q->appid};
+                                  error?error:value};
     return round_reply(r,i);
 }

@@ -18,6 +18,16 @@ typedef uint32_t (*SteamUtilsAppID)(void *);
 typedef void *(*SteamAppsAccessor)(void);
 typedef bool (*SteamAppSubscribed)(void *);
 
+#ifdef IDECK_LAB_GLOBAL_PIPE
+static uint64_t play_owner(void *sdk) {
+    void *(*user)(void) = dlsym(sdk, "SteamAPI_SteamUser_v023");
+    bool (*online)(void *) = dlsym(sdk, "SteamAPI_ISteamUser_BLoggedOn");
+    uint64_t (*account)(void *) = dlsym(sdk, "SteamAPI_ISteamUser_GetSteamID");
+    void *view = user && online && account ? user() : NULL;
+    return view && online(view) ? account(view) : 0;
+}
+#endif
+
 void ideck_play_sdk_end(struct ideck_play_sdk_scope *scope) {
     if (scope->shutdown) scope->shutdown();
     if (scope->library) dlclose(scope->library);
@@ -67,9 +77,22 @@ void ideck_play_sdk_begin(struct ideck_play_sdk_scope *scope,
                 SteamAppSubscribed subscribed = (SteamAppSubscribed)dlsym(sdk, "SteamAPI_ISteamApps_BIsSubscribed");
                 void *app = apps && subscribed ? apps() : 0;
                 if (app) {
-                    receipt->stage = subscribed(app) ?
-                        IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED :
-                        IDECK_PLAY_SDK_MATCHING_APP_NOT_SUBSCRIBED;
+#ifdef IDECK_LAB_GLOBAL_PIPE
+                    /* Bracket the license check. With no stable owner, only
+                     * the AppID match is known and this scope closes below. */
+                    uint64_t owner = play_owner(sdk);
+#endif
+                    if (!subscribed(app)) {
+                        receipt->stage = IDECK_PLAY_SDK_MATCHING_APP_NOT_SUBSCRIBED;
+                    }
+#ifdef IDECK_LAB_GLOBAL_PIPE
+                    else if (owner && owner == play_owner(sdk)) {
+                        scope->subscription_owner = owner;
+                        receipt->stage = IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED;
+                    }
+#else
+                    else receipt->stage = IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED;
+#endif
                 }
             }
         }

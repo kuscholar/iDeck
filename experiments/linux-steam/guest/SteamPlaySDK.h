@@ -10,6 +10,10 @@ struct ideck_play_sdk_scope {
     void (*shutdown)(void);
 #ifdef IDECK_COMPAT_PLAY_QUERY
     uint32_t observed_appid;
+#ifdef IDECK_LAB_GLOBAL_PIPE
+    /* Local to the original Linux SDK thread. Never serialized. */
+    uint64_t subscription_owner;
+#endif
 #endif
 };
 void ideck_play_sdk_begin(struct ideck_play_sdk_scope *,

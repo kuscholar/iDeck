@@ -1,3 +1,69 @@
+## Air 4 returns the installed Ratatan build through the Wine caller
+
+On iPad13,1 the signed 190 diagnostic had previously completed
+four calls scoped to the Linux subscription owner. Its Windows
+InitFlat failure occurred at installation discovery. This test asks
+whether the Wine caller can receive a live result from the actual
+Apps009 view on that same Linux pipe. The third call has a distinct
+opcode for [GetAppBuildId](https://partner.steamgames.com/doc/api/ISteamApps#GetAppBuildId).
+Require the existing title, login, subscription and owner checks.
+Compare the result in the Linux reply with the value received by
+the x64 caller and the separate on-device installation manifest.
+A build number has no role in authorization. This code neither
+registers a client nor implements a Windows Steam client factory.
+
+Based on eea6dd45b63cfdec918adef89779a8010a669c6a and the private
+190 recipe. The 190 ELF and PE rebuilt byte-identically. Two 191
+compilations matched and the Linux SDK exposed all 20 required
+symbols checked. Host sanitizer tests passed 26 lifecycle cases,
+three malformed replies, nine subscription cases and 18 early
+wrapper exits. Nine SDK lifetime checks and seven installer checks
+passed. The V3 reader accepted three controls and rejected 17
+malformed samples. Source staging stopped at a build-number match
+inside a digest. Preserved the entire digest when updating Swift.
+The iOS build and exact-profile signing passed, including matching
+ARM64 text before and after signing the Lab and JIT Helper.
+
+The live 190 PID had changed since the last Play. Fresh readings
+found PID 20048 at wave 0 without input, frame delivery or Play.
+AXe showed SpringBoard. Only LastPlayed changed in the game
+manifest since the previous installation. Rechecked the idle
+process, manifest, prior ten payloads and terminal before and
+after the in-place upgrade as applicable. The signed 191 started
+once as PID 22118 with the 2 GiB hold and a matching installed
+wrapper and SDK. The bounded observer reached wave 2 phase 2 at
+225 seconds. Steam reported an update at 07:39:39 UTC and a fresh
+Logged On at 07:40:41 UTC without further login input.
+
+AXe selected Ratatan in Big Picture. The first cover comparison
+changed as images arrived and stopped before input. A fresh frame
+passed. Armed the in-app check, enabled JIT and pressed Play once.
+Steam Cloud showed out of sync with no observed conflict selection.
+The original Play on guest PID 391 passed the Linux subscription
+checks. Four exchanges completed with nine native calls and no
+denials. The Linux method returned 27224151, matching both the
+Windows V3 sample and the Air manifest, distinct from AppID 2949320.
+
+The early reservation was rejected by Wine layout. Eight larger
+reservations failed and normal 2 GiB placement succeeded. The
+early-adoption verifier correctly stopped. A separate verifier for
+this layout used the launch directory after fixing a local variable
+name and checked 16 copy routes, the wrapper exit, SDK, prefix and
+attempt. No admission thresholds changed. The Windows SDK still
+failed InitFlat at install-directory (stage 4, status 41). No loaded
+steamclient64.dll was observed after the call. The three metadata
+checks returned 2. The diagnostic exited 125 with no game launch.
+Wave 2 persisted. Two tab taps produced delayed navigation to
+achievements. Eight pointer jobs, zero local failures.
+
+A working method transport does not make the Windows SDK discover
+a client. Next test the PE to Linux versioned interface boundary,
+including dispatch on the original SDK thread, callback lifetime
+and refusal of unknown versions. Preserve client checks and keep
+the signed 191 session until a materially different test is ready.
+No game rendering, input, normal exit or verified game return.
+See `run83.dec22_b191_apps_build` for exact hashes.
+
 ## Build 188 developer trust and first Air launch
 
 On the selected wired Air 4 running iPadOS 27.2 the user explicitly

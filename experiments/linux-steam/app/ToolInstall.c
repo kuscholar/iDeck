@@ -269,6 +269,12 @@ static const struct tool_pin air_pipe_probe = {9288, {
 static const struct tool_pin air_account_probe = {9416, {
     0x33, 0x28, 0xa5, 0xb9, 0x11, 0x13, 0x07, 0x84, 0x20, 0x5b, 0xc4, 0xee, 0xe3, 0x0b, 0xd1, 0x51, 0x20, 0x6c, 0x06, 0xf8, 0x0b, 0x6c, 0x63, 0x51, 0x85, 0xb6, 0x8e, 0xcd, 0xe9, 0xb4, 0xd6, 0x30
 }};
+static const struct tool_pin air_continuity_probe = {9656, {
+    0xda, 0x23, 0xc9, 0x03, 0x13, 0xc2, 0x99, 0x16, 0xa7, 0xe6, 0x97, 0x8a, 0xd0, 0x76, 0x3a, 0x59, 0xd9, 0x3d, 0x17, 0x8d, 0x2a, 0x49, 0x52, 0x84, 0xdf, 0x76, 0x1d, 0x04, 0x81, 0x8c, 0x58, 0x24
+}};
+static const struct tool_pin air_app_build_probe = {9928, {
+    0xb4, 0x32, 0xf5, 0xd6, 0x7b, 0x01, 0xe2, 0xb4, 0xb2, 0x10, 0x9a, 0xd3, 0xb0, 0x39, 0x6f, 0x79, 0xea, 0x77, 0x4b, 0x39, 0xfb, 0x6f, 0xe6, 0x18, 0xb0, 0xf5, 0x0e, 0xf2, 0x48, 0xb5, 0x0c, 0x9d
+}};
 static const struct tool_pin play_sdk = {390376, {
     0x60, 0x10, 0xff, 0x50, 0x49, 0xf0, 0x15, 0x4a,
     0x27, 0x00, 0x92, 0xcb, 0x93, 0x72, 0x9f, 0x1f,
@@ -401,7 +407,7 @@ static const struct tool_pin *installed_tool(void) {
     if (closed || offset != size) return NULL;
     const struct tool_pin *const known[] = {
         &legacy_lab_tool, &tool_v1, &tool_v2, &previous_play_probe, &play_probe, &subscribed_play_probe,
-        &retained_sdk_play_probe, &air_query_probe, &air_dispatch_probe, &air_views_probe, &air_factory_probe, &air_versioned_probe, &air_rounds_probe, &air_borrow_probe, &air_pipe_probe, &air_account_probe
+        &retained_sdk_play_probe, &air_query_probe, &air_dispatch_probe, &air_views_probe, &air_factory_probe, &air_versioned_probe, &air_rounds_probe, &air_borrow_probe, &air_pipe_probe, &air_account_probe, &air_continuity_probe, &air_app_build_probe
     };
     for (unsigned index = 0; index < sizeof known / sizeof known[0]; index++)
         if (pinned(known[index], payload, size)) return known[index];
@@ -420,6 +426,10 @@ static int upgrade_tool(const struct ideck_tool_payload *payload, int use_play_s
              pinned(&air_rounds_probe, payload->executable, payload->executable_size)) ||
             (old == &air_rounds_probe &&
              pinned(&air_borrow_probe, payload->executable, payload->executable_size)) ||
+            (old == &air_continuity_probe &&
+             pinned(&air_app_build_probe, payload->executable, payload->executable_size)) ||
+            (old == &air_account_probe &&
+             pinned(&air_continuity_probe, payload->executable, payload->executable_size)) ||
             (old == &air_pipe_probe &&
              pinned(&air_account_probe, payload->executable, payload->executable_size)) ||
             (old == &air_borrow_probe &&
@@ -456,7 +466,9 @@ static int upgrade_tool(const struct ideck_tool_payload *payload, int use_play_s
 static int install_tool(const struct ideck_tool_payload *p, int use_play_sdk, int *created) {
     if(created)*created=0;if(!created||!current||!valid(p))return -22;
     if(current->pid!=1)return -16;
-    if (!use_play_sdk && (pinned(&air_account_probe, p->executable, p->executable_size) ||
+    if (!use_play_sdk && (pinned(&air_app_build_probe, p->executable, p->executable_size) ||
+                          pinned(&air_continuity_probe, p->executable, p->executable_size) ||
+                          pinned(&air_account_probe, p->executable, p->executable_size) ||
                           pinned(&air_pipe_probe, p->executable, p->executable_size) ||
                           pinned(&air_borrow_probe, p->executable, p->executable_size) ||
                           pinned(&air_rounds_probe, p->executable, p->executable_size) ||
@@ -504,7 +516,9 @@ static int install_play_probe(const struct ideck_tool_payload *payload,
     static const char stage[] = "/ideck-diagnostics/play-sdk/.libsteam_api.installing";
     if (created) *created = 0;
     if (!created || !current || !valid(payload) ||
-        (!pinned(&air_account_probe, payload->executable, payload->executable_size) &&
+        (!pinned(&air_app_build_probe, payload->executable, payload->executable_size) &&
+         !pinned(&air_continuity_probe, payload->executable, payload->executable_size) &&
+         !pinned(&air_account_probe, payload->executable, payload->executable_size) &&
          !pinned(&air_pipe_probe, payload->executable, payload->executable_size) &&
          !pinned(&air_borrow_probe, payload->executable, payload->executable_size) &&
          !pinned(&air_rounds_probe, payload->executable, payload->executable_size) &&

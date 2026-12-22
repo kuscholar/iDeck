@@ -1,11 +1,12 @@
 # Linux Steam + Madeira on iPad: experiment log
 
-## Current Air checkpoint, December 20
+## Current Air checkpoint, December 22
 
-Build 188 passed developer trust and launched on Air 4. PID 9936
-reported wave 2 phase 2 (error 0) with matching wrapper and Linux SDK. See
-`run83.dec20_b188_start`. Recheck the owner and visible UI before input.
-The diagnostic does not establish gameplay. Zero of two cycles qualify.
+Build 191 ran on Air 4. One Ratatan Play returned the real Linux
+Apps009 build ID to the Wine x64 caller. Windows InitFlat still
+failed at install-directory discovery. Big Picture responded to
+input after diagnostic exit with a delay. No game started. See
+`run83.dec22_b191_apps_build`. Zero of two cycles qualify.
 
 Preserve the live session and use fresh exclusive files per attempt.
 

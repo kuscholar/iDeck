@@ -76,11 +76,18 @@ void mainCRTStartup(void) {
     /* This calls the versioned Linux views through Wine while the new
      * pipe is live. Never provide an artificial discovery path or PID. */
     uint32_t value=0;
-    for (unsigned i=IDECK_OPEN;i<=IDECK_CLOSE;++i) {
-        unsigned status=exchange(i,&value);
-        if (status || value!=2949320) ExitProcess(status ? status : 16);
-        if (i==IDECK_VIEWS && !lab_sdk_observe()) ExitProcess(69);
-    }
+    unsigned status=exchange(IDECK_OPEN,&value);
+    if (status || value!=2949320) ExitProcess(status ? status : 16);
+    status=exchange(IDECK_CONNECT,&value);
+    if (status || value!=2949320) ExitProcess(status ? status : 16);
+    uint32_t build=0;
+    status=exchange(IDECK_APP_BUILD,&build);
+    if (status || !build || build>INT32_MAX) ExitProcess(status ? status : 16);
+    /* Record the returned Linux method value independently of InitFlat. */
+    int saved=lab_sdk_observe(build);
+    status=exchange(IDECK_CLOSE,&value);
+    if (status || value!=2949320) ExitProcess(status ? status : 16);
+    if (!saved) ExitProcess(69);
     ExitProcess(0);
 #else
     struct player_event event={0};

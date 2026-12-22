@@ -27,7 +27,14 @@ static bool release_pipe(void *c,int32_t pipe) {
     return mode!=10;
 }
 static int secondary_key, secondary_reads;
-static int failure, scope_key, utils_key, user_key, apps_key, consumed;
+static int failure, scope_key, utils_key, user_key, apps_key;
+static unsigned initialized, stopped, unloaded;
+static bool switched;
+static int initialize(char (*err)[1024]) { assert(!err); ++initialized; return 0; }
+static void stop(void) { ++stopped; }
+static void *get_apps(void) { return &apps_key; }
+static void *get_utils(void) { return &utils_key; }
+static void *get_user(void) { return mode==41 ? NULL : &user_key; }
 static int32_t pipe_key(void) {return failure==3 ? 0 : 22;}
 static int32_t user_key_fn(void) {return 77;}
 #ifdef IDECK_LAB_LOADED_FACTORY
@@ -47,13 +54,18 @@ static void *apps(void *c,int32_t u,int32_t p,const char *version) {
     assert(c==&scope_key && ((u==77 && p==22) || (u==88 && p==33)) && !strcmp(version,"STEAMAPPS_INTERFACE_VERSION009"));
     return failure==6 ? NULL : &apps_key;
 }
-static bool entitled(void *v) {assert(v==&apps_key); return mode!=9 || !connected || closed_pipe;}
+static bool entitled(void *v) {
+    assert(v==&apps_key);
+    if (mode==43) switched=true;
+    return mode!=45 && (mode!=9 || !connected || closed_pipe);
+}
 static void *user(void *c,int32_t u,int32_t p,const char *version) {
     assert(c==&scope_key && ((u==77 && p==22) || (u==88 && p==33)) && !strcmp(version,"SteamUser023"));
     return failure==8 ? NULL : p==33 ? &secondary_key : &user_key;
 }
 static uint64_t account_of(void *v) {
     assert(v==&user_key || v==&secondary_key);
+    if (switched) return 1;
     if (v==&secondary_key) {
         assert(connected && !closed_pipe);
         ++secondary_reads;
@@ -66,15 +78,30 @@ static uint64_t account_of(void *v) {
     }
     return UINT64_C(0x100000001); /* Same low word as 1: compare all 64 bits. */
 }
-static bool logged_in(void *v) {assert(v==&user_key || v==&secondary_key); return mode!=8 || !connected || closed_pipe;}
+static unsigned builds;
+static int32_t get_build(void *v) {
+    assert(v==&apps_key && connected==1 && !closed_pipe);
+    ++builds;
+    if (mode==48) switched=true;
+    return mode==46 ? 0 : mode==47 ? -1 : 8675309;
+}
+static bool logged_in(void *v) {
+    assert(v==&user_key || v==&secondary_key);
+    return mode!=42 && (mode!=8 || !connected || closed_pipe);
+}
 #ifdef IDECK_LAB_LOADED_FACTORY
 static int module_key,opened,closed,requested;
 void *local_open(const char *path,int flags) {
+    if (!strcmp(path,"/ideck-diagnostics/play-sdk/libsteam_api.so")) {
+        assert(flags==2);
+        return &scope_key;
+    }
     assert(!strcmp(path,"/Steam/linuxarm64/steamclient.so") && flags==5);
     ++opened;
     return failure==10 ? NULL : &module_key;
 }
 int local_close(void *module) {
+    if (module==&scope_key) { ++unloaded; return 0; }
     assert(module==&module_key);
     ++closed;
     return failure==16;
@@ -107,6 +134,11 @@ void *local_lookup(void *sdk,const char *key) {
 #else
     CASE("SteamClient",client);
 #endif
+    CASE("SteamAPI_InitFlat",initialize);
+    CASE("SteamAPI_Shutdown",stop);
+    CASE("SteamAPI_SteamUtils_v011",get_utils);
+    CASE("SteamAPI_SteamApps_v009",get_apps);
+    if (mode!=40) {CASE("SteamAPI_SteamUser_v023",get_user);}
     CASE("SteamAPI_IsSteamRunning",running);
     CASE("SteamAPI_ISteamClient_CreateSteamPipe",create);
     CASE("SteamAPI_ISteamClient_ConnectToGlobalUser",connect_global);
@@ -119,25 +151,29 @@ void *local_lookup(void *sdk,const char *key) {
     CASE("SteamAPI_ISteamClient_GetISteamUser",user);
     CASE("SteamAPI_ISteamUtils_GetAppID",observed);
     CASE("SteamAPI_ISteamApps_BIsSubscribed",entitled);
+    if (mode!=49) {CASE("SteamAPI_ISteamApps_GetAppBuildId",get_build);}
     if (failure!=1) {CASE("SteamAPI_ISteamUser_BLoggedOn",logged_in);}
     return NULL;
 }
-bool ideck_play_sdk_query(struct ideck_play_sdk_scope *sdk,uint64_t gen,uint64_t seq,
-                          const void *frame,size_t size,struct ideck_play_query *reply) {
-    if (!sdk->observed_appid || size!=sizeof *reply ||
-        !ideck_play_query_matches(frame,gen,seq,IDECK_QUERY_APP_ID,sdk->observed_appid)) return false;
-    *reply=(struct ideck_play_query){gen,seq,IDECK_REPLY_APP_ID,sdk->observed_appid};
-    sdk->observed_appid=0;
-    ++consumed;
-    return true;
-}
+/* Use the actual begin, one-shot query and teardown with the local lookup above. */
+#define IDECK_COMPAT_STEAM_SDK_PROBE 1
+#include "steam-launch-sdk-observer.c"
 static void done(void) {assert(0);}
 int main(void) {
-    unsigned modes[]={0,2,4,5,7,8,9,10,12,14,20,21,22,23,30,31,32,33,34,35,36,37};
+    struct ideck_play_query prior={1,3,0x43525149u,2949320};
+    assert(!round_reply(&prior,3));
+    prior.kind=round_kind(3)+0x10000u;
+    prior.appid=0;
+    assert(!round_reply(&prior,3));
+    prior.appid=0x80000000u;
+    assert(!round_reply(&prior,3));
+    unsigned modes[]={0,46,47,48,49,2,4,5,7,8,9,10,12,14,20,21,22,23,30,31,32,33,34,35,36,37};
     for (unsigned t=0;t<sizeof(modes)/sizeof(*modes);t++) {
         mode=modes[t];
+        builds=0; switched=false;
         struct play_rounds session={.next=1};
-        struct ideck_play_sdk_scope sdk={.library=&scope_key,.shutdown=done,.observed_appid=2949320};
+        struct ideck_play_sdk_scope sdk={.library=&scope_key,.shutdown=done,.observed_appid=2949320,
+            .subscription_owner=UINT64_C(0x100000001)};
         secondary_reads=opened_pipe=connected=closed_pipe=0;
         unsigned error=0;
         for (unsigned i=1;i<=4;i++) {
@@ -152,19 +188,58 @@ int main(void) {
             }
             assert(play_round(&session,&sdk,&q,&r) && round_reply(&r,i));
             if (!round_success(&r,i)) {error=r.appid;break;}
+            assert(r.appid==(i==IDECK_APP_BUILD ? 8675309 : 2949320));
             assert(!round_reply(&r,i+1));
         }
-        if (mode>=30) {
+        if (mode>=46) {
+            assert(error==(mode==49 ? 16 : mode==48 ? 15 : 17));
+            assert(builds==(mode!=49));
+        } else if (mode>=30) {
             assert(error==(mode<=31 ? 13 : mode<=35 ? 14 : 15));
             assert(opened_pipe==(mode>31));
         } else assert(error==(mode==14?4:mode>=20?0:mode));
-        if (!mode) assert(secondary_reads==3);
+        if (!mode) assert(secondary_reads==3 && builds==1);
+        if (mode==7 || mode==8 || mode==9) assert(!builds);
         assert(!session.owner_account && !session.account);
         assert(!session.next && !session.pipe && !session.user);
         end_play_rounds(&session);
         assert(closed_pipe==(opened_pipe && mode!=4 && mode!=14));
         assert(opened==closed);
     }
-    puts("22 scoped lifecycle cases passed");
+    puts("26 scoped lifecycle cases and 3 malformed replies passed");
+    /* Same low 32 bits, distinct accounts. Exercise real SDK scope
+     * initialization before the first request, including a login change
+     * during the subscription call and one while Wine prepares. */
+    const unsigned scenarios[]={0,30,31,40,41,42,43,44,45};
+    for (unsigned i=0;i<sizeof scenarios/sizeof *scenarios;i++) {
+        mode=scenarios[i];
+        switched=false;
+        opened_pipe=connected=closed_pipe=0;
+        struct ideck_play_sdk_scope sdk={0};
+        struct ideck_play_sdk_receipt receipt={IDECK_PLAY_SDK_MAGIC,2949320,0,-1};
+        ideck_play_sdk_begin(&sdk,&receipt,2949320);
+        if (mode==0 || mode==44) {
+            assert(receipt.stage==IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED);
+            assert(sdk.subscription_owner==UINT64_C(0x100000001));
+            switched=mode==44;
+            struct play_rounds state={.next=1};
+            struct ideck_play_query q={1,1,round_kind(1),2949320},r={0};
+            assert(play_round(&state,&sdk,&q,&r));
+            if (switched) {
+                assert(!round_success(&r,1) && r.appid==15 && !opened_pipe);
+                assert(!state.next && !sdk.observed_appid);
+            } else assert(round_success(&r,1) && opened_pipe==1);
+            end_play_rounds(&state);
+        } else {
+            assert(receipt.stage==(mode==45 ? IDECK_PLAY_SDK_MATCHING_APP_NOT_SUBSCRIBED :
+                                             IDECK_PLAY_SDK_APPID_MATCHES));
+            assert(!sdk.library && !sdk.shutdown && !sdk.observed_appid);
+            assert(!sdk.subscription_owner && !opened_pipe);
+        }
+        ideck_play_sdk_end(&sdk);
+        assert(!sdk.subscription_owner && stopped==i+1 && unloaded==i+1);
+        assert(initialized==i+1 && closed_pipe==opened_pipe);
+    }
+    puts("9 subscription-to-open lifecycle cases passed");
     return 0;
 }

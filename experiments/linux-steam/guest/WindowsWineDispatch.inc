@@ -130,10 +130,16 @@ static void observe_install(uint32_t *result) {
 #endif
 /* Only a classified result from the unmodified title DLL, never raw
  * text, handles or account information. No game or client is launched. */
-static int lab_sdk_observe(void) {
+static int lab_sdk_observe(
+#ifdef IDECK_LAB_GLOBAL_PIPE
+    uint32_t linux_build_id
+#else
+    void
+#endif
+) {
     s.status=check();
 #ifdef IDECK_LAB_GLOBAL_PIPE
-    uint32_t sample[]={0x38445749,2,s.stage,s.status,s.loader_error,s.appid,category,0,0,4,0,0,0};
+    uint32_t sample[]={0x38445749,3,s.stage,s.status,s.loader_error,s.appid,category,0,0,4,0,0,0,linux_build_id};
     if (s.stage>=4) {
         sample[9]=0;
         observe_install(sample+8);
