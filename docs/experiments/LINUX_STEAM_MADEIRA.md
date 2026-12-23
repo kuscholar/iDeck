@@ -1,5 +1,10 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Air 4 remained interactive past the prior XIO interval, 2026-12-22 EST
+
+The same Lab restored Game Info after an idle saver. No observed
+disconnect or game launch. See `run83.dec22_b215_late_display`.
+
 ## Air 4 confirms diagnostic tool, 2026-12-22 EST
 
 Build 215 resumed from the saver and Ratatan Game Info identified

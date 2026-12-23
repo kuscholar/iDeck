@@ -12636,3 +12636,19 @@ Steam Play. Pointer writes 4 to 6 to 8, two key writes, zero failed
 jobs. Same connection and game log hashes. No new Play, observed
 conflict, interruption, save selection or XIO through this sample.
 See `run83.dec22_b215_pipe_views` for hashes.
+
+#### Later Build 215 display check
+
+Build 214 negotiated hextile at 03:20:12 and logged image cleanup
+after XIO at 03:45:39 UTC on Dec 23. Build 215 negotiated at 04:16:23.
+The later check began at 04:41:54, past that interval. The selected
+Air 4 still showed the Steam saver at sample 177, 758 frame calls.
+After matching the Lab, blank target and bands in two frames, one
+iphone-control tap at (595,789) restored Ratatan Game Info within
+the seven-second observation. Samples 179 to 181, 786 to 800 frame
+calls, 8 to 10 pointer writes, zero failed jobs. Same PID, startup,
+Steam connection and game process log hashes. No XIO through the
+04:42:41 log read. The sessions had different idle periods. This
+does not establish recovery from a disconnect. No Play, save choice
+or interruption of any other machine. Zero qualifying runs.
+See `run83.dec22_b215_late_display` for hashes.

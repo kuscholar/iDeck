@@ -1,3 +1,39 @@
+## One Linux client and the retained Air 4 display
+
+Build 214 negotiated hextile at 03:20:12 and logged image cleanup
+after XIO at 03:45:39 UTC on Dec 23. Build 215 negotiated at 04:16:23.
+The later check began at 04:41:54, past that interval. The selected
+Air 4 still showed the Steam saver at sample 177, 758 frame calls.
+After matching the Lab, blank target and bands in two frames, one
+iphone-control tap at (595,789) restored Ratatan Game Info within
+the seven-second observation. Samples 179 to 181, 786 to 800 frame
+calls, 8 to 10 pointer writes, zero failed jobs. Same PID, startup,
+Steam connection and game process log hashes. No XIO through the
+04:42:41 log read. The sessions had different idle periods. This
+does not establish recovery from a disconnect. No Play, save choice
+or interruption of any other machine. Zero qualifying runs.
+
+The original SDK needs a working Windows client connection to that
+Linux Play. The [Valve Wine loader](https://github.com/ValveSoftware/wine/blob/957ac7cfa4f533fe995b3cccdddf9646b25f16f0/dlls/ntdll/loader.c#L2187-L2196)
+loads the adapter and invokes a separate platform service. The
+private WineClientSelector only admits an already verified mapping.
+Typed interface lookup therefore cannot make the client discoverable
+on its own. Slots 5 through 9 for async results, callback delivery
+and cleanup remain outside the enabled set. The pinned generated
+BLoggedOn and GetAppID indices 6277 and 6524 exceed 4095. These
+are independent coverage gaps, not a trace of the failing SDK.
+
+Compared upstream project documentation on December 22 EST.
+[Kaon](https://github.com/natbro/kaon) uses another Steam client.
+[NotProton](https://github.com/NotProtonNot/NotProton) targets CrossOver.
+[Neutron](https://github.com/mont127/Neutron) describes a native macOS
+Steam bridge backed by an x86_64 slice of steamclient.dylib.
+[MetalSharp](https://github.com/metalsharp/MetalSharp-Wine/blob/main/docs/PROVENANCE.md)
+attributes the native Steam bridge to its x86_64 build. None of
+these documents establishes an unchanged-image iOS Madeira binding
+to the active Linux ARM64 client. No packages imported. Require
+support for that exact boundary before a new title launch attempt.
+
 ## Air 4 Ratatan compatibility label and typed Play pipe lookups
 
 The selected Air 4 retained the same Build 215 PID 40624, launch
