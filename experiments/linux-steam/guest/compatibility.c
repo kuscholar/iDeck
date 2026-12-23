@@ -100,7 +100,11 @@ static int parse_appid(const char *text, uint32_t *result) {
 #ifdef IDECK_LAB_FACTORY_CALLS
 #include "PlayFactoryCalls.inc"
 #include "PlayFactoryWire.inc"
+#ifdef IDECK_LAB_APPS_SESSION
+#define AIR_DISPATCH(s,q,r) apps_session_round(&calls,s,q,r)
+#else
 #define AIR_DISPATCH(s,q,r) factory_round(&calls,s,q,r)
+#endif
 #else
 #define AIR_DISPATCH(s,q,r) play_round(&rounds,s,q,r)
 #endif
@@ -115,7 +119,11 @@ static int parse_appid(const char *text, uint32_t *result) {
 #endif
 /* Keep the genuine SDK scope on its original thread for this one fixture. */
 static int wait_air_query(long fd, struct ideck_play_sdk_scope *sdk) {
+#ifdef IDECK_LAB_APPS_SESSION
+    if (!sdk || !sdk->observed_appid) return -1;
+#else
     if (!sdk->observed_appid) return 0;
+#endif
     int64_t start = monotonic_ns();
     if (start<0) return -1;
 #if IDECK_LAB_PLAY_ROUNDS
@@ -134,7 +142,7 @@ static int wait_air_query(long fd, struct ideck_play_sdk_scope *sdk) {
         int64_t now=monotonic_ns();
         if (now<start || now-start >= 120000000000LL) return -1;
         long count=call(63,fd,(long)&request,sizeof request,0);
-#if defined(IDECK_LAB_PIPE_WINDOW) || defined(IDECK_LAB_APPS_SESSION) || defined(IDECK_LAB_PLAY_RETIREMENT)
+#if defined(IDECK_LAB_APPS_SESSION) || defined(IDECK_LAB_PLAY_RETIREMENT)
         /* The file also carries a terminal response. An early EOF on
          * the query channel cannot establish that CLOSE succeeded. */
         if (!count) return sent ? 0 : -1;
@@ -152,6 +160,9 @@ static int wait_air_query(long fd, struct ideck_play_sdk_scope *sdk) {
 #if IDECK_LAB_PLAY_ROUNDS
 #ifdef IDECK_LAB_FACTORY_CALLS
         sent=calls.rounds.next==0;
+#ifdef IDECK_LAB_APPS_SESSION
+        if (sent && !session_reply(&reply,request.sequence,IDECK_CLOSE,true)) return -1;
+#endif
 #else
         sent=rounds.next==0;
 #endif

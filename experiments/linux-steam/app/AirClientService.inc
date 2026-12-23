@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
 /* Native half of the private Wine client. The Linux owner reads and
- * writes only the original descriptor, with IDECK_ROUNDS bounded messages.
+ * writes only the original descriptor, with a bounded message count.
  * Never wait with the descriptor lock held. */
 #include <time.h>
 #ifndef IDECK_LAB_FACTORY_CALLS
@@ -11,10 +11,19 @@ int ideck_air_client_step(unsigned step, uint32_t *value) {
     if (!value || !round_request(&request,step) || !ideck_wine_client_caller()) return 0;
     pthread_mutex_lock(&air.lock);
     struct transaction *owner=air.owner;
-    if (!owner || air.phase!=AIR_CLAIMED || air.step!=step) {
+#ifdef IDECK_LAB_APPS_SESSION
+    unsigned seq=air.step;
+    if (!owner || air.phase!=AIR_CLAIMED || !session_allowed(seq,step)) {
+#else
+    unsigned seq=step;
+    if (!owner || air.phase!=AIR_CLAIMED || air.step!=seq) {
+#endif
         pthread_mutex_unlock(&air.lock);
         return 0;
     }
+#ifdef IDECK_LAB_APPS_SESSION
+    request.sequence=seq;
+#endif
     air.message=request;
     air.phase=AIR_SENT;
     pthread_mutex_unlock(&air.lock);
@@ -32,16 +41,20 @@ int ideck_air_client_step(unsigned step, uint32_t *value) {
             pthread_mutex_unlock(&air.lock);
             return 0;
         }
-        if (!active || air.step!=step ||
+        if (!active || air.step!=seq ||
             (air.phase!=AIR_SENT && air.phase!=AIR_READ && air.phase!=AIR_ACK)) {
             air.phase=AIR_DONE;
             pthread_mutex_unlock(&air.lock);
             return 0;
         }
         if (air.phase==AIR_ACK) {
+#ifdef IDECK_LAB_APPS_SESSION
+            int ok=session_reply(&air.message,seq,step,true);
+#else
             int ok=round_success(&air.message,step);
+#endif
             if (ok) *value=air.message.appid;
-            if (ok && step<IDECK_ROUNDS) {
+            if (ok && step!=IDECK_CLOSE) {
                 ++air.step;
                 air.phase=AIR_CLAIMED;
             } else air.phase=AIR_DELIVERED;

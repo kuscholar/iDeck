@@ -1,3 +1,52 @@
+## Air 4 idle XIO failure and bounded Linux Play version checks
+
+Build 214 on the selected Air 4 retained PID 39894 and wave 2.
+Samples 135 and 198 shared the Ratatan details startup and Steam connection
+and game log hashes. The foreground had changed to the Steam saver.
+One Lab F1 after two matching regions at sample 204 moved the navigation
+sequence from 1 to 2 by sample 207. Samples 198 through 221 stayed at
+790 frame calls, two key and four pointer writes, zero failed writes.
+At 209 the screen still showed the saver. Steam console bytes continued
+to append. The client connection and game logs did not change.
+One full refresh notification at 217 yielded only the old 213 receipt
+at 218 and 221. Reject it. The private guest x11vnc log records a caught
+XIO error followed by image cleanup on Dec 23 at 03:45:39 UTC before
+the F1. This explains the dead display path. The native reader clears
+ready on termination and enqueue silently rejects input in that state.
+The viewer retains the last frame. The Xvfb log only shows listener
+warnings. It cannot establish why XIO occurred or whether Xvfb exited.
+Next distinguish server exit from viewer loss with a bounded
+connection-end receipt. Do not replay keys or restart an active guest.
+
+Separate host control of the original waitforexitandrun transport.
+The Apps session now has an opt-in VERSION_VIEWS family. Only paired
+rechecks and fixed version IDs are accepted. Slot 10 routes Apps009,
+SteamUtils011 and SteamUser023 to Steam_IsKnownInterface on the
+retained Linux factory. No version string crosses the descriptor.
+Keep close at 10, limit at 14 and the Unix table at 4096. A version
+reply grants neither login nor launch. The upstream Unix entry calls
+the existing client, see ValveSoftware/Proton e78e12322b45bb31e95420a98d41e9aa13c2c07f
+lsteamclient/unixlib.cpp lines 852 to 856. The fixture uses a simulated
+Wine mapping and controlled Linux responses. No title SDK ran here.
+
+Working x64 and ARM64EC controls each passed 102 two-thread cases,
+two SDK-first lifetime refusals and 31 wrapper checks under ASan and
+UBSan. Included invalid names, unknown versions, owner and subscription
+loss and old wire opening. The disabled Apps path passed 88 plus two
+and 26 wrapper cases. The nested control passed 113. The scoped branch
+initially lacked the paired fixture for repeated operations. Including
+that dependency gave 102 and 31, with 99 legacy cases. Early private
+builds changed the disabled baseline. Keeping its original comparison
+restored the exact 11392-byte installed ELF. Two enabled ARM64 runs
+produced identical 11760-byte runtime files. Compiled iOS objects only.
+
+No deployment, Play, remote interruption, save decision or new login.
+The 213 SDK IPC failure predates adapter entry. The installed diagnostic
+still stages client.exe and cannot launch the game. Require a supported
+SDK-initiated Wine integration with the original Linux client before a
+real title run. No game, return, stability or distribution claim.
+See `run83.dec22_b214_version_views` for exact hashes.
+
 ## Hold Steam input when a Play pipe or factory fails to close
 
 Read-only Air 4 check, Build 214, PID 39894, wave 2, sample 87.

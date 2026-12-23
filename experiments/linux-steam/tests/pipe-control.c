@@ -165,22 +165,43 @@ static void *version(const char *name, int *rc) {
 #endif
 }
 #endif
-#ifdef IDECK_LAB_KNOWN_INTERFACE
+#if defined(IDECK_LAB_KNOWN_INTERFACE) || defined(IDECK_LAB_APPS_SESSION)
 static unsigned known_queries,known_resolves;
 static bool known_apps(const char *name) {
+#ifdef IDECK_LAB_VERSION_VIEWS
+    if (mode>=330 && mode<=343) {
+        assert(connected && !closed_pipe);
+        const char *expected=mode==332 ? (known_queries ? "SteamUser023" : "SteamUtils011") :
+            mode==331 || mode==338 || mode==340 ? "SteamUser023" : "SteamUtils011";
+        assert(!strcmp(name,expected));
+        ++known_queries;
+        if (mode==337) switched=true;
+        if (mode==338) deny_subscription=true;
+        return mode!=339 && mode!=340;
+    }
+#endif
     assert(!strcmp(name,"STEAMAPPS_INTERFACE_VERSION009"));
-    assert(connected && !closed_pipe && !known_queries++);
+    assert(connected && !closed_pipe);
+    ++known_queries;
+#ifdef IDECK_LAB_APPS_SESSION
+    if (mode==315) switched=true;
+    if (mode==316) deny_subscription=true;
+    return mode!=314;
+#else
+    assert(known_queries==1);
     if (mode==201) switched=true;
     if (mode==202) deny_subscription=true;
     return mode!=200;
+#endif
 }
 #endif
 void *local_lookup(void *sdk,const char *key) {
 #ifdef IDECK_LAB_LOADED_FACTORY
     if (sdk==&module_key) {
-#ifdef IDECK_LAB_KNOWN_INTERFACE
+#if defined(IDECK_LAB_KNOWN_INTERFACE) || defined(IDECK_LAB_APPS_SESSION)
         if (!strcmp(key,"Steam_IsKnownInterface"))
-            return ++known_resolves==2 && mode==203 ? NULL : (void *)known_apps;
+            return (++known_resolves==2 && mode==203) || (mode==319 && connected) ?
+                NULL : (void *)known_apps;
 #endif
         if (!strcmp(key,"CreateInterface")) return failure==11 ? NULL : (void *)version;
         if (!strcmp(key,"Steam_FreeLastCallback") && (failure==12 || mode==59)) return NULL;

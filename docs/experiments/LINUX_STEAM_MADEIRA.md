@@ -1,5 +1,13 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Air 4 display stopped after XIO, 2026-12-22 EST
+
+Build 214 received one F1 dispatch during the Steam saver. The display
+remained at frame 790 with no additional key writes. The guest x11vnc
+log shows XIO and image cleanup before the attempt. A separate host
+test extended the bounded interface version query. No game ran.
+See `run83.dec22_b214_version_views` for the evidence and next checks.
+
 ## Play cleanup on early EOF, 2026-12-22 EST
 
 The optional SDK retirement record now requires successful release of

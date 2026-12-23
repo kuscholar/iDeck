@@ -5,6 +5,10 @@
  * to establish a login. No client registration or Wine export. */
 struct play_factory_calls {
     struct play_rounds rounds;
+#ifdef IDECK_LAB_APPS_SESSION
+    unsigned received;
+    bool lookup_pending;
+#endif
     struct ideck_play_sdk_scope *owner;
     uint64_t account;
     void *client;

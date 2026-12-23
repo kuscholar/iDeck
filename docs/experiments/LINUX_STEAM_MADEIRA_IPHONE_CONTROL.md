@@ -12143,3 +12143,184 @@ No title execution, normal game exit, Steam return or qualifying cycle.
 | linker | 117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa |
 | objcopy | 107fd8c5a585243765cb78bd2ecf1d9e8a56ee4dbfd64ba1ea45652d7c83686e |
 | clang | 04988adaddb282c8c074a1a55f8221452f18f64df3ca0006135f62031710377b |
+
+#### Air 4 idle XIO failure and bounded Linux Play version checks
+
+Build 214 on the selected Air 4 retained PID 39894 and wave 2.
+Samples 135 and 198 shared the Ratatan details startup and Steam connection
+and game log hashes. The foreground had changed to the Steam saver.
+One Lab F1 after two matching regions at sample 204 moved the navigation
+sequence from 1 to 2 by sample 207. Samples 198 through 221 stayed at
+790 frame calls, two key and four pointer writes, zero failed writes.
+At 209 the screen still showed the saver. Steam console bytes continued
+to append. The client connection and game logs did not change.
+One full refresh notification at 217 yielded only the old 213 receipt
+at 218 and 221. Reject it. The private guest x11vnc log records a caught
+XIO error followed by image cleanup on Dec 23 at 03:45:39 UTC before
+the F1. This explains the dead display path. The native reader clears
+ready on termination and enqueue silently rejects input in that state.
+The viewer retains the last frame. The Xvfb log only shows listener
+warnings. It cannot establish why XIO occurred or whether Xvfb exited.
+Next distinguish server exit from viewer loss with a bounded
+connection-end receipt. Do not replay keys or restart an active guest.
+
+Separate host control of the original waitforexitandrun transport.
+The Apps session now has an opt-in VERSION_VIEWS family. Only paired
+rechecks and fixed version IDs are accepted. Slot 10 routes Apps009,
+SteamUtils011 and SteamUser023 to Steam_IsKnownInterface on the
+retained Linux factory. No version string crosses the descriptor.
+Keep close at 10, limit at 14 and the Unix table at 4096. A version
+reply grants neither login nor launch. The upstream Unix entry calls
+the existing client, see ValveSoftware/Proton e78e12322b45bb31e95420a98d41e9aa13c2c07f
+lsteamclient/unixlib.cpp lines 852 to 856. The fixture uses a simulated
+Wine mapping and controlled Linux responses. No title SDK ran here.
+
+Working x64 and ARM64EC controls each passed 102 two-thread cases,
+two SDK-first lifetime refusals and 31 wrapper checks under ASan and
+UBSan. Included invalid names, unknown versions, owner and subscription
+loss and old wire opening. The disabled Apps path passed 88 plus two
+and 26 wrapper cases. The nested control passed 113. The scoped branch
+initially lacked the paired fixture for repeated operations. Including
+that dependency gave 102 and 31, with 99 legacy cases. Early private
+builds changed the disabled baseline. Keeping its original comparison
+restored the exact 11392-byte installed ELF. Two enabled ARM64 runs
+produced identical 11760-byte runtime files. Compiled iOS objects only.
+
+No deployment, Play, remote interruption, save decision or new login.
+The 213 SDK IPC failure predates adapter entry. The installed diagnostic
+still stages client.exe and cannot launch the game. Require a supported
+SDK-initiated Wine integration with the original Linux client before a
+real title run. No game, return, stability or distribution claim.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| initial owner.private | 04d2416cc814ee7a2efc1febb21550e2c86c443f0d0f81fc87a8b1c060fabb4c |
+| initial connection_log.private | 13b6ee16021fd98ce128a03c789e0787153e332f8ed073348c4d29a9dcf85842 |
+| initial gameprocess_log.private | 6fcaaaff4b3cd46e5fc7c143d5921658a55cd0e09d89ee46a871fb494f35da73 |
+| initial current-health.json | 2353801c9846359416768f3e27035ec3feafa22c320a06a987722f5caf7ea325 |
+| saver owner.private | 04d2416cc814ee7a2efc1febb21550e2c86c443f0d0f81fc87a8b1c060fabb4c |
+| saver before.jpg | ba8192f60ffdb8c6024f32829685bc94c1bf0feebaa15f4e36eb193c6b6b33fe |
+| saver after.jpg | ba8192f60ffdb8c6024f32829685bc94c1bf0feebaa15f4e36eb193c6b6b33fe |
+| saver connection_log.private | 13b6ee16021fd98ce128a03c789e0787153e332f8ed073348c4d29a9dcf85842 |
+| saver gameprocess_log.private | 6fcaaaff4b3cd46e5fc7c143d5921658a55cd0e09d89ee46a871fb494f35da73 |
+| saver current-health.json | 1cddfd303bd81f09bc00a4a34b44d770588768e916cc64e390e898b9a560b0d6 |
+| menu before.jpg | 6290a9cd7fe3bf8d8fb836be288c67d46feeb24dd093eaedaf86e4335979e0b4 |
+| menu after.jpg | 6290a9cd7fe3bf8d8fb836be288c67d46feeb24dd093eaedaf86e4335979e0b4 |
+| menu post-health.json | 3eb03c9d748a4722014d620f585e7e0c102d1f3e623306515082d15abf15472d |
+| menu connection_log.private | 13b6ee16021fd98ce128a03c789e0787153e332f8ed073348c4d29a9dcf85842 |
+| menu gameprocess_log.private | 6fcaaaff4b3cd46e5fc7c143d5921658a55cd0e09d89ee46a871fb494f35da73 |
+| menu webhelper.private | b72d8a377a9c0bd1ca1cb4933c8e2a0459cc1518c8c426469f1d49fa0363f1e9 |
+| menu console_log.private | c017418d680c052827b1f55e62ad0c55435204d3557cfced6b9971e5f27160ff |
+| menu current-health.json | 6d22d09ae32fc28e8a93875e8e6fa078ef02b5912a956d587dbb6f3cacff67c2 |
+| after before.jpg | 2d6efbd5fb35beb90a629879470149d4416c171ef5512e31d5b85a24e45925bf |
+| after after.jpg | 2d6efbd5fb35beb90a629879470149d4416c171ef5512e31d5b85a24e45925bf |
+| after connection_log.private | 13b6ee16021fd98ce128a03c789e0787153e332f8ed073348c4d29a9dcf85842 |
+| after gameprocess_log.private | 6fcaaaff4b3cd46e5fc7c143d5921658a55cd0e09d89ee46a871fb494f35da73 |
+| after webhelper.private | b72d8a377a9c0bd1ca1cb4933c8e2a0459cc1518c8c426469f1d49fa0363f1e9 |
+| after console_log.private | 82dae94c1ac7b0742929700bc2172f004941b11c26c4abcf27291a76db2bc68f |
+| after current-health.json | d7fc443c33048d0512441a95e10352e6ee92d59fc400b643fadb72617e0b4506 |
+| refresh prior.private | 6255aa1246c9214b58d8e9732d31536847f3b08a65fbe2307eee2302a9b186f4 |
+| refresh display.private | 6255aa1246c9214b58d8e9732d31536847f3b08a65fbe2307eee2302a9b186f4 |
+| refresh post-health.json | a7f0364a538dccfc76515c060877da0a9f97309ff22e746098576b02d3d4aa28 |
+| refresh refresh.py | 47787369128d51938d17d35d96e596de9db7e3819264f8134e593d46e00140a6 |
+| refresh current-health.json | f0adcda78e5e916452aac78bf2fcaec327ded627633899c81262a1eda7981bb5 |
+| display ideck-x11vnc.log.private | 49fa5bb44a0afcf7509341d6e6cc2779bc84a06f13ecd0caf84ef44104260db4 |
+| display ideck-xvfb.log.private | 640917e816b32038b47763582e5ebc4b99dd30532f07e0a13eb736002e6f7e07 |
+| display display.private | 6255aa1246c9214b58d8e9732d31536847f3b08a65fbe2307eee2302a9b186f4 |
+| display current-health.json | b62b713d865cd5f3533eed6a700b53945c24ba9b560551276b6035817d9d3c9f |
+| current-startup.json | 4669523bd08ab2f50e65384af7f3053878782e68db061c9c65a18fba5e226eac |
+| scoped guest/PlayPipe.h | b414e039e7741bc6463f4682af90138a48d76ad12a7700cccf592b8ab3b26c6c |
+| working guest/PlayPipe.h | d7ce3a4a314360ef290a9bff8e7925c2213184a0bf816d6355ba152f11db20eb |
+| scoped guest/PlayFactoryWire.inc | 8e8f15c58adc30a10fc5b075cff7feb1231a0487150014aff7eecb87e0caa884 |
+| working guest/PlayFactoryWire.inc | 9178e1788b1e3e413a819634678fa4784438e1873e126048cd84cb055e6dd2ec |
+| scoped app/WineClientUnix.inc | b27e95f0a350a0115eb0dd2c22fd67f0f8a0cf142756b7114f26fae83a718892 |
+| working app/WineClientUnix.inc | 813398f220e04790133dc922a104d66ca9725d74fc8d7b87893f330aeb60cff7 |
+| scoped tests/pipe-control.c | c5d5c6e08f60be4a8431ce4c2e2c358c9467f8c58bac7a10a81ce3f2e31f16cd |
+| working tests/pipe-control.c | 08a1ca2c74f4ad05e8839ebc9296236258263cfba9b7b425508ab852d9c68427 |
+| scoped tests/client-unix-control.inc | db6d47e105ed01683edafd4c40692d6a83f10a7433e4d87a5059bdb9cc4454da |
+| working tests/client-unix-control.inc | 869f36f5ace50bc7bee1e319ced769932371370f8195c502e8a017560efdda76 |
+| scoped tools/test-client-unix.py | 737e128ad9db9a3cb5339bde536d106cfe78f05b08f217e3c176ca5b136935d8 |
+| working tools/test-client-unix.py | 969708c0cf4a4c4aba31bb31597caf52e35b5114615db9ec8645afb89ba6f3e7 |
+| scoped tests/apps-session-wait.c | 622e60e268bf5c2ee0f2d4785456ff6445a174708d67dec380b7b788d269d436 |
+| scoped tests/paired-control.cpp | 7ba8473df38d307078d3d48ea1f186db2bf018361b0eef4f8e3397aeb5a2fd8d |
+| scoped app/AirPlayQuery.inc | 7599406c2fcb73d1e5a1ca3c7298d06b4b35ce655a2623fdaf4d0b00f420dc0c |
+| scoped app/AirClientService.inc | 24b62cbcf6a4c731be484a4527ed3f882e0afa4f0722550461755f54c45a28f8 |
+| scoped guest/PlayFactoryCalls.inc | 5c6c7f55e569d3460a432ec5da441211fc91ebd56594137251c3c36a1f0bb6df |
+| working guest/PlayFactoryCalls.inc | 2027f5160ec81eb4cf3ec76c52805c5b5dbe0c1a4b209927d6cf447e5d5244da |
+| scoped guest/compatibility.c | 47572117f819edb54968f36eda5025ee6c5bf49588a42a05091f9a4f6951e40d |
+| working guest/compatibility.c | 8b9caab0a23331a4bf793d31b92009f18dda1b23b8004f62287c4bc4f3e596b5 |
+| ARM64 window.runtime | 0e56b5e5221a0db214ea63232d9a7e181d9dc86858b27e5c18f4b576fa6b3fe5 |
+| ARM64 new.runtime | ea4d08439be5123805c53c86f590455ff297fdc4eb10e52519a8f413d9f09cef |
+| ARM64 again.runtime | ea4d08439be5123805c53c86f590455ff297fdc4eb10e52519a8f413d9f09cef |
+| ARM64 new | 1cf8a0d37ef4e38d22c8869f968abf6e999ae2cb0f9a1b7eb5ef508cd9d16536 |
+| ARM64 again | 1cf8a0d37ef4e38d22c8869f968abf6e999ae2cb0f9a1b7eb5ef508cd9d16536 |
+| ARM64 new.o | 62ed3ff3e11cb3a71c3f4b2f56b4ba865ad120894158cd08ae97cb42a51bb55b |
+| PairedMethods.h | 8e946ba1f912d4b775a4c3e2d2b9a3d5c35f0dac13625bdd3bf8e61c7699ebff |
+| ClientUnixTypes.h | 3eb82621bd1918abd257dc2f56e3d9f7c7d0570c5bd10cf62a6858de9c36860d |
+| Client017ABI.h | d276e913804b98799da10b8e90dc79461507a2f18de24c47e6c58562ea6eddf9 |
+| cross.py | 626451390e3b6ad090285c79244b2400c50f00858a66df89504894ade1a667cc |
+| ios.py | 12fc7d8fdc1cbf150a66de2d59bd71ad557dfb16610a320f3b88314368f80605 |
+| test.sh | 7bc2ed4d378881672631f3b571f2bac4d31bee9775a7d876bb0727992804ce9c |
+| scopetest.sh | 7e018eb4e3d77944cb5df55925e6a6eb45d5c27fe009ec7b0b14e847f2b1d0e4 |
+| iOS LabBridge.o | 8095902f55fda2a130e6deee089603c20ba40ddf53a319b6058e16210e15c719 |
+| iOS client.o | db6606ef25cd824e9bc1e448b57e193bf701db251a127f0df767ae3fede620a8 |
+| old results.json | 88e51eca8463180f23f7db915cb96af27bb8e0cf8bdcb78f750073bce3614b29 |
+| old control | ed112083e2974320519b42bc2367409eee22c5fda75f343a1f630fcbd82f3424 |
+| old host.c | 638f94bc12444d1b6e2c6a848ac521c1529a25dfd04fe6290e8027fcb0403ead |
+| old selector.inc | f40435402287388ff07674c1f7999b8199da80813040d781b57db50d17bff0cc |
+| old wait | 4f1329f3d107e3df139f9848be76cea713c4684a1a1fc139a2984bc30b6d8743 |
+| old wait.c | 1e33bfb87c48db3e3c9b15e04861f46de168dcc3899c2cc18632d738c13ca29a |
+| ec results.json | 88e51eca8463180f23f7db915cb96af27bb8e0cf8bdcb78f750073bce3614b29 |
+| ec control | c4893ce75a8aa57f485e62002f5627b593da6ab2f31423f7c82281dc0120523c |
+| ec host.c | 638f94bc12444d1b6e2c6a848ac521c1529a25dfd04fe6290e8027fcb0403ead |
+| ec selector.inc | f40435402287388ff07674c1f7999b8199da80813040d781b57db50d17bff0cc |
+| ec wait | ede44c68e43e6490056c752ea4e7ae36687fe6941e084c4bb89b412fe80251d7 |
+| ec wait.c | 1e33bfb87c48db3e3c9b15e04861f46de168dcc3899c2cc18632d738c13ca29a |
+| nested results.json | f148f957c365652ff89947c091080bbbfda3fd6746e15042090042d005d23fe6 |
+| nested control | 38c4dcf3d9fd651c06e84f17b023e498c1820cc4c469aa15d270ec8e334b8a71 |
+| nested host.c | 638f94bc12444d1b6e2c6a848ac521c1529a25dfd04fe6290e8027fcb0403ead |
+| nested selector.inc | f567ffc05fc07801bae322d7dea1bc74b8a4a5fe4c7482bdfb3a99722af0542c |
+| unchanged results.json | ab2c41be1ade159b8b17d4514c0ebcb87d3b0684a064132f3b92ed86d75815b9 |
+| unchanged control | 462af08854545223e8e729eab39118fcb60a8e425bcbcbfcf6356836581b8fc0 |
+| unchanged host.c | 638f94bc12444d1b6e2c6a848ac521c1529a25dfd04fe6290e8027fcb0403ead |
+| unchanged selector.inc | f40435402287388ff07674c1f7999b8199da80813040d781b57db50d17bff0cc |
+| unchanged wait | 9da5189633bca4eb5a5730222ab6e19a6b879c4a47c6e48741a0dd64033ee4e8 |
+| unchanged wait.c | 1e33bfb87c48db3e3c9b15e04861f46de168dcc3899c2cc18632d738c13ca29a |
+| versions results.json | ec6cd394515b9ff822ab4a7d5d586eb05934095a115561747bc0c37a06542d87 |
+| versions control | e533a9d8e0e5f61264019640f4fbf3a819b76529dac798e6062a643a522fe0aa |
+| versions host.c | 1579ed77f910c1e00b56eb908803b0e5be7e8c888f7d02b3173d134678eb98d0 |
+| versions selector.inc | f567ffc05fc07801bae322d7dea1bc74b8a4a5fe4c7482bdfb3a99722af0542c |
+| versions wait | 4143052d779ec38fd8f1a4da89b9c158ea594196f43e26663a285f9b9b95a57a |
+| versions wait.c | 7f9a05777aaa84b4a27ded1d72f32570ec1001d954fa56fbd8f40abc1e9abd03 |
+| legacy results.json | 960bfaea5f57b0398ddede4f1153f204547dbad9aec17ec41cf2d7fd9ee0ccac |
+| legacy control | 0de8eefda6de26acc2c6d51d444d4afab3952d535bc473bbf63ce0caf87401d1 |
+| legacy host.c | 1579ed77f910c1e00b56eb908803b0e5be7e8c888f7d02b3173d134678eb98d0 |
+| legacy selector.inc | f567ffc05fc07801bae322d7dea1bc74b8a4a5fe4c7482bdfb3a99722af0542c |
+| pinned upstream steamclient_main.c | b8b621ef50defc545113a6f81236fff7bbf5ae430b7f62828a2d79eaabd35da9 |
+| pinned upstream unixlib.cpp | f911d83bf6b161cb77154a90fb97c1e6863fc2c5f2467bf4c9cb98ce26f5ce8b |
+| pinned upstream unixlib_generated.h | eced0e9a6bdaf4ad11b4f575b0e60a7a54f6a31c2ca7a8a61992cca11f779e15 |
+| pinned upstream unixlib.h | 38c2e08e098694ea8a76e949b950a9c9b91fb379172470fd089497871e174787 |
+| host PairedMethods.h | 8e946ba1f912d4b775a4c3e2d2b9a3d5c35f0dac13625bdd3bf8e61c7699ebff |
+| ec1 lsteamclient.dll | fbac1326a8f336593abd0a331432428146fcdb68f4f2f136eae1e7942618864e |
+| x64 lsteamclient.dll | e6d14fbe42db9ff1a19e5e2659afee5da12315a53d2d82de25cee998c3d2dc6c |
+| virtual_ios.c | 8f58806a4f753b7fab24e697f1b1a95cbc24edd13228587404ec652d03d7312b |
+| app/LinuxSteamSession.h | 27f800a2e82bf7ae25d428d66ca6f7574f79c545a4adc0a770f7eb4d010f3aa3 |
+| app/LinuxSteamViewController.m | 8349755e4409ad005d3fb58cd6385b90579645d49fdcd8d83e8fed8de35790d7 |
+| app/NativeKernelLog.c | c1b8f56ffa413ef801f63c060302a638c358d8843b7ee36ac0fdfcc197482276 |
+| tools/build-rfb-lifetime.py | f61a29e65a9ea542edde5104e80749339c6bc7453244598ec4c941bed0919da1 |
+| guest/steam-launch-sdk-observer.c | 931f5cbf0dffe063c50f5261eaaf4a2f3f35a7a011f65798ead947b9ebfad6b1 |
+| guest/PlayPaired.cpp | 1ae97d0d275fd9745ad4161a0e7984b2bfe83c603acb5ed6c4e6164e0d35ff54 |
+| guest/PlayPipe.inc | 9ad86e3bbe973da274d3bdd85eb6602db2eb7daf7678d2841d08856f3d48d353 |
+| guest/glibc-start.S | 8aa4011f978a02769f5f647b99783bfabe6df0dd80415060eb88bf27bd9f5b10 |
+| guest/PlayQuery.h | 5d0eee5c529f94a15eefa83860fc6cd4ac95728315cc38d1b221dffed8d3a83b |
+| app/WinePlayTable.inc | a6d9f107ebf40b8754b3388986694a63e90427d4f6d5023833dbd8ca958e1960 |
+| app/LabBridge.c | 6a5bf96e003c1eb5129ab8fc0c75e96ccc5ebe2df6042cce3027a26a3e33a45e |
+| tools/client_unix.py | da02adf4aba33dd018815f9aa64653949ca1bd6685e45462e348239209fd3ad4 |
+| tools/client_loader.py | 69fbd42eaa7e22b9655531404f59babbfbb31648e6c1624acb1c159a78184030 |
+| Linux libc | 70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13 |
+| linker | 117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa |
+| objcopy | 107fd8c5a585243765cb78bd2ecf1d9e8a56ee4dbfd64ba1ea45652d7c83686e |
+| clang | 04988adaddb282c8c074a1a55f8221452f18f64df3ca0006135f62031710377b |
+| RFBClient.m | b49757d797cda38a7699470eb8790578ec0bb1db00f7f55bb88d8cb034251434 |
+| menu sender | 76e54d82d02967a2a29f52b231db2f872f470d293be6e41f3413fbe1503c59cc |
+| foreground capture | ce4101e9e4b2d692e3a1e958d644f2125e5d9b51d2e8298f02fd9f9ced843aae |

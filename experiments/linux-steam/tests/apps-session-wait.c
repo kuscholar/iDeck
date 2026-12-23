@@ -1,0 +1,99 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
+/* Offline fixture. The driver appends the actual Linux wrapper wait loop. */
+#include "PlayFactoryCalls.inc"
+#include "PlayFactoryWire.inc"
+static unsigned fault, seq, writes;
+static int64_t ticks;
+struct guest_timespec { int64_t sec,nsec; };
+static int64_t monotonic_ns(void) { return ticks; }
+static const unsigned reads[]={0,IDECK_OPEN,IDECK_FACTORY,IDECK_CREATE,IDECK_CONNECT,
+    IDECK_APP_SUBSCRIBED,IDECK_APP_BUILD,IDECK_APP_SUBSCRIBED,IDECK_CLOSE};
+static const unsigned lookups[]={0,IDECK_OPEN,IDECK_FACTORY,IDECK_CREATE,IDECK_CONNECT,
+    IDECK_RECHECK,IDECK_KNOWN_APPS,IDECK_RECHECK,IDECK_RESELECT,IDECK_APP_SUBSCRIBED,IDECK_CLOSE};
+static long transport(long op,long fd,long data,long size,long extra) {
+    if (op==101) { ticks+=50000000; return 0; }
+    assert(fd==17 && size==24 && !extra);
+    struct ideck_play_query *m=(void *)data;
+    const unsigned *steps=fault>=17 ? lookups : reads;
+    if (op==64) {
+        ++writes;
+        assert(session_reply(m,seq,steps[seq],false));
+        if (fault==11 && seq==8) return 8;
+        if (fault==12 && seq==6) return 0;
+        if (fault==13 && seq==8) assert(!session_reply(m,seq,IDECK_CLOSE,true));
+        return 24;
+    }
+    assert(op==63);
+    if (seq==(fault>=17 ? 10 : 8)) {
+        if (fault==14) return 24;
+        return 0;
+    }
+    if (seq==5) {
+        if (fault==1) return 0;
+        if (fault==2) return -11;
+        if (fault==3) return 8;
+    }
+    ++seq;
+    *m=(struct ideck_play_query){1,seq,round_kind(steps[seq]),2949320};
+    if (seq==6) {
+        if (fault==4) --m->sequence;
+        if (fault==5) ++m->sequence;
+        if (fault==6) ++m->generation;
+        if (fault==7) m->appid=1;
+        if (fault==8) m->kind=round_kind(IDECK_CREATE);
+        if (fault==9) switched=true;
+        if (fault==10) deny_subscription=true;
+    }
+#ifdef IDECK_LAB_VERSION_VIEWS
+    if (fault==26 && seq==1) m->kind=0xa1515149u; /* earlier Apps session */
+    if (fault==27 && seq==5) m->kind=round_kind(IDECK_KNOWN_UTILS);
+    if (fault==28 && seq==5) m->kind=round_kind(IDECK_KNOWN_USER);
+    if (fault==29 && seq==6) m->kind=0xa9515149u; /* earlier KnownApps */
+    if (fault==30 && seq==6) m->kind=round_kind(IDECK_KNOWN_USER)+0x1000000u;
+#endif
+    if (fault==15 && seq==1) m->kind=0x81515149u;
+    if (fault==17 && seq==1) m->kind=0x91515149u; /* previous Apps session */
+    if (seq==5 && fault==18) m->kind=round_kind(IDECK_RESELECT);
+    if (seq==5 && fault==19) m->kind=round_kind(IDECK_KNOWN_APPS);
+    if (seq==6) {
+        if (fault==20) m->kind=round_kind(IDECK_CLOSE);
+        if (fault==21) m->kind=round_kind(IDECK_RECHECK);
+        if (fault==22) m->kind=round_kind(IDECK_APP_BUILD);
+        if (fault==23) return 0;
+    }
+    if (seq==8 && fault==24) deny_subscription=true;
+    return 24;
+}
+#define call transport
+#define AIR_DISPATCH(s,q,r) apps_session_round(&calls,s,q,r)
+static int wait_air_query(long fd,struct ideck_play_sdk_scope *sdk);
+void change_owner(void) { switched=true; }
+extern void reset_017(void);
+int main(void) {
+    static const unsigned expected[]={8,5,5,5,5,5,5,5,5,6,6,8,6,8,8,0,0,0,4,4,5,5,5,5,8,10,
+#ifdef IDECK_LAB_VERSION_VIEWS
+        0,4,4,5,5,
+#endif
+    };
+    for (fault=0;fault<sizeof expected/sizeof *expected;fault++) {
+        seq=writes=ticks=0;
+        mode=fault==13 ? 10 : 0;
+        known_queries=known_resolves=0;
+        switched=deny_subscription=false;
+        opened_pipe=connected=closed_pipe=app_reads=builds=factory_calls=0;
+        reset_017();
+        struct ideck_play_sdk_scope sdk={0};
+        struct ideck_play_sdk_receipt receipt={IDECK_PLAY_SDK_MAGIC,2949320,0,-1};
+        ideck_play_sdk_begin(&sdk,&receipt,2949320);
+        assert(receipt.stage==IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED);
+        if (fault==16) sdk.observed_appid=0;
+        assert(wait_air_query(17,&sdk)==(!fault || fault==25 ? 0 : -1));
+        assert(opened_pipe==(fault<15 || (fault>=18 && fault!=26)) && opened_pipe==closed_pipe && opened==closed);
+        assert(writes==expected[fault]);
+        assert(known_queries==(fault==24 || fault==25));
+        ideck_play_sdk_end(&sdk);
+        assert(!sdk.library && !sdk.subscription_owner && stopped==fault+1 && stopped==unloaded);
+    }
+    printf("%u Apps session wrapper lifetime checks passed\n",fault);
+    return 0;
+}

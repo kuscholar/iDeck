@@ -14,24 +14,37 @@ static bool factory_round(struct play_factory_calls *s,struct ideck_play_sdk_sco
             *r=(struct ideck_play_query){1,i,q->kind-0xc0000u,21};
             return true;
         }
-#ifdef IDECK_LAB_REPEAT_FACTORY
+#if defined(IDECK_LAB_REPEAT_FACTORY) || defined(IDECK_LAB_APPS_SESSION)
         /* factory_owner_matches just required the original SDK and an
          * actual CreateInterface("SteamClient023") on the retained module.
          * No new SDK initialization, user connection or pipe on re-entry. */
         bool recheck=i==IDECK_RECHECK || i==IDECK_RESELECT;
-#ifdef IDECK_LAB_KNOWN_INTERFACE
+#ifdef IDECK_LAB_APPS_SESSION
+        recheck=recheck || session_version(i);
+#elif defined(IDECK_LAB_KNOWN_INTERFACE)
         recheck=recheck || i==IDECK_VERSION_OPEN || i==IDECK_KNOWN_APPS;
 #endif
         if (recheck) {
             bool ok=s->rounds.user>0 && s->rounds.apps009 &&
                 s->rounds.factory.client==s->client;
             uint32_t value=q->appid;
-#ifdef IDECK_LAB_KNOWN_INTERFACE
+#if defined(IDECK_LAB_KNOWN_INTERFACE) || defined(IDECK_LAB_APPS_SESSION)
             /* The original factory owns the version query. Never pass a
              * caller's string or a client pointer across the wire. */
+#ifdef IDECK_LAB_VERSION_VIEWS
+            if (ok && session_version(i)) {
+                const char *version=i==IDECK_KNOWN_USER ? "SteamUser023" :
+                                    i==IDECK_KNOWN_UTILS ? "SteamUtils011" :
+                                    "STEAMAPPS_INTERFACE_VERSION009";
+#else
             if (ok && i==IDECK_KNOWN_APPS) {
+#endif
                 bool (*known)(const char *)=dlsym(s->rounds.factory.module,"Steam_IsKnownInterface");
+#ifdef IDECK_LAB_VERSION_VIEWS
+                value=known && known(version);
+#else
                 value=known && known("STEAMAPPS_INTERFACE_VERSION009");
+#endif
                 ok=value && factory_owner_matches(s,sdk);
             }
 #endif
@@ -54,3 +67,33 @@ static bool factory_round(struct play_factory_calls *s,struct ideck_play_sdk_sco
                                  ok ? q->appid : 21+i};
     return round_reply(r,i);
 }
+#ifdef IDECK_LAB_APPS_SESSION
+/* Reuse the original Linux SDK operations, including their before/after
+ * ownership checks. Only the method varies once the pipe is connected. */
+static bool apps_session_round(struct play_factory_calls *s,struct ideck_play_sdk_scope *sdk,
+                               const struct ideck_play_query *q,struct ideck_play_query *r) {
+    unsigned seq=s->received+1, op=session_method(q,seq);
+    /* Never accept a naked lookup, two opens, an intervening read or a
+     * close with a half-finished lookup, even from a stale native peer. */
+    bool lookup=op==IDECK_RESELECT || session_version(op);
+    if (!op || !r || !s->rounds.next || lookup!=s->lookup_pending ||
+        (seq<=IDECK_CONNECT ? op!=s->rounds.next :
+        (s->phase!=CALLS_PIPE_CREATED || !s->rounds.apps009 || s->rounds.user<=0))) {
+        end_factory_calls(s);
+        return false;
+    }
+    struct ideck_play_query logical=*q;
+    logical.sequence=op;
+    s->rounds.next=op;
+    if (!factory_round(s,sdk,&logical,r) || !round_reply(r,op)) {
+        end_factory_calls(s);
+        return false;
+    }
+    if (s->rounds.next) {
+        s->received=seq;
+        s->lookup_pending=op==IDECK_RECHECK;
+    }
+    r->sequence=seq;
+    return true;
+}
+#endif

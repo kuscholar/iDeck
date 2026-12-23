@@ -3,7 +3,11 @@
 #include "PlayQuery.h"
 #if IDECK_LAB_PLAY_ROUNDS
 #include "PlayRounds.h"
+#ifdef IDECK_LAB_APPS_SESSION
+#define AIR_REPLY_VALID(r) session_reply(r,air.step,session_method(&air.message,air.step),false)
+#else
 #define AIR_REPLY_VALID(r) round_reply(r,air.step)
+#endif
 #elif IDECK_LAB_CLIENT_VIEWS
 #include "PlayClientViews.h"
 #define AIR_QUERY_KIND IDECK_QUERY_VIEWS
