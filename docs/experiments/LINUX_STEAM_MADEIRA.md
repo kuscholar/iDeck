@@ -1,5 +1,12 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Ratatan on Air 4 Build 216, December 23 EST
+
+One genuine Linux Play reached game.exe and UnityPlayer.dll in embedded
+Wine. The first two 512 MiB reservations failed before a Unity null
+write and repeated exceptions. Zero Metal presents. No normal return.
+See `run83.dec23_b216_unity`.
+
 ## Air 4 Build 216 original Ratatan launch path, December 23 EST
 
 The same signed IPA succeeded in place with more free space after

@@ -1,3 +1,39 @@
+## Ratatan on Air 4 Build 216, December 23 EST
+
+One genuine Linux Play reached game.exe and UnityPlayer.dll in embedded
+Wine. The first two 512 MiB reservations failed before a Unity null
+write and repeated exceptions. Zero Metal presents. No normal return.
+See `run83.dec23_b216_unity`.
+
+The updater completed and the existing Linux client logged on with
+no account prompt. Big Picture showed Ratatan. Two card taps selected
+and opened it. The first Enable JIT comparison rejected a changed
+background without tapping. Two new matching frames allowed the native
+preparation tap. The single new armed directory, PID 41786, wave 2 and
+attempt matched the preflight, submission and terminal samples. One
+green Play tap advanced the pointer counter from 4 to 6 without input
+failures. No cloud choice or competing-game dialog was acted on. Only
+LastPlayed changed in the manifest within this attempt.
+
+The live Linux SDK got stage 9, init 0. The prefix binding returned
+zero and the held 128 MiB pool passed with 620756992 eligible bytes.
+The game path and UnityPlayer load were observed in the corresponding
+Wine interval. The log has no attempt field, so correlate it with the
+exclusive owner, target, time and matching native receipts. A native
+walk found 219 MiB as the largest gap for a 0x20010000 mapping. Two
+0x1ffff000 reservations failed with STATUS_NO_MEMORY. Unity then wrote
+to null at module offset 0x12b8986. Repeated exceptions followed at
+0x12c7aa9. The two bounded reads recorded 137 and 545 Windows exceptions.
+No Steam API load marker was observed. This does not independently prove
+which Unity subsystem requested the space or solve Windows SDK discovery.
+
+The Metal surface was attached and remained black. The Wine observer
+expired without a verified join. Input remained held. There was no
+gameplay, normal exit or return. Next test a single 544 MiB non-executable
+placeholder through Linux startup and release it before game creation.
+Check Steam startup first, then the actual Wine allocation and first frame.
+Keep the existing 2 GiB runtime arena and all launch guards.
+
 ## Air 4 Build 216 original Ratatan launch path, December 23 EST
 
 The same signed IPA succeeded in place with more free space after
