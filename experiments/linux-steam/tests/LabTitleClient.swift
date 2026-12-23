@@ -459,7 +459,7 @@ private final class LabOwnedTitlePath {
             }
             let code = ideck_title_span_release()
             let info: [String: Any] = ["pid": getpid(), "wave": wave, "attempt": tokenString,
-                "code": code, "released": code == 0 ? 544 * 1024 * 1024 : 0]
+                "code": code, "released": code == 0 ? 640 * 1024 * 1024 : 0]
             do {
                 try JSONSerialization.data(withJSONObject: info, options: [.sortedKeys])
                     .write(to: root.appendingPathComponent("span.json"), options: [.withoutOverwriting])
@@ -476,12 +476,21 @@ private final class LabOwnedTitlePath {
               wineserver_is_ready() != 0, wineserver_is_running() != 0, live, ideck_air_live() == 1,
               ideck_title_client_ready(prefix.path) == 1, exactTitle(),
               ideck_wine_round_prepare(exchangeFolder.path, tokenString) == 1,
-              configureTitleAllocator(), live, ideck_air_live() == 1,
+              configureTitleAllocator(), live, ideck_air_live() == 1 else {
+            stopUnusedServer()
+            return
+        }
+        #if IDECK_LAB_TITLE_SPAN
+        let gap = Self.original ? ideck_title_span_gap() : -1
+        #else
+        let gap: Int64 = -1
+        #endif
+        guard live, ideck_air_live() == 1,
               ideck_lab_wine_process_start_for_report(prefix.path, Self.sequence, tokenString) == 0 else {
             stopUnusedServer()
             return
         }
-        if Self.original { recordTitleStart() }
+        if Self.original { recordTitleStart(gap: gap) }
         observe()
     }
 
@@ -500,13 +509,13 @@ private final class LabOwnedTitlePath {
         }
     }
 
-    private func recordTitleStart() {
+    private func recordTitleStart(gap: Int64) {
         // This records a successful thread submission only. A renderer,
         // input, normal exit and a live Steam return each need evidence.
         let info: [String: Any] = [
             "schema": 1, "pid": getpid(), "attempt": tokenString, "wave": wave,
             "sequence": Self.sequence, "appid": 2949320, "program": "game.exe",
-            "allocator_control": Self.allocatorControl, "prefix_bind": binding, "wine_submitted": true, "gameplay_qualified": false
+            "released_span_gap": gap, "allocator_control": Self.allocatorControl, "prefix_bind": binding, "wine_submitted": true, "gameplay_qualified": false
         ]
         do {
             try JSONSerialization.data(withJSONObject: info, options: [.sortedKeys])

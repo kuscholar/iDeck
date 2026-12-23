@@ -1,5 +1,11 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Build 222 measured a 604.609375 MiB gap, December 23 EST
+
+One Play reached Unity. The first large reservation succeeded.
+The second failed, followed by a worker exception and an unverified
+join. See `run83.dec23_b222_gap` for the Air evidence.
+
 ## Air 4 Unity allocation failure and diagnostic, December 23 EST
 
 220 reached the original game via one Linux Play. Two large

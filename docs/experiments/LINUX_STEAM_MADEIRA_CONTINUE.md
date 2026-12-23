@@ -1,3 +1,65 @@
+## Air 4 released interval, December 23 EST
+
+After the 221 Wine error, the Game Info page actually finished rendering
+in the same Lab PID 44636. The stale banner comes from the generic
+completed-sequence hint. It does not read the title result.
+
+Build 222 keeps the 221 diagnostic option and changes the original
+title placeholder from 544 to 640 MiB. The monitor observes only that
+interval, without allocation, immediately before starting the Wine
+thread. The bounded map walk returns the largest raw gap or -1 if
+inconclusive. It cannot prove availability, alignment or actual use.
+The staged bridge adds `long long ideck_title_span_gap(void);` beside
+the existing release declaration. A host control checked release,
+duplicate refusal, a shifted interval, a middle mapping splitting
+the gap in half, and restoration after removing that test mapping.
+
+The first retirement check stopped on a changed screen. Two rotating
+Steam screensaver frames, a latest visible Screensaver_uid event,
+unchanged six pointer jobs, the same terminal record and signed
+candidate checks preceded retiring only the old idle Lab. A new
+background owner stopped the first backup. Rechecked the same old
+startup, health, main screen and background owner twice. Backed up
+three diagnostics twice before reclaiming 142821931 bytes. Four
+catalog-verified installer archives totaling 304815825 bytes were
+temporarily offloaded from the idle Lab after matching three copies.
+At 811675648 bytes available, USB upgrade succeeded. Device reads
+matched every restored archive and mtime. Game manifest unchanged.
+First launch check saw a preparing device service and issued no
+launch. A fresh ready home screen with no owners preceded a single
+activation. Signed Build 222 PID 45343 confirmed 2147483648 and
+671088640 bytes held before client startup. Baseline 40 attempts.
+
+Update complete 08:08:21 UTC. Verification 08:08:34, automatic login
+08:09:30. Two foreground reads returned unknown with a peer-closed
+HTTP/2 connection. No tap. Bounded retry required the original Lab
+in foreground before capture. A changed home banner prevented one
+tap. A single successful Ratatan selection led to the green Play
+detail page, Out of Sync label, 173/173 guarded stacks, no sampled
+file backend failures. No other-computer conflict or save prompt
+observed. Lab preparation and Enable JIT remained separate actions.
+One fresh armed directory, status 0. One green Play tap took pointer
+jobs from two to four. Manifest changed only in LastPlayed. Matched
+wave 2, PID 45343, attempt token, AppID 2949320, subscription stage 9,
+init result 0, one submission, prefix bind 0. JIT early and largest
+608 MiB, request 128 MiB. Release 0 at 671088640 bytes. Raw gap
+633978880 bytes before launch, 37109760 below the placeholder size.
+This does not identify the intervening mappings.
+
+Wine argv confirmed the same diagnostics argument and game.exe.
+Thread 0024 got the first 0x1ffff000 reservation. Thread 0028 failed
+the second with 0xc0000017 and no 0x20010000 gap in 53164 regions,
+largest 464 MiB. Thread 002c subsequently faulted reading 0x10000f
+at UnityPlayer+0x12b87d2. NtTerminateProcess reported 0xc0000005,
+the server killed 0024, and process_exit_wrapper reported -1073741819.
+No normal __wine_main return, caught longjmp or server stop marker
+in the bounded Wine read. The title_join_unverified receipt has
+status 0 from the body field. It does not establish a reported exit.
+The receipt lacks individual join conditions. No input resume, zero
+game presents and native calls, black screen. No successful cycles.
+Next make absent result evidence explicit and test whether holding
+room for two aligned requests still permits interactive guest startup.
+
 ## Build 220 reached the original title before the first frame, December 23 EST
 
 Air 4, PID 44013. Steam extracted the pending update at 07:05:53 UTC,

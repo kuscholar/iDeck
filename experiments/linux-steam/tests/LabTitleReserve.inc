@@ -8,9 +8,9 @@
 #include <stdbool.h>
 #include <stdio.h>
 static pthread_mutex_t title_span_lock = PTHREAD_MUTEX_INITIALIZER;
-static vm_address_t title_span;
+static vm_address_t title_span, released_title_span;
 static bool title_span_used;
-static const vm_size_t title_span_bytes = 544ULL << 20;
+static const vm_size_t title_span_bytes = 640ULL << 20;
 static const unsigned title_span_tag = VM_MEMORY_APPLICATION_SPECIFIC_14;
 
 static int ideck_title_span_prepare(void)
@@ -50,8 +50,43 @@ int ideck_title_span_release(void)
             else
                 status = vm_deallocate(mach_task_self(), address, size);
         }
-        if (status == KERN_SUCCESS) title_span = 0;
+        if (status == KERN_SUCCESS) {
+            released_title_span = title_span;
+            title_span = 0;
+        }
     }
     pthread_mutex_unlock(&title_span_lock);
     return status;
+}
+
+// Measure only the previous hold. An unmapped interval can still be
+// unavailable to Wine. Never use a sample to authorize an allocation.
+long long ideck_title_span_gap(void)
+{
+    pthread_mutex_lock(&title_span_lock);
+    vm_address_t cursor = released_title_span;
+    pthread_mutex_unlock(&title_span_lock);
+    if (!cursor || cursor + title_span_bytes < cursor) return -1;
+    const vm_address_t end = cursor + title_span_bytes;
+    vm_size_t largest = 0;
+    for (unsigned step = 0; step < 128 && cursor < end; ++step) {
+        vm_address_t address = cursor;
+        vm_size_t size = 0;
+        natural_t depth = 0;
+        vm_region_submap_info_data_64_t info = {0};
+        mach_msg_type_number_t count = VM_REGION_SUBMAP_INFO_COUNT_64;
+        int status = vm_region_recurse_64(mach_task_self(), &address, &size, &depth,
+                                          (vm_region_recurse_info_t)&info, &count);
+        if (status == KERN_INVALID_ADDRESS) {
+            // No later map. The entire remaining interval was held earlier.
+            return end - cursor > largest ? end - cursor : largest;
+        }
+        if (status != KERN_SUCCESS || !size || address + size < address ||
+            address + size <= cursor) return -1;
+        vm_address_t next = address < end ? address : end;
+        if (next > cursor && next - cursor > largest) largest = next - cursor;
+        cursor = address + size;
+    }
+    if (cursor < end) return -1;
+    return (long long)largest;
 }
