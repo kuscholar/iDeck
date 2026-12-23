@@ -9,7 +9,7 @@
 #include <stdio.h>
 static pthread_mutex_t title_span_lock = PTHREAD_MUTEX_INITIALIZER;
 static vm_address_t title_span, released_title_span;
-static bool title_span_used;
+static bool title_span_used, title_span_armed, title_span_attempted;
 static const vm_size_t title_span_bytes = 1120ULL << 20;
 static const unsigned title_span_tag = VM_MEMORY_APPLICATION_SPECIFIC_14;
 
@@ -30,9 +30,10 @@ static int ideck_title_span_prepare(void)
     return status;
 }
 
-int ideck_title_span_release(void)
+// Caller owns title_span_lock. Verify the entire tagged mapping both
+// when arming and immediately before the single attempted release.
+static int title_span_validate_locked(bool release)
 {
-    pthread_mutex_lock(&title_span_lock);
     int status = KERN_INVALID_ARGUMENT;
     if (title_span) {
         vm_address_t address = title_span;
@@ -47,13 +48,37 @@ int ideck_title_span_release(void)
                 info.user_tag != title_span_tag || info.protection != VM_PROT_NONE ||
                 info.max_protection != VM_PROT_NONE || info.inheritance != VM_INHERIT_NONE)
                 status = KERN_INVALID_ADDRESS;
-            else
+            else if (release)
                 status = vm_deallocate(mach_task_self(), address, size);
         }
-        if (status == KERN_SUCCESS) {
+        if (release && status == KERN_SUCCESS) {
             released_title_span = title_span;
             title_span = 0;
         }
+    }
+    return status;
+}
+
+int ideck_title_span_arm(void)
+{
+    pthread_mutex_lock(&title_span_lock);
+    int status = (title_span_armed || title_span_attempted) ? KERN_INVALID_ARGUMENT : title_span_validate_locked(false);
+    if (status == KERN_SUCCESS) title_span_armed = true;
+    pthread_mutex_unlock(&title_span_lock);
+    return status;
+}
+
+// Invoked only for a local unhinted 0x1ffff000 no-access reserve.
+// A failed owner check preserves the mapping. Wine decides whether
+// and where the request succeeds, irrespective of our result.
+int ideck_title_span_on_reserve(void)
+{
+    pthread_mutex_lock(&title_span_lock);
+    int status = -1;
+    if (title_span_armed) {
+        title_span_armed = false;
+        title_span_attempted = true;
+        status = title_span_validate_locked(true);
     }
     pthread_mutex_unlock(&title_span_lock);
     return status;

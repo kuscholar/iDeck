@@ -1,3 +1,71 @@
+
+## Deferred title reserve on Air 4, December 23 EST
+
+223 still lacked a terminal report on a third listing. At 03:56 the
+same PID and unchanged manifest still matched the failed Play.
+The pre-upgrade check subsequently saw a new PID 46548, so no kill
+was sent. The reason the original owner disappeared is unknown.
+Two independent samples showed SpringBoard foreground, identical
+phase zero receipts, no Linux entries, zero inputs and no submission.
+After checking two backups and comparing live bytes, reclaimed only
+the 121044992 byte diagnostic dump and 1361756 byte previous log.
+
+224 retains the 1120 MiB hold until the first local unhinted
+0x1ffff000 MEM_RESERVE PAGE_NOACCESS in the title run. Recheck
+ownership of the entire tagged span at arm and release. Wine still
+chooses placement, applies its checks and reports its own result.
+Temporary source generation initially rejected an ambiguous anchor.
+The final insertion follows local process dispatch and occurs once.
+Only virtual.o changed in the Wine archive. The isolated generator
+reproduced the exact staged translation unit with the pre-existing
+private SDK selector. Apply stage_title_reserve after client_loader
+in the private title build, with ideck_title_span_arm declared in the
+bridging header. Ordinary builds keep the existing loader.
+
+Host tests rejected an altered mapping and twelve runs with eight
+callers each released exactly once. The iOS build, Lab and helper
+signatures and all 1036 IPA entries verified. No Valve or FEX edits.
+
+The extra 64 shape controls built directly from the inserted C block
+triggered one exact match, preserving arguments and a sentinel return.
+Eight archive hashes matched the Steam catalog and two reads, totaling
+502474042 bytes. Temporarily moved these caches only, with 776339456
+bytes free at install. The USB in-place upgrade returned 224.
+All eight restored bytes and mtimes verified and the game manifest
+matched. No live Lab at activation. New PID 46774 matched startup.
+Both 2147483648 and 1174405120 byte holds succeeded. The 42 existing
+attempts precede this run. Updater extraction began 09:05 UTC.
+
+Update complete 09:08:35 UTC, verification complete 09:08:48,
+automatic logon 09:09:43. The persisted previous gameprocess log
+also confirms 223 called ideck-madeira waitforexitandrun for
+AppID 2949320 game.exe at 08:45:47 UTC and logged exit code 0
+at 08:46:02. That code cannot establish normal Wine exit given
+the independent exception and termination records.
+
+Opened the real Ratatan card, prepared JIT and verified one new
+armed attempt, then tapped Play once. Pointer jobs 2 to 4. Cloud
+out of sync was a label. No observed save selection or Crab Game
+prompt. Stage 9 result 0 and one submission, only LastPlayed changed.
+This attempt held 1174405120 bytes at title submit, released once
+at the exact Wine request (code 0) and both 0x1ffff000 reserves
+completed at 0x7080000000 and 0x70a0e30000. No earlier AV observed.
+
+Instead, Wine explicitly reported JIT pool exhaustion copying the
+il2cpp section of GameAssembly.dll. The 128 MiB RX pool had a
+0x5a6c000 bump and 0x1004000 tail, leaving 21.5625 MiB. The request
+was 0x5938000 (89.21875 MiB), making 195.65625 MiB in total.
+Status c0000017 and a visible Windows Fatal error dialog saying
+Failed to load il2cpp. A tap on OK reached Wine as (640,392) down
+and up on the dialog. It remained visible. No game input evidence.
+The bound terminal report was wine_terminal_unconfirmed with zero
+presents, zero native SDK calls and no input resume. The original
+owner stayed on wave two. No game or normal return.
+
+Next use the existing explicit helper pool size with the original
+title only, retaining held-window and exact request checks. The
+measured eligible 544 MiB does not guarantee final RX/RW placement.
+
 ## Two Unity reservations and Wine result provenance, December 23 EST
 
 Keep the same 222 argument and launch guards. Change the single

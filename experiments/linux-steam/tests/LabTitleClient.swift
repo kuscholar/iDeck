@@ -457,9 +457,9 @@ private final class LabOwnedTitlePath {
                 stopUnusedServer()
                 return
             }
-            let code = ideck_title_span_release()
+            let code = ideck_title_span_arm()
             let info: [String: Any] = ["pid": getpid(), "wave": wave, "attempt": tokenString,
-                "code": code, "released": code == 0 ? 1120 * 1024 * 1024 : 0]
+                "code": code, "released": 0, "armed_bytes": code == 0 ? 1120 * 1024 * 1024 : 0]
             do {
                 try JSONSerialization.data(withJSONObject: info, options: [.sortedKeys])
                     .write(to: root.appendingPathComponent("span.json"), options: [.withoutOverwriting])
@@ -614,6 +614,9 @@ private final class LabOwnedTitlePath {
             receipt["last_method"] = ideck_wine_round_counter(0)
             receipt["native_calls"] = ideck_wine_round_counter(1)
             receipt["native_denied"] = ideck_wine_round_counter(2)
+            #if IDECK_LAB_TITLE_SPAN
+            if Self.original { receipt["terminal_span_gap"] = ideck_title_span_gap() }
+            #endif
             if let status { receipt["status"] = status }
             if let joinEvidence { receipt["wine_join"] = joinEvidence }
             if let discovery {

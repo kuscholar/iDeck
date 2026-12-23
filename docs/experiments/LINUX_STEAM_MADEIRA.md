@@ -1,5 +1,11 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Build 224 passed both large reservations, December 23 EST
+
+A single Ratatan Play reached a visible IL2CPP load error. Wine had
+21.5625 MiB of JIT space left for 89.21875 MiB of code. Zero game
+presents and no verified exit. See `run83.dec23_b224_deferred`.
+
 ## Build 223 measured reservation loss during launch, December 23 EST
 
 One Play loaded Ratatan and Unity. The second large reservation
