@@ -1,5 +1,11 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Build 223 measured reservation loss during launch, December 23 EST
+
+One Play loaded Ratatan and Unity. The second large reservation
+failed with a 495 MiB largest gap. No terminal receipt or return.
+See `run83.dec23_b223_join` for the matched Air samples.
+
 ## Build 222 measured a 604.609375 MiB gap, December 23 EST
 
 One Play reached Unity. The first large reservation succeeded.

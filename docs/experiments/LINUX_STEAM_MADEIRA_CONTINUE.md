@@ -1,3 +1,63 @@
+## Two Unity reservations and Wine result provenance, December 23 EST
+
+Keep the same 222 argument and launch guards. Change the single
+placeholder to 1120 MiB. Two aligned requests require 1024.125 MiB.
+The 222 pre-submit sample lost 35.390625 MiB within its hold, so
+this leaves about 60 MiB beyond that observed loss. This arithmetic
+does not establish a viable layout. Also distinguish a missing body
+result from a reported zero in readback. Record binding, initial
+thread, body source and server join fields separately. This leaves
+the longjmp and verified server return requirements in place.
+The extracted Swift predicate passed 20 host cases with the Wine
+header, including missing, invalid, nonzero and exception outcomes.
+
+Rechecked the failed 222 terminal, same owner, black screen,
+unchanged pointer count, Wine termination and manifest. Verified
+the signed candidate for the exact Air before retiring the old
+Lab. A stable home-screen background owner had the prior terminal
+receipts. Backed up 3 recoverable diagnostics twice and verified
+device bytes before reclaiming 140770284 bytes. Matched 6 installer
+archives (429836018 bytes) against Steam catalog and prior copies.
+The USB upgrade took place at 870309888 bytes available. All six
+archive hashes and original mtimes matched after restoration. The
+manifest stayed unchanged. No Lab owner at launch. Activated 223
+once on the selected Air, PID 45960. The early 2147483648 and
+1174405120 byte holds both returned 0. Baseline 41 attempts.
+
+Update 08:34:03 UTC, verification 08:34:16, automatic logon
+08:35:11. Steam saver dismissed, opened Ratatan, prepared JIT in the
+Lab and verified one new armed attempt. One real green Play via
+iphone-control on the selected Air. Cloud was marked out of sync.
+No observed conflict prompt, remote interruption or save selection.
+Same receipt, pointer jobs 4 to 6, AppID 2949320 stage 9 result 0,
+one submission, only LastPlayed changed in the manifest. The 128 MiB
+pool check passed. Original game.exe and UnityPlayer.dll loaded with
+the allocator diagnostic. No rendered game or usable game input seen.
+
+Release succeeded, with 1173831680 contiguous bytes sampled inside
+the former span before submission. During JIT pool init a separate
+Wine walk logged a 1024 MiB opening. The usual 2 GiB FEX arena
+fallback succeeded. First 0x1ffff000 reserve landed at 0x7080580000.
+Two further reserves (0x190000 and 0x410000) and two 8 MiB thread
+stacks followed directly, through 0x70a1b20000. To the earlier
+gap end 0x70c02c0000 this would leave 487.625 MiB. Wine's actual
+last-resort walk of 55905 regions to the 454 GiB ceiling found
+a largest gap of 495 MiB. Thread 0028 received c0000017 on its
+0x1ffff000 reserve, aligned fallback size 0x20010000. Worker
+002c faulted reading 0x10000f at UnityPlayer+0x12b87d2, followed by
+NtTerminateProcess c0000005, violent termination of 0024 and 0028
+and process_exit_wrapper(-1073741819). Allocation failure precedes
+the exception. The trace alone cannot establish the data dependency.
+
+Black Lab surface, still no readback.json on two direct directory
+listings through 03:50 EST, beyond the observer deadline. No join
+or present count can be inferred. Do not force input back. Last
+storage sample 181608448 bytes. Preserve the session and user data.
+The arithmetic of two nominal reservations did not predict success.
+Next isolate timing by retaining the same total until the matching
+Wine reserve. Keep all actual Wine allocations, return statuses
+and existing preflight checks intact. No qualifying return.
+
 ## Air 4 released interval, December 23 EST
 
 After the 221 Wine error, the Game Info page actually finished rendering

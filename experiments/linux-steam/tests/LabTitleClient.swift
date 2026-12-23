@@ -459,7 +459,7 @@ private final class LabOwnedTitlePath {
             }
             let code = ideck_title_span_release()
             let info: [String: Any] = ["pid": getpid(), "wave": wave, "attempt": tokenString,
-                "code": code, "released": code == 0 ? 640 * 1024 * 1024 : 0]
+                "code": code, "released": code == 0 ? 1120 * 1024 * 1024 : 0]
             do {
                 try JSONSerialization.data(withJSONObject: info, options: [.sortedKeys])
                     .write(to: root.appendingPathComponent("span.json"), options: [.withoutOverwriting])
@@ -523,6 +523,14 @@ private final class LabOwnedTitlePath {
         } catch { NSLog("IDECK_RATATAN_V1 receipt_refused") }
     }
 
+    // Joining the initial pthread does not establish that Wine reported
+    // its exit code. A worker can terminate it before either report path.
+    private static func reportedExit(_ source: UInt32, code: UInt32) -> Int32? {
+        guard source == IDECK_WINE_BODY_LONGJMP.rawValue ||
+              (source == IDECK_WINE_BODY_NORMAL_RETURN.rawValue && code == 0) else { return nil }
+        return Int32(bitPattern: code)
+    }
+
     private func observe() {
         let deadline = DispatchTime.now() + .seconds(90)
         var state = ideck_wine_initial_snapshot()
@@ -532,8 +540,17 @@ private final class LabOwnedTitlePath {
                 let owner = withUnsafeBytes(of: state.report.report_token) { bytes in
                     String(bytes: bytes.prefix(while: { $0 != 0 }), encoding: .ascii)
                 }
-                let joined = state.generation == 1 && state.report.capture_sequence == Self.sequence &&
-                    owner == tokenString && state.initial_created == 1 && state.initial_joined == 1 &&
+                let bound = state.generation == 1 && state.report.capture_sequence == Self.sequence &&
+                    owner == tokenString
+                let status = bound ? Self.reportedExit(state.body_result_source, code: state.body_exit_code) : nil
+                let evidence: [String: Any] = [
+                    "bound": bound, "created": state.initial_created, "joined": state.initial_joined,
+                    "create_error": state.create_error, "observer_error": state.observer_error,
+                    "body_source": state.body_result_source, "body_reported": status != nil,
+                    "server_join": state.server_join_state, "server_error": state.server_join_error,
+                    "server_outcome": state.server_main_outcome
+                ]
+                let joined = bound && state.initial_created == 1 && state.initial_joined == 1 &&
                     state.create_error == 0 && state.observer_error == 0 &&
                     state.body_result_source == IDECK_WINE_BODY_LONGJMP.rawValue &&
                     state.server_join_state == IDECK_WINE_SERVER_JOINED.rawValue && state.server_join_error == 0 &&
@@ -543,8 +560,7 @@ private final class LabOwnedTitlePath {
                         ideck_title_client_ready(prefix.path) == 1 && ideck_wine_round_counter(2) == 0
                     let label = !joined ? "title_join_unverified" : !stillOwned ? "title_owner_lost" :
                         state.body_exit_code == 0 ? "title_joined_zero" : "title_joined_error"
-                    finish(label, status: Int32(bitPattern: state.body_exit_code),
-                           safeToResume: joined && stillOwned)
+                    finish(label, status: status, safeToResume: joined && stillOwned, joinEvidence: evidence)
                     return
                 }
                 var discovery: [String: Any]?
@@ -563,8 +579,7 @@ private final class LabOwnedTitlePath {
                 }
                 let result = !joined ? "runtime_join_unverified" :
                     discovery == nil ? "sdk_first_incomplete" : "sdk_first_sample"
-                finish(result, status: Int32(bitPattern: state.body_exit_code),
-                       safeToResume: joined, discovery: discovery)
+                finish(result, status: status, safeToResume: joined, discovery: discovery, joinEvidence: evidence)
                 return
             }
             if state.phase != IDECK_WINE_INITIAL_ACTIVE.rawValue { break }
@@ -576,7 +591,7 @@ private final class LabOwnedTitlePath {
     @MainActor private var finished = false
 
     private func finish(_ result: String, status: Int32? = nil, safeToResume: Bool = true,
-                        discovery: [String: Any]? = nil) {
+                        discovery: [String: Any]? = nil, joinEvidence: [String: Any]? = nil) {
         DispatchQueue.main.async {
             guard !self.finished else { return }
             self.finished = true
@@ -599,7 +614,8 @@ private final class LabOwnedTitlePath {
             receipt["last_method"] = ideck_wine_round_counter(0)
             receipt["native_calls"] = ideck_wine_round_counter(1)
             receipt["native_denied"] = ideck_wine_round_counter(2)
-            receipt["status"] = status
+            if let status { receipt["status"] = status }
+            if let joinEvidence { receipt["wine_join"] = joinEvidence }
             if let discovery {
                 receipt["sdk_discovery"] = discovery
             }

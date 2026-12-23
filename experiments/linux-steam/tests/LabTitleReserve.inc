@@ -10,7 +10,7 @@
 static pthread_mutex_t title_span_lock = PTHREAD_MUTEX_INITIALIZER;
 static vm_address_t title_span, released_title_span;
 static bool title_span_used;
-static const vm_size_t title_span_bytes = 640ULL << 20;
+static const vm_size_t title_span_bytes = 1120ULL << 20;
 static const unsigned title_span_tag = VM_MEMORY_APPLICATION_SPECIFIC_14;
 
 static int ideck_title_span_prepare(void)
