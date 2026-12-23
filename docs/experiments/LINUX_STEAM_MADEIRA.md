@@ -1,5 +1,12 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Air 4 Build 216 original Ratatan launch path, December 23 EST
+
+The same signed IPA succeeded in place with more free space after
+an entitlement promise failure. A new Lab receipt matched the live Air
+process. Steam displayed its updater. No game result at this checkpoint.
+See `run83.dec23_b216_original_launch`.
+
 ## Air 4 Game Info and callback lifetime, December 23 EST
 
 Two checked screen taps restored the Ratatan page on Build 215.

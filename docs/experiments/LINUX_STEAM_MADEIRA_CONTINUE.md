@@ -1,3 +1,47 @@
+## Air 4 Build 216 original Ratatan launch path, December 23 EST
+
+The same signed IPA succeeded in place with more free space after
+an entitlement promise failure. A new Lab receipt matched the live Air
+process. Steam displayed its updater. No game result at this checkpoint.
+See `run83.dec23_b216_original_launch`.
+
+Build 216 adds an opt-in attempt to run the exact installed game in the
+Lab. The 215 SDK control targeted a client probe. It could not tell us
+how the unmodified game itself handles discovery. The new path uses the
+existing embedded Wine launch interface, the title directory as cwd and
+the original executable without extra arguments. It requires the live
+Linux Play, subscription, prefix lock and file checks. No Dock, second
+Steam, transferred login or replacement game API. The client diagnostic
+module stays outside the title. The supported program launch mechanism
+alone cannot demonstrate Windows Steamworks connectivity. The guest
+observer is still bounded and its diagnostic exit code cannot certify
+a normal game exit.
+
+The host sanitizer fixture passed reopening, exclusion, no overwrite
+and rejection of an additional argument. The private iOS build and
+strict signature check passed. The app and helper each retained the
+previous profile and entitlement values. Their Info.plist differences
+were limited to CFBundleVersion. The physical Air 4 was idle on the
+Steam saver before retirement of 215. A later 215 background receipt
+had zero guest entries, frames and inputs. The first USB upgrade at
+782712832 free bytes failed with IXErrorDomain 2 creating the entitlement
+promise and read back 215. After a third byte-identical diagnostic dump
+read and a fresh idle check, only that backed-up 134217728-byte dump was
+removed in this step. Six older kernel logs had been backed up and
+removed before the first install. The same IPA was retried with 918867968
+free bytes. Ratatan's manifest was unchanged at each preflight.
+
+The retry returned success with Build 216 installed, manifest unchanged,
+prior startup receipt intact and no Lab owner. Launching with
+`IDECK_LAB_ORIGINAL_TITLE` compiled in and `linux-steam-original-ratatan`
+selected produced PID 41786 and a new matching startup receipt. The Air
+showed Extracting package in Steam. This rules out a deterministic
+signature mismatch for the identical archive, without proving storage
+was the sole cause. Next verify the existing client and one licensed
+Play, check exact-title submission and correlate visible frames, game
+input, exit and Linux responsiveness. Neither preparation nor a Wine
+thread counts. The Windows SDK discovery issue remains open.
+
 ## Ratatan on the selected Air 4 and a bounded callback test, Dec 22 to 23 EST
 
 Build 215, PID 40624, wave 2. Same startup, Steam connection and game

@@ -20,6 +20,8 @@ static int claim_prefix(const char *root_path,const char *canonical_path,int reu
     int status=ideck_game_file_policy_pending(&request,&sequence);
     if (status) return status;
     if (sequence!=1 || request.appid!=2949320 || request.verb!=1 ||
+        request.argc!=1 || request.argument_bytes!=sizeof(SDK_INSTALL "/game.exe") ||
+        memcmp(request.arguments,SDK_INSTALL "/game.exe",sizeof(SDK_INSTALL "/game.exe")) ||
         strcmp(request.install,SDK_INSTALL) || strcmp(request.working,SDK_INSTALL) ||
         strcmp(request.executable,SDK_INSTALL "/game.exe") ||
         strcmp(request.compatdata,"/mnt/ideck/SteamLibrary/steamapps/compatdata/2949320"))

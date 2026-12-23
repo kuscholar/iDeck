@@ -21,7 +21,8 @@ private final class LabOwnedTitlePath {
     private let root: URL
     private let wave: UInt32
     private let templateHash = "7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f"
-    private let fixtureHash = "88612a77bb6a6a576f433b07578000ddb59ace04859d7cc0bc0602d9e754c270"
+    private let fixtureHash = "01d3738f04339f3144698bafebac96061649e431dc1f1dac647cd3e99048585c"
+    private let clientHash = "e6d14fbe42db9ff1a19e5e2659afee5da12315a53d2d82de25cee998c3d2dc6c"
     @MainActor private var awaitingJIT = false
     @MainActor private var holdsInput = false
 
@@ -44,6 +45,55 @@ private final class LabOwnedTitlePath {
         prefix.appendingPathComponent("drive_c/iDeckLab").appendingPathComponent(tokenString)
     }
     private var workDirectory: String { #"C:\iDeckLab\"# + tokenString }
+    // A separate opt-in to measuring the actual game. The test launcher
+    // and its DLLs stay outside the title's working directory.
+    private static let titleFlag = "linux-steam-original-ratatan"
+    private static var original: Bool {
+        #if IDECK_LAB_ORIGINAL_TITLE
+        return ProcessInfo.processInfo.arguments.contains(titleFlag)
+        #else
+        return false
+        #endif
+    }
+    private static let gameFolder = #"C:\SteamLibrary\steamapps\common\Ratatan"#
+    private static let gamePath = gameFolder + #"\game.exe"#
+    @MainActor private var surface: MetalBackedView?
+    @MainActor private var firstPresent: UInt64 = 0
+
+    @MainActor private func attachGame() -> Bool {
+        guard live, holdsInput, ideck_air_live() == 1, surface == nil,
+              let window = viewer.view.window, window.rootViewController === viewer,
+              viewer.presentedViewController == nil, window.isKeyWindow,
+              window.windowScene?.activationState == .foregroundActive,
+              MetalHostView.shared.superview == nil, MetalHostView.shared.metalLayer.device != nil
+        else { return false }
+        GuestDisplay.configureSessionDefault(view: window.bounds.size, knob: "1280x720")
+        firstPresent = madeira_get_present_count()
+        MetalBackedView.presentCountAtLaunch = firstPresent
+        let input = MetalBackedView(frame: window.bounds)
+        input.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        input.backgroundColor = .black
+        surface = input
+        window.addSubview(input)
+        input.layoutIfNeeded()
+        MetalHostView.shared.isHidden = false
+        return input.window === window && MetalHostView.shared.window === window &&
+            MetalBackedView.keyboardTarget === input
+    }
+
+    @MainActor private func detachGame() -> Bool {
+        guard let input = surface else { return true }
+        guard let window = input.window, viewer.view.window === window,
+              window.rootViewController === viewer, MetalHostView.shared.window === window,
+              MetalBackedView.keyboardTarget === input else { return false }
+        input.resignFirstResponder()
+        MetalHostView.shared.isHidden = true
+        MetalHostView.shared.removeFromSuperview()
+        input.removeFromSuperview()
+        surface = nil
+        return input.window == nil && MetalHostView.shared.window == nil
+    }
+
     private var tokenString: String { token.uuidString.lowercased() }
 
     @MainActor
@@ -53,12 +103,16 @@ private final class LabOwnedTitlePath {
               args.filter({ $0 == flag }).count == 1,
               args.filter({ $0 == "linux-steam-retained-frontend" }).count == 1,
               SigningStatus.current.debuggable else { return }
+        if args.contains(titleFlag) {
+            guard original, args.filter({ $0 == titleFlag }).count == 1,
+                  !args.contains("linux-steam-ratatan-update-only") else { return }
+        }
         offered = true
 
         // The operator verifies the real interactive Library before using
         // this diagnostic control. The updater alone can present RFB frames.
         let button = UIButton(configuration: .borderedProminent())
-        button.setTitle("Arm Windows callback check", for: .normal)
+        button.setTitle(original ? "Prepare Ratatan" : "Arm Wine client check", for: .normal)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addAction(UIAction { [weak viewer, weak button] _ in
             guard let viewer, let button, !attempted,
@@ -111,6 +165,8 @@ private final class LabOwnedTitlePath {
             guard let template = Bundle.main.url(forResource: "prefix-template.tar", withExtension: "gz"),
                   let executable = Bundle.main.url(forResource: "owned-title-path", withExtension: "exe"),
                   try fileHash(template) == templateHash, try fileHash(executable) == fixtureHash,
+                  let client = Bundle.main.url(forResource: "lsteamclient", withExtension: "dll"),
+                  try fileHash(client) == clientHash,
                   root.deletingLastPathComponent().resolvingSymlinksInPath().path ==
                     root.deletingLastPathComponent().path else { throw POSIXError(.EPERM) }
             try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false,
@@ -140,8 +196,8 @@ private final class LabOwnedTitlePath {
             return
         }
         if jit_check_debugged(), StikJITHelper.ready { armQuery(); return }
-        let alert = UIAlertController(title: "Ratatan Steamworks check",
-            message: "Enable JIT, then press Play once on Ratatan. Read a live event and request its release from Wine in the original Steam session. This test stops before gameplay.",
+        let alert = UIAlertController(title: Self.original ? "Prepare Ratatan" : "Ratatan Steamworks check",
+            message: Self.original ? "Enable JIT, then select Play once in Steam. The Lab will try the installed game in this app." : "Enable JIT, then press Play once on Ratatan. Check whether the original Windows SDK connects to the current Linux Steam session. This test stops before gameplay.",
             preferredStyle: .alert)
         awaitingJIT = true
         alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in
@@ -199,10 +255,90 @@ private final class LabOwnedTitlePath {
         let accepted = IDECKLabHoldSteamInput(viewer, token) { confirmed in
             guard confirmed else { self.finish("linux_input_release_unconfirmed"); return }
             self.holdsInput = true
+            if Self.original && !self.attachGame() {
+                self.finish("title_surface_unavailable")
+                return
+            }
             DispatchQueue.global(qos: .userInitiated).async { self.launch() }
         }
         if !accepted { finish("linux_input_hold_refused") }
     }
+
+    #if IDECK_LAB_POOL_ADMISSION
+    // This is a rejection filter only. Allocation and all existing checks
+    // still belong to Madeira. "largest" excludes gaps below 64 MiB.
+    private func admitPool(_ request: Int, _ largest: UInt, _ early: UInt, _ held: Bool) -> Bool {
+        guard live, ideck_air_live() == 1, ideck_title_storage_active() == 1 else { return false }
+        let fits = held && request == 128 * 1024 * 1024 && largest >= UInt(request)
+        let sample: [String: Any] = [
+            "schema": 1, "token": tokenString, "pid": getpid(), "wave": wave,
+            "build": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
+            "request": request, "largest_eligible": largest, "early": early,
+            "window_held": held, "fits": fits, "gameplay_qualified": false
+        ]
+        do {
+            try JSONSerialization.data(withJSONObject: sample, options: [.sortedKeys])
+                .write(to: root.appendingPathComponent("pool-check.json"), options: [.withoutOverwriting])
+        } catch { return false }
+        return fits && live && ideck_air_live() == 1 && ideck_title_storage_active() == 1
+    }
+    #endif
+
+    private func allocateLabPool() -> (rx: UnsafeMutableRawPointer, rw: UnsafeMutableRawPointer, size: Int)? {
+        #if IDECK_LAB_POOL_ADMISSION
+        return StikJITHelper.allocatePool(labCheck: admitPool)
+        #else
+        return StikJITHelper.allocatePool()
+        #endif
+    }
+
+    #if IDECK_LAB_STEAM_CLIENT64_PATH
+    // The Air client stays authoritative. The two direct imports come
+    // from the same pinned Valve package and live outside the signed app.
+    private func stageClient64() throws {
+        let support = root.deletingLastPathComponent().deletingLastPathComponent()
+        let steam = support.appendingPathComponent("LinuxSteamRootFS/data/Steam")
+        let dependencies = support.appendingPathComponent("LabClientSupport-1792618285")
+        let modules = [
+            (steam, "steamclient64.dll", 26_547_864,
+             "253e0a11a4415b38c78a42f7bdd6ecc426455f06c1ba6453a48090df3142dbbc"),
+            (dependencies, "tier0_s64.dll", 887_960,
+             "8559e6bd32eb3fddd95079633272866deb292211ec4f7e69aeb0ec48fdafef72"),
+            (dependencies, "vstdlib_s64.dll", 487_576,
+             "f63f348bb18460b3046db5293a0646af593fc9a21e6a2b1743e7e5074722b564")
+        ]
+        func requireOwner() throws {
+            guard live, ideck_air_live() == 1, ideck_title_client_ready(prefix.path) == 1,
+                  exchangeFolder.resolvingSymlinksInPath().path == exchangeFolder.path
+            else { throw POSIXError(.ESTALE) }
+        }
+        // Validate all inputs before publishing any of them. A write race
+        // fails this exclusive attempt and never overwrites a prior file.
+        var copies: [(URL, Data, String)] = []
+        for (folder, name, size, pin) in modules {
+            try requireOwner()
+            let source = folder.appendingPathComponent(name)
+            let target = exchangeFolder.appendingPathComponent(name)
+            guard source.resolvingSymlinksInPath().path == source.path,
+                  !FileManager.default.fileExists(atPath: target.path),
+                  try source.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true,
+                  try source.resourceValues(forKeys: [.fileSizeKey]).fileSize == size
+            else { throw POSIXError(.ESTALE) }
+            let data = try Data(contentsOf: source)
+            guard data.count == size,
+                  SHA256.hash(data: data).map({ String(format: "%02x", $0) }).joined() == pin
+            else { throw POSIXError(.ESTALE) }
+            copies.append((target, data, pin))
+        }
+        for (target, data, pin) in copies.reversed() {
+            try requireOwner()
+            try data.write(to: target, options: [.withoutOverwriting])
+            guard target.resolvingSymlinksInPath().path == target.path,
+                  try fileHash(target) == pin else { throw POSIXError(.ESTALE) }
+        }
+        try requireOwner()
+    }
+    #endif
 
     private func launch() {
         var state = ideck_wine_initial_snapshot()
@@ -218,11 +354,38 @@ private final class LabOwnedTitlePath {
             finish("prefix_binding_refused", status: binding)
             return
         }
+        // The prefix lock and fresh per-Play directory already exist. Keep
+        // the DLL beside the probe, outside the game and all Steam directories.
+        do {
+            guard live, ideck_air_live() == 1, ideck_title_storage_active() == 1,
+                  let client = Bundle.main.url(forResource: "lsteamclient", withExtension: "dll"),
+                  try fileHash(client) == clientHash else { throw POSIXError(.EPERM) }
+            let target = exchangeFolder.appendingPathComponent("lsteamclient.dll")
+            let bytes = try Data(contentsOf: client, options: .mappedIfSafe)
+            guard bytes.count == 2039296 else { throw POSIXError(.EINVAL) }
+            try bytes.write(to: target, options: .withoutOverwriting)
+            guard try fileHash(target) == clientHash,
+                  ideck_title_client_ready(prefix.path) == 1 else { throw POSIXError(.ESTALE) }
+        } catch {
+            finish("client_module_unconfirmed")
+            return
+        }
+        #if IDECK_LAB_STEAM_CLIENT64_PATH
+        do { try stageClient64() }
+        catch { finish("steam_compat_module_unconfirmed"); return }
+        #endif
         guard live, ideck_air_live() == 1, jit_check_debugged(), StikJITHelper.ready, !StikJITHelper.poolTaken,
               wine_process_is_running() == 0, wineserver_is_running() == 0,
               ideck_lab_wine_initial_snapshot(&state) == 0, state.generation == 0,
-              let pool = StikJITHelper.allocatePool() else {
+              let pool = allocateLabPool() else {
             finish("runtime_preflight_refused")
+            return
+        }
+        let program = Self.original ? Self.gamePath : workDirectory + #"\client.exe"#
+        let cwd = Self.original ? Self.gameFolder : workDirectory
+        guard !Self.original || (getenv("MADEIRA_STEAM_UI_SESSION") == nil &&
+                                 getenv("MADEIRA_DOCK_SESSION") == nil) else {
+            finish("competing_session")
             return
         }
         guard setenv("WINE_IOS_JIT_RX", String(format: "%lx", Int(bitPattern: pool.rx)), 1) == 0,
@@ -231,8 +394,8 @@ private final class LabOwnedTitlePath {
               export("WINE_IOS_JIT_HOLE", StikJITHelper.poolHole),
               export("WINE_IOS_JIT_HOLE2", StikJITHelper.poolHole2),
               export("WINE_IOS_JIT_TAIL_REGION", StikJITHelper.poolLow.map { ($0.rx, $0.size) }),
-              setenv("MADEIRA_EXE", workDirectory + #"\client.exe"#, 1) == 0,
-              setenv("MADEIRA_WORKDIR", workDirectory, 1) == 0,
+              setenv("MADEIRA_EXE", program, 1) == 0,
+              setenv("MADEIRA_WORKDIR", cwd, 1) == 0,
               setenv("MADEIRA_STEAM_APPID","2949320",1) == 0,
               setenv("MADEIRA_STEAM_APPPATH", #"C:\SteamLibrary\steamapps\common\Ratatan"#,1) == 0,
               unsetenv("MADEIRA_ARGS") == 0, unsetenv("MADEIRA_DESKTOP") == 0, live else {
@@ -249,12 +412,17 @@ private final class LabOwnedTitlePath {
         while wineserver_is_running() != 0 && wineserver_is_ready() == 0 && live && DispatchTime.now() < deadline {
             Thread.sleep(forTimeInterval: 0.05)
         }
-        guard wineserver_is_ready() != 0, wineserver_is_running() != 0, live, ideck_air_live() == 1,
+        guard getenv("MADEIRA_EXE").map({ String(cString: $0) }) == program,
+              getenv("MADEIRA_WORKDIR").map({ String(cString: $0) }) == cwd,
+              getenv("MADEIRA_ARGS") == nil, getenv("MADEIRA_DESKTOP") == nil,
+              wineserver_is_ready() != 0, wineserver_is_running() != 0, live, ideck_air_live() == 1,
               ideck_title_client_ready(prefix.path) == 1, exactTitle(),
+              ideck_wine_round_prepare(exchangeFolder.path, tokenString) == 1,
               ideck_lab_wine_process_start_for_report(prefix.path, Self.sequence, tokenString) == 0 else {
             stopUnusedServer()
             return
         }
+        if Self.original { recordTitleStart() }
         observe()
     }
 
@@ -273,13 +441,24 @@ private final class LabOwnedTitlePath {
         }
     }
 
+    private func recordTitleStart() {
+        // This records a successful thread submission only. A renderer,
+        // input, normal exit and a live Steam return each need evidence.
+        let info: [String: Any] = [
+            "schema": 1, "pid": getpid(), "attempt": tokenString, "wave": wave,
+            "sequence": Self.sequence, "appid": 2949320, "program": "game.exe",
+            "prefix_bind": binding, "wine_submitted": true, "gameplay_qualified": false
+        ]
+        do {
+            try JSONSerialization.data(withJSONObject: info, options: [.sortedKeys])
+                .write(to: root.appendingPathComponent("title-submit.json"), options: [.withoutOverwriting])
+        } catch { NSLog("IDECK_RATATAN_V1 receipt_refused") }
+    }
+
     private func observe() {
-        let dataPath = exchangeFolder.path
-        var exchange: Int32 = 0
         let deadline = DispatchTime.now() + .seconds(90)
         var state = ideck_wine_initial_snapshot()
         while DispatchTime.now() < deadline {
-            if exchange == 0 { exchange = ideck_air_exchange(dataPath) }
             guard ideck_lab_wine_initial_snapshot(&state) == 0 else { break }
             if state.phase == IDECK_WINE_INITIAL_JOINED.rawValue {
                 let owner = withUnsafeBytes(of: state.report.report_token) { bytes in
@@ -291,10 +470,33 @@ private final class LabOwnedTitlePath {
                     state.body_result_source == IDECK_WINE_BODY_LONGJMP.rawValue &&
                     state.server_join_state == IDECK_WINE_SERVER_JOINED.rawValue && state.server_join_error == 0 &&
                     state.server_main_outcome == IDECK_WINE_SERVER_MAIN_RETURNED_ZERO.rawValue
+                if Self.original {
+                    let stillOwned = live && ideck_air_live() == 1 &&
+                        ideck_title_client_ready(prefix.path) == 1 && ideck_wine_round_counter(2) == 0
+                    let label = !joined ? "title_join_unverified" : !stillOwned ? "title_owner_lost" :
+                        state.body_exit_code == 0 ? "title_joined_zero" : "title_joined_error"
+                    finish(label, status: Int32(bitPattern: state.body_exit_code),
+                           safeToResume: joined && stillOwned)
+                    return
+                }
+                var discovery: [String: Any]?
+                if joined, state.body_exit_code == 0, live, ideck_air_live() == 1,
+                   ideck_title_client_ready(prefix.path) == 1, ideck_wine_round_counter(2) == 0 {
+                    var words = [UInt32](repeating: 0, count: 22)
+                    let observed = words.withUnsafeMutableBufferPointer {
+                        ideck_wine_sdk_first(tokenString, $0.baseAddress, UInt32($0.count))
+                    }
+                    if observed == 1 {
+                        let digest = words.withUnsafeBytes { SHA256.hash(data: Data($0.prefix(84))) }
+                        discovery = ["version": 5, "init_calls": words[21],
+                                     "stage": words[2], "status": words[3],
+                                     "sha256": digest.map { String(format: "%02x", $0) }.joined()]
+                    }
+                }
                 let result = !joined ? "runtime_join_unverified" :
-                    exchange == 1 && state.body_exit_code == 0 && ideck_air_live() == 1 ?
-                    "owned_callback_loan_received" : "owned_callback_loan_incomplete"
-                finish(result, status: Int32(bitPattern: state.body_exit_code), safeToResume: joined)
+                    discovery == nil ? "sdk_first_incomplete" : "sdk_first_sample"
+                finish(result, status: Int32(bitPattern: state.body_exit_code),
+                       safeToResume: joined, discovery: discovery)
                 return
             }
             if state.phase != IDECK_WINE_INITIAL_ACTIVE.rawValue { break }
@@ -305,58 +507,38 @@ private final class LabOwnedTitlePath {
 
     @MainActor private var finished = false
 
-    private func finish(_ result: String, status: Int32? = nil, safeToResume: Bool = true) {
+    private func finish(_ result: String, status: Int32? = nil, safeToResume: Bool = true,
+                        discovery: [String: Any]? = nil) {
         DispatchQueue.main.async {
             guard !self.finished else { return }
             self.finished = true
             let queryPhase = ideck_air_finish()
-            let complete: @MainActor (Bool, Int32?) -> Void = { permitted, retirement in
-                let resumed = permitted && self.holdsInput && safeToResume && self.live &&
-                    IDECKLabResumeSteamInput(self.viewer, self.token)
-                var receipt: [String: Any] = [
-                    "scope": "owned_callback_loan", "prefix_bind": self.binding,
-                    "guest_write_refusals": ideck_title_storage_refusals(), "query_phase": queryPhase, "sequence": 1, "schema": 1, "pid": getpid(),
-                    "build": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
-                    "result": result, "token": self.tokenString, "wave_before": self.wave,
-                    "wave_after": Self.liveWave(), "input_resumed": resumed, "gameplay_qualified": false
-                ]
-                receipt["status"] = status
-                if let retirement { receipt["play_retirement"] = retirement }
-                do {
-                    try JSONSerialization.data(withJSONObject: receipt, options: [.sortedKeys])
-                        .write(to: self.root.appendingPathComponent("readback.json"), options: [.withoutOverwriting])
-                } catch { NSLog("IDECK_OWNED_TITLE_PATH_V1 receipt_refused") }
+            let attached = self.surface != nil
+            let presents = attached ? madeira_get_present_count() : 0
+            let resumed = self.holdsInput && safeToResume && self.live && self.detachGame() &&
+                IDECKLabResumeSteamInput(self.viewer, self.token)
+            var receipt: [String: Any] = [
+                "scope": Self.original ? "original_ratatan" : "owned_sdk_first", "pipe_protocol": "apps_session_v1", "prefix_bind": self.binding,
+                "guest_write_refusals": ideck_title_storage_refusals(), "query_phase": queryPhase, "sequence": 1, "schema": 1, "pid": getpid(),
+                "build": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
+                "result": result, "token": self.tokenString, "wave_before": self.wave,
+                "wave_after": Self.liveWave(), "input_resumed": resumed, "gameplay_qualified": false
+            ]
+            if Self.original {
+                receipt["title_surface"] = attached
+                receipt["present_delta"] = attached && presents >= self.firstPresent ? presents - self.firstPresent : 0
             }
-#if IDECK_LAB_PLAY_RETIREMENT
-            if self.holdsInput && safeToResume && self.live {
-                self.waitForRelease(deadline: .now() + .seconds(5), remaining: 100, complete: complete)
-            } else {
-                complete(false, nil)
+            receipt["last_method"] = ideck_wine_round_counter(0)
+            receipt["native_calls"] = ideck_wine_round_counter(1)
+            receipt["native_denied"] = ideck_wine_round_counter(2)
+            receipt["status"] = status
+            if let discovery {
+                receipt["sdk_discovery"] = discovery
             }
-#else
-            complete(true, nil)
-#endif
+            do {
+                try JSONSerialization.data(withJSONObject: receipt, options: [.sortedKeys])
+                    .write(to: self.root.appendingPathComponent("readback.json"), options: [.withoutOverwriting])
+            } catch { NSLog("IDECK_OWNED_TITLE_PATH_V1 receipt_refused") }
         }
     }
-
-#if IDECK_LAB_PLAY_RETIREMENT
-    // A closed descriptor alone cannot identify a clean SDK shutdown.
-    // An aborted query may release input but never qualifies as game exit.
-    @MainActor
-    private func waitForRelease(deadline: DispatchTime, remaining: Int,
-                                complete: @escaping @MainActor (Bool, Int32?) -> Void) {
-        guard live, holdsInput, DispatchTime.now() < deadline else {
-            complete(false, nil)
-            return
-        }
-        let code = ideck_air_retirement()
-        if code != 0 || remaining <= 0 {
-            complete(code == 125 || code == 126, code)
-            return
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(50)) {
-            self.waitForRelease(deadline: deadline, remaining: remaining - 1, complete: complete)
-        }
-    }
-#endif
 }

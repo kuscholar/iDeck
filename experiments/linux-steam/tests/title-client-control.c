@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
 /* Disposable macOS host fixture. A local test receipt cannot start Wine. */
 #include <assert.h>
+#include <string.h>
 #include <unistd.h>
 #include <stdio.h>
 #include <fcntl.h>
@@ -20,13 +21,19 @@ extern int ideck_title_client_bind(const char *, const char *);
 extern int ideck_title_client_reopen(const char *,const char *,const char *);
 #define ATTEMPT "12345678-1234-4567-89ab-0123456789ab"
 extern int ideck_title_client_ready(const char *);
-static const struct ideck_launch_request request={
+static struct ideck_launch_request request={
  .magic=IDECK_LAUNCH_MAGIC,.version=IDECK_LAUNCH_VERSION,.appid=2949320,.verb=1,.argc=1,
  .install=GAME,.working=GAME,.executable=EXE,.arguments=EXE,.argument_bytes=sizeof EXE,
  .compatdata="/mnt/ideck/SteamLibrary/steamapps/compatdata/2949320"
 };
 int main(int argc,char **argv){
- assert(argc==4 && !chdir(argv[1]));
+ assert((argc==4 || argc==5) && !chdir(argv[1]));
+ if(argc==5) {
+    assert(argv[4][0]=='a');
+    request.argc=2;
+    memcpy(request.arguments+sizeof EXE,"extra",6);
+    request.argument_bytes+=6;
+ }
  struct ideck_owned_title_preparation prep;
  int existing=access(PREFIX,F_OK)==0;
  if (!existing) assert(!ideck_lab_owned_title_prepare(argv[1],argv[2],argv[3],&prep));
@@ -39,6 +46,15 @@ int main(int argc,char **argv){
  live=1;
  assert(ideck_title_client_bind(".",PREFIX)==-ECANCELED);
  active=1;
+ if (argc==5) {
+    assert(existing);
+    struct ideck_play_sdk_receipt seen={IDECK_PLAY_SDK_MAGIC,2949320,IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED,0};
+    ideck_game_file_policy_note_sdk(1,&seen);
+    assert(ideck_title_client_reopen(PREFIX,argv[3],ATTEMPT)==-EINVAL);
+    assert(!ideck_title_client_ready(PREFIX));
+    puts("PASS extra argument refused before prefix use");
+    return 0;
+ }
  assert((existing ? ideck_title_client_reopen(PREFIX,argv[3],ATTEMPT) : ideck_title_client_bind(".",PREFIX))==-EAGAIN);
  struct ideck_play_sdk_receipt r={IDECK_PLAY_SDK_MAGIC,2949320,IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED,0};
  ideck_game_file_policy_note_sdk(1,&r);
