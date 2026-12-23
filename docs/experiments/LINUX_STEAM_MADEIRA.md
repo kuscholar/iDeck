@@ -1,5 +1,13 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Build 227 waits for the original Play to close before resuming input
+
+The 226 title path could return input while Linux SDK shutdown was still
+pending. The 227 candidate binds the release report and descriptor close
+to the same Play and checks the live wave before detaching the game.
+Air 4 remains on 225 with a stopped guest and insufficient update space.
+See `run83.dec23_b227_return` for limits and hashes.
+
 ## Build 226 isolates per-Play DLL writes with file cloning
 
 The host probe confirmed independent copies and fail-closed handling of

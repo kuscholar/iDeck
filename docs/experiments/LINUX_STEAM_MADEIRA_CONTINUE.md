@@ -1,4 +1,71 @@
 
+## Reconnect Steam input recovery to the original Play, December 23 EST
+
+Two fresh Air 4 checks found the same signed Lab installation 225,
+PID 47678, wave 1 phase 4, wait 65024, no guest or submitted Play.
+The Ratatan manifest matched. Free bytes went from 214388736 to
+208531456 and 207327232. The two final Lab frames matched and displayed
+the unexpected Steam exit notice. No new input, restart, installer
+removal, dependency removal, game or remote interruption.
+
+The guard from def413f was absent in the current title Swift path and
+the installed wrapper. The retained game surface could detach and
+resume input immediately after ideck_air_finish. That call asks the
+guest to finish. It cannot prove SDK shutdown or waiter retirement.
+This is independent of the updater fault and the earlier IL2CPP error.
+
+Rebuilt the disabled ARM64 Linux wrapper byte-for-byte (11392 bytes)
+and twice reproduced the ordered variant (11760 bytes). The latter
+includes the pipe and module release error propagation. Recheck all
+four generator inputs and allow the exact old to new wrapper transition
+without modifying the working tree's other installer edits. Run
+tools/stage-play-retirement.py's stage on the pinned installer,
+verifier and previous and candidate ELF bytes in the private build.
+The generated verifier requires the new digest. All four altered input
+controls were rejected. Compile the bridge, Swift owner and bridging
+header with IDECK_LAB_PLAY_RETIREMENT and compile the wrapper with
+that and IDECK_COMPAT_ORDERED_SDK_CLOSE. Only LabBridge.o and
+ToolInstall.o changed in the 226 frontend archive.
+
+The Swift finish reads presents before the wait, requests closure
+once, then samples retirement for at most five seconds and 101 polls.
+Require a safe Wine join on the submitted path, live wave and held
+input. A clean consumed response (125) or clean aborted query (126)
+can release input. Neither proves a normal game exit. Unconfirmed
+close, failed detach, stale wave and timeout cannot resume input.
+The readback retains the Wine join, presents, status and release code.
+
+The old host input test no longer compiled with the title surface and
+counter references. Added controlled values and checked the actual
+finish body including changed wave, revoked input and failed detach.
+The first fixture used instance functions for two globals. Matching
+the global declarations fixed compilation. All 11 input cases passed.
+Two partial test trees were missing LaunchProtocol.c and pipe-control.c
+respectively. With both existing sources included, 16 descriptor,
+12 pipe and 4 early EOF cases passed with sanitizers. These controls
+use synthetic SDK outcomes. The cross build checks real linkage only.
+
+Both suites passed again from the experiment worktree. The Swift
+evidence matched. The only difference in descriptor evidence was the
+pre-existing PlayPipe.h with additional optional views. Two builds
+using that header reproduced the same ARM64 candidate hash with
+the selected flags. That working change stays outside this checkpoint.
+
+The iOS build passed. The first private verifier invocation could not
+locate app/Info.plist. Restored its relative directory layout with a
+byte-identical copy of the original plist and reran all package checks.
+Both original profiles matched. The signed candidate and helper passed
+verification and all 1036 IPA entries matched. Candidate 227 remains
+private and uninstalled. No title launch or same-session return claimed.
+
+After additional space, recheck the exact Air, screen and Lab owner.
+Use the verified in-place upgrade path only when storage permits.
+Keep the three current Steam packages. Check successful update, same
+login and real interactive UI before the one Play. Verify original SDK
+activity, JIT pool, game input and rendering, joined exit, matched
+release and responsive Steam in order. No qualified cycles yet.
+
+
 ## Independent per-attempt files for the Air Lab, December 23 EST
 
 After package restoration the 225 Lab PID 47678 still reported wave 1
