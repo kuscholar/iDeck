@@ -1,5 +1,14 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Build 215 on Air 4, 2026-12-22 EST
+
+A controlled X11 disconnect on the host reproduced loss of the
+display with Xvfb still alive. The opt-in x11vnc reopen retained
+the same viewer and restored full refresh twice on the host. The
+signed Lab upgraded in place and Linux Steam logged on automatically.
+The trigger and recovery on Air still require observation. No game
+launch or return. See `run83.dec22_b215_xio` for evidence.
+
 ## Air 4 display stopped after XIO, 2026-12-22 EST
 
 Build 214 received one F1 dispatch during the Steam saver. The display

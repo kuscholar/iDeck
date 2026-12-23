@@ -4,6 +4,14 @@
  * Native adapter removes only its own stale display readiness paths BEFORE
  * this first/only runtime lifetime starts. No remote CEF debugging on device.
  */
+/* An X I/O error can leave the viewer displaying its last frame.
+ * Try the same local X display once, without restarting Steam or
+ * replaying input. Keep the VNC listener, sharing and auth policy. */
+#if IDECK_LAB_X11_REOPEN
+#define IDECK_LAB_VNC_START "X11VNC_REOPEN_SLEEP_MAX=3 x11vnc -reopen "
+#else
+#define IDECK_LAB_VNC_START "x11vnc "
+#endif
 #if IDECK_LAB_SHARED_DISPLAY
 #define IDECK_LAB_VNC_SHARING "-shared "
 #else
@@ -115,7 +123,7 @@
     IDECK_STEAM_BUS_CLEANUP \
     "wait || :; }; trap cleanup EXIT; " \
     "n=0; while ! test -S /tmp/.X11-unix/X99; do kill -0 \"$xpid\"; n=$((n+1)); test \"$n\" -lt 100; sleep .1; done; " \
-    "x11vnc " IDECK_LAB_VNC_SHARING "-norc -display :99 -localhost -no6 -rfbport 5993 -passwdfile /tmp/ideck-vnc-password -forever -noshm -noxdamage -noxrecord -noscr -nosel -noclipboard > /tmp/ideck-x11vnc.log 2>&1 & vpid=$!; " \
+    IDECK_LAB_VNC_START IDECK_LAB_VNC_SHARING "-norc -display :99 -localhost -no6 -rfbport 5993 -passwdfile /tmp/ideck-vnc-password -forever -noshm -noxdamage -noxrecord -noscr -nosel -noclipboard > /tmp/ideck-x11vnc.log 2>&1 & vpid=$!; " \
     "n=0; until lsof -n -P -a -p \"$vpid\" -iTCP:5993 -sTCP:LISTEN -Fn > /tmp/ideck-display-listener; do " \
     "kill -0 \"$vpid\"; n=$((n+1)); test \"$n\" -lt 100; sleep .1; done; " \
     IDECK_LAB_DISPLAY_READY \

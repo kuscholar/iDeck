@@ -28,6 +28,8 @@ def assert_clean(root):
 p = argparse.ArgumentParser(description=__doc__)
 for name in ('ish', 'stopped_root', 'output'):
     p.add_argument(name, type=Path)
+p.add_argument('--xio-reset', choices=['original', 'reopen'],
+               help='Reset only the disposable guest X server after the viewer connects')
 a = p.parse_args()
 ish, source, out = (p.resolve() for p in (a.ish, a.stopped_root, a.output))
 lab = Path(__file__).resolve().parents[1]
@@ -61,6 +63,8 @@ compile_args = ['xcrun','clang','-fobjc-arc','-fblocks','-DIDECK_LAB_RFB_LIFETIM
                 '-Wno-unused-function','-Wno-misleading-indentation','-fsanitize=address,undefined','-fno-sanitize-recover=all',
                 '-I',gen,'-I',lab/'app','-I',vendor,fixture,lab/'app/LabRFBClient.m',lab/'app/FrameSnapshotPool.m',
                 vendor/'RFBProtocol.c','-framework','Foundation','-o',control]
+if a.xio_reset:
+    compile_args.insert(2, '-DIDECK_HOST_XIO_RESET=1')
 with (out/'viewer-build.log').open('xb') as log:
     subprocess.run(compile_args,check=True,stdout=log,stderr=log,timeout=60)
 
@@ -73,6 +77,25 @@ password_path = '/tmp/'+password_name
 script = script.replace('/tmp/ideck-vnc-password',password_path)
 assert script.count('    wait || :\n') == 1
 script = script.replace('    wait || :\n',f'    wait || :\n    rm -f {password_path}\n')
+if a.xio_reset:
+    # The guest owns both processes. No Steam, live root or device involved.
+    if a.xio_reset == 'reopen':
+        start = 'X11VNC_REOPEN_SLEEP_MAX=3 x11vnc -reopen '
+        assert ('#define IDECK_LAB_VNC_START "' + start + '"') in (lab/'app/LinuxSteamSession.h').read_text()
+        script = script.replace('x11vnc -shared', start + '-shared')
+    assert script.count('sleep "$duration"') == 1
+    script = script.replace('sleep "$duration"', '''n=0
+until grep -q 'Using hextile encoding' /tmp/ideck-x11vnc.log; do
+    n=$((n+1))
+    test "$n" -lt 90 || exit 9
+    sleep .1
+done
+sleep 1
+echo controlled_server_reset
+kill -HUP "$xpid"
+sleep 10
+kill -0 "$xpid"
+echo display_alive''')
 deps = {p:sha(root/'data'/'usr/bin'/p) for p in ('Xvfb','x11vnc')}
 with (out/'host-display.log').open('xb') as log:
     guest = subprocess.Popen([ish,'-f',root,'/bin/sh','-c',script,'ideck-host-x11-refresh','--display-only','18'],
@@ -100,16 +123,33 @@ with (out/'host-display.log').open('xb') as log:
                 guest.wait(timeout=5)
 
 assert sha(db) == source_db_sha
-assert check.returncode == 0 and guest_exit == 0, (check.returncode,guest_exit)
 assert not (root/'data/tmp'/password_name).exists(), 'Guest fixture cleanup did not remove its temporary password'
-seen = json.loads(check.stdout)
+if a.xio_reset:
+    events = (out/'host-display.log').read_bytes().splitlines()
+    assert b'controlled_server_reset' in events and b'display_alive' in events
+    log = (root/'data/tmp/ideck-x11vnc.log').read_bytes()
+    if a.xio_reset == 'original':
+        assert b'caught XIO error:' in log and b'Trying to reopen' not in log
+        assert check.returncode == 5 and check.stdout.strip() == 'refresh_rejected' and guest_exit == 1
+        seen = dict(refresh_rejected=True)
+    else:
+        assert log.count(b'Trying to reopen[1/1]') == log.count(b'Reopened display') == 1
+        assert check.returncode == guest_exit == 0
+        seen = json.loads(check.stdout)
+        assert seen['full_written'] == 1 and seen['pool_exhausted'] == 0
+        assert seen['frames'] > seen['idle_frames']
+        assert seen['updates_started'] == seen['updates_decoded'] > seen['prior_decoded']
+else:
+    assert check.returncode == guest_exit == 0, (check.returncode, guest_exit)
+    seen = json.loads(check.stdout)
 result = dict(scope='HOST LinuxRunner with actual Xvfb/x11vnc and Lab framebuffer pool; own idle desktop only',
               viewer=seen,display_exit=guest_exit,linuxrunner=sha(ish),source_db_sha256=source_db_sha,
               dependencies_sha256=deps,recipe_sha256=sha(recipe),fixture_sha256=sha(fixture),
               viewer_sha256=sha(control),generated_sha256=sha(gen/'LabRFBJoined.generated.inc'),
               runner_sha256=sha(Path(__file__)),
-              expected_static_refresh=(seen['full_written']==1 and seen['updates_started']==2 and seen['updates_decoded']==2
+              xio_reset=a.xio_reset, guest_script_sha256=hashlib.sha256(script.encode()).hexdigest(),
+              expected_static_refresh=(not a.xio_reset and seen['full_written']==1 and seen['updates_started']==2 and seen['updates_decoded']==2
                                        and seen['frames']==2 and seen['identical_second']==1 and seen['pool_exhausted']==0))
 (out/'evidence.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result))
-raise SystemExit(0 if result['expected_static_refresh'] else 1)
+raise SystemExit(0 if a.xio_reset or result['expected_static_refresh'] else 1)

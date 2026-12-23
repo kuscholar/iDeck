@@ -1,3 +1,73 @@
+## Build 215 reopens a lost local X display once
+
+One change to the Air 4 command after the 214 display service reported
+XIO and cleaned up its polling images. A controlled Xvfb reset on a
+private unauthenticated LinuxRunner clone reproduced the error, dead
+x11vnc and rejected refresh despite a live Xvfb. The actual trigger
+on 214 remains unknown. No reset was sent to the iPad.
+
+With IDECK_LAB_X11_REOPEN, x11vnc tries its existing display once
+with X11VNC_REOPEN_SLEEP_MAX=3. The listener, authentication, input
+and guest processes retain their policies. In both isolated host
+comparisons the original rejected the full request. The candidate
+logged one successful reopen. The same viewer progressed from three
+frames to four, four decodes, with zero pool exhaustion. The two
+final runs used test-real-x11-refresh.py --xio-reset original and
+--xio-reset reopen, separately. This tests the display only. The
+upstream 0.9.17 handler warns that reopened state can be unstable.
+See https://github.com/LibVNC/x11vnc/blob/0.9.17/src/cleanup.c#L320-L369.
+
+A compile-time source path initially changed a string. With matched
+paths the disabled objects reproduced the old non-debug sections.
+Only LinuxLabRuntime.o and RetainedFrontend.o changed in the private
+frontend archive. Verified the exact X11 line, both original profiles
+and certificate, deep strict signatures and all 1036 IPA entries.
+The earlier host-only version queries and SDK retirement were not
+enabled. The SDK-first diagnostic, wrapper and Wine modules remain
+as on 214.
+
+First reserve check stopped at 648445952 free bytes. Verified the
+same idle PID 39894, XIO, two matching foreground saver frames and
+frame 790 through sample 315 before closing 214. The subsequent
+background PID 40506 stopped cleanup. Two inspections and the final
+check saw SpringBoard, the same Lab path, unchanged old receipts and
+Steam logs. The next space check gave 794439680 bytes, above the
+531409354 expanded bytes, 113867701 compressed and 128 MiB margin.
+No files removed. One USB in-place Upgrade returned zero. Ratatan
+manifest hash unchanged before, after and at startup. No active Lab
+before one launch. Build 215 PID 40624, original Air, first wave
+sample 3, four frames during Steam package update.
+
+Bounded update observations at 8, 10, 13, 16, 19 and 22 stayed on the
+first wave. Steam logged update complete at 04:16:17 UTC on Dec 23 and
+verification complete at 04:16:31. The new X11 connection negotiated
+hextile at 04:16:23. The early foreground showed a black root and cursor.
+
+The connection log showed Logged Off at 04:16:36 and connection
+errors on December 23 UTC before Logged On at 04:17:28. No login
+input, QR, separate client, credential transfer or Dock action.
+
+On Air the Steam animation at 35 gave way to Big Picture. A changed
+cover reference refused F1 before dispatch. After matching two
+new frames, one menu action at 41 produced two key writes at 44.
+At 45 the sidebar was visible. One matched iphone-control tap at
+(82,286) opened Library. Installed showed one Ratatan tile at 50.
+One matched tap at (118,235) selected it. At 56 the real details
+page showed Play, Activity and Cloud out of sync. Four pointer
+writes, zero failed jobs, 243 frame calls. Connection and game logs
+matched the animation sample. No XIO in the current sample. No
+claim that a physical disconnect or its recovery was exercised.
+
+TitleClient.inc checks game.exe but stages only client.exe. The
+identical LabBridge handler replies 125. A repeated diagnostic Play
+cannot launch Ratatan. No Play, save selection or remote game
+interruption. Recheck actual display recovery if an XIO recurs.
+The title path needs an original SDK-initiated Wine client connection
+with retained Linux ownership and callback lifetime before testing
+the game and normal return. Neither version recognition nor desktop
+recovery meets this requirement. Zero qualifying cycles.
+See `run83.dec22_b215_xio` for exact hashes.
+
 ## Air 4 idle XIO failure and bounded Linux Play version checks
 
 Build 214 on the selected Air 4 retained PID 39894 and wave 2.
