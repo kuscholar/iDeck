@@ -1,5 +1,12 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Build 217 Air 4 title address reservation, December 23 EST
+
+The Air held both the existing 2 GiB arena and a new 544 MiB
+non-executable span before Linux. The client entered update extraction.
+Release and in-game allocation remain unverified at this checkpoint.
+See `run83.dec23_b217_span`.
+
 ## Ratatan on Air 4 Build 216, December 23 EST
 
 One genuine Linux Play reached game.exe and UnityPlayer.dll in embedded

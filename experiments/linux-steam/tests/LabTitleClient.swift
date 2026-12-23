@@ -412,6 +412,26 @@ private final class LabOwnedTitlePath {
         while wineserver_is_running() != 0 && wineserver_is_ready() == 0 && live && DispatchTime.now() < deadline {
             Thread.sleep(forTimeInterval: 0.05)
         }
+        #if IDECK_LAB_TITLE_SPAN
+        if Self.original {
+            guard live, ideck_air_live() == 1, ideck_title_client_ready(prefix.path) == 1,
+                  wineserver_is_ready() != 0, wineserver_is_running() != 0 else {
+                stopUnusedServer()
+                return
+            }
+            let code = ideck_title_span_release()
+            let info: [String: Any] = ["pid": getpid(), "wave": wave, "attempt": tokenString,
+                "code": code, "released": code == 0 ? 544 * 1024 * 1024 : 0]
+            do {
+                try JSONSerialization.data(withJSONObject: info, options: [.sortedKeys])
+                    .write(to: root.appendingPathComponent("span.json"), options: [.withoutOverwriting])
+            } catch {
+                stopUnusedServer()
+                return
+            }
+            guard code == 0 else { stopUnusedServer(); return }
+        }
+        #endif
         guard getenv("MADEIRA_EXE").map({ String(cString: $0) }) == program,
               getenv("MADEIRA_WORKDIR").map({ String(cString: $0) }) == cwd,
               getenv("MADEIRA_ARGS") == nil, getenv("MADEIRA_DESKTOP") == nil,

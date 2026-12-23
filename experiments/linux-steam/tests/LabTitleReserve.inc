@@ -1,0 +1,57 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
+/* Private Lab only. Keep a single uncommitted span through Steam startup.
+ * No fixed placement, address replacement, executable mapping or guest view.
+ * A successful release is not evidence that Unity obtained this span. */
+#include <mach/mach.h>
+#include <mach/vm_statistics.h>
+#include <pthread.h>
+#include <stdbool.h>
+#include <stdio.h>
+static pthread_mutex_t title_span_lock = PTHREAD_MUTEX_INITIALIZER;
+static vm_address_t title_span;
+static bool title_span_used;
+static const vm_size_t title_span_bytes = 544ULL << 20;
+static const unsigned title_span_tag = VM_MEMORY_APPLICATION_SPECIFIC_14;
+
+static int ideck_title_span_prepare(void)
+{
+    pthread_mutex_lock(&title_span_lock);
+    int status = KERN_INVALID_ARGUMENT;
+    if (!title_span_used) {
+        title_span_used = true;
+        vm_address_t address = 0;
+        status = vm_map(mach_task_self(), &address, title_span_bytes, 0xffff,
+                             VM_FLAGS_ANYWHERE | VM_MAKE_TAG(title_span_tag),
+                             MEMORY_OBJECT_NULL, 0, FALSE, VM_PROT_NONE, VM_PROT_NONE,
+                             VM_INHERIT_NONE);
+        if (status == KERN_SUCCESS) title_span = address;
+    }
+    pthread_mutex_unlock(&title_span_lock);
+    return status;
+}
+
+int ideck_title_span_release(void)
+{
+    pthread_mutex_lock(&title_span_lock);
+    int status = KERN_INVALID_ARGUMENT;
+    if (title_span) {
+        vm_address_t address = title_span;
+        vm_size_t size = 0;
+        natural_t depth = 0;
+        vm_region_submap_info_data_64_t info = {0};
+        mach_msg_type_number_t count = VM_REGION_SUBMAP_INFO_COUNT_64;
+        status = vm_region_recurse_64(mach_task_self(), &address, &size, &depth,
+                                        (vm_region_recurse_info_t)&info, &count);
+        if (status == KERN_SUCCESS) {
+            if (depth || info.is_submap || address != title_span || size != title_span_bytes ||
+                info.user_tag != title_span_tag || info.protection != VM_PROT_NONE ||
+                info.max_protection != VM_PROT_NONE || info.inheritance != VM_INHERIT_NONE)
+                status = KERN_INVALID_ADDRESS;
+            else
+                status = vm_deallocate(mach_task_self(), address, size);
+        }
+        if (status == KERN_SUCCESS) title_span = 0;
+    }
+    pthread_mutex_unlock(&title_span_lock);
+    return status;
+}

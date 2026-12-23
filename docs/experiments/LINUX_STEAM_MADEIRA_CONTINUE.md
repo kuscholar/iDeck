@@ -1,3 +1,38 @@
+## Build 217 Air 4 title address reservation, December 23 EST
+
+The Air held both the existing 2 GiB arena and a new 544 MiB
+non-executable span before Linux. The client entered update extraction.
+Release and in-game allocation remain unverified at this checkpoint.
+See `run83.dec23_b217_span`.
+
+After the 216 observer expired, Steam advanced only LastPlayed again
+by 91 seconds. The same frozen Lab still had six pointer events and
+zero failed input jobs. Two fresh black frames, 1199 Windows exceptions,
+the same terminal record and process ownership were checked before
+ending just the failed Lab. This was not a game exit. The inactive
+background launch had no guest or input. Backed up 26 old diagnostic
+files twice and checked a third read before each removal, recovering
+178051441 bytes. The Ratatan manifest stayed unchanged from this point.
+
+The 217 experiment tests reservation timing. The Lab requests a single
+no-access, non-inherited range at an OS-selected address after the
+existing Wine arena hold and before Linux. With the title flag enabled
+it checks the range, tag, size, protections and inheritance, and releases
+it once after the server is ready before submitting the original game.
+The Swift path requires IDECK_LAB_TITLE_SPAN and the declaration
+`int ideck_title_span_release(void);` in the staged bridge header.
+Use stage-title-span.py with the private Lab entry point after the
+shared hold stage. No change to FEX, Wine, Valve, the wrapper, or guards.
+
+The host rejected duplicate, missing and shifted ranges. The first
+cross build rejected the macOS-only Mach header. The public vm_map
+version passed the host test and iOS build. Signed Lab and helper
+verified with the same profiles. The in-place USB upgrade at 878981120
+free bytes returned 217. The PID 42374 startup matched the Air owner
+and recorded successful holds of 2147483648 and 570425344 bytes.
+Next check whether the extra hold leaves enough space for a responsive
+client, then the release receipt, game reservation and first Metal frame.
+
 ## Ratatan on Air 4 Build 216, December 23 EST
 
 One genuine Linux Play reached game.exe and UnityPlayer.dll in embedded
