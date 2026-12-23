@@ -15,9 +15,22 @@ static long transport(long op,long fd,long data,long size,long extra) {
     assert(fd==17 && size==24 && !extra);
     struct ideck_play_query *m=(void *)data;
     const unsigned *steps=fault>=17 ? lookups : reads;
+#ifdef IDECK_LAB_PIPE_VIEWS
+    static const unsigned views[]={0,IDECK_OPEN,IDECK_FACTORY,IDECK_CREATE,IDECK_CONNECT,
+        IDECK_GET_USER,IDECK_GET_UTILS,IDECK_GET_USER,IDECK_GET_UTILS,IDECK_APP_SUBSCRIBED,IDECK_CLOSE};
+    if (fault>=31) steps=views;
+#endif
     if (op==64) {
         ++writes;
-        assert(session_reply(m,seq,steps[seq],false));
+        unsigned expected=steps[seq];
+#ifdef IDECK_LAB_PIPE_VIEWS
+        if (fault==37 && seq==5) expected=IDECK_RECHECK;
+#endif
+        assert(session_reply(m,seq,expected,false));
+#ifdef IDECK_LAB_PIPE_VIEWS
+        if (fault==36 && seq==6) return 8;
+        if (fault==31 && session_view(steps[seq])) assert(m->appid==1);
+#endif
         if (fault==11 && seq==8) return 8;
         if (fault==12 && seq==6) return 0;
         if (fault==13 && seq==8) assert(!session_reply(m,seq,IDECK_CLOSE,true));
@@ -51,6 +64,14 @@ static long transport(long op,long fd,long data,long size,long extra) {
     if (fault==29 && seq==6) m->kind=0xa9515149u; /* earlier KnownApps */
     if (fault==30 && seq==6) m->kind=round_kind(IDECK_KNOWN_USER)+0x1000000u;
 #endif
+#ifdef IDECK_LAB_PIPE_VIEWS
+    if (fault==32 && seq==1) m->kind=0xb1515149u;
+    if (fault==33 && seq==6) switched=true;
+    if (fault==34 && seq==7) deny_subscription=true;
+    if (fault==35 && seq==7) return 0;
+    if (fault==37 && seq==5) m->kind=round_kind(IDECK_RECHECK);
+    if (fault==38 && seq==6) --m->sequence;
+#endif
     if (fault==15 && seq==1) m->kind=0x81515149u;
     if (fault==17 && seq==1) m->kind=0x91515149u; /* previous Apps session */
     if (seq==5 && fault==18) m->kind=round_kind(IDECK_RESELECT);
@@ -73,6 +94,9 @@ int main(void) {
     static const unsigned expected[]={8,5,5,5,5,5,5,5,5,6,6,8,6,8,8,0,0,0,4,4,5,5,5,5,8,10,
 #ifdef IDECK_LAB_VERSION_VIEWS
         0,4,4,5,5,
+#ifdef IDECK_LAB_PIPE_VIEWS
+        10,0,6,7,6,6,5,5,
+#endif
 #endif
     };
     for (fault=0;fault<sizeof expected/sizeof *expected;fault++) {
@@ -87,8 +111,8 @@ int main(void) {
         ideck_play_sdk_begin(&sdk,&receipt,2949320);
         assert(receipt.stage==IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED);
         if (fault==16) sdk.observed_appid=0;
-        assert(wait_air_query(17,&sdk)==(!fault || fault==25 ? 0 : -1));
-        assert(opened_pipe==(fault<15 || (fault>=18 && fault!=26)) && opened_pipe==closed_pipe && opened==closed);
+        assert(wait_air_query(17,&sdk)==(!fault || fault==25 || fault==31 ? 0 : -1));
+        assert(opened_pipe==(fault<15 || (fault>=18 && fault!=26 && fault!=32)) && opened_pipe==closed_pipe && opened==closed);
         assert(writes==expected[fault]);
         assert(known_queries==(fault==24 || fault==25));
         ideck_play_sdk_end(&sdk);

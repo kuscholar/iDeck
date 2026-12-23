@@ -187,6 +187,17 @@ static void *linux_worker(void *arg) {
         assert(n==24);
         unsigned op=session_method(&q,calls.received+1);
         assert(op);
+#ifdef IDECK_LAB_PIPE_VIEWS
+        if (session_view(op)) {
+            assert(calls.rounds.pipe==33 && calls.rounds.user==88);
+            assert(calls.rounds.bound_user && calls.rounds.bound_utils);
+            if (mode==358 || (mode==365 && q.sequence==6)) switched=true;
+            if (mode==359 || (mode==366 && q.sequence==6)) deny_subscription=true;
+            if (mode==360) calls.rounds.bound_utils=NULL;
+            if (mode==361) calls.rounds.bound_user=NULL;
+            if (mode==362) client_unmap(&mapping.image);
+        }
+#endif
         if (op==IDECK_KNOWN_APPS && mode==318) switched=true;
         if (op==IDECK_RESELECT && mode==320) calls.rounds.factory.client=&other_client;
         if (q.sequence==8 && mode==302) switched=true;
@@ -282,6 +293,32 @@ static int run_entry(void) {
     assert(user!=88 && !status);
 #ifdef IDECK_LAB_APPS_SESSION
 #ifdef IDECK_LAB_VERSION_VIEWS
+#ifdef IDECK_LAB_PIPE_VIEWS
+    if (mode>=350 && mode<=366) {
+        /* Repeated calls must recheck Linux even on a Windows cache hit. */
+        if (mode==363) client->u_iface.handle=IDECK_APP_BUILD;
+        if (mode==364) assert(load_steamclient());
+        for (unsigned i=0;i<(mode==352 ? 4u : 2u);i++) {
+            bool want_user=mode==351 || mode==353 || mode==354 || mode==355 ||
+                           mode==358 || mode==361 || mode==365;
+            if (i%2 && mode<353) want_user=!want_user;
+            if (want_user) {
+                struct w_iface *view=winISteamClient_SteamClient023_GetISteamUser(
+                    client,user+(mode==353),pipe+(mode==354),
+                    mode==355 ? "SteamUser022" : "SteamUser023");
+                if (!view) return dispatched;
+                assert(view==&wuser);
+            } else {
+                struct w_iface *view=winISteamClient_SteamClient023_GetISteamUtils(
+                    client,pipe+(mode==356),mode==357 ? "SteamUtils010" : "SteamUtils011");
+                if (!view) return dispatched;
+                assert(view==&wutils);
+            }
+            assert(!status);
+        }
+        assert(mode<=352);
+    }
+#endif
     if (mode>=330 && mode<=343) {
         const char *version=mode==333 ? "SteamUtils010" : mode==334 ? "SteamUser023x" :
             mode==343 ? "SteamClient023" :
@@ -464,7 +501,21 @@ int main(int argc,char **argv) {
     reply.appid=2949320;
     assert(!session_reply(&reply,6,IDECK_KNOWN_USER,true));
 #endif
-    assert(used==9 && ideck_wine_client_table[10] && !ideck_wine_client_table[1]);
+#ifdef IDECK_LAB_PIPE_VIEWS
+    old_open.kind=0xb1515149u;
+    assert(!session_method(&old_open,1));
+    assert(!session_allowed(14,IDECK_GET_USER) && !session_allowed(14,IDECK_GET_UTILS));
+    reply.kind=round_kind(IDECK_GET_USER)+0x10000u;
+    assert(!session_reply(&reply,6,IDECK_GET_USER,true));
+    reply.appid=1;
+    assert(session_reply(&reply,6,IDECK_GET_USER,true));
+    assert(!session_reply(&reply,6,IDECK_GET_UTILS,true));
+    assert(!session_reply(&reply,6,IDECK_KNOWN_USER,true));
+    assert(used==11 && ideck_wine_client_table[3462] && ideck_wine_client_table[3466]);
+#else
+    assert(used==9);
+#endif
+    assert(ideck_wine_client_table[10] && !ideck_wine_client_table[1]);
 #else
     assert(used==8 && !ideck_wine_client_table[1]);
 #endif
@@ -483,6 +534,12 @@ int main(int argc,char **argv) {
     ideck_air_finish();
     assert(!pthread_join(worker,NULL));
 #ifdef IDECK_LAB_VERSION_VIEWS
+#ifdef IDECK_LAB_PIPE_VIEWS
+    if (mode>=350 && mode<=366) {
+        assert(opened_pipe==1 && connected==1 && closed_pipe==1 && stopped==1);
+        if (mode>=353 && mode<=364) assert(!wuser.u_iface.handle && !wutils.u_iface.handle);
+    }
+#endif
     if (mode>=333 && mode<=343) assert(known_queries==(mode>=337 && mode<=340));
 #endif
 #ifdef IDECK_LAB_CURRENT_VIEWS
@@ -491,7 +548,7 @@ int main(int argc,char **argv) {
     if (!step) {
         assert(initialized==1 && stopped==1 && opened_pipe==1 && connected==1 && closed_pipe==1);
         assert(lab_calls.calls==(mode==300 ? 5 : mode==307 || mode==325 ? 15 :
-                                 mode==312 || mode==332 ? 12 : mode==0 ? 8 : 10));
+                                 mode==312 || mode==332 || mode==352 ? 12 : mode==0 ? 8 : 10));
         assert(known_queries==(mode==325 ? 4 : mode==332 ? 2 : mode==310 || mode==312 || mode==330 || mode==331));
         assert(client_constructions==1 && app_constructions==(mode!=300));
         assert(dispatched==lab_calls.calls+1);

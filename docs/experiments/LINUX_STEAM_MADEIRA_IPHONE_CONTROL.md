@@ -12618,3 +12618,21 @@ recovery meets this requirement. Zero qualifying cycles.
 | unchanged 214 to 215 owned-title-path.exe | 01d3738f04339f3144698bafebac96061649e431dc1f1dac647cd3e99048585c |
 | unchanged 214 to 215 lsteamclient.dll | e6d14fbe42db9ff1a19e5e2659afee5da12315a53d2d82de25cee998c3d2dc6c |
 | unchanged 214 to 215 ideck-madeira | 0e56b5e5221a0db214ea63232d9a7e181d9dc86858b27e5c18f4b576fa6b3fe5 |
+
+#### Air 4 resumed from the Steam saver and selected Game Info
+
+The selected Air 4 retained the same Build 215 PID 40624, launch
+receipt and second wave. At samples 79 and 81, 247 frame calls.
+Ratatan Activity, Play and Out of Sync. The Steam saver was visible
+at 121. A changed image at 124 refused a tap. For the moving saver
+only, checked the Lab control, top and bottom bands and blank target
+against the saver on two frames. The Activity reference failed this
+test offline. One iphone-control tap at (595,789) restored Activity
+after seven seconds. Samples 129 to 131 advanced from 600 to 613
+frames. One matched tap at (735,489) targeted Game Info. At seven
+seconds Activity still showed during scrolling. At 135, frame 627,
+Game Info showed iDeck Madeira (Lab, diagnostic only) selected via
+Steam Play. Pointer writes 4 to 6 to 8, two key writes, zero failed
+jobs. Same connection and game log hashes. No new Play, observed
+conflict, interruption, save selection or XIO through this sample.
+See `run83.dec22_b215_pipe_views` for hashes.

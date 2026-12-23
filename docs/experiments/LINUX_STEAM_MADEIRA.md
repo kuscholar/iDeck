@@ -1,5 +1,12 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Air 4 confirms diagnostic tool, 2026-12-22 EST
+
+Build 215 resumed from the saver and Ratatan Game Info identified
+the diagnostic tool. Typed client lookups passed in host controls.
+Original SDK discovery, gameplay and return remain open.
+See `run83.dec22_b215_pipe_views` for details.
+
 ## Build 215 on Air 4, 2026-12-22 EST
 
 A controlled X11 disconnect on the host reproduced loss of the

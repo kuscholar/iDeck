@@ -22,8 +22,14 @@ METHODS = {
 }
 
 
-def generate(root, out, *, known_interface=False):
+def generate(root, out, *, known_interface=False, pipe_views=False):
     methods = dict(METHODS)
+    slots_client = {0: 'CreateSteamPipe', 1: 'BReleaseSteamPipe',
+                    2: 'ConnectToGlobalUser', 15: 'GetISteamApps'}
+    if pipe_views:
+        methods[CLIENT + 'GetISteamUser'] = (3462, 32)
+        methods[CLIENT + 'GetISteamUtils'] = (3466, 28)
+        slots_client.update({5: 'GetISteamUser', 9: 'GetISteamUtils'})
     if known_interface:
         methods['steamclient_Steam_IsKnownInterface'] = (10, 9)
     client = pinned(root / 'winISteamClient.c',
@@ -36,8 +42,7 @@ def generate(root, out, *, known_interface=False):
     apps = pinned(root / 'winISteamApps.c',
                   '9925860d35b29cbf9010a4e092d2b0b1cca66133acfd4e561984bb91a8d71aaf')
     for source, prefix, slots in [
-        (client, CLIENT, {0: 'CreateSteamPipe', 1: 'BReleaseSteamPipe',
-                          2: 'ConnectToGlobalUser', 15: 'GetISteamApps'}),
+        (client, CLIENT, slots_client),
         (apps, 'ISteamApps_STEAMAPPS_INTERFACE_VERSION009_', {0: 'BIsSubscribed', 23: 'GetAppBuildId'}),
     ]:
         entries = re.findall(r'VTABLE_ADD_FUNC\(win' + prefix + r'(\w+)\)', source)

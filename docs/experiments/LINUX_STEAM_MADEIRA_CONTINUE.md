@@ -1,3 +1,64 @@
+## Air 4 Ratatan compatibility label and typed Play pipe lookups
+
+The selected Air 4 retained the same Build 215 PID 40624, launch
+receipt and second wave. At samples 79 and 81, 247 frame calls.
+Ratatan Activity, Play and Out of Sync. The Steam saver was visible
+at 121. A changed image at 124 refused a tap. For the moving saver
+only, checked the Lab control, top and bottom bands and blank target
+against the saver on two frames. The Activity reference failed this
+test offline. One iphone-control tap at (595,789) restored Activity
+after seven seconds. Samples 129 to 131 advanced from 600 to 613
+frames. One matched tap at (735,489) targeted Game Info. At seven
+seconds Activity still showed during scrolling. At 135, frame 627,
+Game Info showed iDeck Madeira (Lab, diagnostic only) selected via
+Steam Play. Pointer writes 4 to 6 to 8, two key writes, zero failed
+jobs. Same connection and game log hashes. No new Play, observed
+conflict, interruption, save selection or XIO through this sample.
+
+Re-read the 213 bound SDK record. Prefix status 0, Windows InitFlat
+stage 4, status 42, category 3 (IPC pipe), zero admitted or denied
+native calls. Both revisions share the same title staging code, bridge,
+Unix adapter source and Linux wrapper. The private TitleClient checks
+game.exe at line 24 and stages client.exe at 88. The 215 bridge prepares
+125 at line 551. The actual wrapper exit status is unknown. On main
+c969c9a the launcher selects SteamUIExperiment and the control helper
+calls return_to_steam after game exit. This trial never reached an exit.
+
+Independent host work. IDECK_LAB_PIPE_VIEWS is opt-in. Checked Valve's
+[ISteamClient](https://partner.steamgames.com/doc/api/ISteamClient)
+GetISteamUser and GetISteamUtils signatures and generated Windows
+[entry points](https://github.com/ValveSoftware/Proton/blob/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient/winISteamClient.c#L8005-L8075).
+Verified vtable positions 5 and 9, Unix slots 3462 and 3466, packed
+sizes 32 and 28. Each lookup, even a Windows cache hit, requires a
+fresh confirmation on the dedicated Linux pipe. The SDK resolves
+User023 and Utils011 and checks original identity, subscription and
+bound pointers before a local view key can be returned. No login data,
+SDK handle, pointer or caller string on the wire. Distinct OPEN,
+unchanged 14 message limit, 4096 table bound and method 10 close.
+
+On the Mac with simulated mappings and controlled SDK methods,
+test-client-unix.py --current --apps-session --version-views --pipe-views
+passed 119 ASan/UBSan cases plus 39 wait-loop checks in the isolated
+branch snapshot. Legacy 99 passed. The working sources with --sdk-first
+passed the same 119 plus two window checks and 39 wrapper checks per
+x64 and ARM64EC image. Prior version path passed 102 plus two and 31.
+Rejected wrong versions, pipe, user, owner change, subscription loss,
+unmap, stale sequence and pending-pair mixups. An early fixture wrongly
+expected a view response to RECHECK. Corrected the assertion for the
+successful first half and required the unrelated second half to fail.
+Initial disabled code generation differed. After removing a disabled
+helper from the expression, the baseline matched exactly. Two ARM64
+Linux builds matched at 11888 bytes after section removal, within
+12288. iOS arm64 client and descriptor objects compiled.
+
+The typed lookups require a working SDK connection. No new device build
+installed. Next verify supported Wine discovery from the original SDK
+during InitFlat on the same authorized Play. Distinguish adapter load
+from pipe success and retain callbacks through title exit. No suitable
+binding verified in the current loader. Keep dispatch bounds and
+client images intact. Zero qualifying runs.
+See `run83.dec22_b215_pipe_views` for hashes.
+
 ## Build 215 reopens a lost local X display once
 
 One change to the Air 4 command after the 214 display service reported

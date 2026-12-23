@@ -20,7 +20,7 @@ static bool factory_round(struct play_factory_calls *s,struct ideck_play_sdk_sco
          * No new SDK initialization, user connection or pipe on re-entry. */
         bool recheck=i==IDECK_RECHECK || i==IDECK_RESELECT;
 #ifdef IDECK_LAB_APPS_SESSION
-        recheck=recheck || session_version(i);
+        recheck=recheck || session_query(i);
 #elif defined(IDECK_LAB_KNOWN_INTERFACE)
         recheck=recheck || i==IDECK_VERSION_OPEN || i==IDECK_KNOWN_APPS;
 #endif
@@ -28,6 +28,16 @@ static bool factory_round(struct play_factory_calls *s,struct ideck_play_sdk_sco
             bool ok=s->rounds.user>0 && s->rounds.apps009 &&
                 s->rounds.factory.client==s->client;
             uint32_t value=q->appid;
+#ifdef IDECK_LAB_PIPE_VIEWS
+            /* factory_owner_matches resolves both typed interfaces through
+             * the SDK on our dedicated pipe and checks identity against
+             * CONNECT. Repeat before acknowledging. Neither pointer leaves. */
+            if (session_view(i)) {
+                void *view=i==IDECK_GET_USER ? s->rounds.bound_user : s->rounds.bound_utils;
+                ok=ok && view && factory_owner_matches(s,sdk);
+                value=ok;
+            }
+#endif
 #if defined(IDECK_LAB_KNOWN_INTERFACE) || defined(IDECK_LAB_APPS_SESSION)
             /* The original factory owns the version query. Never pass a
              * caller's string or a client pointer across the wire. */

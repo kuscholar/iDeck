@@ -16,6 +16,9 @@
 #if defined(IDECK_LAB_VERSION_VIEWS) && !defined(IDECK_LAB_APPS_SESSION)
 #error Current interface queries require the bounded Apps session
 #endif
+#if defined(IDECK_LAB_PIPE_VIEWS) && !defined(IDECK_LAB_VERSION_VIEWS)
+#error Typed interface lookups require the bounded version session
+#endif
 #ifdef IDECK_LAB_FACTORY_CALLS
 /* Distinct wire kinds even for close. No cross-version replies. */
 enum { IDECK_OPEN=1, IDECK_FACTORY, IDECK_CREATE, IDECK_CONNECT,
@@ -36,6 +39,9 @@ enum { IDECK_OPEN=1, IDECK_FACTORY, IDECK_CREATE, IDECK_CONNECT,
 #ifdef IDECK_LAB_VERSION_VIEWS
        /* Preserve CLOSE as method 10 for the terminal reader. */
        IDECK_KNOWN_UTILS, IDECK_KNOWN_USER,
+#ifdef IDECK_LAB_PIPE_VIEWS
+       IDECK_GET_UTILS, IDECK_GET_USER,
+#endif
 #endif
 };
 #ifdef IDECK_LAB_APPS_SESSION
@@ -46,6 +52,16 @@ static inline bool session_version(unsigned op) {
 }
 #else
 #define session_version(op) ((op)==IDECK_KNOWN_APPS)
+#endif
+#ifdef IDECK_LAB_PIPE_VIEWS
+static inline bool session_view(unsigned op) {
+    return op==IDECK_GET_UTILS || op==IDECK_GET_USER;
+}
+static inline bool session_query(unsigned op) {
+    return session_view(op) || session_version(op);
+}
+#else
+#define session_query(op) session_version(op)
 #endif
 #endif
 #else
@@ -60,7 +76,9 @@ static inline uint32_t round_kind(unsigned i) {
 #if defined(IDECK_LAB_REPEAT_FACTORY) || !defined(IDECK_LAB_CURRENT_VIEWS)
 #error Apps sessions require the current owner checks and a separate wire protocol
 #endif
-#ifdef IDECK_LAB_VERSION_VIEWS
+#ifdef IDECK_LAB_PIPE_VIEWS
+    return i && i<=IDECK_GET_USER ? 0xc0515149u+(i<<24) : 0;
+#elif defined(IDECK_LAB_VERSION_VIEWS)
     /* Refuse a mismatched peer before creating the dedicated pipe. */
     return i && i<=IDECK_KNOWN_USER ? 0xb0515149u+(i<<24) : 0;
 #else
@@ -100,7 +118,7 @@ static inline bool round_success(const struct ideck_play_query *r,unsigned i) {
      * continue. Never accept a generic AppID acknowledgement. */
 #if defined(IDECK_LAB_KNOWN_INTERFACE) || defined(IDECK_LAB_APPS_SESSION)
 #ifdef IDECK_LAB_APPS_SESSION
-    if (session_version(i))
+    if (session_query(i))
 #else
     if (i==IDECK_KNOWN_APPS)
 #endif
@@ -132,11 +150,13 @@ static inline bool session_allowed(unsigned seq,unsigned op) {
     if (op==IDECK_RECHECK) return seq+2<=IDECK_SESSION_LIMIT;
     return op==IDECK_CLOSE || (seq<IDECK_SESSION_LIMIT &&
         (op==IDECK_APP_BUILD || op==IDECK_APP_SUBSCRIBED ||
-         op==IDECK_RESELECT || session_version(op)));
+         op==IDECK_RESELECT || session_query(op)));
 }
 static inline unsigned session_method(const struct ideck_play_query *q,unsigned seq) {
     if (!q || q->generation!=1 || q->sequence!=seq || q->appid!=2949320) return 0;
-#ifdef IDECK_LAB_VERSION_VIEWS
+#ifdef IDECK_LAB_PIPE_VIEWS
+    const unsigned last=IDECK_GET_USER;
+#elif defined(IDECK_LAB_VERSION_VIEWS)
     const unsigned last=IDECK_KNOWN_USER;
 #else
     const unsigned last=IDECK_CLOSE;

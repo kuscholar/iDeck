@@ -66,7 +66,7 @@ static enum client_entry client_enter(unsigned previous,void *block,size_t bytes
      * followed by exactly one factory or version lookup. */
     unsigned last=lab_calls.completed;
     bool connected=last==IDECK_CONNECT || last==IDECK_APP_BUILD ||
-        last==IDECK_APP_SUBSCRIBED || last==IDECK_RESELECT || session_version(last);
+        last==IDECK_APP_SUBSCRIBED || last==IDECK_RESELECT || session_query(last);
     if ((!previous && connected) || (previous==IDECK_OPEN && last==IDECK_RECHECK)) {
         previous=last;
         entry=ENTRY_REPEAT;
@@ -171,6 +171,34 @@ static int32_t client_connect(void *block) {
     if (ok) p->_ret=views.user=IDECK_CONNECT;
     return client_leave(ok,IDECK_CONNECT);
 }
+#ifdef IDECK_LAB_PIPE_VIEWS
+/* Local interface keys select a view on this live attempt only. Each
+ * lookup, including a Windows cache hit, requires a fresh Linux reply. */
+static int32_t client_view(unsigned op,uint64_t client,int32_t pipe,int32_t user,
+                           const char *version,struct u_iface *out) {
+    uint32_t found=0;
+    int ok=retained_client_views() && client==views.client && pipe==views.pipe &&
+        user==views.user && !out->handle &&
+        (op==IDECK_GET_USER ? client_text(version,"SteamUser023",sizeof "SteamUser023") :
+                              client_text(version,"SteamUtils011",sizeof "SteamUtils011")) &&
+        client_send(op,&found) && found==1;
+    int32_t status=client_leave(ok,op);
+    if (!status) out->handle=op;
+    return status;
+}
+static int32_t client_user(void *block) {
+    struct ISteamClient_SteamClient023_GetISteamUser_params *p=block;
+    if (!client_enter(IDECK_CONNECT,p,sizeof *p)) return CLIENT_DENIED;
+    return client_view(IDECK_GET_USER,p->u_iface.handle,p->hSteamPipe,p->hSteamUser,
+                       p->pchVersion,&p->_ret);
+}
+static int32_t client_utils(void *block) {
+    struct ISteamClient_SteamClient023_GetISteamUtils_params *p=block;
+    if (!client_enter(IDECK_CONNECT,p,sizeof *p)) return CLIENT_DENIED;
+    return client_view(IDECK_GET_UTILS,p->u_iface.handle,p->hSteamPipe,views.user,
+                       p->pchVersion,&p->_ret);
+}
+#endif
 static int32_t client_apps(void *block) {
     struct ISteamClient_SteamClient023_GetISteamApps_params *p=block;
     if (!client_enter(IDECK_CONNECT,p,sizeof *p)) return CLIENT_DENIED;
@@ -255,5 +283,8 @@ int32_t (*const ideck_wine_client_table[4096])(void *)={
 #endif
     [0]=client_init, [4]=client_factory, [151]=client_subscribed, [174]=client_build,
     [3457]=client_create, [3458]=client_release, [3459]=client_connect,
+#ifdef IDECK_LAB_PIPE_VIEWS
+    [3462]=client_user, [3466]=client_utils,
+#endif
     [3472]=client_apps
 };

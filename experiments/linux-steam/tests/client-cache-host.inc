@@ -30,7 +30,24 @@ static struct w_iface *new_apps(struct u_iface u) {
     wapps.u_iface=u;
     return &wapps;
 }
+#ifdef IDECK_LAB_PIPE_VIEWS
+static struct w_iface wuser,wutils;
+static struct w_iface *new_user(struct u_iface u) {
+    assert(!wuser.u_iface.handle && u.handle==IDECK_GET_USER);
+    wuser.u_iface=u;
+    return &wuser;
+}
+static struct w_iface *new_utils(struct u_iface u) {
+    assert(!wutils.u_iface.handle && u.handle==IDECK_GET_UTILS);
+    wutils.u_iface=u;
+    return &wutils;
+}
+#endif
 static iface_constructor find_iface_constructor(const char *name) {
+#ifdef IDECK_LAB_PIPE_VIEWS
+    if (!strcmp(name,"SteamUser023")) return new_user;
+    if (!strcmp(name,"SteamUtils011")) return new_utils;
+#endif
     if (!strcmp(name,exact_name)) return new_client;
     if (!strcmp(name,exact_apps)) return new_apps;
     return NULL;
