@@ -1,5 +1,12 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Build 218 CEF stack failure and 219 control, December 23 EST
+
+The 218 file reserve worked for partial pages. Two webhelper threads
+still received ENOMEM on 8 MiB stacks with a 64 KiB guard. Test that
+exact shape with the existing lazy mapping policy. See
+`run83.dec23_b219_stack`.
+
 ## Build 217 CEF failure and 218 partial-page fix, December 23 EST
 
 The Air logged on but showed repeated blank screens. A CEF video

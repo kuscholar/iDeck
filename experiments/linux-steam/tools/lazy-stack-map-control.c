@@ -17,7 +17,7 @@ extern _Atomic uint64_t ideck_stack_map_no_hole, ideck_stack_map_metadata_failur
 #endif
 
 static const dword_t stack = MMAP_PRIVATE | MMAP_ANONYMOUS | 0x20000;
-static const addr_t length = 0x410000;
+
 static const addr_t guard = 0x10000;
 
 static void ordinary(addr_t address, addr_t size, dword_t prot, dword_t flags) {
@@ -28,8 +28,7 @@ static void ordinary(addr_t address, addr_t size, dword_t prot, dword_t flags) {
     assert(!sys_munmap(mapping, size));
 }
 
-int main(void) {
-    assert(!mount_root(&realfs, "/") && !become_first_process());
+static void check_stack(addr_t length) {
     struct mem *memory = current->mem;
     addr_t address = sys_mmap64(0, length, 0, stack, -1, 0);
     assert((int64_t)address > 0);
@@ -77,9 +76,17 @@ int main(void) {
     ordinary(0x1800000000ULL, length, 0, stack | MMAP_FIXED);
 #if IDECK_LAB_LAZY_STACK
     assert(atomic_load(&anon_page_count) == charge);
-    assert(atomic_load(&ideck_stack_map_requests) == 1 && atomic_load(&ideck_stack_map_reserved) == 1);
+#endif
+}
+
+int main(void) {
+    assert(!mount_root(&realfs, "/") && !become_first_process());
+    check_stack(0x410000);
+    check_stack(0x810000);
+#if IDECK_LAB_LAZY_STACK
+    assert(atomic_load(&ideck_stack_map_requests) == 2 && atomic_load(&ideck_stack_map_reserved) == 2);
     assert(!atomic_load(&ideck_stack_map_no_hole) && !atomic_load(&ideck_stack_map_metadata_failures));
 #endif
-    puts("Linux mmap, guard, demand-zero, fork CoW, unmap and exclusions PASS");
+    puts("4/8 MiB Linux mmap, guard, demand-zero, fork CoW, unmap and exclusions PASS");
     return 0;
 }

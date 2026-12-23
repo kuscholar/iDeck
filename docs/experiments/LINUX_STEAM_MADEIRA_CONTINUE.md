@@ -1,3 +1,43 @@
+## Build 218 CEF stack failure and 219 control, December 23 EST
+
+The 218 file reserve worked for partial pages. Two webhelper threads
+still received ENOMEM on 8 MiB stacks with a 64 KiB guard. Test that
+exact shape with the existing lazy mapping policy. See
+`run83.dec23_b219_stack`.
+
+The selected Air logged on at 06:14:22 UTC. An incomplete Current Game
+screen turned black. Two later captures more than two minutes apart
+were blank, with zero guest input and zero Play. The first 18 counted
+file fallbacks all mapped and released, with no backend failure at the
+three 217 sizes. The 19th also succeeded. Later a separate 64 MiB
+shared memfd mapping failed. This is larger than the 16 MiB reserve.
+
+The native fault histories for two distinct steamwebhelper threads
+showed syscall 222 with null hint, length 0x810000, prot 0, flags
+0x20022, fd -1, offset zero and -12. Both trapped with signal 5.
+The stack counters were zero. The exact mmap object in the linked
+archive matched the private builder output. That code recognizes only
+0x410000. This explains why the other stack size used eager backing.
+The sample cannot assign every CEF failure to those two syscalls.
+
+219 changes only kernel_mmap.c.o in the Linux archive and keeps the
+same front end members, both native holds and the same launch guards.
+It selects both exact sizes, still requiring all other predicates.
+The prior code failed the added 8 MiB reservation assertion. Two
+ASan and UBSan host runs with the changed unit passed both sizes,
+including protection, demand zero, fork CoW, partial and full unmap
+and exclusion controls. These runs do not measure iPad VA capacity.
+
+The terminal 218 session had no input, Play or game at retirement.
+A new background PID with the same executable appeared with SpringBoard
+in front and identical terminal receipts. No second kill. Verified
+profiles, signature and all 1036 package entries before the standard
+in-place upgrade with 786669568 free bytes. No cache removal. The prior
+receipt and Ratatan manifest matched after upgrade. The new 219 launch
+had no prior owner and matched PID 43210. Both holds succeeded. At
+sequence 3, 9 of 9 stack requests reserved, no holes or metadata errors.
+Next compare steady-state CEF, the 64 MiB map, title VA and Metal input.
+
 ## Build 217 CEF failure and 218 partial-page fix, December 23 EST
 
 The Air logged on but showed repeated blank screens. A CEF video

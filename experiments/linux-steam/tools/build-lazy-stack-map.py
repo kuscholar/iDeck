@@ -30,10 +30,10 @@ static addr_t do_mmap(""")
     source = replace_once(
         source, "    page_t page;\n    bool caller_hint_used",
         """    /* Linux MAP_STACK is 0x20000. Limit this experiment to the exact
-     * observed 4 MiB stack plus 64 KiB guard request from glibc. Use the
+     * observed 4 or 8 MiB stack plus 64 KiB guard request from glibc. Use the
      * same address selection, protection and page accounting as lazy VMAs. */
     const dword_t linux_map_stack = 0x20000;
-    const bool lazy_stack = addr == 0 && len == 0x410000 && prot == 0 &&
+    const bool lazy_stack = addr == 0 && (len == 0x410000 || len == 0x810000) && prot == 0 &&
             flags == (MMAP_PRIVATE | MMAP_ANONYMOUS | linux_map_stack) &&
             fd_no == -1 && offset == 0;
     if (lazy_stack)
@@ -108,7 +108,7 @@ def main():
         "input_mmap_sha256": sha(source), "generated_mmap_sha256": sha(generated),
         "object_sha256": sha(obj), "archive_sha256": sha(target),
         "builder_sha256": sha(Path(__file__)), "command": cmd,
-        "scope": "One private anonymous PROT_NONE MAP_STACK shape via existing lazy VMA"
+        "scope": "4 and 8 MiB private anonymous PROT_NONE MAP_STACK with 64 KiB guard via existing lazy VMA"
     }, indent=2) + "\n")
 
 
