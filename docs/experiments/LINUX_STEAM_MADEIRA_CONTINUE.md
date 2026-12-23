@@ -1,3 +1,46 @@
+## Air 4 Build 214 opens Big Picture and Installed Ratatan with the existing login
+
+One change to the Build 213 frontend archive, LinuxSteamViewController.o.
+The signed 213 main image had zero steam-menu strings and 214 has one.
+Neither includes open-madeira-setup. The guarded F1 action rejects
+disabled input. Menu dispatch alone cannot establish guest interaction.
+The isolated host harness initially omitted RFBProtocol.h. After restoring
+that dependency both the scoped and working navigation suites passed
+under ASan and UBSan, including a refusal during input hold. The private
+build needed staging quote and native script provenance corrections.
+The separate ordered SDK close control from def413fd was not enabled.
+
+Verified the original matched Lab and helper profiles and signatures,
+then rechecked the terminal white 213 and inactive background owner.
+The two-archive space estimate failed. With a single 113867679-byte IPA
+and 531409338-byte expanded bundle plus 128 MiB reserve, 843382784
+free bytes sufficed. One USB in-place upgrade, no uninstall or cleanup.
+Ratatan manifest matched before, after and at startup. No owner before
+the one activation. The installed wrapper and Linux SDK matched.
+
+Air 4, iPadOS 27.2, PID 39894. December 23 UTC startup 03:16:28,
+Steam update complete 03:20:11, verification 03:20:20 and Logged On
+03:21:15 without manual credentials. Initial black frame and cursor
+gave way to Steam animation and Big Picture. On wave 2 after matching
+the home screen, one trusted USB Lab F1 event moved action 11 to
+sequence 1 with two key writes. The sidebar first appeared empty,
+then populated at sample 49. Two separately matched iphone-control
+taps opened Library and then the Installed Ratatan tile. Sample 61
+showed four pointer writes and zero failed jobs. Ratatan showed Play
+and Cloud out of sync. No save choice or remote-game prompt operated.
+Connection and game process logs matched from splash through details.
+
+No Play submitted on 214. The PE, wrapper, adapter, title staging,
+bridge and both ntdll images match 213. TitleClient.inc stages client.exe
+and LabBridge.c still prepares diagnostic 125. Repeating that path cannot
+launch game.exe. The previous real Play failed Windows InitFlat IPC
+before an adapter call. Require a supported SDK-initiated Wine binding
+to the live Linux client and prove user, subscription and callback
+lifetime before connecting the title runner to the original Play and
+normal exit. The new menu test establishes no saver recovery, game,
+return or stability. No distribution.
+See `run83.dec22_b214_menu` for exact hashes.
+
 ## Air 4 Build 213 idle display loss and retained viewer command mismatch
 
 Rechecked the signed 213 Lab and same startup, PID 38596, wave 2.

@@ -11906,3 +11906,136 @@ transition. Require the rebuilt viewer in the next package before F1.
 | White refresh connection_log.private | 4262f4ad39405cf6c7cd496a97fff01bb41d523747777558469f91652412ec9f |
 | White refresh gameprocess_log.private | 52229f38edbed066d735be4e99540a0e202fe0f44b025b240c32c1416b559d32 |
 | One shot observer | 589afd87779c4ee270100355ac17a48c410d6443a61c78d39dddf26f4cf77b6e |
+
+#### Air 4 Build 214 opens Big Picture and Installed Ratatan with the existing login
+
+One change to the Build 213 frontend archive, LinuxSteamViewController.o.
+The signed 213 main image had zero steam-menu strings and 214 has one.
+Neither includes open-madeira-setup. The guarded F1 action rejects
+disabled input. Menu dispatch alone cannot establish guest interaction.
+The isolated host harness initially omitted RFBProtocol.h. After restoring
+that dependency both the scoped and working navigation suites passed
+under ASan and UBSan, including a refusal during input hold. The private
+build needed staging quote and native script provenance corrections.
+The separate ordered SDK close control from def413fd was not enabled.
+
+Verified the original matched Lab and helper profiles and signatures,
+then rechecked the terminal white 213 and inactive background owner.
+The two-archive space estimate failed. With a single 113867679-byte IPA
+and 531409338-byte expanded bundle plus 128 MiB reserve, 843382784
+free bytes sufficed. One USB in-place upgrade, no uninstall or cleanup.
+Ratatan manifest matched before, after and at startup. No owner before
+the one activation. The installed wrapper and Linux SDK matched.
+
+Air 4, iPadOS 27.2, PID 39894. December 23 UTC startup 03:16:28,
+Steam update complete 03:20:11, verification 03:20:20 and Logged On
+03:21:15 without manual credentials. Initial black frame and cursor
+gave way to Steam animation and Big Picture. On wave 2 after matching
+the home screen, one trusted USB Lab F1 event moved action 11 to
+sequence 1 with two key writes. The sidebar first appeared empty,
+then populated at sample 49. Two separately matched iphone-control
+taps opened Library and then the Installed Ratatan tile. Sample 61
+showed four pointer writes and zero failed jobs. Ratatan showed Play
+and Cloud out of sync. No save choice or remote-game prompt operated.
+Connection and game process logs matched from splash through details.
+
+No Play submitted on 214. The PE, wrapper, adapter, title staging,
+bridge and both ntdll images match 213. TitleClient.inc stages client.exe
+and LabBridge.c still prepares diagnostic 125. Repeating that path cannot
+launch game.exe. The previous real Play failed Windows InitFlat IPC
+before an adapter call. Require a supported SDK-initiated Wine binding
+to the live Linux client and prove user, subscription and callback
+lifetime before connecting the title runner to the original Play and
+normal exit. The new menu test establishes no saver recovery, game,
+return or stability. No distribution.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| previous executable | 102e7acd9e64a3d17488807512a21e37821e243fd2471bb6b7f5d1115e4fd7dc |
+| signed Lab | 0f233005cf184e1c9e9d9a6c0c03e9b24dd291528c7ff79b95079ab063bd9c02 |
+| signed JIT helper | e64adb8e3281c9e8fc0614fc42b55e196079360e99d4a6144951aa59eeaf05b3 |
+| ntdll aarch64-windows | e97f6511d260ad50c8307ab00ea26e2e7b223786ef5c7220b5c564cbd74a1961 |
+| ntdll arm64ec-windows | db85a43627162de1bc17d35cf3a4bb6a56af90e05afe37a368efa2350ce12410 |
+| preparation.json | bf67637af20d175f45f2d06291862546e99341ab1221fc317122f363f47d6984 |
+| prepare-evidence.json | 60e2af1e3255d5978347ecb0f82a5b0988edc4ae7bfc5488c651d5cdabecc2a8 |
+| package-validation.json | a3f03e029e42931f36b82fa269fdb34567dddc1a14dc22ea6a4aa48b6e8cab85 |
+| build-result.json | f161ea85c2a3a8ac2f901fcee4235eacb2f9c526983f6e0518d89efff7133286 |
+| libideck_linux_frontend.a | bbfc1242ee1072e6a60c96eda5939a9f3de3fada5f45050577039684d23c6758 |
+| linked-text.private.json | ed04a8618132207c5e7e6353b22f350c057b83076a335977fe711c996afed73f |
+| signed-owned-control/receipt.json | c3b5a04ba6151af3811ec600482304538774bc503a5e0defe6a35c07429450de |
+| LinuxSteamViewController.m | f00174a06c3086a1f0d37025d3f97da677579d09b9ce0b825d631c178bdedb6a |
+| LinuxSteamViewController.o | 27d8078dc1189a7daa55a12792e7ee2ebe0e0a8e6ad86da54f3dc7d45a5eccbe |
+| assemble.py | b2799d7231aaabf980ce8c83ab57ef0287345e04eebd05426b8389f9756e6b86 |
+| build.py | d68cd050ee31edcc5a9599c67e1a3f6e753eff5b09917a3cb9fb030ee6fc2abf |
+| native213.py | bd4bf96a26416437134b828a82caccf38135d41a7d5e93590ad71448c7ee6e06 |
+| signed-map.json | f94381ef7904672572e5edc8d8c588a19de9ce034269e40c6588ef3b45255517 |
+| unsigned-map.json | a549bea1c45ce8a7b3ca9c58597dcc870fb8346fdcecc6758aa059498a485e3c |
+| owned-title-path.exe | 01d3738f04339f3144698bafebac96061649e431dc1f1dac647cd3e99048585c |
+| lsteamclient.dll | e6d14fbe42db9ff1a19e5e2659afee5da12315a53d2d82de25cee998c3d2dc6c |
+| ideck-madeira | 0e56b5e5221a0db214ea63232d9a7e181d9dc86858b27e5c18f4b576fa6b3fe5 |
+| TitleClient.inc | ddcf25fd2e88e21a1522d049801540d89f57f9bd823a6f28ea62c788b2ac8828 |
+| app/LabBridge.c | ae6f6bbc77b9a8d523242c3f4f8434491b6a05ea9d6d6f0170c11b6a7b56f50e |
+| checkpoint tools/test-cli-navigation.py | fc985828bf40ea445d2ca1e489723d232d7d2e9ed4e9ffade12b190369d950be |
+| checkpoint app/NativeKernelLog.c | 7f36a924e0905464a0f2221c35fa3d1c35e6d107d8cd4eab9c3e1215b20b25da |
+| checkpoint tools/post-lab-navigation.py | 071c60e70ca1a36af367de2b989178debfc9debff2ebbdf63993ca47b29c2212 |
+| scoped evidence.json | e32cdf3c5a9e056bd7412ede60f58f0edb542062fed318e34d3b3f890f2bba30 |
+| scoped control.log | a9aa08c94dfb35842965f31a5457264e8a26e1b7ec1a117da69738b43991e9cf |
+| worktree evidence.json | 0be806a0ebbc9712ba868a303eb7385cf5afd07676175633928e493ee21ae2ff |
+| worktree control.log | 1a46c3da75fe9eff86c899d593b0ef7a7c086f7b899220dd1f2f9b78ef011bef |
+| sign-214.py | dacd6bd5f5d9597f7ba73d29883cf878c01bcf26dee3c7d9a77bcb83309ea772 |
+| verify-signed-214.py | 8f81453b42034a40b7dacd56badc835fc155cfc1a8dad020850bdbde5e468c32 |
+| admit-214.py | 7c445831fc21c8bb6705e9162ebe25b576c0cf4a04043d13d435dce027b4a4e1 |
+| retire213/post_menu.py | 76e54d82d02967a2a29f52b231db2f872f470d293be6e41f3413fbe1503c59cc |
+| ipa209/Lab214.ipa | e9f4e22f79ae67b0c0b62a08421889393f2ddb095fac17047ba039bf693a52b4 |
+| menu214.py | d8d1ab87457a38354995eb70e02bdc30fab6ba8a5ce62a736e8cd8079967e04d |
+| tap214.py | 154a1248ba1f61cd303f360ebaa8252daa0b36019ba7cd27c71d346fd725c480 |
+| after214.py | ce4101e9e4b2d692e3a1e958d644f2125e5d9b51d2e8298f02fd9f9ced843aae |
+| boot214.py | 9aa1f8dfe7269f0a4ab1565de99740e0d1bec06eac2887f457626cfb92f65f23 |
+| 213 white current-health.json | d106e1529d69a9a18435d141588d5d5123069695c264859c72d0965c2838ee50 |
+| 213 white after.jpg | 035144b71383b53ba96884979a11ae9d3fee7f485107bc37608cde3f8447d897 |
+| upgrade last-health.json | 888c7662691986257cc1578242a7fdb5f1bb96cbf518e6a57944adeccaca2eb3 |
+| upgrade last-startup.json | b84bb79b269f47051ecbc8982ad07c83a9371f67bb633cadcb18ddd031f2396a |
+| upgrade manifest.private | 934dba64d9fa53f4d0194f659580ea51bdc8606e2e7ca4f5558640882f04f675 |
+| upgrade upgrade.private | b9f3e720b7b871a244c91477b09d428f9806ff946b0fffacaeb0e5fbd5f16b83 |
+| upgrade version.json | 02d338ef290afe059b9b3c83fa937553cec2e5cf67b3636dba8c4fa270885ce5 |
+| upgrade after.private | 934dba64d9fa53f4d0194f659580ea51bdc8606e2e7ca4f5558640882f04f675 |
+| upgrade post-owner.private | 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945 |
+| activation first-health.json | 1098f0ee637c5f935396e36088fb65de404de3af8fce49e671e16442755851a7 |
+| activation first-startup.json | 4669523bd08ab2f50e65384af7f3053878782e68db061c9c65a18fba5e226eac |
+| activation launch.private | 6e186d5945aecb432f382a52effb27c96d0071f470cc80b4a5b2187041da1507 |
+| readback current-health.json | a5075806fc22bbf19291845008ebf4896ed9e8a4692f3da3fd1adbab2fb501e6 |
+| readback ratatan.private | 934dba64d9fa53f4d0194f659580ea51bdc8606e2e7ca4f5558640882f04f675 |
+| readback ideck-madeira.private | 0e56b5e5221a0db214ea63232d9a7e181d9dc86858b27e5c18f4b576fa6b3fe5 |
+| readback libsteam_api.so.private | 6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508 |
+| update bootstrap_log.private | cc15ee8c64ee48e229c2260cd7ab17fa166dfb177db3123000074715d1235baf |
+| update current-health.json | 4ccbddf2d683cb17f0507157bc67f4e9d675891b10cd186a5b96b31bfcb4349b |
+| splash current-health.json | 3496766525a5da24bbd93e5c4c9d75c64c15492b62c2ef10265003ce11776a88 |
+| splash after.jpg | 7b63ce236f216546642192ac0fc270a453f09c9de856b0d44972c277f71712fa |
+| splash connection_log.private | 13b6ee16021fd98ce128a03c789e0787153e332f8ed073348c4d29a9dcf85842 |
+| splash gameprocess_log.private | 6fcaaaff4b3cd46e5fc7c143d5921658a55cd0e09d89ee46a871fb494f35da73 |
+| home current-health.json | d0d850d4efac895434520fad4eef4744fbac2abc9981e938f470909ec3ca20a5 |
+| home after.jpg | 8649652e90f19dc29e0e68688b2cfb4991135b7e0f05e14bf1e5e9f93de82a96 |
+| home connection_log.private | 13b6ee16021fd98ce128a03c789e0787153e332f8ed073348c4d29a9dcf85842 |
+| home gameprocess_log.private | 6fcaaaff4b3cd46e5fc7c143d5921658a55cd0e09d89ee46a871fb494f35da73 |
+| F1 post-health.json | 9c47b9e2af5584530cd01e8c32535fdb478e7206c5cd658190f66f67fb73da57 |
+| F1 transport.private | 8110a5e4fedab8a4837e4038bd0d87385c8ed064e8152ec10d955a7f2b908583 |
+| transition current-health.json | 48ad9ed2d0b0e8a86a88b59cc97aaae85e4597f8fbe55c98883dab0b08382641 |
+| transition after.jpg | d5b86d50033253ebb99005d7f515da8e356c51947e830473de878fe837f8de61 |
+| menu current-health.json | 197a314de455defe9a15e62d5626b4717042ca1837f762a371633590b5019a03 |
+| menu after.jpg | 641cf9175169a76b64e4cc4bfc0a036e30b9400f18e1ff5f21cd93a4441ff1b5 |
+| library input current-health.json | 6893bad8e562fdc55317286ddf8fed43c37d7dbd52ce6e598825f826ac9db120 |
+| library input after.jpg | 4bba5107f39bbf8c1b5a66ed4df3f5da974b0691a795d80de6c8c64f272384c8 |
+| library input before.jpg | 641cf9175169a76b64e4cc4bfc0a036e30b9400f18e1ff5f21cd93a4441ff1b5 |
+| library input second.jpg | 641cf9175169a76b64e4cc4bfc0a036e30b9400f18e1ff5f21cd93a4441ff1b5 |
+| library input tap.txt | 326a4ef59ad000a2508171effff996fa62cd96196ed1ca8e640dac03f9cb20dc |
+| Installed current-health.json | 769dc6086974c3ff16b1a81a4904de37a171014421d58ea986758292488e3b9a |
+| Installed after.jpg | e8455009ca3c48eb226d9a1408a495ffe0d9f54b901ae343cd1b8d71698363e8 |
+| tile input current-health.json | d16c6a9f29203aa0f68129fe059ff04d82516b519ef2a2e34c1940c35055b932 |
+| tile input after.jpg | 5e1a163d72384246795b4a75fb94819fae7d25d9e8564e92fda9a28da6421ea8 |
+| tile input before.jpg | bcbb56559a8e7d9ee7f02cdaca3a6c5289b04f8b1f982810bb949e358099c6b5 |
+| tile input second.jpg | bcbb56559a8e7d9ee7f02cdaca3a6c5289b04f8b1f982810bb949e358099c6b5 |
+| tile input tap.txt | c46ac8ec667792ac015f9ebfe923ac384c43f17a01439adc711f17bc78e76864 |
+| Ratatan current-health.json | 5aa6e986310431e04d3a72e02d586fa6c4d7101d6ee4ea8dd54130018b41f330 |
+| Ratatan after.jpg | bd08ddbe636eecb7516b89dc2918f964fcd2903e4f14f03b7f2d50cd6304d1f1 |
+| Ratatan connection_log.private | 13b6ee16021fd98ce128a03c789e0787153e332f8ed073348c4d29a9dcf85842 |
+| Ratatan gameprocess_log.private | 6fcaaaff4b3cd46e5fc7c143d5921658a55cd0e09d89ee46a871fb494f35da73 |

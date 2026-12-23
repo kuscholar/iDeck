@@ -1,5 +1,13 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Build 214 on Air 4, 2026-12-22 EST
+
+The Lab upgrade retained the installation and Steam signed in without
+user input. One F1 opened the Big Picture menu, then two touches opened
+Library and the Installed Ratatan page. The unchanged Windows SDK
+diagnostic cannot launch the title. No Play or qualifying cycle in this
+run. See `run83.dec22_b214_menu` and the iPhone control log.
+
 Air 4 Build 213 lost visible Steam content after a screen saver wake.
 A matched X11 center sample and refreshed RFB both showed black.
 After browser recreation the refreshed RFB showed white. The signed

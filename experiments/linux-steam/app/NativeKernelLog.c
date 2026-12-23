@@ -72,7 +72,7 @@ static uint64_t health_sequence;
 static uint64_t navigation_sequence;
 static unsigned navigation_action=9; /* Historical initial value; sequence==0 means no dispatch. */
 int ideck_native_note_navigation(unsigned action){
-    if(action>9)return -EINVAL;
+    if(action>9&&action!=11)return -EINVAL;
     pthread_mutex_lock(&lock);
     int error=health_directory<0?-ENODEV:owner_pid!=getpid()?-EXDEV:
         navigation_sequence==UINT64_MAX?-EOVERFLOW:0;

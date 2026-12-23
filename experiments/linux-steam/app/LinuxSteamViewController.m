@@ -318,7 +318,7 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
 - (void)registerCLINavigation {
     // Explicit development-build opt-in. No text, request data, shell command,
     // credentials or native game-launch API is accepted by these notifications.
-    NSArray<NSString *> *names=@[@"library",@"big-picture",@"left",@"right",@"up",@"down",@"activate",@"back",@"page-down",@"wake",@"refresh-display"];
+    NSMutableArray<NSString *> *names=[@[@"library",@"big-picture",@"left",@"right",@"up",@"down",@"activate",@"back",@"page-down",@"wake",@"refresh-display",@"steam-menu"] mutableCopy];
     self.cliInputTokens=[NSMutableArray new];__weak typeof(self) weakSelf=self;
     for(NSUInteger i=0;i<names.count;i++){
         int token=-1;NSString *name=[@"com.kuschqin.ideck.linuxlab.test-input." stringByAppendingString:names[i]];
@@ -336,8 +336,9 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
 }
 - (void)dispatchCLINavigation:(NSUInteger)action {
     NSAssert(NSThread.isMainThread,@"Lab navigation belongs to main");
-    if(action>10||!self.view.window||UIApplication.sharedApplication.applicationState!=UIApplicationStateActive||
-       self.guestEnded||!self.acceptsFrames||!self.client||self.input.activeTouch||self.input.isFirstResponder)return;
+    if(!self.view.window||UIApplication.sharedApplication.applicationState!=UIApplicationStateActive||
+       !self.input.userInteractionEnabled||self.input.activeTouch||self.input.isFirstResponder)return;
+    if(action>11||self.guestEnded||!self.acceptsFrames||!self.client)return;
     if(action==10){
         [self requestCLIDisplayRefresh];
         return;
@@ -364,7 +365,10 @@ static int LabDrainRetainedTransport(void *context,int guestStatus);
         [self.client pointerX:(uint16_t)x y:(uint16_t)y buttons:0];
     }else{
         const uint32_t keys[]={0xff51,0xff53,0xff52,0xff54,0xff0d,0xff1b,0xff56};
-        uint32_t key=keys[action-2];[self.client key:key down:YES];[self.client key:key down:NO];
+        // Steam Big Picture advertises F1 for its own menu.
+        uint32_t key=action==11?0xffbe:keys[action-2];
+        [self.client key:key down:YES];
+        [self.client key:key down:NO];
     }
     (void)ideck_native_note_navigation((unsigned)action);
     char line[128];snprintf(line,sizeof line,"IDECK_LAB_CLI_INPUT_V1 action=%u dispatch_only=1 physical_touch_test=0",(unsigned)action);

@@ -9,6 +9,7 @@ start=text.index('- (void)dispatchCLINavigation:(NSUInteger)action {');end=text.
 out=a.output.resolve();assert str(out).startswith('/Volumes/easystore/') and not out.exists();out.mkdir(mode=0o700,parents=True)
 fixture=r'''#import <Foundation/Foundation.h>
 #import <CoreGraphics/CoreGraphics.h>
+#import "LabRFBWake.h"
 #include <assert.h>
 #include <math.h>
 #include <stdint.h>
@@ -26,6 +27,7 @@ enum {UIApplicationStateActive=0};
 @implementation FakeView
 @end
 @interface Input:NSObject
+@property BOOL userInteractionEnabled;
 @property CGSize pixels;
 @property CGPoint lastPixel;
 @property(strong) NSObject *activeTouch;
@@ -33,37 +35,42 @@ enum {UIApplicationStateActive=0};
 @end
 @implementation Input
 @end
-static unsigned pointerEvents,keyEvents,downs,logs;
+static unsigned pointerEvents,keyEvents,downs,logs,refreshRequests;
+static uint32_t lastKey;
 static uint16_t lastX,lastY,xs[3],ys[3];static uint8_t masks[3];
-@interface Client:NSObject
-@end
-@implementation Client
+@implementation LRRFBClient
+- (instancetype)initWithPort:(uint16_t)port password:(NSString *)password {(void)port;(void)password;abort();}
+- (void)start {abort();}
+- (void)stop {abort();}
+- (void)typeKeysyms:(const uint32_t *)symbols count:(size_t)count {(void)symbols;(void)count;abort();}
 - (void)pointerX:(uint16_t)x y:(uint16_t)y buttons:(uint8_t)buttons {assert(x<1600&&y<1000);lastX=x;lastY=y;assert(pointerEvents<3);xs[pointerEvents]=x;ys[pointerEvents]=y;masks[pointerEvents++]=buttons;downs+=buttons==1;}
-- (void)key:(uint32_t)key down:(BOOL)down {assert(key>=0xff00&&key<=0xffff);keyEvents++;downs+=down;}
+- (void)key:(uint32_t)key down:(BOOL)down {assert(key>=0xff00&&key<=0xffff);lastKey=key;keyEvents++;downs+=down;}
 @end
 static void ideck_native_log_line(const char *line){assert(strstr(line,"physical_touch_test=0"));logs++;}
-static int ideck_native_note_navigation(unsigned action){assert(action<10);return 0;}
+static int ideck_native_note_navigation(unsigned action){assert(action<10||action==11);return 0;}
 @interface Control:NSObject
 @property(strong) FakeView *view;
 @property(strong) Input *input;
-@property(strong) Client *client;
+@property(strong) LRRFBClient *client;
 @property BOOL guestEnded,acceptsFrames;
 @property NSTimeInterval cliInputLastEvent;
+- (void)requestCLIDisplayRefresh;
 @end
 @implementation Control
+- (void)requestCLIDisplayRefresh {refreshRequests++;}
 '''+method+r'''
 @end
 static Control *ready(void){
  UIApplication.sharedApplication.applicationState=UIApplicationStateActive;
- pointerEvents=keyEvents=downs=logs=0;
+ pointerEvents=keyEvents=downs=logs=refreshRequests=0;
  Control *c=[Control new];c.view=[FakeView new];c.view.window=[NSObject new];
- c.input=[Input new];c.input.pixels=CGSizeMake(1600,1000);c.input.lastPixel=CGPointMake(799,499);c.client=[Client new];c.acceptsFrames=YES;return c;
+ c.input=[Input new];c.input.userInteractionEnabled=YES;c.input.pixels=CGSizeMake(1600,1000);c.input.lastPixel=CGPointMake(799,499);c.client=[LRRFBClient new];c.acceptsFrames=YES;return c;
 }
 int main(void){@autoreleasepool{
 for(unsigned variant=0;variant<17;variant++){
  Control *c=ready();NSUInteger action=0;
  switch(variant){
- case 0:action=10;break;
+ case 0:action=12;break;
  case 1:action=NSUIntegerMax;break;
  case 2:c.view.window=nil;break;
  case 3:UIApplication.sharedApplication.applicationState=1;break;
@@ -81,7 +88,7 @@ for(unsigned variant=0;variant<17;variant++){
  case 15:c.input.pixels=CGSizeMake(-1,1000);break;
  case 16:c.cliInputLastEvent=NSProcessInfo.processInfo.systemUptime;break;
  }
- [c dispatchCLINavigation:action];assert(!pointerEvents&&!keyEvents&&!downs&&!logs);
+ [c dispatchCLINavigation:action];assert(!pointerEvents&&!keyEvents&&!downs&&!logs&&!refreshRequests);
 }
 for(NSUInteger action=0;action<10;action++){
  Control *c=ready();[c dispatchCLINavigation:action];
@@ -90,6 +97,17 @@ for(NSUInteger action=0;action<10;action++){
  else assert(action<2?(pointerEvents==2&&!keyEvents):(keyEvents==2&&!pointerEvents));
  [c dispatchCLINavigation:action];assert(logs==1&&downs==1); /* Immediate flood refused. */
 }
+
+Control *refresh=ready();[refresh dispatchCLINavigation:10];
+assert(refreshRequests==1&&!pointerEvents&&!keyEvents&&!downs&&!logs);
+refresh.view.window=nil;[refresh dispatchCLINavigation:10];assert(refreshRequests==1);
+Control *menu=ready();[menu dispatchCLINavigation:11];
+assert(lastKey==0xffbe&&keyEvents==2&&downs==1&&logs==1&&!pointerEvents&&!refreshRequests);
+[menu dispatchCLINavigation:11];assert(keyEvents==2&&logs==1);
+menu=ready();menu.input.firstResponder=YES;[menu dispatchCLINavigation:11];
+assert(!keyEvents&&!logs);
+menu=ready();menu.input.userInteractionEnabled=NO;[menu dispatchCLINavigation:11];
+assert(!keyEvents&&!logs&&!pointerEvents);
 /* Wake must move even when the prior cursor already ended at center. */
 const unsigned widths[]={2,3,16,1600};
 for(unsigned n=0;n<sizeof widths/sizeof widths[0];n++){
@@ -106,13 +124,14 @@ for(unsigned n=0;n<sizeof widths/sizeof widths[0];n++){
 }
 Control *narrow=ready();narrow.input.pixels=CGSizeMake(1,1000);[narrow dispatchCLINavigation:9];
 assert(!pointerEvents&&!keyEvents&&!downs&&!logs);
-puts("HOST exact CLI navigation admission:17 negative cases,10 paired events,throttle,8 repeated-center movement cases,1 narrow-frame refusal PASS; count-only UI/RFB stubs, NOT physical input proof");return 0;}}
+puts("HOST exact CLI navigation admission:17 negative cases,10 paired events,F1 menu,refresh delegation,throttle,8 repeated-center movement cases,1 narrow-frame refusal PASS; count-only UI/RFB stubs, NOT physical input proof");return 0;}}
 '''
 (out/'control.m').write_text(fixture)
-cmd=['xcrun','clang','-fobjc-arc','-fsanitize=address,undefined','-Wall','-Wextra','-Werror',str(out/'control.m'),'-framework','Foundation','-framework','CoreGraphics','-o',str(out/'control')]
+cmd=['xcrun','clang','-fobjc-arc','-fsanitize=address,undefined', '-Wall','-Wextra','-Werror','-I'+str(source.parent),
+     '-I'+str(repo/'vendor/LinuxRunner/app/LinuxRunner'),str(out/'control.m'),'-framework','Foundation','-framework','CoreGraphics','-o',str(out/'control')]
 subprocess.run(cmd,check=True)
 with (out/'control.log').open('x') as log:r=subprocess.run([out/'control'],stdout=log,stderr=subprocess.STDOUT,timeout=20)
 assert not r.returncode
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-(out/'evidence.json').write_text(json.dumps({'scope':'HOST exact admission method with count-only UI/RFB stubs; NOT Darwin delivery/physical input/Steam UI proof','exit':r.returncode,'command':cmd,'negative_cases':17,'paired_actions':10,'repeated_center_movement_cases':8,'wake_narrow_frame_refusals':1,'frontend_source_sha256':sha(source),'extracted_method_sha256':hashlib.sha256(method.encode()).hexdigest(),'fixture_sha256':sha(out/'control.m'),'log_sha256':sha(out/'control.log')},indent=2)+'\n')
+(out/'evidence.json').write_text(json.dumps({'scope':'HOST exact admission method with count-only UI/RFB stubs; NOT Darwin delivery/physical input/Steam UI proof','exit':r.returncode,'command':cmd,'negative_cases':17,'paired_actions':10,'refresh_delegation_cases':2,'steam_menu_cases':4,'repeated_center_movement_cases':8,'wake_narrow_frame_refusals':1,'frontend_source_sha256':sha(source),'extracted_method_sha256':hashlib.sha256(method.encode()).hexdigest(),'fixture_sha256':sha(out/'control.m'),'log_sha256':sha(out/'control.log')},indent=2)+'\n')
 print((out/'control.log').read_text())
