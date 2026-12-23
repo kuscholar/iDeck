@@ -303,11 +303,21 @@ private final class LabOwnedTitlePath {
     }
 
     #if IDECK_LAB_POOL_ADMISSION
+    // Build 224 needed 195.65625 MiB just to reach the IL2CPP copy.
+    // Use the smallest explicit game pool from the main launch policy.
+    private static func poolRequest(original: Bool) -> Int {
+        (original ? 256 : 128) * 1024 * 1024
+    }
+
+    private static func poolFits(original: Bool, request: Int, largest: UInt, held: Bool) -> Bool {
+        held && request == poolRequest(original: original) && largest >= UInt(request)
+    }
+
     // This is a rejection filter only. Allocation and all existing checks
     // still belong to Madeira. "largest" excludes gaps below 64 MiB.
     private func admitPool(_ request: Int, _ largest: UInt, _ early: UInt, _ held: Bool) -> Bool {
         guard live, ideck_air_live() == 1, ideck_title_storage_active() == 1 else { return false }
-        let fits = held && request == 128 * 1024 * 1024 && largest >= UInt(request)
+        let fits = Self.poolFits(original: Self.original, request: request, largest: largest, held: held)
         let sample: [String: Any] = [
             "schema": 1, "token": tokenString, "pid": getpid(), "wave": wave,
             "build": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
@@ -324,7 +334,10 @@ private final class LabOwnedTitlePath {
 
     private func allocateLabPool() -> (rx: UnsafeMutableRawPointer, rw: UnsafeMutableRawPointer, size: Int)? {
         #if IDECK_LAB_POOL_ADMISSION
-        return StikJITHelper.allocatePool(labCheck: admitPool)
+        let request = Self.poolRequest(original: Self.original)
+        guard let pool = StikJITHelper.allocatePool(poolSize: request, labCheck: admitPool),
+              pool.size == request else { return nil }
+        return pool
         #else
         return StikJITHelper.allocatePool()
         #endif

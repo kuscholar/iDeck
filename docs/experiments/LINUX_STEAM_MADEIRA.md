@@ -1,5 +1,13 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Air 4 Build 225 requests a 256 MiB JIT pool for Ratatan
+
+224 exhausted its 128 MiB pool loading GameAssembly. The signed 225
+upgrade reached Linux Steam login. The latest updater stopped at its
+250 MB space check. All three missing installer packages were recovered
+and verified. No 225 Play or game return yet.
+See `run83.dec23_b225_pool` for exact hashes and device observations.
+
 ## Build 224 passed both large reservations, December 23 EST
 
 A single Ratatan Play reached a visible IL2CPP load error. Wine had

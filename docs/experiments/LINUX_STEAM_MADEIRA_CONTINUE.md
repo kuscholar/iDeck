@@ -1,4 +1,104 @@
 
+## Explicit game JIT pool on Air 4, December 23 EST
+
+The 224 Wine log still had the same fatal IL2CPP load. The dialog
+remained visible after input. A later manifest changed only LastPlayed.
+Before retiring 224 the foreground changed to SpringBoard. No kill
+was sent. Two idle snapshots showed the original PID gone, identical
+last health and startup receipts and one different background owner.
+No normal exit or return was established.
+
+ContentView.swift accepts explicit sizes from 256 through 1152 MiB
+and passes the requested bytes to StikJITHelper.allocatePool.
+For the original title with pool admission enabled, request exactly
+256 MiB and require the exact returned size. Leave the control request
+at 128 MiB. Preserve the current live, exclusive storage, held-window
+and largest-eligible-gap checks. Against 224's 195.65625 MiB observed
+requirement, the nominal margin is 60.34375 MiB. Other allocations
+and placement remain to be tested. The extracted predicate passed 140
+host cases. Lab and helper verified and all 1036 signed IPA entries
+matched. Unchanged Wine archive and title release control.
+
+The first package check stopped on a missing unsuffixed manifest.
+A fresh read found 38 files of unchanged sizes. Both .installed and
+.manifest remained byte-identical to the earlier verified copies.
+The .manifest hash equals the previous unsuffixed catalog hash.
+Use that identical catalog for comparison without rewriting metadata.
+
+Thirteen verified archives, 595773471 bytes, temporarily moved.
+USB in-place upgrade at 827478016 bytes available returned 225.
+All 13 hashes and mtimes restored. Manifest matched. PID 47368
+matched launch but Steam explicitly required 250 MB for updates
+at 09:34:07 UTC. Free space sampled at 217899008 bytes. Guest
+reaped, wait status 65024, zero input, no Play, 43 prior attempts.
+Screen showed the unexpected exit notification. After verifying
+the same terminal receipts, screen and signed identity, closed only
+the failed Lab. A different background PID 47411 showed no new
+startup or activity. Verified the same last receipt and home screen
+twice. Removed only three confirmed backed-up installer caches
+(243171399 bytes) per cleanup authorization. Private copies, hashes
+and timestamps retained. Available 441438208 bytes. Game matched.
+
+A normal launch brought PID 47411 forward without the required
+argument. The Lab reported no Linux session. Phase zero, no guest
+entries, no submission. Verified the idle screen and signed package
+before ending only that instance. A cold launch using the same
+arguments returned PID 47479. Steam verified at 09:40:11 UTC, 452112384
+bytes free, no extraction observed. Existing account logged on
+09:41:08 on wave one. Still 43 previous attempts.
+
+At 09:42:18 UTC the background updater reported catalog 1792618285,
+installed version 0, then explicitly requested the three absent packages.
+The last progress line was 131015 of 237472 KB. Guest 34 returned
+wait status 256 before the viewer and shell, Lab phase 4, no guest
+entries remaining, 51 frame pool calls, no input and no submission.
+No recorded native allocation failure in the sampled log. The missing
+files explain the re-download. The exit itself lacks a definitive
+cause. No complete package among those three was retained.
+At 421429248 available bytes a full restore would leave 178257849.
+After comparing two private backups and a third device read, removed
+only seven prior native diagnostics totaling 28837656 bytes.
+
+Recovered space reached 448892928 bytes. Restored the two largest
+missing archives (89726452 and 79627716 bytes), with matching digests
+and zero mtime deltas. At 279031808 free bytes the same manifest,
+terminal frame, no guest or submission and PID 47479 all matched.
+After rechecking Lab and helper, retired that terminal Lab only.
+PID 47678 matched its cold activation and new launch receipt.
+Steam downloaded the remaining 72087 KB. At 09:50:44 UTC the updater
+reported download complete, found a pending update, rejected installation
+because it needs 250 MB free and shut down after checksum verification
+started. Sample 148336640 bytes free, two guests reaped, wait 65024,
+phase 4, zero input and no Play. All three packages now match the
+original hashes and the game manifest is unchanged. Free bytes fluctuated
+from 158314496 to 223064064 during readback. Removing these current
+Steam archives cannot provide lasting space in this configuration.
+
+Independent size check at 225771520 free bytes found 427115752 bytes
+under the Lab attempt directories. Of these, 371670096 bytes are 14
+staged steamclient64.dll files. The two supporting DLLs occupy a
+further 16506432 bytes. File names and sizes alone do not prove
+reclaimability. Preserve the originals and all game files.
+
+The first read-only audit compared directory names and matched zero.
+The diagnostic root uses a different UUID from the prefix folder.
+For eleven completed diagnostic runs before 216, matched the recorded
+root to the actual preparation and readback digests, then matched
+their attempt field to the independent prefix directory. Confirmed
+30 staged modules totaling 216520520 bytes against pinned live
+originals or the signed Lab adapter. No module removed. Free bytes
+216752128. Do not treat this as physical space recoverable without
+measurement. No need for a Dock sign-in or for another Play.
+
+225 has no game attempt yet. Preserve the pending update and recheck
+storage before cold activation. Wait for actual Steam verification
+and login, check the prepared prefix and confirm exactly one Play,
+the accepted pool, GameAssembly load, presents and response to input.
+The test still uses explicit setup and a diagnostic allocator. A
+successful compatibility submission alone cannot establish normal
+gameplay or a return to the same signed-in Library.
+
+
 ## Deferred title reserve on Air 4, December 23 EST
 
 223 still lacked a terminal report on a third listing. At 03:56 the
