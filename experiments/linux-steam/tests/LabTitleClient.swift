@@ -55,6 +55,22 @@ private final class LabOwnedTitlePath {
         return false
         #endif
     }
+    // Unity 6000.3 diagnostic. Never accept an argument string from the guest.
+    private static var allocatorControl: Bool {
+        ProcessInfo.processInfo.arguments.contains("linux-steam-ratatan-systemallocator")
+    }
+
+    private func configureTitleAllocator() -> Bool {
+        guard getenv("MADEIRA_ARGS") == nil else { return false }
+        guard Self.allocatorControl else { return true }
+        guard Self.original, live, ideck_air_live() == 1,
+              (try? fileHash(title.appendingPathComponent("UnityPlayer.dll"))) ==
+                "3b2f029955ee8fe5db452ef46ac61284a1fd805f9406cb9346f6ddccdc90a324",
+              live, ideck_air_live() == 1,
+              setenv("MADEIRA_ARGS", "-systemallocator", 0) == 0 else { return false }
+        return getenv("MADEIRA_ARGS").map({ String(cString: $0) }) == "-systemallocator"
+    }
+
     private static let gameFolder = #"C:\SteamLibrary\steamapps\common\Ratatan"#
     private static let gamePath = gameFolder + #"\game.exe"#
     @MainActor private var surface: MetalBackedView?
@@ -460,6 +476,7 @@ private final class LabOwnedTitlePath {
               wineserver_is_ready() != 0, wineserver_is_running() != 0, live, ideck_air_live() == 1,
               ideck_title_client_ready(prefix.path) == 1, exactTitle(),
               ideck_wine_round_prepare(exchangeFolder.path, tokenString) == 1,
+              configureTitleAllocator(), live, ideck_air_live() == 1,
               ideck_lab_wine_process_start_for_report(prefix.path, Self.sequence, tokenString) == 0 else {
             stopUnusedServer()
             return
@@ -489,7 +506,7 @@ private final class LabOwnedTitlePath {
         let info: [String: Any] = [
             "schema": 1, "pid": getpid(), "attempt": tokenString, "wave": wave,
             "sequence": Self.sequence, "appid": 2949320, "program": "game.exe",
-            "prefix_bind": binding, "wine_submitted": true, "gameplay_qualified": false
+            "allocator_control": Self.allocatorControl, "prefix_bind": binding, "wine_submitted": true, "gameplay_qualified": false
         ]
         do {
             try JSONSerialization.data(withJSONObject: info, options: [.sortedKeys])

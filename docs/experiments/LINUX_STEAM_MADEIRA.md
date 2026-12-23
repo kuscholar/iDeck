@@ -1,5 +1,11 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Air 4 Unity allocation failure and diagnostic, December 23 EST
+
+220 reached the original game via one Linux Play. Two large
+reservations completed. A third failed before any presentation.
+See `run83.dec23_b221_allocator` for matched run evidence.
+
 ## Build 219 observed launch order and 220 client binding, December 23 EST
 
 The Air ran interactive Steam in waves one and three with the updater

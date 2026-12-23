@@ -1,3 +1,88 @@
+## Build 220 reached the original title before the first frame, December 23 EST
+
+Air 4, PID 44013. Steam extracted the pending update at 07:05:53 UTC,
+verified at 07:06:06, logged on at 07:07:01 and rendered interactive
+Big Picture in wave 2. The stack sample reserved 170 of 170, with
+no sampled file backend failures. Selected Ratatan and opened the
+detail page. Steam showed Out of Sync. Prepared once, enabled JIT
+from the Lab alert, and pressed Play once. The Lab pointer count
+went from four to six. No conflict or other-computer prompt was
+observed. The new attempt matched PID, wave, sequence, AppID and
+token across arm, title and terminal receipts. Prefix bind 0, guest
+subscription stage 9, init result 0, one submission, title surface
+attached. JIT requested 134217728 bytes and reported 654311424 max.
+The tagged 570425344-byte span released successfully before launch.
+
+Wine loaded the installed game.exe and UnityPlayer.dll. Two
+0x1ffff000-byte reservations completed. The next 0x20010000 request
+failed with 0xc0000017 and a largest reported gap of 484 MiB.
+A null write at UnityPlayer+0x12b8986 followed, then repeated access
+violations. The same Wine log grew from five exceptions to 455 and
+then 1146. The black screen persisted. The terminal receipt reported
+wine_terminal_unconfirmed, zero presents, zero native calls and no
+input resume. This disproves sufficiency of the single span for this
+launch. The first observed blocking allocation precedes evidence
+of a Windows Steamworks connection. That connection remains unproven.
+
+For 221, keep the original Linux Play request and checks. Test only
+Unity's fixed -systemallocator diagnostic on the pinned 6000.3.27f2
+player, with a separate Lab opt-in. Unity documents this argument
+for debugging at https://docs.unity3d.com/6000.3/Documentation/Manual/PlayerCommandLineArguments.html .
+The 64 host controls exercise the extracted Swift function with
+controlled liveness and hash results. They do not measure allocation
+behavior. Verify actual Wine argv, allocation order, renderer and
+exit on the selected Air. This diagnostic cannot qualify the default
+configuration.
+
+The old Wine log reached 1199 Windows exceptions. Two new matching
+black frames, stable terminal receipt, six pointer jobs and unchanged
+owners preceded retirement of the failed 220 process only. A first
+idle check still expected the pre-Play manifest. Checked its digest
+against the actual post-Play manifest and used that pin thereafter.
+Two home-screen checks showed a new background owner of the same
+binary and the same terminal health and startup records.
+
+Backed up seven recoverable diagnostics twice, matched each byte on
+device and reclaimed 143178017 bytes. Temporarily moved three Steam
+package archives (243171399 bytes) matching the catalog, both earlier
+copies and a new read. Strict signed package verification and identity
+checks passed for this Air and both components. Installed 221 in place
+at 820666368 available bytes. Restored all three caches with readback
+hashes and zero mtime difference before launch. Post-Play manifest
+unchanged. With no Lab owner present, launched once. Startup matched
+PID 44636. Steam began installing an update at 07:33:29 UTC.
+
+Update completed at 07:37:08 UTC, verification at 07:37:21.
+Linux Steam logged on at 07:38:22 with no credential action.
+Wave 2, 170 of 170 stack reservations. Big Picture showed Ratatan.
+One card tap opened details after a delay. A screen change inhibited
+a second card tap. Steam showed Out of Sync and green Play. No save
+choice or remote conflict appeared. No other device was operated.
+Lab preparation and JIT remained manual diagnostic actions. One new
+armed attempt, zero submitted before Play, prefix status 0. One
+Play tap increased pointer jobs from two to four. Steam tracked
+2949320 at 07:43:18 and 07:43:35. Only LastPlayed changed in the
+game manifest. Matched wave, PID, token, sequence, prefix bind 0,
+subscription stage 9, one submission, pool 128 MiB, early gap
+624 MiB and 544 MiB release code 0. The title receipt and Wine
+argv[2] both confirmed the allocator diagnostic.
+
+The first 0x1ffff000 reservation failed. Wine reported no gap for
+the aligned 0x20010000 mapping, largest gap 510 MiB, 55597 regions,
+0xc0000017. UnityPlayer+0x12b722a faulted writing address 8.
+1156 Windows exceptions, title_joined_error status 1, zero presents,
+zero native calls and input resumed. The switch did not eliminate
+the launch failure. Placement varied between runs, so this comparison
+cannot attribute the changed reservation order to that switch.
+Wine never proved game-side SDK initialization. The Steam details
+page returned with an obsolete generic diagnostic banner. A single
+Game Info tap raised pointer jobs to six and the page scrolled and
+highlighted Game Info. No intervening LogOff in the sampled log.
+This is error recovery only. No usable gameplay, normal game exit or
+verified complete cycles. Next isolate space lost between release
+and the actual allocation, with an independently measured guarded
+span. Keep the same authenticated client and all launch guards.
+
 ## Build 219 observed launch order and 220 client binding, December 23 EST
 
 The Air ran interactive Steam in waves one and three with the updater
