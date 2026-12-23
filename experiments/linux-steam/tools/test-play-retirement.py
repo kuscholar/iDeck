@@ -65,7 +65,29 @@ paths = [wrapper, observer, fixture, Path(__file__).resolve(), guest / "SteamPla
          guest / "PlayQuery.h"] + [app / name for name in (
              "LabBridge.c", "AirPlayQuery.h", "AirPlayQuery.inc", "LaunchProtocol.c",
              "LaunchProtocol.h", "GameFilePolicy.h", "NativeKernelLog.h")]
-evidence = {"scope": "Host descriptor only, controlled SDK, no title or user execution",
+# Include the real scope cleanup attributes with failure-injecting pipe
+# and module releases. No Linux client, credential or network is used.
+pipe_fixture = root / "tests/pipe-retirement.c"
+pipe_test = out / "pipe-retirement"
+pipe_flags = flags + ["-DIDECK_LAB_" + feature + "=1" for feature in (
+    "GLOBAL_PIPE", "LOADED_FACTORY", "CLIENT_VIEWS", "PLAY_ROUNDS")]
+pipe_wrapper = out / "pipe-wrapper.o"
+subprocess.run(pipe_flags + ["-Dmain=control_main", "-Ddlopen=local_open",
+                             "-Ddlclose=local_close", "-Ddlsym=local_lookup",
+                             "-c", host, "-o", pipe_wrapper], check=True)
+subprocess.run(pipe_flags + [pipe_fixture, pipe_wrapper, "-o", pipe_test], check=True)
+abort_cases = [subprocess.check_output([pipe_test, str(i)], text=True, timeout=5).strip()
+               for i in range(4)]
+assert abort_cases == ["0 1", "1 0", "2 0", "3 0"], abort_cases
+pipe_cases = subprocess.check_output([pipe_test], text=True, timeout=10).splitlines()
+assert pipe_cases == [f"{i} {int(i in (0, 1, 3, 8, 11))}" for i in range(12)]
+paths.extend([pipe_fixture, root / "tests/pipe-control.c"])
+paths.extend(guest / name for name in ("PlayRounds.inc", "PlayPipe.h", "PlayPipe.inc", "PlayClientViews.h",
+                                      "PlayClientViews.inc", "LoadedClientFactory.inc",
+                                      "PlayFactoryCalls.inc"))
+print(len(pipe_cases), "pipe retirement checks")
+print(len(abort_cases), "early EOF release records checked")
+evidence = {"pipe_cases": pipe_cases, "early_eof": abort_cases,"scope": "Host descriptor only, controlled SDK, no title or user execution",
             "cases": cases, "inputs_sha256": {
                 str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
                 for path in paths}}

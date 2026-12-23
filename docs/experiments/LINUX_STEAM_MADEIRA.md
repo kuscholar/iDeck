@@ -1,5 +1,13 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Play cleanup on early EOF, 2026-12-22 EST
+
+The optional SDK retirement record now requires successful release of
+the dedicated pipe and client module. The host wrapper previously
+reported an aborted but retired Play even after either release failed.
+Both mandatory cleanup steps still run. Air 4 remains on 214.
+See `run83.dec22_b214_child_release` for controls and hashes.
+
 ## Build 214 on Air 4, 2026-12-22 EST
 
 The Lab upgrade retained the installation and Steam signed in without

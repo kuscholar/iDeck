@@ -1,3 +1,40 @@
+## Hold Steam input when a Play pipe or factory fails to close
+
+Read-only Air 4 check, Build 214, PID 39894, wave 2, sample 87.
+The startup, Steam connection and game process logs matched the Ratatan
+details check. Two key writes and four pointer writes. No new input,
+Play, install or remote game action. See dec22_b214_menu for the device
+binary and screen hashes.
+
+Found a separate return-path defect in the opt-in retirement code.
+On early query EOF the wrapper could acknowledge an aborted attempt
+after a failed BReleaseSteamPipe or client module dlclose. The cleanup
+attribute discarded these errors before checking the final SDK unload.
+Host controls with the real wrapper and controlled SDK and syscalls
+produced a 126 release report in all four cases, including pipe failure,
+factory failure and both. Carry child release failure on the original
+SDK scope until shutdown. Always attempt the remaining cleanup once.
+Now only clean EOF after pipe creation emits 126. No report on any
+of the three failures. Twelve scope cases rejected seven injected
+failures and retained five clean releases. All 16 previous descriptor
+cases passed. The initial private fixture needed a signed count fix.
+
+Checked both the scoped branch and working tree under ASan and UBSan.
+The additional local reentry source propagates the same failure field
+to its borrowed factory. Its pre-existing untracked implementation
+stays outside this checkpoint. Additional lifetime suites passed 16,
+29 and 35 cases including the extra release error. The legacy pipe
+suite passed with the opt-in off. Two 11760-byte ARM64 ELF builds
+matched. The disabled build reproduced the installed wrapper exactly.
+No deployment or real SDK teardown claim.
+
+The original Windows SDK still failed before any admitted adapter call
+on Build 213. The observed pipe failure there is a distinct startup
+problem. Test an SDK-initiated connection only with a verified supported
+Wine client integration preserving the live Linux Play authority.
+No title execution, normal game exit, Steam return or qualifying cycle.
+See `run83.dec22_b214_child_release` for exact hashes.
+
 ## Air 4 Build 214 opens Big Picture and Installed Ratatan with the existing login
 
 One change to the Build 213 frontend archive, LinuxSteamViewController.o.

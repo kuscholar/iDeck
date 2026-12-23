@@ -30,7 +30,9 @@ static uint64_t play_owner(void *sdk) {
 
 #ifdef IDECK_LAB_PLAY_RETIREMENT
 int ideck_play_sdk_release(struct ideck_play_sdk_scope *scope) {
-    int initialized = scope->shutdown && scope->library;
+    /* Always run both finalizers, including after failed pipe cleanup.
+     * Never retry a release or authorize input from incomplete teardown. */
+    int initialized = scope->shutdown && scope->library && !scope->release_failed;
     if (scope->shutdown) scope->shutdown();
     int error = scope->library && dlclose(scope->library);
     *scope = (struct ideck_play_sdk_scope){0};

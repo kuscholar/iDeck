@@ -12039,3 +12039,107 @@ return or stability. No distribution.
 | Ratatan after.jpg | bd08ddbe636eecb7516b89dc2918f964fcd2903e4f14f03b7f2d50cd6304d1f1 |
 | Ratatan connection_log.private | 13b6ee16021fd98ce128a03c789e0787153e332f8ed073348c4d29a9dcf85842 |
 | Ratatan gameprocess_log.private | 6fcaaaff4b3cd46e5fc7c143d5921658a55cd0e09d89ee46a871fb494f35da73 |
+
+#### Hold Steam input when a Play pipe or factory fails to close
+
+Read-only Air 4 check, Build 214, PID 39894, wave 2, sample 87.
+The startup, Steam connection and game process logs matched the Ratatan
+details check. Two key writes and four pointer writes. No new input,
+Play, install or remote game action. See dec22_b214_menu for the device
+binary and screen hashes.
+
+Found a separate return-path defect in the opt-in retirement code.
+On early query EOF the wrapper could acknowledge an aborted attempt
+after a failed BReleaseSteamPipe or client module dlclose. The cleanup
+attribute discarded these errors before checking the final SDK unload.
+Host controls with the real wrapper and controlled SDK and syscalls
+produced a 126 release report in all four cases, including pipe failure,
+factory failure and both. Carry child release failure on the original
+SDK scope until shutdown. Always attempt the remaining cleanup once.
+Now only clean EOF after pipe creation emits 126. No report on any
+of the three failures. Twelve scope cases rejected seven injected
+failures and retained five clean releases. All 16 previous descriptor
+cases passed. The initial private fixture needed a signed count fix.
+
+Checked both the scoped branch and working tree under ASan and UBSan.
+The additional local reentry source propagates the same failure field
+to its borrowed factory. Its pre-existing untracked implementation
+stays outside this checkpoint. Additional lifetime suites passed 16,
+29 and 35 cases including the extra release error. The legacy pipe
+suite passed with the opt-in off. Two 11760-byte ARM64 ELF builds
+matched. The disabled build reproduced the installed wrapper exactly.
+No deployment or real SDK teardown claim.
+
+The original Windows SDK still failed before any admitted adapter call
+on Build 213. The observed pipe failure there is a distinct startup
+problem. Test an SDK-initiated connection only with a verified supported
+Wine client integration preserving the live Linux Play authority.
+No title execution, normal game exit, Steam return or qualifying cycle.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Air current-startup.json | 4669523bd08ab2f50e65384af7f3053878782e68db061c9c65a18fba5e226eac |
+| Air current-health.json | d9964b0c2d1e33409945847fbbbd1c682ac3968c965c80d5667715bf0f96a48b |
+| Air connection_log.private | 13b6ee16021fd98ce128a03c789e0787153e332f8ed073348c4d29a9dcf85842 |
+| Air gameprocess_log.private | 6fcaaaff4b3cd46e5fc7c143d5921658a55cd0e09d89ee46a871fb494f35da73 |
+| Air owner.private | 04d2416cc814ee7a2efc1febb21550e2c86c443f0d0f81fc87a8b1c060fabb4c |
+| scoped guest/SteamPlaySDK.h | 4adbc9708aae11e8583ab12f221516effae3f753b0354a42f1b629734a5924df |
+| scoped guest/LoadedClientFactory.inc | 851a70d2f1bb0d19d46f1648c5447d362cc11f3446dafa1000208b1024e53b6d |
+| scoped guest/PlayPipe.inc | 9ad86e3bbe973da274d3bdd85eb6602db2eb7daf7678d2841d08856f3d48d353 |
+| scoped guest/PlayFactoryCalls.inc | 4fd2d11ae5db3c7326deb9c06ad312aaa5804e6fd3dbdc3fe43aea0f63031288 |
+| scoped guest/steam-launch-sdk-observer.c | 931f5cbf0dffe063c50f5261eaaf4a2f3f35a7a011f65798ead947b9ebfad6b1 |
+| scoped tests/pipe-retirement.c | 153cc9439f1d7c4caf54fbdef1722840b6b392071fb8bc574fd32bd3cde5fc8d |
+| scoped tools/test-play-retirement.py | 7ff5ddbd338280f071b94b0ed5f7744fc67790f7223372de7f705ac0c60a7fae |
+| working guest/PlayPipeReentry.inc | 0ac5220aae2a31d21d94af71bca8dfc186d2e7e93c065bc6709f33c1017f304e |
+| working guest/PlayFactoryCalls.inc | 2027f5160ec81eb4cf3ec76c52805c5b5dbe0c1a4b209927d6cf447e5d5244da |
+| ARM64 window.runtime | 0e56b5e5221a0db214ea63232d9a7e181d9dc86858b27e5c18f4b576fa6b3fe5 |
+| ARM64 new.runtime | 60a29fea2b741efe223b5ed349e3f2f0a5f8322cfd42ebdee63e3fd1148e6def |
+| ARM64 again.runtime | 60a29fea2b741efe223b5ed349e3f2f0a5f8322cfd42ebdee63e3fd1148e6def |
+| ARM64 new | 7935ad10fda395a1af21fa485bf5abeb2d423a65c4a74e9c33093c3066781eed |
+| ARM64 again | 7935ad10fda395a1af21fa485bf5abeb2d423a65c4a74e9c33093c3066781eed |
+| ARM64 new.o | bee66ce667fbfc20f1159f195e2c38d2cbba8665ced7fb40e4ca856560c58e27 |
+| PairedMethods.h | 8e946ba1f912d4b775a4c3e2d2b9a3d5c35f0dac13625bdd3bf8e61c7699ebff |
+| ClientUnixTypes.h | 3eb82621bd1918abd257dc2f56e3d9f7c7d0570c5bd10cf62a6858de9c36860d |
+| Client017ABI.h | d276e913804b98799da10b8e90dc79461507a2f18de24c47e6c58562ea6eddf9 |
+| cross.py | d45b4deb8a656a13bfec735d000e3f4a0cfc949c922415566b428c1c39b6ff5f |
+| extra.py | 7871a142ea3c9e4defe2c353d3956df5be5a5e56b66a4a76c438dac719a89529 |
+| nested0 | 6f473e347267959cb5310eb4059d86dc00aa1b85d40f170aa7903da185267f00 |
+| nested1 | 8ad67621eb924c1368d1d6b246b70cf6fe287c10a7b9e31368de3b60144abd5a |
+| nested2 | c1fb80d7efb1ca72ba4766ec950ffb58b5969b0d83d636d3d830a99158ff1c76 |
+| nested0.c | a5cac8179b304fd78d03652fabbefd075d3f58f3dca9d28b7f86f8abaf6cfd1b |
+| nested1.c | 90365cd96c92be9f9b8374510315b6d4b38e0aa568c98b01e0cf81b688fb1be4 |
+| nested2.c | 90365cd96c92be9f9b8374510315b6d4b38e0aa568c98b01e0cf81b688fb1be4 |
+| pre/result | 2f82a3eb0d07c41d60d77fd297cdb578163bdb0f6437fd39f413e287231b8902 |
+| old-wire/prior.json | ea9b4e81fb595206a705aba57c9e17f6ce1782ee198b1825735e9898cb8ec246 |
+| wire-result/evidence.json | 50a540e9d81012a9e4836de9eff825fbaec01988fa87af45ce2f00a29318cb1b |
+| live-wire/evidence.json | 9d815f57af86d59cbf2e721b81cacebd17e02c9fbe16328229cbc31339c72de4 |
+| applied/evidence.json | 9d815f57af86d59cbf2e721b81cacebd17e02c9fbe16328229cbc31339c72de4 |
+| applied/control | 0b74367cf72b5b508c31ccec78590aa6f9787b1f41c14afd0e91f4b0fac8e3cb |
+| applied/pipe-retirement | e6fb9aff6095f662958a6afef9cbf6082e29c69e85f06065974b8db056d724cc |
+| applied/pipe-wrapper.o | 0d0952a54d04181a4faa142a359977a2f7b37e6208ae354ee873e7e7bb1ef3a4 |
+| tools/test-play-pipe.py | d742360b783ba2bc8e9f717412d974e869957261904050e79a11c2e27870c251 |
+| tests/pipe-reentry-control.c | af7aac00c00fc7879c4efc24c21d2b09b79f3c2c4f002632d9af4d156a82807a |
+| tests/pipe-control.c | 4b1d80c540850c2d163bf4564fd56e6cb87eb74030044a9d95a1a8b0bf7801ed |
+| legacy callback-scope | a0ff3cb71ddeb147e081ff07e3ad744bf9a94c72bf2f027ff71f5d2045c021f8 |
+| legacy entry | 96b0d259bbe963543a445838852f6afd238c87e42e047a557a90e30fb5b5bec5 |
+| legacy factory-calls | b2677c64a8cd965d8b4cbeb38179da01315ca622062e55ccdae97100e787bb71 |
+| legacy joined | 80e5fd08273dbb839d6d0eea1177ced4f5ed6c367ba855fcc57c7a004c230a3f |
+| legacy lifecycle | 676ed2d7b5a95fc05b994a63d67617a6fc3e124973b7cc0dd760a8c1ddc82991 |
+| legacy reentry | 139ab782aa17ea68ebbd3050840866725b18271a82a4f520000f464831c3fba9 |
+| legacy waiter | 9ce44a1f343462f7b782f1bdef9156ab6207c73929c3912d17a8667043474cda |
+| legacy window | 1ff1d5dcfca72033197d257cf1c789da9e49030903a6edccae58cbcc76cb49b3 |
+| legacy wine-pipe | e2f9ec4987c3b48c285e1070c4a3252a622551abd6a7cb84be9e1e50a86d7b5e |
+| ARM64 source guest/compatibility.c | 8b9caab0a23331a4bf793d31b92009f18dda1b23b8004f62287c4bc4f3e596b5 |
+| ARM64 source app/LaunchProtocol.h | d6719017716ec0e06e228380787c5f061a82e03c0a7a67cfb896b96be8a8ef49 |
+| ARM64 source guest/PlayClientViews.h | 11976d7baf9f3cc72a9206683cec922b675268579ef752494dce5a8393f068f6 |
+| ARM64 source guest/PlayClientViews.inc | 64a092e41f9af94a3d2c3d3cc5c81a3498c66d1535d474077af77fbd4f4718ab |
+| ARM64 source guest/PlayPipe.h | 7c7bd1757954be24641240c83b63fa0c4587fbea710c82d29f753c839961d1dd |
+| ARM64 source guest/PlayQuery.h | 5d0eee5c529f94a15eefa83860fc6cd4ac95728315cc38d1b221dffed8d3a83b |
+| ARM64 source guest/PlayFactoryWire.inc | ac65e8a5c140ff11a5558cbb04bfe3b0f5b4330065d92ded365572967059e940 |
+| ARM64 source guest/PlayRounds.inc | ca2eb2b2f24a9192553f3c2a2e445ca4fa514a98b7a37fe5a1decf49960e0c89 |
+| ARM64 source guest/PlayPaired.cpp | 1ae97d0d275fd9745ad4161a0e7984b2bfe83c603acb5ed6c4e6164e0d35ff54 |
+| ARM64 source guest/glibc-start.S | 8aa4011f978a02769f5f647b99783bfabe6df0dd80415060eb88bf27bd9f5b10 |
+| Linux libc | 70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13 |
+| linker | 117357c987f9729429b07c7c8ad0fc059fa9973cbed1ad1bb557774854b8a8fa |
+| objcopy | 107fd8c5a585243765cb78bd2ecf1d9e8a56ee4dbfd64ba1ea45652d7c83686e |
+| clang | 04988adaddb282c8c074a1a55f8221452f18f64df3ca0006135f62031710377b |

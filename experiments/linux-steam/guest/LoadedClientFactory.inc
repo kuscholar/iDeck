@@ -6,6 +6,9 @@ extern int dlclose(void *);
 
 struct loaded_client_factory {
     void *module;
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+    int *release_failed;
+#endif
 #ifdef IDECK_LAB_CLIENT017
     void *client017;
 #endif
@@ -17,8 +20,15 @@ struct loaded_client_factory {
  * pipe. It never owns the original SDK user, pipe, or login. */
 static bool release_factory(struct loaded_client_factory *f) {
     void *module=f->module;
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+    int *failed=f->release_failed;
+#endif
     *f=(struct loaded_client_factory){0};
-    return !module || !dlclose(module);
+    bool ok=!module || !dlclose(module);
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+    if (!ok && failed) *failed=1;
+#endif
+    return ok;
 }
 
 static unsigned bind_factory(struct loaded_client_factory *f,void *sdk_client) {

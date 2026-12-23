@@ -72,6 +72,10 @@ static bool resolve_play_factory(struct play_factory_calls *s,
         !sdk || s->owner!=sdk || r->sdk!=sdk->library || !sdk->shutdown ||
         !r->sdk || !owner_live(r)) goto fail;
     for (size_t i=0;i<sizeof version;i++) if (name[i]!=version[i]) goto fail;
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+    /* Register before bind, which can release a partially bound module. */
+    r->factory.release_failed=&sdk->release_failed;
+#endif
     if (bind_factory(&r->factory,s->client)) goto fail;
     r->account=dlsym(r->sdk,"SteamAPI_ISteamUser_GetSteamID");
     if (!factory_owner_matches(s,sdk)) goto fail;

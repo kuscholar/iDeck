@@ -30,7 +30,11 @@ static bool close_pipe(struct play_rounds *s) {
     s->user=0;
     /* ConnectToGlobalUser borrows the existing global user. As in Valve's
      * lsteamclient initialization, close just the new communication pipe. */
-    return !p || (p!=s->owner_pipe && s->release && s->release(s->factory.client,p));
+    bool ok=!p || (p!=s->owner_pipe && s->release && s->release(s->factory.client,p));
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+    if (!ok && s->factory.release_failed) *s->factory.release_failed=1;
+#endif
+    return ok;
 }
 static void end_play_rounds(struct play_rounds *s) {
     close_pipe(s);
@@ -87,6 +91,9 @@ static unsigned open_pipe(struct play_rounds *s,struct ideck_play_sdk_scope *sdk
     if (checked_views(s->sdk,q->appid,&verified)) return 1;
     /* Keep the exact factory result that matched the initialized SDK.
      * Never reacquire a different client to allocate the pipe. */
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+    s->factory.release_failed=&sdk->release_failed;
+#endif
     if (bind_factory(&s->factory,verified)) return 19;
     return allocate_play_pipe(s,sdk,false);
 }

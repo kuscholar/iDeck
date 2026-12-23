@@ -8,6 +8,11 @@
 struct ideck_play_sdk_scope {
     void *library;
     void (*shutdown)(void);
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+    /* Local to this wait. A failed child release survives cleanup of
+     * the client's transient views and prevents a retirement receipt. */
+    int release_failed;
+#endif
 #ifdef IDECK_COMPAT_PLAY_QUERY
     uint32_t observed_appid;
 #ifdef IDECK_LAB_GLOBAL_PIPE
