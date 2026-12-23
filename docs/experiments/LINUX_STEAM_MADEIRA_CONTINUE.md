@@ -1,3 +1,52 @@
+## Build 219 observed launch order and 220 client binding, December 23 EST
+
+The Air ran interactive Steam in waves one and three with the updater
+in wave two. Only wave two could prepare a title in 219. Bind original
+Ratatan preparation to a live matching generation with no prior Play.
+See `run83.dec23_b220_live`.
+
+The first 219 startup logged on at 06:34:48 UTC, then Web Helper
+reported a binary change at 06:35:00. Client LogOff followed at
+06:35:01, shutdown at 06:35:04, guest wait zero, no Play or input.
+190 of 190 guarded stacks reserved. No recursive retry. The ARM64
+helper and steamclient.so sampled after shutdown matched prior 186
+hashes. The log alone cannot prove a file replacement or its cause.
+
+Checked the idle end screen and launched the same signed 219 once.
+PID 43365 started directly in wave one after file verification.
+Ratatan loaded on the real Big Picture home screen. The Air accepted
+Steam menu, Power, Exit Steam and Confirm with eight guest pointer jobs
+and zero failures, before any title attempt. Guest status was zero.
+Restart Steam in the same Lab led to pending update extraction on
+wave two. Steam finished at 06:49:05 UTC. Its exit 42 and completed
+drain allowed one automatic restart. Wave three logged on at 06:50:15
+and rendered the Ratatan card. No second credentials or Play. This
+operator-driven lifecycle check cannot qualify as a game return.
+At sequence 79, 326 reservations succeeded, no stack hole, metadata
+or file backend failures. The old ordinal check would reject both
+interactive waves before the title setup. No game attempted on 219.
+
+220 preserves the original diagnostic restriction and checks the live
+generation twice for original Ratatan preparation. Require the same
+observed generation in 1 through 3, an owned file policy and no prior
+submission, completion, pending shared capture or SDK sequence. Check
+again at JIT admission. This does not infer a license from a wave,
+frame or library entry. The original bound Play, subscription, title,
+prefix, layout and Wine checks remain. The extracted Swift predicate
+passed 576 host cases covering zero, stale, out of range and previously
+used inputs. On the Air also require a visible responsive title page.
+
+After repeated no-input checks and an active Steam screensaver,
+only the idle 219 Lab was retired. 684171264 bytes remained. Verified
+two compressed installer cache files against the local Steam catalog,
+two independent backups and a fresh pull. Offloaded 169354168 bytes
+only during the in-place install. Both files restored before launch
+and hashes verified from the device. Ratatan manifest unchanged.
+The signed 220 upgrade succeeded at 852369408 available bytes. A
+single launch matched PID 44013 and Steam started extracting a
+pending update. Next verify the active generation, title page,
+preparation, a single real Play, Wine reservation and first game input.
+
 ## Build 218 CEF stack failure and 219 control, December 23 EST
 
 The 218 file reserve worked for partial pages. Two webhelper threads

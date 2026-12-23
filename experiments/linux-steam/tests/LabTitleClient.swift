@@ -119,7 +119,7 @@ private final class LabOwnedTitlePath {
                   viewer.view.window?.rootViewController === viewer,
                   viewer.presentedViewController == nil else { return }
             let wave = liveWave()
-            guard wave == 2, IDECKLabSteamInputAdmissionForViewer(viewer) == .ready,
+            guard canPrepare(wave), IDECKLabSteamInputAdmissionForViewer(viewer) == .ready,
                   let support = FileManager.default.urls(for: .applicationSupportDirectory,
                                                          in: .userDomainMask).first else {
                 NSLog("IDECK_OWNED_TITLE_PATH_V1 operator_admission_not_ready")
@@ -138,6 +138,28 @@ private final class LabOwnedTitlePath {
             button.leadingAnchor.constraint(equalTo: viewer.view.safeAreaLayoutGuide.leadingAnchor, constant: 16),
             button.bottomAnchor.constraint(equalTo: viewer.view.safeAreaLayoutGuide.bottomAnchor, constant: -64)
         ])
+    }
+
+    // An update can occupy an entire wave. The ordinal alone cannot
+    // distinguish it from the interactive client. This check only permits
+    // preparation. The first subscribed Play still has to bind the runtime.
+    private static func canPrepare(_ wave: UInt32) -> Bool {
+        guard original else { return wave == 2 }
+        #if IDECK_LAB_ORIGINAL_TITLE
+        var prior = ideck_game_file_observation()
+        guard ideck_game_file_policy_observation(&prior) == 0 else { return false }
+        return freshPlayWindow(wave, current: liveWave(), submitted: prior.submitted,
+                               completed: prior.completed_sequence, pending: prior.pending_shared_sequence,
+                               sdk: prior.sdk_sequence)
+        #else
+        return false
+        #endif
+    }
+
+    private static func freshPlayWindow(_ wave: UInt32, current: UInt32, submitted: UInt64,
+                                        completed: UInt64, pending: UInt64, sdk: UInt64) -> Bool {
+        (1...3).contains(wave) && current == wave &&
+            submitted == 0 && completed == 0 && pending == 0 && sdk == 0
     }
 
     private static func liveWave() -> UInt32 {
@@ -224,7 +246,7 @@ private final class LabOwnedTitlePath {
 
     @MainActor
     private func armQuery() {
-        guard live, jit_check_debugged(), StikJITHelper.ready,
+        guard live, Self.canPrepare(wave), jit_check_debugged(), StikJITHelper.ready,
               !StikJITHelper.poolTaken, ideck_air_arm() == 1 else {
             finish("arm_refused")
             return

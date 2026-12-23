@@ -1,5 +1,12 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Build 219 observed launch order and 220 client binding, December 23 EST
+
+The Air ran interactive Steam in waves one and three with the updater
+in wave two. Only wave two could prepare a title in 219. Bind original
+Ratatan preparation to a live matching generation with no prior Play.
+See `run83.dec23_b220_live`.
+
 ## Build 218 CEF stack failure and 219 control, December 23 EST
 
 The 218 file reserve worked for partial pages. Two webhelper threads
