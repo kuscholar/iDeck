@@ -1,3 +1,62 @@
+## Ratatan on the selected Air 4 and a bounded callback test, Dec 22 to 23 EST
+
+Build 215, PID 40624, wave 2. Same startup, Steam connection and game
+log hashes through samples 192, 267, 271, 274 and 277. After matching
+the owner, two screen samples and an empty target, iphone-control tapped
+the saver at (595,789). It remained visible at seven seconds and in the
+next read. With the same checks, (860,786) restored Ratatan Game Info
+within seven seconds. Samples 271 to 273 and 277 to 278 had 1275 to
+1288 and 1316 to 1323 frame calls. Pointer jobs 10 to 12 to 14,
+two key jobs, zero failed. The change of position and extra elapsed
+time are confounded. Game Info still showed the diagnostic Steam Play
+tool and cloud out of sync. No conflict dialog, interruption of another
+computer, save choice, new Play, game start or return.
+
+The installed Swift launcher sets MADEIRA_EXE to the attempt's
+client.exe at line 333. The last matched 213 record still shows
+Windows InitFlat failure at stage 4, status 42, IPC category 3 with
+zero native calls. The [Wine loading step](https://github.com/ValveSoftware/wine/blob/957ac7cfa4f533fe995b3cccdddf9646b25f16f0/dlls/ntdll/loader.c#L2187-L2196)
+is separate from Unix table selection. Require an original SDK
+request reaching the verified adapter from this Play without changing
+Valve images or weakening checks. The current diagnostic cannot run
+the title. Repeating it would not test the new callback code.
+
+Independent host test. Can the dedicated Linux pipe deliver a fieldless
+callback and release SDK memory before a potentially interrupted reply?
+IDECK_LAB_PIPE_EVENTS requires typed views, a distinct protocol, the
+existing owner and a fresh factory check. Linux polls only the dedicated
+pipe, releases each borrowed callback there once and rechecks ownership.
+Only an empty result or the allowlisted fieldless ID crosses. Unknown
+events fail the attempt. Windows receives local zero padding and must
+revalidate the User view before freeing its copy. Slots 6, 7 and 8 keep
+the 4096-entry bound, 14 wire messages and existing call ceiling.
+
+Compared [Valve's callback lifetime](https://partner.steamgames.com/doc/sdk/api#manual_dispatch),
+[ISteamUtils events](https://partner.steamgames.com/doc/api/ISteamUtils)
+and [pinned Windows calls](https://github.com/ValveSoftware/Proton/blob/e78e12322b45bb31e95420a98d41e9aa13c2c07f/lsteamclient/steamclient_main.c#L482-L554).
+Only SteamShutdown, AppResumingFromSuspend and FloatingGamepadTextInputDismissed
+are covered. The PE ignores the second receive status. A boolean alone
+does not prove delivery. Tests require receive and release. Controlled
+heap and SDK methods, simulated mappings, no pending hooks, async results,
+overlay handling or general callback pump. A real application would
+also need a supported way to service later calls beyond this short test.
+
+Host ASan/UBSan with the pinned Windows call sites and Unix adapter
+passed 144 cases and 48 wrapper lifetime checks in the isolated branch
+snapshot, plus 99 legacy cases. The working SDK-first x64 and ARM64EC
+configurations each passed 144, two additional binding refusals and 48
+wrapper checks. Previous format passed 119 plus two and 39. Earlier
+142-case controls preceded two output overlap refusals. Tested empty,
+repeated delivery, stale cookies, wrong pipe, user, ID and size, owner
+loss, missing exports, early close, replay, failed release and short I/O.
+The earlier separate Linux borrow exceeded the 12288-byte ceiling at
+12480. Compiler variants and additional acknowledgments did not fit.
+Immediate release and local copy validation produced two identical
+12272-byte ARM64 wrappers with nine unchanged program headers each after
+section removal. Baseline 11888 reproduced. iOS arm64 bridge and client
+objects compiled. No new device build or installation. Zero qualifying
+cycles. See `run83.dec23_b215_pipe_events` for hashes.
+
 ## One Linux client and the retained Air 4 display
 
 Build 214 negotiated hextile at 03:20:12 and logged image cleanup

@@ -1,5 +1,12 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Air 4 Game Info and callback lifetime, December 23 EST
+
+Two checked screen taps restored the Ratatan page on Build 215.
+Fieldless callback tests passed on the host. The original Windows
+SDK still needs a supported connection to the active Linux client.
+No new Play or game execution. See `run83.dec23_b215_pipe_events`.
+
 ## Air 4 remained interactive past the prior XIO interval, 2026-12-22 EST
 
 The same Lab restored Game Info after an idle saver. No observed

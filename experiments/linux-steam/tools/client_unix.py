@@ -22,8 +22,14 @@ METHODS = {
 }
 
 
-def generate(root, out, *, known_interface=False, pipe_views=False):
+def generate(root, out, *, known_interface=False, pipe_views=False, pipe_events=False):
     methods = dict(METHODS)
+    if pipe_events:
+        if not (known_interface and pipe_views):
+            raise ValueError('Pipe events require pipe views')
+        methods['steamclient_Steam_BGetCallback'] = (6, 29)
+        methods['steamclient_callback_message_receive'] = (7, 16)
+        methods['steamclient_Steam_FreeLastCallback'] = (8, 5)
     slots_client = {0: 'CreateSteamPipe', 1: 'BReleaseSteamPipe',
                     2: 'ConnectToGlobalUser', 15: 'GetISteamApps'}
     if pipe_views:
@@ -59,6 +65,19 @@ def generate(root, out, *, known_interface=False, pipe_views=False):
                       'b8b621ef50defc545113a6f81236fff7bbf5ae430b7f62828a2d79eaabd35da9')
         blocks.append(part(unix, '\nstruct steamclient_Steam_IsKnownInterface_params\n', '\n};'))
         sites.append('static ' + part(main, '\nint8_t CDECL Steam_IsKnownInterface(', '\n}'))
+    if pipe_events:
+        structs = pinned(root / 'steamclient_structs_generated.h',
+                         'b193d004f55886175079931683c072e676245e98353ad524a3078ffb97185633')
+        msg = part(structs, '\nstruct w64_CallbackMsg_t\n', '\n};')
+        msg = msg.replace('W64_PTR(uint8_t *m_pubParam, m_pubParam, uint8_t *);', 'uint8_t *m_pubParam;')
+        blocks.extend(['#pragma pack(push,8)', msg, '#pragma pack(pop)',
+                       'typedef struct w64_CallbackMsg_t w_CallbackMsg_t;',
+                       '_Static_assert(sizeof(w_CallbackMsg_t)==24,"Windows x64 callback");'])
+        for name in ('Steam_BGetCallback', 'callback_message_receive', 'Steam_FreeLastCallback'):
+            blocks.append(part(unix, '\nstruct steamclient_' + name + '_params\n', '\n};'))
+        sites.append('static void *last_callback_data;')
+        for name in ('Steam_FreeLastCallback', 'Steam_BGetCallback'):
+            sites.append('static ' + part(main, '\nint8_t CDECL ' + name + '(', '\n}'))
     for name in methods:
         if name.startswith(CLIENT) or name == SUB:
             blocks.append(part(types, '\nstruct ' + name + '_params\n', '\n};'))

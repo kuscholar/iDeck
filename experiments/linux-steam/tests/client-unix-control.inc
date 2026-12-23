@@ -61,7 +61,16 @@ static const char exact_name[]="SteamClient023";
 static const char exact_apps[]="STEAMAPPS_INTERFACE_VERSION009";
 static void *allowed_block;
 static size_t allowed_size;
+#ifdef IDECK_LAB_PIPE_EVENTS
+static w_CallbackMsg_t event_msg;
+static uint8_t event_byte;
+#endif
 int ideck_client_region(const void *p,size_t n,int write) {
+#ifdef IDECK_LAB_PIPE_EVENTS
+    if (write && p==&event_msg && n==sizeof event_msg) return mode!=386;
+    if ((mode==393 || mode==394) && write && n==1) abort();
+    if (write && p==&event_byte && n==1) return mode!=388;
+#endif
     if (mode==144 && write && p==&factory_rc) return 0;
     if (write) return (p==allowed_block && n==allowed_size) ||
         (p==allowed_rc && n==sizeof factory_rc);
@@ -98,6 +107,12 @@ static int dispatch(unsigned code,void *p,size_t n) {
     if (code==0 && dispatched==4 && mode==322)
         ((struct steamclient_init_params *)p)->steam_app_id="2949321";
 #endif
+#ifdef IDECK_LAB_PIPE_EVENTS
+    if (code==7 && mode==387) ++((struct steamclient_callback_message_receive_params *)p)->cookie;
+    if (code==7 && mode==389) event_msg.m_iCallback=703;
+    if (code==7 && mode==393) event_msg.m_pubParam=(uint8_t *)&event_msg.m_iCallback;
+    if (code==7 && mode==394) event_msg.m_pubParam=(uint8_t *)p;
+#endif
     ++dispatched;
     allowed_block=p;
     allowed_size=n;
@@ -127,7 +142,31 @@ static char temp_path_buffer[4096];
 #define TRACE(...) ((void)0)
 #define IsBadStringPtrA(a,n) ((void)0)
 #define STEAMCLIENT_CALL(f,p) dispatch(unix_##f,p,sizeof *(p))
+#ifdef IDECK_LAB_PIPE_EVENTS
+/* The original PE functions allocate one byte for these events.
+ * Overlay input and the separate hook queue are outside this fixture. */
+#define HeapAlloc(h,f,n) (assert((n)==1),&event_byte)
+#define HeapFree(h,f,p) assert((p)==&event_byte)
+#define execute_pending_callbacks() ((void)0)
+#define FIXME(...) abort()
+#define SetEvent(e) abort()
+#define keybd_event(a,b,c,d) abort()
+#define WaitForSingleObject(h,t) (abort(),0)
+#define WAIT_TIMEOUT 258
+#define ResetEvent(h) abort()
+#endif
 #include "ClientEntryCalls.inc"
+#ifdef IDECK_LAB_PIPE_EVENTS
+#undef HeapAlloc
+#undef HeapFree
+#undef execute_pending_callbacks
+#undef FIXME
+#undef SetEvent
+#undef keybd_event
+#undef WaitForSingleObject
+#undef WAIT_TIMEOUT
+#undef ResetEvent
+#endif
 #undef STEAMCLIENT_CALL
 
 #include "WindowsClientView.inc"
@@ -294,6 +333,34 @@ static int run_entry(void) {
 #ifdef IDECK_LAB_APPS_SESSION
 #ifdef IDECK_LAB_VERSION_VIEWS
 #ifdef IDECK_LAB_PIPE_VIEWS
+#ifdef IDECK_LAB_PIPE_EVENTS
+    if (mode>=370 && mode<=394) {
+        for (unsigned t=0;t<(mode==374 ? 2u : 1u);t++) {
+            event_byte=0xa5;
+            int hit=Steam_BGetCallback(pipe+(mode==385),&event_msg,NULL);
+            /* Upstream ignores the receive status. Never score the PE
+             * boolean without the status and the paired release. */
+            if (status) return dispatched;
+            if (mode==370) { assert(!hit && !last_callback_data); break; }
+            assert(hit && !event_byte && event_msg.m_pubParam==&event_byte &&
+                   event_msg.m_hSteamUser==user && event_msg.m_cubParam==1 &&
+                   event_msg.m_iCallback==(mode==372 ? 704 : mode==373 ? 738 : 736));
+            if (mode==390) {
+                assert(!winISteamClient_SteamClient023_BReleaseSteamPipe(client,pipe));
+                return dispatched;
+            }
+            if (mode==392) {
+                struct steamclient_callback_message_receive_params again={.w_msg=&event_msg};
+                assert(dispatch(7,&again,sizeof again)==CLIENT_DENIED);
+                return dispatched;
+            }
+            if (!Steam_FreeLastCallback(pipe+(mode==391))) return dispatched;
+            assert(!status && !views.event && !last_callback_data);
+        }
+        assert(winISteamClient_SteamClient023_BReleaseSteamPipe(client,pipe));
+        return 0;
+    }
+#endif
     if (mode>=350 && mode<=366) {
         /* Repeated calls must recheck Linux even on a Windows cache hit. */
         if (mode==363) client->u_iface.handle=IDECK_APP_BUILD;
@@ -511,7 +578,21 @@ int main(int argc,char **argv) {
     assert(session_reply(&reply,6,IDECK_GET_USER,true));
     assert(!session_reply(&reply,6,IDECK_GET_UTILS,true));
     assert(!session_reply(&reply,6,IDECK_KNOWN_USER,true));
-    assert(used==11 && ideck_wine_client_table[3462] && ideck_wine_client_table[3466]);
+#ifdef IDECK_LAB_PIPE_EVENTS
+    old_open.kind=0xc1515149u;
+    assert(!session_method(&old_open,1));
+    assert(used==14 && ideck_wine_client_table[6] && ideck_wine_client_table[7] &&
+           ideck_wine_client_table[8] && !ideck_wine_client_table[5]);
+    assert(session_allowed(12,IDECK_POLL) && !session_allowed(13,IDECK_POLL));
+    reply.kind=round_kind(IDECK_POLL)+0x10000u;
+    reply.appid=703;
+    assert(!session_reply(&reply,6,IDECK_POLL,true));
+    reply.appid=2949320;
+    assert(!session_reply(&reply,6,IDECK_POLL,true));
+#else
+    assert(used==11);
+#endif
+    assert(ideck_wine_client_table[3462] && ideck_wine_client_table[3466]);
 #else
     assert(used==9);
 #endif
@@ -540,6 +621,13 @@ int main(int argc,char **argv) {
         if (mode>=353 && mode<=364) assert(!wuser.u_iface.handle && !wutils.u_iface.handle);
     }
 #endif
+#ifdef IDECK_LAB_PIPE_EVENTS
+    if (mode>=370 && mode<=394) {
+        unsigned polls=mode==374 ? 2 : (mode<383 || mode>386);
+        assert(event_polls==polls && event_frees==(mode==370 ? 0 : polls));
+        assert(closed_pipe==1 && opened_pipe==1 && stopped==1);
+    }
+#endif
     if (mode>=333 && mode<=343) assert(known_queries==(mode>=337 && mode<=340));
 #endif
 #ifdef IDECK_LAB_CURRENT_VIEWS
@@ -547,10 +635,10 @@ int main(int argc,char **argv) {
 #ifdef IDECK_LAB_APPS_SESSION
     if (!step) {
         assert(initialized==1 && stopped==1 && opened_pipe==1 && connected==1 && closed_pipe==1);
-        assert(lab_calls.calls==(mode==300 ? 5 : mode==307 || mode==325 ? 15 :
+        assert(lab_calls.calls==(mode==370 ? 7 : mode==374 ? 15 : mode==300 ? 5 : mode==307 || mode==325 ? 15 :
                                  mode==312 || mode==332 || mode==352 ? 12 : mode==0 ? 8 : 10));
         assert(known_queries==(mode==325 ? 4 : mode==332 ? 2 : mode==310 || mode==312 || mode==330 || mode==331));
-        assert(client_constructions==1 && app_constructions==(mode!=300));
+        assert(client_constructions==1 && app_constructions==(mode!=300 && mode<370));
         assert(dispatched==lab_calls.calls+1);
     }
 #else

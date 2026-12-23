@@ -1,5 +1,32 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later WITH Madeira-Converter-Exception */
 /* Linux thread only. No Wine pointer, handle or interface name on the wire. */
+#ifdef IDECK_LAB_PIPE_EVENTS
+/* Same Linux callback ABI as the dedicated-pipe lifetime control. An
+ * unsupported event fails this attempt. Never skip it to report empty. */
+static unsigned poll_pipe_event(struct play_factory_calls *s) {
+    struct play_rounds *r=&s->rounds;
+    struct event_message msg={0};
+    _Static_assert(sizeof msg==24 && __builtin_offsetof(struct event_message,size)==16,
+                   "Linux arm64 callback ABI");
+    int8_t (*get)(int32_t,struct event_message *,int32_t *)=
+        dlsym(r->factory.module,"Steam_BGetCallback");
+    int8_t (*release)(int32_t)=dlsym(r->factory.module,"Steam_FreeLastCallback");
+    if (!get || !release) return 0;
+    int8_t got=get(r->pipe,&msg,NULL);
+    if (!got) return IDECK_NO_EVENT;
+    /* Copy only the ID of a fieldless event and retire the Linux
+     * borrow immediately. No SDK memory survives a descriptor write. */
+    unsigned id=got==1 && msg.user==r->user && msg.size==1 && msg.payload &&
+        session_event(msg.kind) ? (unsigned)msg.kind : 0;
+    if (release(r->pipe)!=1) {
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+        s->owner->release_failed=1;
+#endif
+        return 0;
+    }
+    return id;
+}
+#endif
 static bool factory_round(struct play_factory_calls *s,struct ideck_play_sdk_scope *sdk,
                           const struct ideck_play_query *q,struct ideck_play_query *r) {
     static const char name[]="SteamClient023";
@@ -21,6 +48,9 @@ static bool factory_round(struct play_factory_calls *s,struct ideck_play_sdk_sco
         bool recheck=i==IDECK_RECHECK || i==IDECK_RESELECT;
 #ifdef IDECK_LAB_APPS_SESSION
         recheck=recheck || session_query(i);
+#ifdef IDECK_LAB_PIPE_EVENTS
+        recheck=recheck || i==IDECK_POLL;
+#endif
 #elif defined(IDECK_LAB_KNOWN_INTERFACE)
         recheck=recheck || i==IDECK_VERSION_OPEN || i==IDECK_KNOWN_APPS;
 #endif
@@ -28,6 +58,12 @@ static bool factory_round(struct play_factory_calls *s,struct ideck_play_sdk_sco
             bool ok=s->rounds.user>0 && s->rounds.apps009 &&
                 s->rounds.factory.client==s->client;
             uint32_t value=q->appid;
+#ifdef IDECK_LAB_PIPE_EVENTS
+            if (ok && i==IDECK_POLL) {
+                value=poll_pipe_event(s);
+                ok=value && factory_owner_matches(s,sdk);
+            }
+#endif
 #ifdef IDECK_LAB_PIPE_VIEWS
             /* factory_owner_matches resolves both typed interfaces through
              * the SDK on our dedicated pipe and checks identity against
@@ -86,6 +122,9 @@ static bool apps_session_round(struct play_factory_calls *s,struct ideck_play_sd
     /* Never accept a naked lookup, two opens, an intervening read or a
      * close with a half-finished lookup, even from a stale native peer. */
     bool lookup=op==IDECK_RESELECT || session_version(op);
+#ifdef IDECK_LAB_PIPE_EVENTS
+    lookup=lookup || op==IDECK_POLL;
+#endif
     if (!op || !r || !s->rounds.next || lookup!=s->lookup_pending ||
         (seq<=IDECK_CONNECT ? op!=s->rounds.next :
         (s->phase!=CALLS_PIPE_CREATED || !s->rounds.apps009 || s->rounds.user<=0))) {

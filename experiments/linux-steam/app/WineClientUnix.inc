@@ -35,12 +35,20 @@ extern int ideck_client_region(const void *,size_t,int);
 enum { CLIENT_DENIED=(int32_t)0xc0000022, CLIENT_ERROR=(int32_t)0xc0000001 };
 static struct {
     uint64_t client,apps;
+#ifdef IDECK_LAB_PIPE_EVENTS
+    w_CallbackMsg_t *message;
+    unsigned event,cookie;
+#endif
     int32_t pipe,user;
     int busy;
 } views;
 static int client_text(const char *s,const char *expected,size_t len) {
     return s && ideck_client_region(s,len,0) && !memcmp(s,expected,len);
 }
+#ifdef IDECK_LAB_PIPE_EVENTS
+/* Local phases, never valid wire methods. */
+enum { EVENT_COPIED=64, EVENT_VALIDATED };
+#endif
 enum client_entry { ENTRY_REFUSED, ENTRY_FIRST, ENTRY_REPEAT, ENTRY_VERSION };
 static enum client_entry client_enter(unsigned previous,void *block,size_t bytes) {
     if (!ideck_wine_client_caller() || !block || !ideck_client_region(block,bytes,1)) return 0;
@@ -67,16 +75,23 @@ static enum client_entry client_enter(unsigned previous,void *block,size_t bytes
     unsigned last=lab_calls.completed;
     bool connected=last==IDECK_CONNECT || last==IDECK_APP_BUILD ||
         last==IDECK_APP_SUBSCRIBED || last==IDECK_RESELECT || session_query(last);
+#ifdef IDECK_LAB_PIPE_EVENTS
+    if (last==EVENT_COPIED) connected=true;
+#endif
     if ((!previous && connected) || (previous==IDECK_OPEN && last==IDECK_RECHECK)) {
         previous=last;
         entry=ENTRY_REPEAT;
-    } else if (connected && (previous==IDECK_CONNECT || previous==IDECK_APP_BUILD ||
+    } else if (connected &&
+#ifdef IDECK_LAB_PIPE_EVENTS
+               last!=EVENT_COPIED &&
+#endif
+               (previous==IDECK_CONNECT || previous==IDECK_APP_BUILD ||
                              previous==IDECK_APP_SUBSCRIBED)) previous=last;
     const unsigned limit=IDECK_SESSION_LIMIT;
 #else
     const unsigned limit=IDECK_ROUNDS;
 #endif
-    /* One local GetISteamApps call in addition to the wire steps. */
+    /* Local and wire calls share the original admission ceiling. */
     int ok=ideck_client_mapped(client_image) && lab_caller_locked() && !views.busy &&
         lab_calls.completed==previous && lab_calls.calls<limit+1;
     if (ok) { views.busy=1; ++lab_calls.calls; }
@@ -120,6 +135,11 @@ static int32_t client_init(void *block) {
     unsigned step=IDECK_OPEN;
 #if defined(IDECK_LAB_REPEAT_FACTORY) || defined(IDECK_LAB_APPS_SESSION)
     if (entry==ENTRY_REPEAT) step=IDECK_RECHECK;
+#ifdef IDECK_LAB_PIPE_EVENTS
+    /* FreeLastCallback first reloads the client. Revalidate the pipe's
+     * User view before the PE frees its copy. Linux already released. */
+    if (entry==ENTRY_REPEAT && views.event) step=IDECK_GET_USER;
+#endif
 #ifdef IDECK_LAB_KNOWN_INTERFACE
     if (entry==ENTRY_VERSION) step=IDECK_VERSION_OPEN;
 #endif
@@ -130,6 +150,9 @@ static int32_t client_init(void *block) {
         client_text(p->steam_app_id,"2949320",8) &&
         p->ignore_child_processes_unset==1 && !p->ignore_child_processes &&
         client_send(step,&result);
+#ifdef IDECK_LAB_PIPE_EVENTS
+    if (step==IDECK_GET_USER) return client_leave(ok && result==1,EVENT_VALIDATED);
+#endif
     return client_leave(ok,step);
 }
 static int32_t client_factory(void *block) {
@@ -260,6 +283,68 @@ static int32_t client_known_interface(void *block) {
     return status;
 }
 #endif
+#ifdef IDECK_LAB_PIPE_EVENTS
+/* Slot 6 exposes only a fieldless callback from this poll. No callbacks
+ * from a different pipe or earlier call are eligible for slot 7. */
+static int event_output(w_CallbackMsg_t *msg,void *args,size_t n) {
+    uintptr_t m=(uintptr_t)msg, a=(uintptr_t)args;
+    return msg && !(m%_Alignof(w_CallbackMsg_t)) &&
+        (m<a ? a-m>=sizeof *msg : m-a>=n) &&
+        ideck_client_region(msg,sizeof *msg,1);
+}
+static int32_t client_poll(void *block) {
+    struct steamclient_Steam_BGetCallback_params *p=block;
+    if (!client_enter(IDECK_RECHECK,p,sizeof *p)) return CLIENT_DENIED;
+    w_CallbackMsg_t *msg=p->w_msg;
+    uint32_t id=0;
+    int ok=retained_client_views() && !views.event && !p->ignored &&
+        !p->_ret && !p->cookie && p->pipe==(uint32_t)views.pipe &&
+        lab_calls.calls+4<=IDECK_SESSION_LIMIT+1 && event_output(msg,p,sizeof *p) &&
+        client_send(IDECK_POLL,&id) && event_output(msg,p,sizeof *p) && p->w_msg==msg;
+    if (ok && id==IDECK_NO_EVENT) return client_leave(1,IDECK_CONNECT);
+    if (!ok || !session_event(id)) return client_leave(0,IDECK_POLL);
+    views.event=id;
+    views.message=msg;
+    views.cookie=lab_calls.calls;
+    int32_t status=client_leave(1,IDECK_POLL);
+    if (!status) {
+        *msg=(w_CallbackMsg_t){.m_hSteamUser=views.user,.m_iCallback=(int32_t)id,.m_cubParam=1};
+        p->cookie=views.cookie;
+        p->_ret=1;
+    }
+    return status;
+}
+static int32_t client_receive(void *block) {
+    struct steamclient_callback_message_receive_params *p=block;
+    if (!client_enter(IDECK_POLL,p,sizeof *p)) return CLIENT_DENIED;
+    w_CallbackMsg_t *msg=p->w_msg;
+    int ok=views.cookie && p->cookie==views.cookie && msg==views.message &&
+        event_output(msg,p,sizeof *p) && msg->m_hSteamUser==views.user &&
+        msg->m_iCallback==(int32_t)views.event && msg->m_cubParam==1 &&
+        msg->m_pubParam;
+    /* The one Windows byte is padding. It must be independent of
+     * both parameter blocks. Never read Linux event memory. */
+    if (ok) {
+        uint8_t *byte=msg->m_pubParam;
+        ok=(uintptr_t)byte-(uintptr_t)p>=sizeof *p &&
+            (uintptr_t)byte-(uintptr_t)msg>=sizeof *msg && ideck_client_region(byte,1,1);
+        if (ok) *byte=0;
+    }
+    views.message=NULL;
+    views.cookie=0;
+    return client_leave(ok,EVENT_COPIED);
+}
+static int32_t client_free_event(void *block) {
+    struct steamclient_Steam_FreeLastCallback_params *p=block;
+    if (!client_enter(EVENT_VALIDATED,p,sizeof *p)) return CLIENT_DENIED;
+    int ok=retained_client_views() && session_event(views.event) && !p->_ret &&
+        p->pipe==(uint32_t)views.pipe;
+    views.event=0;
+    int32_t status=client_leave(ok,IDECK_GET_USER);
+    if (!status) p->_ret=1;
+    return status;
+}
+#endif
 static int32_t client_release(void *block) {
     struct ISteamClient_SteamClient023_BReleaseSteamPipe_params *p=block;
 #ifdef IDECK_LAB_KNOWN_INTERFACE
@@ -279,6 +364,9 @@ static int32_t client_release(void *block) {
  * indices, widen the Wine guard, or route a Steam module to lab_pump. */
 int32_t (*const ideck_wine_client_table[4096])(void *)={
 #if defined(IDECK_LAB_KNOWN_INTERFACE) || defined(IDECK_LAB_APPS_SESSION)
+#ifdef IDECK_LAB_PIPE_EVENTS
+    [6]=client_poll, [7]=client_receive, [8]=client_free_event,
+#endif
     [10]=client_known_interface,
 #endif
     [0]=client_init, [4]=client_factory, [151]=client_subscribed, [174]=client_build,

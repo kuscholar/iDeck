@@ -12652,3 +12652,18 @@ Steam connection and game process log hashes. No XIO through the
 does not establish recovery from a disconnect. No Play, save choice
 or interruption of any other machine. Zero qualifying runs.
 See `run83.dec22_b215_late_display` for hashes.
+
+#### Air 4 saver input and diagnostic tool readback
+
+Build 215, PID 40624, wave 2. Same startup, Steam connection and game
+log hashes through samples 192, 267, 271, 274 and 277. After matching
+the owner, two screen samples and an empty target, iphone-control tapped
+the saver at (595,789). It remained visible at seven seconds and in the
+next read. With the same checks, (860,786) restored Ratatan Game Info
+within seven seconds. Samples 271 to 273 and 277 to 278 had 1275 to
+1288 and 1316 to 1323 frame calls. Pointer jobs 10 to 12 to 14,
+two key jobs, zero failed. The change of position and extra elapsed
+time are confounded. Game Info still showed the diagnostic Steam Play
+tool and cloud out of sync. No conflict dialog, interruption of another
+computer, save choice, new Play, game start or return.
+See `run83.dec23_b215_pipe_events` for hashes.

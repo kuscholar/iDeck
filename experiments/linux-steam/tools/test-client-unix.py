@@ -21,7 +21,10 @@ parser.add_argument('--known-interface', action='store_true', help='Ask the Linu
 parser.add_argument('--apps-session', action='store_true', help='Serve on-demand Apps009 calls on one live pipe')
 parser.add_argument('--version-views', action='store_true', help='Query current Linux utility and user interface versions')
 parser.add_argument('--pipe-views', action='store_true', help='Resolve User and Utils on the dedicated pipe')
+parser.add_argument('--pipe-events', action='store_true', help='Exercise fieldless events and PE release')
 args = parser.parse_args()
+if args.pipe_events and not args.pipe_views:
+    parser.error('--pipe-events requires --pipe-views')
 if args.pipe_views and not args.version_views:
     parser.error('--pipe-views requires --version-views')
 if args.version_views and not args.apps_session:
@@ -33,7 +36,7 @@ if args.known_interface and not args.repeat_factory:
 out = args.output.absolute()
 out.mkdir(mode=0o700)
 generate(args.upstream, out, known_interface=args.known_interface or args.apps_session,
-         pipe_views=args.pipe_views)
+         pipe_views=args.pipe_views, pipe_events=args.pipe_events)
 if args.repeat_factory or args.apps_session:
     main = pinned(args.upstream / 'steamclient_main.c',
                   'b8b621ef50defc545113a6f81236fff7bbf5ae430b7f62828a2d79eaabd35da9')
@@ -78,6 +81,8 @@ if args.repeat_factory:
     defs.append('-DIDECK_LAB_REPEAT_FACTORY=1')
 if args.known_interface:
     defs.append('-DIDECK_LAB_KNOWN_INTERFACE=1')
+if args.pipe_events:
+    defs.append('-DIDECK_LAB_PIPE_EVENTS=1')
 if args.pipe_views:
     defs.append('-DIDECK_LAB_PIPE_VIEWS=1')
 if args.version_views:
@@ -136,6 +141,10 @@ if args.pipe_views:
     cases.update({350: 0, 351: 0, 352: 0})
     cases.update((n, 5) for n in range(353, 364))
     cases.update({364: 6, 365: 6, 366: 6})
+if args.pipe_events:
+    cases.update({370: 0, 371: 0, 372: 0, 373: 0, 374: 0})
+    cases.update((n, 6) for n in range(375, 387))
+    cases.update({387: 7, 388: 7, 389: 7, 390: 8, 391: 9, 392: 8, 393: 7, 394: 7})
 results = {}
 for mode, step in cases.items():
     folder = out / str(mode) / '12345678-1234-1234-1234-123456789abc'

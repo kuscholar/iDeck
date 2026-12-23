@@ -19,6 +19,18 @@
 #if defined(IDECK_LAB_PIPE_VIEWS) && !defined(IDECK_LAB_VERSION_VIEWS)
 #error Typed interface lookups require the bounded version session
 #endif
+#ifdef IDECK_LAB_PIPE_EVENTS
+#ifndef IDECK_LAB_PIPE_VIEWS
+#error Callback polling requires verified pipe views
+#endif
+/* Only fieldless ISteamUtils events. Never copy SDK padding or pointers.
+ * 1 denotes a successful poll of an empty queue, never a callback ID. */
+enum { IDECK_NO_EVENT=1 };
+struct event_message { int32_t user,kind; void *payload; int32_t size; };
+static inline bool session_event(uint32_t id) {
+    return id==704 || id==736 || id==738;
+}
+#endif
 #ifdef IDECK_LAB_FACTORY_CALLS
 /* Distinct wire kinds even for close. No cross-version replies. */
 enum { IDECK_OPEN=1, IDECK_FACTORY, IDECK_CREATE, IDECK_CONNECT,
@@ -41,6 +53,9 @@ enum { IDECK_OPEN=1, IDECK_FACTORY, IDECK_CREATE, IDECK_CONNECT,
        IDECK_KNOWN_UTILS, IDECK_KNOWN_USER,
 #ifdef IDECK_LAB_PIPE_VIEWS
        IDECK_GET_UTILS, IDECK_GET_USER,
+#ifdef IDECK_LAB_PIPE_EVENTS
+       IDECK_POLL,
+#endif
 #endif
 #endif
 };
@@ -76,7 +91,9 @@ static inline uint32_t round_kind(unsigned i) {
 #if defined(IDECK_LAB_REPEAT_FACTORY) || !defined(IDECK_LAB_CURRENT_VIEWS)
 #error Apps sessions require the current owner checks and a separate wire protocol
 #endif
-#ifdef IDECK_LAB_PIPE_VIEWS
+#ifdef IDECK_LAB_PIPE_EVENTS
+    return i && i<=IDECK_POLL ? 0xd0515149u+(i<<24) : 0;
+#elif defined(IDECK_LAB_PIPE_VIEWS)
     return i && i<=IDECK_GET_USER ? 0xc0515149u+(i<<24) : 0;
 #elif defined(IDECK_LAB_VERSION_VIEWS)
     /* Refuse a mismatched peer before creating the dedicated pipe. */
@@ -118,6 +135,11 @@ static inline bool round_success(const struct ideck_play_query *r,unsigned i) {
      * continue. Never accept a generic AppID acknowledgement. */
 #if defined(IDECK_LAB_KNOWN_INTERFACE) || defined(IDECK_LAB_APPS_SESSION)
 #ifdef IDECK_LAB_APPS_SESSION
+#ifdef IDECK_LAB_PIPE_EVENTS
+    if (i==IDECK_POLL)
+        return r && (r->appid==IDECK_NO_EVENT || session_event(r->appid)) &&
+            ideck_play_query_matches(r,1,i,round_kind(i)+0x10000u,r->appid);
+#endif
     if (session_query(i))
 #else
     if (i==IDECK_KNOWN_APPS)
@@ -147,6 +169,10 @@ static inline bool session_allowed(unsigned seq,unsigned op) {
     if (seq<=IDECK_CONNECT) return seq==op;
     /* The PE opens each additional lookup with load_steamclient.
      * Reserve space for both the matching lookup and final close. */
+#ifdef IDECK_LAB_PIPE_EVENTS
+    /* Reserve a fresh view validation before local free, and CLOSE. */
+    if (op==IDECK_POLL) return seq+2<=IDECK_SESSION_LIMIT;
+#endif
     if (op==IDECK_RECHECK) return seq+2<=IDECK_SESSION_LIMIT;
     return op==IDECK_CLOSE || (seq<IDECK_SESSION_LIMIT &&
         (op==IDECK_APP_BUILD || op==IDECK_APP_SUBSCRIBED ||
@@ -154,7 +180,9 @@ static inline bool session_allowed(unsigned seq,unsigned op) {
 }
 static inline unsigned session_method(const struct ideck_play_query *q,unsigned seq) {
     if (!q || q->generation!=1 || q->sequence!=seq || q->appid!=2949320) return 0;
-#ifdef IDECK_LAB_PIPE_VIEWS
+#ifdef IDECK_LAB_PIPE_EVENTS
+    const unsigned last=IDECK_POLL;
+#elif defined(IDECK_LAB_PIPE_VIEWS)
     const unsigned last=IDECK_GET_USER;
 #elif defined(IDECK_LAB_VERSION_VIEWS)
     const unsigned last=IDECK_KNOWN_USER;

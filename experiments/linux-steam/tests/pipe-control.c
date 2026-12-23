@@ -49,6 +49,24 @@ static int apps_key;
 #endif
 static unsigned initialized, stopped, unloaded;
 static bool switched;
+#ifdef IDECK_LAB_PIPE_EVENTS
+static unsigned event_polls,event_frees;
+static int8_t event_poll(int32_t pipe,struct event_message *msg,int32_t *ignored) {
+    assert(pipe==33 && connected && !closed_pipe && !ignored);
+    ++event_polls;
+    if (mode==370) return 0;
+    if (mode==380) switched=true;
+    *msg=(struct event_message){.user=mode==375 ? 77 : 88,.size=mode==376 ? 2 : 1,
+        .kind=mode==377 ? 703 : mode==372 ? 704 : mode==373 ? 738 : 736,
+        .payload=mode==378 ? NULL : (void *)(uintptr_t)1};
+    return mode==379 ? -1 : 1;
+}
+static int8_t event_free(int32_t pipe) {
+    assert(pipe==33 && !closed_pipe && ++event_frees==event_polls);
+    if (mode==381) switched=true;
+    return mode!=382;
+}
+#endif
 static int initialize(char (*err)[1024]) { assert(!err); ++initialized; return 0; }
 static void stop(void) { ++stopped; }
 static void *get_apps(void) { return APPS_OBJECT; }
@@ -205,6 +223,10 @@ void *local_lookup(void *sdk,const char *key) {
 #endif
         if (!strcmp(key,"CreateInterface")) return failure==11 ? NULL : (void *)version;
         if (!strcmp(key,"Steam_FreeLastCallback") && (failure==12 || mode==59)) return NULL;
+#ifdef IDECK_LAB_PIPE_EVENTS
+        if (!strcmp(key,"Steam_BGetCallback")) return mode==383 && connected ? NULL : (void *)event_poll;
+        if (!strcmp(key,"Steam_FreeLastCallback")) return mode==384 && connected ? NULL : (void *)event_free;
+#endif
         return &module_key;
     }
 #endif
