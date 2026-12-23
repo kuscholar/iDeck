@@ -134,7 +134,13 @@ static int wait_air_query(long fd, struct ideck_play_sdk_scope *sdk) {
         int64_t now=monotonic_ns();
         if (now<start || now-start >= 120000000000LL) return -1;
         long count=call(63,fd,(long)&request,sizeof request,0);
+#if defined(IDECK_LAB_PIPE_WINDOW) || defined(IDECK_LAB_APPS_SESSION) || defined(IDECK_LAB_PLAY_RETIREMENT)
+        /* The file also carries a terminal response. An early EOF on
+         * the query channel cannot establish that CLOSE succeeded. */
+        if (!count) return sent ? 0 : -1;
+#else
         if (!count) return 0;
+#endif
         if (count == -11 || count == -4) {
             const struct guest_timespec delay={0,50000000};
             long rc=call(101,(long)&delay,0,0,0);
@@ -238,9 +244,36 @@ int compatibility_main(unsigned long *stack) {
 #else
     int read_result = read_response(fd, &response);
 #endif
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+#if !defined(IDECK_COMPAT_ORDERED_SDK_CLOSE) || !defined(IDECK_COMPAT_AIR_PLAY_QUERY) || !defined(IDECK_COMPAT_PLAY_QUERY)
+#error Play retirement needs the ordered original Air SDK owner
+#endif
+    /* A failed wait (including no SDK queries) stays 126. Only the
+     * validated diagnostic response can be reported as consumed. */
+    int released = ideck_play_sdk_release(&sdk);
+    int consumed = !read_result && response.magic == IDECK_LAUNCH_MAGIC &&
+        response.version == IDECK_LAUNCH_VERSION && response.appid == r.appid &&
+        response.result == 125;
+    const struct ideck_play_release release = {
+        IDECK_PLAY_RELEASE_MAGIC, IDECK_LAUNCH_VERSION, r.appid, 1, consumed ? 125u : 126u
+    };
+    int reported = released && (consumed || read_result) &&
+        call(64, fd, (long)&release, sizeof release, 0) == sizeof release;
+    if (call(57, fd, 0, 0, 0) || !reported || !consumed) return 126;
+#elif defined(IDECK_COMPAT_ORDERED_SDK_CLOSE)
+#ifndef IDECK_COMPAT_STEAM_SDK_PROBE
+#error Ordered close needs the original Play SDK scope
+#endif
+    /* Close can retire the native owner immediately. Keep the descriptor
+     * through shutdown on the original SDK thread, even after a failed wait.
+     * Never retry a failed close or report it as a clean terminal. */
+    ideck_play_sdk_end(&sdk);
+    if (call(57, fd, 0, 0, 0)) return 126;
+#else
     call(57, fd, 0, 0, 0);
 #ifdef IDECK_COMPAT_STEAM_SDK_PROBE
     ideck_play_sdk_end(&sdk);
+#endif
 #endif
     if (read_result || response.magic != IDECK_LAUNCH_MAGIC ||
         response.version != IDECK_LAUNCH_VERSION || response.appid != r.appid) return 126;

@@ -9,6 +9,11 @@ int ideck_air_claim(void);
 int ideck_air_live(void);
 int ideck_air_exchange(const char *data_path);
 unsigned ideck_air_finish(void);
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+/* Pending 0, unconfirmed -1, consumed diagnostic 125, aborted wait 126.
+ * Only use to sequence return of input after native shutdown. */
+int ideck_air_retirement(void);
+#endif
 #ifdef IDECK_LAB_CLIENT_UNIX
 int ideck_wine_client_caller(void);
 int ideck_air_client_step(unsigned step,uint32_t *value);

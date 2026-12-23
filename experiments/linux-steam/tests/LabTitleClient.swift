@@ -310,20 +310,53 @@ private final class LabOwnedTitlePath {
             guard !self.finished else { return }
             self.finished = true
             let queryPhase = ideck_air_finish()
-            let resumed = self.holdsInput && safeToResume && self.live &&
-                IDECKLabResumeSteamInput(self.viewer, self.token)
-            var receipt: [String: Any] = [
-                "scope": "owned_callback_loan", "prefix_bind": self.binding,
-                "guest_write_refusals": ideck_title_storage_refusals(), "query_phase": queryPhase, "sequence": 1, "schema": 1, "pid": getpid(),
-                "build": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
-                "result": result, "token": self.tokenString, "wave_before": self.wave,
-                "wave_after": Self.liveWave(), "input_resumed": resumed, "gameplay_qualified": false
-            ]
-            receipt["status"] = status
-            do {
-                try JSONSerialization.data(withJSONObject: receipt, options: [.sortedKeys])
-                    .write(to: self.root.appendingPathComponent("readback.json"), options: [.withoutOverwriting])
-            } catch { NSLog("IDECK_OWNED_TITLE_PATH_V1 receipt_refused") }
+            let complete: @MainActor (Bool, Int32?) -> Void = { permitted, retirement in
+                let resumed = permitted && self.holdsInput && safeToResume && self.live &&
+                    IDECKLabResumeSteamInput(self.viewer, self.token)
+                var receipt: [String: Any] = [
+                    "scope": "owned_callback_loan", "prefix_bind": self.binding,
+                    "guest_write_refusals": ideck_title_storage_refusals(), "query_phase": queryPhase, "sequence": 1, "schema": 1, "pid": getpid(),
+                    "build": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
+                    "result": result, "token": self.tokenString, "wave_before": self.wave,
+                    "wave_after": Self.liveWave(), "input_resumed": resumed, "gameplay_qualified": false
+                ]
+                receipt["status"] = status
+                if let retirement { receipt["play_retirement"] = retirement }
+                do {
+                    try JSONSerialization.data(withJSONObject: receipt, options: [.sortedKeys])
+                        .write(to: self.root.appendingPathComponent("readback.json"), options: [.withoutOverwriting])
+                } catch { NSLog("IDECK_OWNED_TITLE_PATH_V1 receipt_refused") }
+            }
+#if IDECK_LAB_PLAY_RETIREMENT
+            if self.holdsInput && safeToResume && self.live {
+                self.waitForRelease(deadline: .now() + .seconds(5), remaining: 100, complete: complete)
+            } else {
+                complete(false, nil)
+            }
+#else
+            complete(true, nil)
+#endif
         }
     }
+
+#if IDECK_LAB_PLAY_RETIREMENT
+    // A closed descriptor alone cannot identify a clean SDK shutdown.
+    // An aborted query may release input but never qualifies as game exit.
+    @MainActor
+    private func waitForRelease(deadline: DispatchTime, remaining: Int,
+                                complete: @escaping @MainActor (Bool, Int32?) -> Void) {
+        guard live, holdsInput, DispatchTime.now() < deadline else {
+            complete(false, nil)
+            return
+        }
+        let code = ideck_air_retirement()
+        if code != 0 || remaining <= 0 {
+            complete(code == 125 || code == 126, code)
+            return
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(50)) {
+            self.waitForRelease(deadline: deadline, remaining: remaining - 1, complete: complete)
+        }
+    }
+#endif
 }

@@ -35,6 +35,13 @@ struct ideck_play_sdk_receipt { uint32_t magic, appid, stage; int32_t init_resul
 _Static_assert(sizeof(struct ideck_launch_request) == 8216, "launch ABI");
 _Static_assert(sizeof(struct ideck_launch_response) == 16, "response ABI");
 _Static_assert(sizeof(struct ideck_play_sdk_receipt) == 16, "SDK receipt ABI");
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+/* One-shot Air diagnostic. Neither outcome represents a title exit.
+ * Distinct size from the SDK receipt, terminal, and Play query. */
+#define IDECK_PLAY_RELEASE_MAGIC 0x31524449u
+struct ideck_play_release { uint32_t magic, version, appid, sequence, outcome; };
+_Static_assert(sizeof(struct ideck_play_release) == 20, "Play release ABI");
+#endif
 /* Syntax-only validation. Never authorizes native file access or execution. */
 int ideck_launch_validate(const void *frame, size_t size);
 #endif

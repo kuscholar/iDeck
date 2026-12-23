@@ -27,6 +27,9 @@ static struct {
     pthread_mutex_t lock;
     enum air_phase phase;
     struct transaction *owner;
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+    int observed_done, release;
+#endif
 #if IDECK_LAB_PLAY_ROUNDS
     unsigned step;
 #endif
@@ -84,6 +87,40 @@ unsigned ideck_air_finish(void) {
     return prior;
 }
 
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+/* Preserve the same lock order as write_play_sdk. The descriptor is
+ * pinned by the current write. Closing without this message (e.g. a
+ * killed wrapper) is never evidence that SDK shutdown returned. */
+static ssize_t air_release(struct transaction *t, const void *bytes) {
+    struct ideck_play_release r;
+    memcpy(&r, bytes, sizeof r);
+    pthread_mutex_lock(&t->lock);
+    pthread_mutex_lock(&air.lock);
+    ssize_t result = _EINVAL;
+    if (air.owner == t && air.phase == AIR_DONE && air.observed_done &&
+        !air.release && r.magic == IDECK_PLAY_RELEASE_MAGIC &&
+        r.version == IDECK_LAUNCH_VERSION && r.appid == 2949320 &&
+        r.sequence == 1 && t->inspected_sequence == r.sequence &&
+        t->sdk_waiter_sequence == r.sequence && t->sdk_reported &&
+        t->response.appid == r.appid && t->response.result == 125 &&
+        ((r.outcome == 126 && !t->offset) ||
+         (r.outcome == 125 && t->offset == sizeof t->response))) {
+        air.release = (int)r.outcome;
+        result = sizeof r;
+    }
+    pthread_mutex_unlock(&air.lock);
+    pthread_mutex_unlock(&t->lock);
+    return result;
+}
+
+int ideck_air_retirement(void) {
+    pthread_mutex_lock(&air.lock);
+    int result = air.phase == AIR_CLOSED ? (air.release ? air.release : -1) : 0;
+    pthread_mutex_unlock(&air.lock);
+    return result;
+}
+#endif
+
 static void air_retire(struct transaction *t) {
     pthread_mutex_lock(&air.lock);
     if (air.owner == t) { air.owner = NULL; air.phase = AIR_CLOSED; }
@@ -109,7 +146,12 @@ static ssize_t air_io(struct transaction *t, void *out, const void *in) {
                 result = sizeof reply;
             }
         } else if (out) result = _EAGAIN;
-    } else if (out) result = 0;
+    } else if (out) {
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+        if (t == air.owner && air.phase == AIR_DONE) air.observed_done = 1;
+#endif
+        result = 0;
+    }
     pthread_mutex_unlock(&air.lock);
     return result;
 }

@@ -28,10 +28,24 @@ static uint64_t play_owner(void *sdk) {
 }
 #endif
 
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+int ideck_play_sdk_release(struct ideck_play_sdk_scope *scope) {
+    int initialized = scope->shutdown && scope->library;
+    if (scope->shutdown) scope->shutdown();
+    int error = scope->library && dlclose(scope->library);
+    *scope = (struct ideck_play_sdk_scope){0};
+    return initialized && !error;
+}
+#endif
+
 void ideck_play_sdk_end(struct ideck_play_sdk_scope *scope) {
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+    (void)ideck_play_sdk_release(scope);
+#else
     if (scope->shutdown) scope->shutdown();
     if (scope->library) dlclose(scope->library);
     *scope = (struct ideck_play_sdk_scope){0};
+#endif
 }
 
 void ideck_play_sdk_begin(struct ideck_play_sdk_scope *scope,

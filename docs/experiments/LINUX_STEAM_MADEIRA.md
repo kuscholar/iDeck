@@ -1,5 +1,12 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+Air 4 Build 213 lost visible Steam content after a screen saver wake.
+A matched X11 center sample and refreshed RFB both showed black.
+After browser recreation the refreshed RFB showed white. The signed
+viewer lacks the menu command. See run83.dec22_b213_retained_black.
+The opt-in Play descriptor and input retirement tests passed on host
+only. See run83.dec22_sdk_retirement. No new game or return cycle.
+
 ## Current Air checkpoint, December 22
 
 Build 191 ran on Air 4. One Ratatan Play returned the real Linux

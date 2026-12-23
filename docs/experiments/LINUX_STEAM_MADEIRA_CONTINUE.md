@@ -1,3 +1,82 @@
+## Air 4 Build 213 idle display loss and retained viewer command mismatch
+
+Rechecked the signed 213 Lab and same startup, PID 38596, wave 2.
+At health 240 the Steam screen saver was visible. One iphone-control
+tap after two identical reference matches advanced pointer writes
+from 12 to 14. On December 23 at 02:47:59 UTC WebHelper hid and closed
+the saver. The screen went black with a cursor. Health progressed but
+frame calls stalled at 931. CoreDevice failed to allocate an RSD device
+(0xE8000003), leaving a stale 188 refresh. Exclude that receipt.
+
+Using the existing trusted USB connection with automatic pairing off,
+a single Lab refresh succeeded. Sample 281, matched sequence 1, RFB
+decoded 926 to 927. Both sides of that refresh and the 13 ms X11
+snapshot sampled 64 of 64 center pixels near black. One 1280x800
+root child and its full-screen focused descendant were viewable. No
+sampled evidence of a hidden focus window or Metal-only blackout.
+A center sample cannot identify the failed renderer. The saver had
+been marked visible again at 02:53:03 without a visible recovery.
+
+One F1 menu notification had no dispatch, no key writes and no new
+frame at 298. The signed executable and its archived viewer lack the
+steam-menu name. The archived viewer matches the older head-sources
+object byte for byte. The 213 preparation reused the frontend and
+did not replace this object. The current source has the additional
+action. Recompiled the historical viewer with matching text and global
+symbols, then built a private candidate with the current navigation
+block excluding setup. It contains steam-menu with no global symbol
+changes. Native logging already admits action 11. No installation.
+One Back dispatch (action 7) wrote two key jobs with zero failures,
+but the same black frame remained at 305. No activation or Play sent.
+
+At 02:59:52 UTC WebHelper applied its browser shutdown workaround.
+A new Big Picture browser appeared at 03:00:32. Samples 318, 324
+and 329 showed white with a cursor. At 336 refresh sequence 2
+decoded 934 to 935 with 64/64 near white before and after. X11
+request -6 supplied no directory. The reader initially expected that
+field and stopped. The guest observer takes one sample then exits.
+No second X11 sample inferred. Connection and game process logs
+remained identical to the previous post-Play observation. No remote
+conflict prompt, no cloud action, no new title attempt. No proof of
+a renderer crash or that Back caused the replacement. Recheck the
+actual screen, and pair the next observer with a specific browser
+transition. Require the rebuilt viewer in the next package before F1.
+See `run83.dec22_b213_retained_black` for exact hashes.
+
+## Bound Linux SDK shutdown and Steam input recovery on one Play
+
+Build 213 was still the sole Lab owner, PID 38596 on wave 2.
+Sample 175 and the same terminal receipt showed one diagnostic and
+no game. The Steam connection and game process logs matched the
+post-Play samples. The Windows SDK had failed to create a client pipe
+before any adapter calls. No second login, app switch or Play.
+
+The diagnostic used to restore input immediately after requesting
+the wrapper stop. This could precede SDK shutdown. Opt in to
+IDECK_LAB_PLAY_RETIREMENT on both sides, including Swift and its
+bridging header, with IDECK_COMPAT_ORDERED_SDK_CLOSE in the Air wrapper.
+The original owner reports after SDK shutdown and successful dlclose.
+The native side checks the descriptor, sequence, EOF after DONE and
+terminal byte count. It publishes only after waiter retirement on close.
+The viewer waits asynchronously for at most 100 retries within five
+seconds, then checks the same wave and input owner. A consumed 125
+and aborted 126 can each release input. Neither represents a game.
+Missing confirmation keeps input held and cannot authorize a launch.
+
+Host controls cover 16 descriptor cases with controlled syscalls and
+SDK, nine Swift completion cases, both ten-case lifetime suites, 26
+Apps session cases, 88 two-thread cases and late binding refusals.
+The scoped subset was separately tested against the branch base.
+The first private driver reused a compiler path variable incorrectly.
+The initial Swift control used instance methods in place of globals.
+Corrected both fixtures. The original ARM64 ELF reproduced exactly.
+Two candidate builds matched at 11632 bytes. The iOS bridge compiled
+and 72 Swift sources type-checked. The candidate uses the private 213
+dependency set recorded below. No new device binary installed.
+The next launch prerequisite remains a supported SDK-initiated client
+binding to the existing Linux Play, followed by real title exit evidence.
+See `run83.dec22_sdk_retirement` for exact hashes.
+
 ## Ask the retained Linux client about the Windows Apps009 interface
 
 The signed 199 lsteamclient PE exports Steam_IsKnownInterface.

@@ -501,6 +501,9 @@ static ssize_t write_bridge(struct fd *fd, const void *bytes, size_t size) {
     struct transaction *t = fd->data;
 #if IDECK_LAB_AIR_PLAY_QUERY
     if (bytes && size == sizeof(struct ideck_play_query)) return air_io(t,NULL,bytes);
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+    if (bytes && size == sizeof(struct ideck_play_release)) return air_release(t,bytes);
+#endif
 #endif
 #if IDECK_LAB_LOG_PLAY_SDK
     if (bytes && size == sizeof(struct ideck_play_sdk_receipt)) return write_play_sdk(t, bytes);
@@ -591,7 +594,7 @@ static ssize_t read_bridge(struct fd *fd, void *bytes, size_t size) {
 }
 static int close_bridge(struct fd *fd) {
     struct transaction *t = fd->data;
-#if IDECK_LAB_AIR_PLAY_QUERY
+#if IDECK_LAB_AIR_PLAY_QUERY && !defined(IDECK_LAB_PLAY_RETIREMENT)
     air_retire(t);
 #endif
 #if IDECK_LAB_OWNED_HTTP
@@ -602,6 +605,10 @@ static int close_bridge(struct fd *fd) {
 #endif
 #if IDECK_LAB_TERMINAL_CONTROL
     retire_terminal(t->terminal_sequence);
+#endif
+#if IDECK_LAB_AIR_PLAY_QUERY && defined(IDECK_LAB_PLAY_RETIREMENT)
+    /* Publish the close only once the original waiter has retired. */
+    air_retire(t);
 #endif
     pthread_mutex_destroy(&t->lock);
     free(t); fd->data = NULL; return 0;

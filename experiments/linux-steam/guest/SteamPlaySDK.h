@@ -18,6 +18,9 @@ struct ideck_play_sdk_scope {
 };
 void ideck_play_sdk_begin(struct ideck_play_sdk_scope *,
                           struct ideck_play_sdk_receipt *, uint32_t inherited_steam_id);
+#ifdef IDECK_LAB_PLAY_RETIREMENT
+int ideck_play_sdk_release(struct ideck_play_sdk_scope *);
+#endif
 void ideck_play_sdk_end(struct ideck_play_sdk_scope *);
 #ifdef IDECK_COMPAT_PLAY_QUERY
 #include "PlayQuery.h"

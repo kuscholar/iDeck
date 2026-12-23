@@ -10,7 +10,10 @@ import subprocess
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("output", type=Path)
-out = parser.parse_args().output.resolve()
+parser.add_argument('--ordered-close', action='store_true',
+                    help='Require SDK shutdown and unload before descriptor release')
+args = parser.parse_args()
+out = args.output.resolve()
 assert str(out).startswith("/Volumes/easystore/") and not out.exists()
 out.mkdir(mode=0o700)
 guest = Path(__file__).resolve().parents[1] / "guest"
@@ -34,7 +37,7 @@ fixture.write_text(r'''
 #include <stdio.h>
 #include <string.h>
 
-enum scenario {VALID, BAD_TERMINAL, READ_FAILURE, REJECTED_RECEIPT,
+enum scenario {VALID, BAD_TERMINAL, CLOSE_FAILURE, READ_FAILURE, REJECTED_RECEIPT,
     NO_APP, APP_MISMATCH, UNSUBSCRIBED, INIT_FAILURE, REJECTED_FRAME};
 static enum scenario current;
 static const uint32_t appid = 1879048193u;
@@ -53,7 +56,12 @@ static int init(char (*error)[1024]) {
 
 static void shutdown(void) {
     assert(active && shutdowns == 0);
+#ifdef IDECK_COMPAT_ORDERED_SDK_CLOSE
+    assert(!closes);
+    if (current <= READ_FAILURE) assert(reads);
+#else
     if (current <= READ_FAILURE) assert(closes == 1 && reads);
+#endif
     else assert(!closes && !reads);
     active = false;
     shutdowns++;
@@ -116,6 +124,7 @@ long call(long n, long a, long b, long c, long unused) {
         const unsigned states[] = {
             IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED, IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED,
             IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED, IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED,
+            IDECK_PLAY_SDK_MATCHING_APP_SUBSCRIBED,
             IDECK_PLAY_SDK_NO_MATCHING_APPID, IDECK_PLAY_SDK_APPID_DIFFERS,
             IDECK_PLAY_SDK_MATCHING_APP_NOT_SUBSCRIBED, IDECK_PLAY_SDK_INIT_FAILED
         };
@@ -138,12 +147,15 @@ long call(long n, long a, long b, long c, long unused) {
     }
     assert(n == 57 && !closes);
     if (current != REJECTED_FRAME) assert(reads);
+#ifdef IDECK_COMPAT_ORDERED_SDK_CLOSE
+    assert(!active && unloads == loads);
+#endif
     closes++;
-    return 0;
+    return current == CLOSE_FAILURE ? -5 : 0;
 }
 
 int main(void) {
-    const char *names[] = {"subscribed", "bad-terminal", "read-failure",
+    const char *names[] = {"subscribed", "bad-terminal", "close-failure", "read-failure",
         "receipt-refused", "no-inherited-appid", "different-client-appid",
         "unsubscribed", "init-failure", "launch-refused"};
     char *argv[] = {"ideck-madeira", "waitforexitandrun",
@@ -156,6 +168,9 @@ int main(void) {
         vars[1] = current == NO_APP ? "CONTROL=1" : "SteamAppId=1879048193";
         int result = ideck_play_control_main(3, argv, vars);
         bool refuse = current == BAD_TERMINAL || current == READ_FAILURE || current == REJECTED_FRAME;
+#ifdef IDECK_COMPAT_ORDERED_SDK_CLOSE
+        refuse |= current == CLOSE_FAILURE;
+#endif
         assert(result == (refuse ? 126 : 125));
         assert(!active && closes == 1 && unloads == loads);
         assert(shutdowns == (loads && current != INIT_FAILURE));
@@ -166,6 +181,8 @@ int main(void) {
 
 flags = ["xcrun", "clang", "-Wall", "-Wextra", "-Werror", "-fsanitize=address,undefined",
          "-fno-sanitize-recover=all", "-DIDECK_COMPAT_STEAM_SDK_PROBE=1", "-I", str(guest)]
+if args.ordered_close:
+    flags.append("-DIDECK_COMPAT_ORDERED_SDK_CLOSE=1")
 subprocess.run(flags + ["-Dmain=ideck_play_control_main", "-c", str(host_wrapper),
                         "-o", str(out / "wrapper.o")], check=True)
 subprocess.run(flags + ["-Ddlopen=control_dlopen", "-Ddlsym=control_dlsym",
@@ -175,10 +192,11 @@ binary = out / "control"
 subprocess.run(flags + [str(fixture), str(out / "wrapper.o"), str(out / "observer.o"),
                         "-o", str(binary)], check=True)
 cases = subprocess.check_output([str(binary)], text=True, timeout=30).splitlines()
-assert len(cases) == 9
+assert len(cases) == 10
 evidence = {
     "scope": "Host wrapper ordering and cleanup with controlled SDK/syscalls; no client, game or device execution",
     "cases": cases,
+    "ordered_close": args.ordered_close,
     "inputs_sha256": {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
                       for path in (wrapper, observer, guest / "SteamPlaySDK.h", fixture)},
 }
