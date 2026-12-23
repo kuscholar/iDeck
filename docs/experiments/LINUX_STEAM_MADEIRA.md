@@ -1,5 +1,13 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Build 217 CEF failure and 218 partial-page fix, December 23 EST
+
+The Air logged on but showed repeated blank screens. A CEF video
+mapping of 9523200 bytes was excluded from reserved storage by a
+native-page divisibility check. The corrected code passes host
+tests. Build 218 installed and started. No Play at this checkpoint.
+See `run83.dec23_b218_cef`.
+
 ## Build 217 Air 4 title address reservation, December 23 EST
 
 The Air held both the existing 2 GiB arena and a new 544 MiB

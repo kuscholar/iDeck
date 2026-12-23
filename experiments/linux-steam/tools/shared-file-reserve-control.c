@@ -87,7 +87,30 @@ int main(int argc,char **argv) {
     assert(s.slots*page==IDECK_FILE_RESERVE_BYTES&&page>=4096&&page<=65536);
     assert(ideck_file_reserve_prepare()==-EBUSY);
     int fd=fixture(argv[2],"data.bin");
-    if(!strcmp(mode,"basic")||!strcmp(mode,"closed-fd")) {
+    if(!strcmp(mode,"partial-page")) {
+        const size_t bytes=9523200; /* Air 4 CEF shared video frame */
+        size_t span=((bytes+page-1)/page)*page;
+        assert(!ftruncate(fd,bytes));
+        unsigned char *p=allocate(fd,bytes);
+        assert(p!=MAP_FAILED);
+        assert(snapshot().live_bytes==bytes);
+        p[bytes-1]=0x7b;
+        unsigned char last=0;
+        assert(pread(fd,&last,1,bytes-1)==1 && last==0x7b);
+        assert(lseek(fd,0,SEEK_END)==(off_t)bytes);
+        assert(ideck_file_reserve_release(p,span==bytes?bytes-4096:span)==-EINVAL);
+        unsigned char *neighbor=allocate(fd,page);
+        assert(neighbor==p+span);
+        assert(p[bytes-1]==0x7b);
+        neighbor[0]=0x55;
+        release(p,bytes);
+        assert(neighbor[0]==0x55);
+        assert(allocate(fd,bytes)==p);
+        assert(p[bytes-1]==0x7b);
+        release(p,bytes);
+        release(neighbor,page);
+        assert(!ftruncate(fd,bytes-1) && allocate(fd,bytes)==MAP_FAILED);
+    } else if(!strcmp(mode,"basic")||!strcmp(mode,"closed-fd")) {
         size_t n=262144;unsigned char *p=allocate(fd,n);assert(p!=MAP_FAILED);
         unsigned char *alias=mmap(NULL,n,PROT_READ|PROT_WRITE,MAP_SHARED,fd,0);assert(alias!=MAP_FAILED);
         memset(p,0x5a,n);assert(alias[0]==0x5a&&alias[n-1]==0x5a);

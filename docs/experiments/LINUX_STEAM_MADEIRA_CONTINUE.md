@@ -1,3 +1,42 @@
+## Build 217 CEF failure and 218 partial-page fix, December 23 EST
+
+The Air logged on but showed repeated blank screens. A CEF video
+mapping of 9523200 bytes was excluded from reserved storage by a
+native-page divisibility check. The corrected code passes host
+tests. Build 218 installed and started. No Play at this checkpoint.
+See `run83.dec23_b218_cef`.
+
+In 217 the front end updated and connected normally. The Air showed
+the Big Picture animation, white and black frames. Two distinct
+steamwebhelper groups trapped in libcef after shared writable mappings
+returned ENOMEM. Before the first trap, a 9523200 byte offset-zero file
+request failed despite an idle 16 MiB reserve. It is 581 native pages
+plus 4096 bytes on the Air. The old allocator excluded such lengths
+before incrementing attempts. The last read had five backend failures
+each at 9523200, 4198400 and 2097152 bytes. 44 of 49 counted requests
+succeeded and were released. Five hit capacity. This is an additional
+pressure limit. No Play, no user input and no game on 217. The prior
+216 game process log also tied the second LastPlayed write to the end
+of Steam tracking, while Wine was still failing.
+
+218 changes only SharedFileReserve.o in the front end archive. Keep the
+same admission checks for file size, native ENOMEM, file type, offset
+and protection. Accept Linux-page lengths, charge whole Darwin pages
+and restore the full owned span. The exact guest length still governs
+file mapping and release identity. The pre-change Darwin fixture failed
+to map the observed CEF length. The patched fixture checked the last
+byte, true EOF, adjacency, rejection of a wrong release and reuse.
+14 sanitizer modes including 800 concurrent allocations passed, as did
+14 host Linux mapping and lifetime modes with injected failures.
+The tests do not simulate the Air address budget.
+
+The terminal 217 client had zero input, repeated CEF failures and
+fresh blank frames. Rechecked identity before retirement. At 811798528
+free bytes the in-place upgrade succeeded. The Ratatan manifest and
+previous startup receipt matched. PID 42756 matched the new startup
+and both holds succeeded before wave 1. Next compare real guest
+failures at all three sizes, client interaction, Play and Wine admission.
+
 ## Build 217 Air 4 title address reservation, December 23 EST
 
 The Air held both the existing 2 GiB arena and a new 544 MiB

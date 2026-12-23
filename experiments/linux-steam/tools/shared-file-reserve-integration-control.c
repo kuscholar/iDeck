@@ -55,7 +55,7 @@ int main(int argc,char **argv){
     if(!strcmp(mode,"readonly")){prot=P_READ;excluded=1;}
     else if(!strcmp(mode,"private")){flags=MMAP_PRIVATE|MMAP_FIXED;excluded=1;}
     else if(!strcmp(mode,"offset")){offset=bytes;excluded=1;}
-    else if(!strcmp(mode,"unaligned")){length=4096;excluded=sysconf(_SC_PAGESIZE)>4096;}
+    else if(!strcmp(mode,"unaligned")){length=4096;}
     sdword_t expected=(off||excluded||fail_data||fail_metadata)?_ENOMEM:0;
     unsigned long changes=current->mem->mmu.changes;int used=current->mem->pgdir_used;
     addr_t result=sys_mmap64(first,length,prot,flags,number,offset);

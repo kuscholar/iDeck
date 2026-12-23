@@ -66,9 +66,12 @@ void *ideck_file_reserve_after_enomem(int fd, size_t bytes, off_t offset,
     if (fstat(fd, &file) || !S_ISREG(file.st_mode) || file.st_size < 0 ||
         (uint64_t)file.st_size < bytes) goto finish;
     pthread_mutex_lock(&gate);
-    if (stats.state != READY || bytes % stats.page_bytes) goto unlock;
+    if (stats.state != READY || bytes % 4096u) goto unlock;
     stats.attempts++;
-    unsigned needed = (unsigned)(bytes / stats.page_bytes), first = 0, run = 0;
+    /* The Linux request can end on a 4 KiB boundary inside the final
+     * Darwin page. Charge the whole native span to this mapping. Keep
+     * the exact file length for mmap, live-byte accounting and release. */
+    unsigned needed = (unsigned)(1 + (bytes - 1) / stats.page_bytes), first = 0, run = 0;
     for (unsigned i = 0; i < stats.slots; i++) {
         if (occupied[i] != FREE) { run = 0; continue; }
         if (!run) first = i;
@@ -126,7 +129,7 @@ int ideck_file_reserve_release(void *pointer, size_t bytes) {
     /* The last Linux backing reference has ended. Replace exactly our LIVE
      * span with an empty owned reservation, releasing the file backing while
      * retaining contiguous VA for later allocations. Never zero the file. */
-    void *empty = own_map(pointer, bytes, PROT_NONE,
+    void *empty = own_map(pointer, (size_t)count * stats.page_bytes, PROT_NONE,
                          MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0);
     stats.live--; stats.live_bytes -= bytes;
     lengths[index] = 0; spans[index] = 0;
