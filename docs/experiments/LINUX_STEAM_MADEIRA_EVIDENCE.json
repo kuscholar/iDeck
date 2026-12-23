@@ -21952,6 +21952,54 @@
     }
   },
   "run83": {
+    "dec23_b225_space_recheck": {
+      "source": "e54c70c09240f6276f12358722a1fd7987c8b9c9",
+      "model": "iPad13,1",
+      "installed": 225,
+      "candidate": 227,
+      "installed_inputs": "dec23_b225_pool",
+      "candidate_inputs": "dec23_b227_return",
+      "pid": 47678,
+      "free_bytes": [
+        206110720,
+        209014784,
+        208289792
+      ],
+      "sizes_and_counts": {
+        "prior kernel": 5573684,
+        "previous text": 1920719,
+        "native dump": 0,
+        "other diagnostics": 0,
+        "crash data": 0,
+        "attempt folders": 43
+      },
+      "play": false,
+      "game_return": false,
+      "qualifying_cycles": 0,
+      "sha256": {
+        "0 bootstrap_log.private": "ea8abc2a8f0f84ea3fc94c4ee102eeb1fc02736f33e39d09bd08e095f3e6f231",
+        "0 owner.private": "ce490d9ec3ed52e343cb8c161fd2a6b98812b37b93680e1613408e7f109a99a9",
+        "0 pre-health.json": "02d9b90779541a5fdc02a5b3471aa1907e63f9baf6ac6ccfb0fd442d555416f8",
+        "0 pre-startup.json": "1aff82c0bc12db03ef728efb60ba2942018a1964802efe9bfba8ad5dd0b19229",
+        "0 pre-game.private": "a01212c3fb10245d626f07853ccded9b0329861f0194186664fe1d455a1d6cde",
+        "1 before.jpg": "b8acdad55d477aa5496feaebacbd9b3bc1d2c58e17df9b31489637868b6cdf48",
+        "1 one.py": "23bfb30aefdeacb0d62cbe1fd58904b51aa19e35d5ea053f537ca83b3e91703f",
+        "1 after.jpg": "b8acdad55d477aa5496feaebacbd9b3bc1d2c58e17df9b31489637868b6cdf48",
+        "1 current-startup.json": "1aff82c0bc12db03ef728efb60ba2942018a1964802efe9bfba8ad5dd0b19229",
+        "1 current-health.json": "1b74a21aad756cbdcd55a5253959cd3cf92a41ab80251d465eccf278939a47db",
+        "1 relay_tasks.py": "af2089b3a824a9852a6a147030973daaf069a7065419c98ff328b515d5964cf4",
+        "1 preview-after.jpg": "47120e5bc57a10fbcf18b010019315f49565ff667d65a696f8505ae7e2ff62bd",
+        "2 last-health.json": "cfb95a0639d3b39bc4de76d1cad7abf9f9447bee030ebf076c89d2d6b035fb0e",
+        "2 first-startup.json": "1aff82c0bc12db03ef728efb60ba2942018a1964802efe9bfba8ad5dd0b19229",
+        "2 first-game.private": "a01212c3fb10245d626f07853ccded9b0329861f0194186664fe1d455a1d6cde",
+        "2 1798020753546960000.private": "de8ba71e1f0663096b31ad3d6e7bc46927ec62a10a0752f7ad5601d2b496cdce",
+        "2 1798020753546960000.py": "0fb42e9770ce6b4d79af55a0cbba0123af1ac4436284152c5e0a1227e5f667b0",
+        "2 last-game.private": "a01212c3fb10245d626f07853ccded9b0329861f0194186664fe1d455a1d6cde",
+        "2 last-startup.json": "1aff82c0bc12db03ef728efb60ba2942018a1964802efe9bfba8ad5dd0b19229",
+        "2 first-health.json": "773155e6af61bfca62466e7f17f1dbddc6eb3d3f3efc7859dcf7f6599ca48973",
+        "candidate IPA": "0c6e9f566039b59b1f4864d265c3979f155395185ace1c42a4da52b498a75c2f"
+      }
+    },
     "dec23_b227_return": {
       "source": "06bd1a70ddcf3ea69895b1fd548f3493795649eb",
       "model": "iPad13,1",

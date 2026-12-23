@@ -1,4 +1,23 @@
 
+## Air 4 update space recheck, December 23 EST
+
+PID 47678 on 225 still reported zero submitted requests and no live
+guest. Two matching Lab frames showed the previous exit. The latest
+Steam bootstrap log still required 250 MB at 09:50:44 UTC. The game
+manifest matched before and after the size survey. No new Play or
+input. The private 227 IPA still matches the signed candidate.
+
+At 208289792 available bytes even the logical sizes of all earlier
+native kernel logs and the previous Madeira text log would bring
+the total to just 215784195 bytes. No additional trace or dump bytes
+in the 43 original attempt folders or the checked crash locations.
+This is a scoped size survey. No log, module, package or user data
+was removed. Keep the verified installer packages since Steam restored
+missing ones. Recheck free bytes after more storage is available,
+then inspect the live owner and candidate before any upgrade.
+See `run83.dec23_b225_space_recheck` for receipt and observer hashes.
+
+
 ## Reconnect Steam input recovery to the original Play, December 23 EST
 
 Two fresh Air 4 checks found the same signed Lab installation 225,
