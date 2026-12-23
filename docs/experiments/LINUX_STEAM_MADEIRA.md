@@ -1,5 +1,12 @@
 # Linux Steam + Madeira on iPad: experiment log
 
+## Build 226 isolates per-Play DLL writes with file cloning
+
+The host probe confirmed independent copies and fail-closed handling of
+stale bytes, links and destination collisions. The selected Air still
+runs the 225 installation with Steam stopped at the update space check.
+See `run83.dec23_b226_clone` for exact hashes and limits.
+
 ## Air 4 Build 225 requests a 256 MiB JIT pool for Ratatan
 
 224 exhausted its 128 MiB pool loading GameAssembly. The signed 225

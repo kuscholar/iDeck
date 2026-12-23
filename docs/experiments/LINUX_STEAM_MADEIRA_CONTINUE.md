@@ -1,4 +1,43 @@
 
+## Independent per-attempt files for the Air Lab, December 23 EST
+
+After package restoration the 225 Lab PID 47678 still reported wave 1
+phase 4, exit status 65024 and no guest, input or submission. The
+Ratatan manifest matched. The device reported 215588864 free bytes.
+Preserve the verified client packages. Do not relaunch into the same
+pending update below its observed storage requirement.
+
+The staged client and imports previously used three new Data writes
+per admitted attempt, 27923400 bytes in all. The 226 candidate changes
+only the publication of those three files. Use clonefile with no
+symlink traversal and independent file identities. Keep the exclusive
+prefix, live owner, all three source hashes, destination hashes and
+the original order. Compare each destination to the checked input.
+Use the earlier exclusive byte write only for EXDEV or ENOTSUP.
+Any other clone error stops staging. No earlier file is reused or
+overwritten. No module in an existing attempt was removed.
+
+The installed iOS SDK exposes clonefile in sys/clonefile.h.
+Apple describes the shared storage model in
+[About Apple File System](https://developer.apple.com/documentation/foundation/about-apple-file-system).
+A synthetic 26547864-byte host sample produced separate inodes. After
+an eight-byte edit the original matched and the modified copy had
+16384 private bytes. A matching unmodified clone shared its clone ID
+with the source. Collision, symlink source, linked destination, linked
+parent and changed reference checks refused publication. Seven injected
+error cases admitted only the two fallback codes and both fallback
+collisions preserved the original contents. Host and iOS type checks
+passed. No measured reduction on iPad yet.
+
+The isolated iOS build, package checks and signed linkage passed.
+The Lab and JIT helper profiles matched 225. All 1036 IPA entries
+matched the signed tree. Keep this candidate private and uninstalled
+until there is space for a verified upgrade. First check fresh free
+bytes, ownership, foreground and receipts. After update and login
+verify Play, prefix publication, actual pool allocation and Unity
+initialization on Air. No new Play, game or qualified return.
+
+
 ## Explicit game JIT pool on Air 4, December 23 EST
 
 The 224 Wine log still had the same fatal IL2CPP load. The dialog

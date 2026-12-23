@@ -344,6 +344,28 @@ private final class LabOwnedTitlePath {
     }
 
     #if IDECK_LAB_STEAM_CLIENT64_PATH
+    // An independent inode per Play avoids sharing writes. Only an
+    // unsupported clone or a cross-volume copy uses the checked bytes.
+    private static func publishModule(from source: URL, to target: URL,
+                                      validated: Data) throws {
+        guard source.resolvingSymlinksInPath().path == source.path,
+              target.deletingLastPathComponent().resolvingSymlinksInPath().path ==
+                target.deletingLastPathComponent().path else { throw POSIXError(.EPERM) }
+        let flags = UInt32(CLONE_NOFOLLOW_ANY | CLONE_NOOWNERCOPY)
+        if clonefile(source.path, target.path, flags) != 0 {
+            let code = errno
+            guard code == EXDEV || code == ENOTSUP else {
+                throw POSIXError(POSIXErrorCode(rawValue: code) ?? .EIO)
+            }
+            try validated.write(to: target, options: .withoutOverwriting)
+        }
+        guard target.resolvingSymlinksInPath().path == target.path,
+              try target.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true,
+              try Data(contentsOf: target, options: .mappedIfSafe) == validated else {
+            throw POSIXError(.ESTALE)
+        }
+    }
+
     // The Air client stays authoritative. The two direct imports come
     // from the same pinned Valve package and live outside the signed app.
     private func stageClient64() throws {
@@ -365,7 +387,7 @@ private final class LabOwnedTitlePath {
         }
         // Validate all inputs before publishing any of them. A write race
         // fails this exclusive attempt and never overwrites a prior file.
-        var copies: [(URL, Data, String)] = []
+        var copies: [(URL, URL, Data, String)] = []
         for (folder, name, size, pin) in modules {
             try requireOwner()
             let source = folder.appendingPathComponent(name)
@@ -379,11 +401,11 @@ private final class LabOwnedTitlePath {
             guard data.count == size,
                   SHA256.hash(data: data).map({ String(format: "%02x", $0) }).joined() == pin
             else { throw POSIXError(.ESTALE) }
-            copies.append((target, data, pin))
+            copies.append((source, target, data, pin))
         }
-        for (target, data, pin) in copies.reversed() {
+        for (source, target, data, pin) in copies.reversed() {
             try requireOwner()
-            try data.write(to: target, options: [.withoutOverwriting])
+            try Self.publishModule(from: source, to: target, validated: data)
             guard target.resolvingSymlinksInPath().path == target.path,
                   try fileHash(target) == pin else { throw POSIXError(.ESTALE) }
         }
