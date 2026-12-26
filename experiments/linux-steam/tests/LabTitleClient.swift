@@ -656,9 +656,17 @@ private final class LabOwnedTitlePath {
                 stopUnusedServer()
                 return
             }
+            #if IDECK_LAB_LOADER_GAP
+            var loaderBytes: UInt64 = 0
+            var armedBytes: UInt64 = 0
+            let code = ideck_title_span_arm_loader(&loaderBytes, &armedBytes)
+            let info: [String: Any] = ["pid": getpid(), "wave": wave, "attempt": tokenString,
+                "code": code, "released": 0, "loader_bytes": loaderBytes, "armed_bytes": armedBytes]
+            #else
             let code = ideck_title_span_arm()
             let info: [String: Any] = ["pid": getpid(), "wave": wave, "attempt": tokenString,
                 "code": code, "released": 0, "armed_bytes": code == 0 ? 1280 * 1024 * 1024 : 0]
+            #endif
             do {
                 try JSONSerialization.data(withJSONObject: info, options: [.sortedKeys])
                     .write(to: root.appendingPathComponent("span.json"), options: [.withoutOverwriting])

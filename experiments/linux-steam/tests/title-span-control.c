@@ -49,10 +49,30 @@ int main(int argc, char **argv) {
     assert(ideck_title_span_on_reserve()!=KERN_SUCCESS);
     assert(ideck_title_span_arm()!=KERN_SUCCESS);
     title_span=orig;
-    assert(ideck_title_span_arm()==KERN_SUCCESS);
+    unsigned long long freed = 0, held = 0;
+    assert(ideck_title_span_arm_loader(NULL, &held) == KERN_INVALID_ARGUMENT);
+    assert(ideck_title_span_arm_loader(&held, &held) == KERN_INVALID_ARGUMENT);
+    bool split = argc == 2 && !strncmp(argv[1], "loader-", 7);
+    if (split) {
+        title_span += 0x4000;
+        assert(ideck_title_span_arm_loader(&freed, &held) == KERN_INVALID_ADDRESS);
+        assert(!freed && !held);
+        title_span = orig;
+        assert(title_span_validate_locked(false) == KERN_SUCCESS);
+        assert(ideck_title_span_arm_loader(&freed, &held) == KERN_SUCCESS);
+        assert(freed == (64ULL << 20) && held == (1216ULL << 20));
+        assert(held == retained_bytes && freed + held == title_span_bytes);
+        vm_address_t tail = orig + held;
+        assert(vm_allocate(mach_task_self(), &tail, freed, VM_FLAGS_FIXED) == KERN_SUCCESS);
+        assert(tail == orig + held);
+    } else {
+        assert(ideck_title_span_arm()==KERN_SUCCESS);
+    }
+    assert(ideck_title_span_arm_loader(&freed, &held) == KERN_INVALID_ARGUMENT);
+    assert(!freed && !held);
     assert(ideck_title_span_arm()!=KERN_SUCCESS);
     assert(title_span==orig && ideck_title_span_gap()==-1);
-    if (argc == 2 && !strcmp(argv[1], "changed-owner")) {
+    if (argc == 2 && (!strcmp(argv[1], "changed-owner") || !strcmp(argv[1], "loader-changed-owner"))) {
         // Shift the recorded start after arming. The mapping must survive.
         title_span += 0x4000;
         assert(ideck_title_span_on_reserve() == KERN_INVALID_ADDRESS);
@@ -61,10 +81,10 @@ int main(int argc, char **argv) {
         assert(ideck_title_span_arm() != KERN_SUCCESS);
         assert(ideck_title_span_on_reserve() == -1);
         assert(ideck_title_span_gap() == -1);
-        assert(vm_deallocate(mach_task_self(), orig, title_span_bytes) == KERN_SUCCESS);
+        assert(vm_deallocate(mach_task_self(), orig, retained_bytes) == KERN_SUCCESS);
         return 0;
     }
-    assert(argc == 1);
+    assert(argc == 1 || split);
     pthread_t workers[8];
     int results[8], released = 0;
     for (int i = 0; i < 8; ++i)
@@ -75,14 +95,22 @@ int main(int argc, char **argv) {
         released += results[i] == KERN_SUCCESS;
     }
     assert(released == 1 && !title_span);
-    assert(ideck_title_span_gap() == (long long)title_span_bytes);
+    assert(ideck_title_span_gap() == (long long)retained_bytes);
+    if (split) {
+        // A new mapping occupying the former tail survives the eight callers.
+        volatile unsigned char *p = (volatile unsigned char *)(orig + retained_bytes);
+        *p = 42;
+        assert(*p == 42);
+        assert(vm_deallocate(mach_task_self(), orig + retained_bytes, loader_gap_bytes) == KERN_SUCCESS);
+        assert(ideck_title_span_gap() == (long long)retained_bytes);
+    }
     // A read-only observation must account for a mapping inside the gap.
-    vm_address_t mid = orig + title_span_bytes/2;
+    vm_address_t mid = orig + retained_bytes/2;
     if (vm_allocate(mach_task_self(), &mid, 65536, VM_FLAGS_FIXED) != KERN_SUCCESS)
         return 2;
-    assert(ideck_title_span_gap() == (long long)title_span_bytes/2);
+    assert(ideck_title_span_gap() == (long long)retained_bytes/2);
     assert(vm_deallocate(mach_task_self(), mid, 65536)==KERN_SUCCESS);
-    assert(ideck_title_span_gap() == (long long)title_span_bytes);
+    assert(ideck_title_span_gap() == (long long)retained_bytes);
     assert(ideck_title_span_arm()!=KERN_SUCCESS);
     assert(ideck_title_span_on_reserve()==-1);
     assert(ideck_title_span_prepare()!=KERN_SUCCESS);

@@ -10,7 +10,10 @@
 static pthread_mutex_t title_span_lock = PTHREAD_MUTEX_INITIALIZER;
 static vm_address_t title_span, released_title_span;
 static bool title_span_used, title_span_armed, title_span_attempted;
-static const vm_size_t title_span_bytes = 1280ULL << 20;
+enum { title_span_bytes = 1280U << 20 };
+// The early reservation remains identical for both launch paths.
+static const vm_size_t loader_gap_bytes = 64ULL << 20;
+static vm_size_t retained_bytes = title_span_bytes;
 static const unsigned title_span_tag = VM_MEMORY_APPLICATION_SPECIFIC_14;
 
 // For an original-title run the RX pool and its RW alias occupy distinct
@@ -94,7 +97,7 @@ int ideck_title_release_spare(void)
 
 static int title_span_validate_locked(bool release)
 {
-    int status = validate_hold_locked(title_span, title_span_bytes, title_span_tag, release);
+    int status = validate_hold_locked(title_span, retained_bytes, title_span_tag, release);
     if (title_span) {
         if (release && status == KERN_SUCCESS) {
             released_title_span = title_span;
@@ -104,11 +107,45 @@ static int title_span_validate_locked(bool release)
     return status;
 }
 
+// Optional loader control for the original Lab title. Release the tail
+// only after validating the whole hold. Revalidate the shorter mapping
+// before arming. No later cleanup or gap measurement owns the tail.
+static int arm_title_locked(unsigned long long *freed)
+{
+    if (title_spare || title_span_armed || title_span_attempted)
+        return KERN_INVALID_ARGUMENT;
+    int status = title_span_validate_locked(false);
+    if (status != KERN_SUCCESS) return status;
+    if (freed) {
+        title_span_attempted = true;
+        vm_size_t keep = title_span_bytes - loader_gap_bytes;
+        status = vm_deallocate(mach_task_self(), title_span + keep, loader_gap_bytes);
+        if (status != KERN_SUCCESS) return status;
+        *freed = loader_gap_bytes;
+        retained_bytes = keep;
+        status = title_span_validate_locked(false);
+        if (status != KERN_SUCCESS) return status;
+        title_span_attempted = false;
+    }
+    title_span_armed = true;
+    return KERN_SUCCESS;
+}
+
 int ideck_title_span_arm(void)
 {
     pthread_mutex_lock(&title_span_lock);
-    int status = (title_spare || title_span_armed || title_span_attempted) ? KERN_INVALID_ARGUMENT : title_span_validate_locked(false);
-    if (status == KERN_SUCCESS) title_span_armed = true;
+    int status = arm_title_locked(NULL);
+    pthread_mutex_unlock(&title_span_lock);
+    return status;
+}
+
+int ideck_title_span_arm_loader(unsigned long long *freed, unsigned long long *held)
+{
+    if (!freed || !held || freed == held) return KERN_INVALID_ARGUMENT;
+    *freed = *held = 0;
+    pthread_mutex_lock(&title_span_lock);
+    int status = arm_title_locked(freed);
+    if (status == KERN_SUCCESS) *held = retained_bytes;
     pthread_mutex_unlock(&title_span_lock);
     return status;
 }
@@ -135,9 +172,10 @@ long long ideck_title_span_gap(void)
 {
     pthread_mutex_lock(&title_span_lock);
     vm_address_t cursor = released_title_span;
+    vm_size_t bytes = retained_bytes;
     pthread_mutex_unlock(&title_span_lock);
-    if (!cursor || cursor + title_span_bytes < cursor) return -1;
-    const vm_address_t end = cursor + title_span_bytes;
+    if (!cursor || cursor + bytes < cursor) return -1;
+    const vm_address_t end = cursor + bytes;
     vm_size_t largest = 0;
     for (unsigned step = 0; step < 128 && cursor < end; ++step) {
         vm_address_t address = cursor;

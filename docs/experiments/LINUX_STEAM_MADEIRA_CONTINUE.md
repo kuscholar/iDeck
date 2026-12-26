@@ -1,3 +1,117 @@
+## Air 4, December 26 — private rebuild and in-place upgrade to 238
+
+The user chose to retain local login, game and saves. No uninstall,
+cache eviction, offload or account operations. On the paired iPad13,1
+Installation Proxy reported 533549056 static and 17541414912 dynamic
+bytes for the Lab on 237, total 18074963968 bytes. This is the system
+estimate before upgrade. Ratatan's existing manifest declared SizeOnDisk
+1859772183. Separate USB samples found 685571181 bytes in Steam/package,
+51802584 in Steam/logs and 47992123 in NativeDiagnostics. The four
+Steam runtime directories steamrtarm64, ubuntu12_64, ubuntu12_32 and
+steamrt64 contained 535610870, 365643804, 303462804 and 253062661
+bytes respectively at top level. CoreDevice failed a container listing
+(0xE8000003). A whole-tree AFC stat also failed. Bounded follow-ups
+skipped one and five inaccessible listings or entries. These partial
+logical sums do not account for every byte or predict reclaimed space.
+Rechecked the private 2013920423-byte Linux image against the installed
+configuration pin. Its redundant installer was already removed in 189.
+
+Rebuilt in a new private output directory from the verified 237 staged
+source and the pinned frontend. Normalizing nine new absolute paths
+restores the original project byte for byte. Kept the optional channel
+selector disabled. Both profiles matched the exact Air, identities,
+certificate and entitlements. Local codesign completed. The outer
+600-second wrapper timed out on repeat verification. After verifying
+that the child exited, used readback mode, strict validation and signed
+versus unsigned arm64 text comparisons. Verified all 1036 ZIP entries,
+modes and contents. No working binary was replaced during a test.
+
+237's idle owner changed from 88481 to 94143 during packaging. Stopped
+before install and rechecked Settings foreground, identical old health
+35 for 88298, no new guest or Play, matching owner and game manifest.
+Upgraded com.kuschqin.ideck.freshtest only. Available 772141056 before,
+387227648 immediately after then 901070848. A second observer in the
+same directory refused to overwrite session.private. A fresh read
+confirmed 238, unchanged game manifest, no running Lab and old receipts.
+No inference of storage savings from these samples.
+
+Started 94233 on 238 with the same seven arguments and existing
+MADEIRA_SMALL_STACK_EXES=game.exe option. At 21:53:14 UTC the updater
+again reported installed version 0. Completed at 21:56:45, verified
+21:56:58, automatic Logged On 21:57:52. Genuine Big Picture displayed
+the Ratatan card, then its green Play and Cloud Out of Sync on selection.
+No new authentication, terms or save choice. Two intermittent USB
+health read errors and an initial changed homepage blocked inputs
+before dispatch. One Prepare Ratatan succeeded. Screensaver artwork
+changed under the alert and whole-frame comparison refused Enable JIT.
+The one-shot native prompt expired after 90 seconds. A later text
+comparison correctly refused the now absent prompt. One fresh directory
+against 53, prefix preparation 0, jit_action_timed_out, no armed
+receipt, no Play, no Wine. The Swift control removes its button on
+attempt, so a second preparation was unavailable in this process.
+
+Matched terminal, idle screensaver, unchanged input (two pointer jobs),
+health 105 and 106 and zero SDK requests before ending only that Lab.
+This is not a normal game exit. A prewarm 94595 blocked a cold launch.
+Rechecked Home, owner and old health, ended the idle prewarm and
+restarted with the same arguments and stack option as PID 94645.
+The new bounded controller checks the title, message and both buttons
+of the specific native prompt twice on the same connection as Prepare.
+Host comparison accepted the same dialog over different artwork and
+rejected two Steam screens without it. Play remains a separate action.
+
+The second start on 238 repeated extraction at 22:12:08 UTC, update
+completion at 22:15:45 and verification at 22:15:58. After transient
+failures Steam logged on automatically at 22:16:56. Selected the Ratatan
+card once. The changing page stopped two stale actions before dispatch.
+Observed the detail screen, one preparation (54 old attempts, 55 after)
+and Enable JIT in time. One Play via iphone-control. No second sign-in,
+save conflict choice, consent automation or manual Steam exit. The game
+log recorded waitforexitandrun for 2949320 at 22:23:19 and the last
+corresponding line at 22:23:34. Steam showed Launching executable.
+The generic diagnostic-only footer and file policy did not describe
+the separate title submission. Only LastPlayed changed in the manifest.
+
+On PID 94645, sequence 1 reached SDK stage 9 init 0. Same attempt
+prefix bind 0, three clone results 0, Wine submission and join. The
+game.exe thread floor changed from 8 MiB to 2 MiB as requested. The
+first d3d11.dll image search for 0x477000 failed across both windows
+(164423 and 229958 tries, first errno 12). NtMapViewOfSection returned
+0xc0000017 on d3d11.dll, CRYPT32.dll and dwmapi.dll imports by
+UnityPlayer.dll. Its downstream load failure ended game.exe with
+0xc0000135. This does not establish missing files. No GameAssembly.dll
+load or late thread creation comparable to 237. No attribution to the
+stack setting, disk space or account. No game presents, game input,
+normal exit or usable Steam return. No subsequent logout in the sampled
+connection log. Wave 2 persisted with input_resumed true, yet physical
+captures showed black at 17:24 and 17:27 EST, white at 17:28 and 17:29,
+then black at 17:32. No blind tap or second Play. Health 124 still had
+one submitted request and four pointer jobs. Free disk 781787136 bytes.
+
+The 4992 MiB window initially reported 111 MiB free against 245 on
+237. The late sample reported 12 MiB. Both 238 samples still showed
+the tagged 1280 MiB inaccessible hold. No first-reserve release line,
+terminal gap -1. The existing hook only fires on the local unhinted
+0x1ffff000 no-access reserve. It came too late for this failure.
+The sampled window is a subset of address space. Its free total does
+not measure a contiguous allocation or prove the cause of the mismatch.
+
+Host-only next control after 238. Keep the early hold unchanged, add
+IDECK_LAB_LOADER_GAP to the Swift conditions for one isolated build.
+At arm, after live client and server checks, validate the entire hold,
+return the last 64 MiB for ordinary allocation and validate the 1216 MiB
+remainder again. Only the remainder is eligible for deferred release
+and gap measurement. The new loader_bytes records the tail independently
+of the deferred release. The default path retains the old receipt.
+Eight macOS ASan/UBSan cases passed including concurrent release, tail
+reuse and changed ownership. The first stand-alone iOS compile rejected
+an unused static function. Calling preparation from a harness fixed
+the test. The arm64 iOS object compiled and both Swift receipt variants
+typechecked with the staged header. No on-device split result yet.
+Compare loader imports, both later Unity reserves and the actual
+post-error screen. A smaller remainder could move failure later.
+Zero qualifying cycles. See run83.dec26_b238_rebuild.
+
 
 ## Air 4, December 26 — stable channel selector control, host only
 
