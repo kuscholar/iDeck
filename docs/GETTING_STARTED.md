@@ -24,10 +24,10 @@ pins; read docs/DISTRIBUTION.md before sharing binaries.
    notices. Obtain Apple's converter under its own agreement, or use the
    separately licensed library in the IPA for its permitted shader-conversion
    purpose. It is excluded from the Git source tree.
-5. Supply a legitimate full Steam client/CEF tree in the app's isolated prefix.
-   Current experiments use an older32-bit Windows Steam version; no supported
-   clean acquisition/download installer is delivered in this snapshot. Do not
-   download third-party repacks or copy another installation's login cache.
+5. Follow the [Alpha 7 build notes](release/REBUILD.md#alpha-7-build-791).
+   Stage the pinned open support components and the ARM64EC D3D11 patch.
+   After installation, use the [Steam64 launcher](STEAM64_SETUP.md)
+   to download the matched client directly from Valve.
 6. Open app/Madeira.xcodeproj, select Madeira and your own development team. The
    new app ID is com.kuscholar.ideck.steamui; use a suffix-compatible unique ID
    for your team. Internal filenames remain Madeira for build compatibility.
@@ -46,14 +46,11 @@ This command is a build invocation, not proof the missing assets are prepared.
 No iPad success or general game compatibility is implied. See IDECK.md and the
 POC evidence for actual device results and remaining failures.
 
-## Legacy client and iPad address-space limitation
+## Address space and older installations
 
-The currently validated Big Picture route requires a complete matching legacy
-32-bit client/CEF tree. Valve ended 32-bit Windows support on January1,2026;
-iDeck does not provide a maintained way to acquire that old client. A current
-64-bit installation plus an old steam.exe bootstrapper is insufficient. Do not
-use third-party repacks or copy account caches. This remains a limitation for
-new users, rather than a generally supported setup flow.
+Alpha 7 uses Steam64 in `wine-steam64`. An existing 32-bit `wine`
+environment is kept separate. Do not mix the clients, copy account caches
+or remove the old environment before checking your backups.
 
 JIT alone is insufficient on VA-limited installations. Each32-bit child needs
 4GiB of virtual address space plus runtime headroom. The new address-space check

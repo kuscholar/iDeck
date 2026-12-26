@@ -22,6 +22,15 @@ process.
 4. If Steam reports a pending save on another computer, cancel the launch and
    resolve the sync on the originating computer before playing.
 
+## If JIT succeeds but Steam does not open
+
+Check which stage failed. On Build 791 a fresh process attached JIT
+but had only a 512 MiB pool. Steam's browser helper failed before
+login. With no game running, close and reopen iDeck and enable JIT
+again. A fresh process may get a different memory layout. Back up saves
+and wait for cloud sync before closing a session that has run a game.
+See [installation](INSTALL_IPA.md) and [test limits](release/ALPHA7_VALIDATION.md).
+
 ## Local pairing service discovery in iDeck
 
 With Built-in StikJIT, **Check setup** and **Enable JIT** each look up the

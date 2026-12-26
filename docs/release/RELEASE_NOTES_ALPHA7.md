@@ -1,11 +1,11 @@
 # iDeck v0.1.3-alpha.7
 
-Build 791 release candidate · [Device validation](ALPHA7_VALIDATION.md)
+[Build 791 IPA](https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/iDeck-0.1.3-alpha.7-build791.ipa) · [Installation](../INSTALL_IPA.md) · [Device validation](ALPHA7_VALIDATION.md) · [中文](#中文)
 
 Crab Game reached its 3D menu and returned to Steam automatically five
 times in one session. Steam showed Play and completed cloud sync after
-each exit. A separate launch failed before login. No public binary is
-attached to this preview.
+each exit. A separate launch failed before login. The test used a separate app identity. The public IPA retains the
+Alpha 6 identifiers and requires your own development signature.
 
 ## English
 
@@ -65,7 +65,7 @@ remain unverified.
 
 ## 中文
 
-Build 791 在同一会话中连续五次进入 Crab Game 3D 主菜单、正常退出并自动返回 Steam，每次都恢复了 Play 和云同步。另一次启动在登录前失败。本次提供候选版本说明，尚未发布安装包。
+Build 791 在同一会话中连续五次进入 Crab Game 3D 主菜单、正常退出并自动返回 Steam，每次都恢复了 Play 和云同步。另一次启动在登录前失败。测试使用独立应用标识。公开 IPA 沿用 Alpha 6 的应用标识，安装前需使用自己的开发账号重新签名。详见[中文安装指南](../../README.zh-CN.md)。
 
 - 修复游戏释放线程局部存储时误清除 Steam 或其他 Windows 进程同编号槽位的问题。
 - iDeck 在前台查找本机配对服务。内置 JIT 启用失败时会提示出错的步骤。

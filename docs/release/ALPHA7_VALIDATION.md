@@ -297,9 +297,10 @@ iOS server and app targets. The app build runs
 before packaging. A stock D3D11 DLL omits the upload fix. Override
 `CURRENT_PROJECT_VERSION` on both app and extension with the candidate
 build number. The lab packages reused the Alpha 6 payload and relink inputs
-with updated components and separate app identifiers. Production signing,
-installation and [distribution materials](../DISTRIBUTION.md) remain
-separate release checks.
+with updated components and separate app identifiers.
+The [release kit](REBUILD.md#alpha-7-build-791) uses the Alpha 6 app
+identifiers and ad-hoc signatures for re-signing. The final public IPA
+was not installed over the test phone’s primary app.
 
 Run the following from the repo root with pinned submodules. Set
 `CHROMIUM` and `CEF` to the source checkouts for the CEF experiment and
