@@ -447,6 +447,8 @@ enum StikJITHelper {
         // next allocation of this size is the debugger's.
         var plugs: [(vm_address_t, vm_size_t)] = []
         // madeira-bcd split pool switch (see SPLIT POOL below); the census reads it too.
+        let lowValue = (MadeiraConfig.gameValue("pool-low") ?? MadeiraConfig.get("pool-low") ?? "")
+            .trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         let splitValue = (MadeiraConfig.gameValue("pool-split") ?? MadeiraConfig.get("pool-split") ?? "")
             .trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         // Opt-in: keep page-sized remainders in A/B instead of discarding up to
@@ -510,7 +512,7 @@ enum StikJITHelper {
                 addr = prevEnd
             }
             let desc = holes.map { String(format: "0x%lx+%luMB", Int($0.base), Int($0.size >> 20)) }.joined(separator: " ")
-            LogStore.shared.log("ml1036: free holes >=64MB in [0x119000000,0x7000000000) with the window held: "
+            LogStore.shared.log("ml1036: free holes >=64MB in [0x119000000,0x7000000000) windowHeld=\(windowHeld): "
                 + (desc.isEmpty ? "NONE" : desc))
             let largest = holes.map { $0.size }.max() ?? 0
             // madeira-bcd pool-pair (pool-split only): two runs ABOVE the window, split
@@ -612,12 +614,33 @@ enum StikJITHelper {
             if !windowHeld && !skipWindow && pairA == nil &&
                 getenv("MADEIRA_STEAM_UI_SESSION").map({ String(cString: $0) }) == "1" &&
                 getenv("MADEIRA_CEF64_SOURCE_LAYOUT").map({ String(cString: $0) }) == "1" {
-                let fit = firstFitOutsideWindow(holes, wanted: vm_address_t(poolSize),
-                                                window: exeWinBase..<(exeWinBase + exeWinSize),
-                                                pageFit: pageFit)
-                if fit < vm_address_t(poolSize) {
-                    LogStore.shared.log("Restricting first-fit JIT pool to \(fit >> 20) MiB to avoid the executable window")
-                    poolSize = Int(fit)
+                let window = exeWinBase..<(exeWinBase + exeWinSize)
+                if !pairOff && ["1", "on", "true", "yes"].contains(splitValue) &&
+                    ["1", "on", "true", "yes"].contains(lowValue) &&
+                    earlyPoolBase == window.upperBound && earlyPoolSize >= 256 << 20,
+                   let plan = steerPartialWindow(holes, window: window, ceiling: ceiling,
+                                                wanted: vm_address_t(requestedPoolSize), pageFit: pageFit,
+                                                reserve: { base, length in
+                       var address = base
+                       guard vm_allocate(mach_task_self_, &address, vm_size_t(length), 0 /* FIXED */) == KERN_SUCCESS
+                           else { return false }
+                       if address == base { return true }
+                       vm_deallocate(mach_task_self_, address, vm_size_t(length))
+                       return false
+                   }, release: { base, length in
+                       vm_deallocate(mach_task_self_, base, vm_size_t(length))
+                   }) {
+                    plugs.append(contentsOf: plan.pins)
+                    poolSize = Int(plan.size)
+                    LogStore.shared.log("[pool-window] steering \(poolSize >> 20) MiB above partial window, \(plan.pins.count) temporary pins")
+                } else {
+                    let fit = firstFitOutsideWindow(holes, wanted: vm_address_t(poolSize),
+                                                    window: window,
+                                                    pageFit: pageFit)
+                    if fit < vm_address_t(poolSize) {
+                        LogStore.shared.log("Restricting first-fit JIT pool to \(fit >> 20) MiB to avoid the executable window")
+                        poolSize = Int(fit)
+                    }
                 }
             }
             // ml1040: the debugger allocates first-fit. If a LOWER hole also fits
@@ -898,8 +921,6 @@ enum StikJITHelper {
         // copies. `pool-low-margin` MB (128 by default) of the run stay free for the
         // children's relocatable main exes. Costs C's size in footprint, like region B.
         poolLow = nil
-        let lowValue = (MadeiraConfig.gameValue("pool-low") ?? MadeiraConfig.get("pool-low") ?? "")
-            .trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         var lowRegion: (base: vm_address_t, size: vm_address_t)? = nil
         if ["1", "on", "true", "yes"].contains(lowValue) {
             lowRegion = takeLowRegion(poolRx: rxAddrV, exeWindow: (exeWinBase, exeWinSize), pageFit: pageFit)
@@ -1200,6 +1221,42 @@ enum StikJITHelper {
             request = (wanted + granule - 1) & ~(granule - 1)
         }
         return min(available & ~(granule - 1), request)
+    }
+
+    // The released placeholder can merge with a free suffix of a partially
+    // occupied image window. Pin that suffix and competing lower runs only
+    // during the first request. Never treat the image window as owned.
+    private static func steerPartialWindow(_ holes: [(base: vm_address_t, size: vm_address_t)],
+                                           window: Range<vm_address_t>, ceiling: vm_address_t,
+                                           wanted: vm_address_t, pageFit: Bool,
+                                           reserve: (vm_address_t, vm_address_t) -> Bool,
+                                           release: (vm_address_t, vm_address_t) -> Void)
+        -> (size: vm_address_t, pins: [(vm_address_t, vm_address_t)])? {
+        let start = window.upperBound
+        guard start < ceiling, let run = holes.first(where: { window.contains($0.base) }),
+              run.size > start - run.base else { return nil }
+        let available = min(run.size - (start - run.base), ceiling - start)
+        let fit = poolRunSize(available: available, wanted: wanted, pageFit: pageFit)
+        guard fit >= 256 << 20, fit <= wanted else { return nil }
+        let rest = wanted - fit
+        if rest != 0 {
+            guard rest >= 64 << 20, holes.contains(where: {
+                $0.base >= start + fit && $0.base < ceiling &&
+                    poolRunSize(available: min($0.size, ceiling - $0.base),
+                                wanted: rest, pageFit: pageFit) == rest
+            }) else { return nil }
+        }
+        var pins: [(vm_address_t, vm_address_t)] = []
+        for h in holes where h.base <= run.base {
+            let size = h.base == run.base ? start - run.base : h.size
+            if h.base != run.base && size < fit { continue }
+            guard reserve(h.base, size) else {
+                for (base, length) in pins { release(base, length) }
+                return nil
+            }
+            pins.append((h.base, size))
+        }
+        return (fit, pins)
     }
 
     // A failed executable-window reservation can leave a free run starting

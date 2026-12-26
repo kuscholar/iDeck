@@ -26694,10 +26694,16 @@ static NTSTATUS allocate_virtual_memory( void **ret, SIZE_T *size_ptr, ULONG typ
 
             if (status == STATUS_SUCCESS)
             {
-                if (!base && size==0x400000 && (uintptr_t)view->base>=0x7500000000ULL &&
-                    (uintptr_t)view->base<0x7660000000ULL && ios_cef64_owned_layout() &&
-                    madeira_cef64_standalone_layout() && ios_crab_game_owner()) {
-                    ideck_record(view,ios_jit_current_peb(),limit_low,limit_high,align,type,protect,attributes,vprot);
+                if (!base && (size==IDECK_GAME_SIZE || size==IDECK_BUFFER_UNIT || size==IDECK_RETURN_STACK) &&
+                    limit_low==IDECK_GAME_LO && limit_high==IDECK_GAME_END-1 &&
+                    ios_cef64_owned_layout() && madeira_cef64_standalone_layout()) {
+                    PEB *owner=ios_crab_game_owner();
+                    if (owner) {
+                        if (size==IDECK_GAME_SIZE && align==IDECK_GAME_SIZE)
+                            ideck_record(view,owner,limit_low,limit_high,align,type,protect,attributes,vprot);
+                        else if (view->size==size)
+                            ideck_record_buffer(view,owner,limit_low,limit_high,align,type,protect,attributes,vprot);
+                    }
                 }
                 base = view->base;
                 ios_place_note_new( base, ROUND_SIZE( 0, view->size, host_page_mask ) );   /* see ios_place_fresh */
