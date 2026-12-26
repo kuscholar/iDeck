@@ -404,11 +404,49 @@ private final class LabOwnedTitlePath {
     private var moduleError = 0
     private var cloneResults: [Int32] = []
 
+    // Read the pinned length in small pieces. A native read error, an
+    // unexpected length and a changed digest are all terminal for this Play.
+    private static func verifyModule(_ path: String, under parent: Int32 = AT_FDCWD,
+                                     size: Int, pin: String, copy: FileHandle? = nil,
+                                     progress: (Int) -> Void = { _ in }) throws {
+        progress(0)
+        let fd = openat(parent, path, O_RDONLY | O_CLOEXEC | O_NONBLOCK | O_NOFOLLOW_ANY)
+        guard fd >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+        defer { close(fd) }
+        progress(1)
+        var st = stat()
+        guard fstat(fd, &st) == 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+        guard st.st_mode & S_IFMT == S_IFREG, st.st_size == size, size > 0 else {
+            throw POSIXError(.ESTALE)
+        }
+        progress(2)
+        var hash = SHA256()
+        var buffer = [UInt8](repeating: 0, count: 64 * 1024)
+        var remaining = size
+        while true {
+            let n = buffer.withUnsafeMutableBytes {
+                Darwin.read(fd, $0.baseAddress!, min($0.count, remaining + 1))
+            }
+            if n < 0 {
+                if errno == EINTR { continue }
+                throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
+            }
+            guard n <= remaining else { throw POSIXError(.ESTALE) }
+            if n == 0 { break }
+            buffer.withUnsafeBytes { hash.update(bufferPointer: UnsafeRawBufferPointer(rebasing: $0[..<n])) }
+            if let copy { try copy.write(contentsOf: Data(buffer.prefix(n))) }
+            remaining -= n
+        }
+        progress(3)
+        guard remaining == 0, hash.finalize().map({ String(format: "%02x", $0) }).joined() == pin
+        else { throw POSIXError(.ESTALE) }
+    }
+
     // Anchor traversal at the app-owned support directory. The system may
     // expose the container through an alias. Reject links in every relative
     // directory and in both leaf names, even when a path changes mid-copy.
     private static func publishModule(from source: URL, to target: URL, under support: URL,
-                                      validated: Data, report: (Int32) -> Void = { _ in }) throws {
+                                      size: Int, pin: String, report: (Int32) -> Void = { _ in }) throws {
         let directory = O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW
         let base = open(support.path, directory)
         guard base >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
@@ -439,7 +477,7 @@ private final class LabOwnedTitlePath {
         let output = target.lastPathComponent
         var st = stat()
         guard fstatat(src, input, &st, AT_SYMLINK_NOFOLLOW) == 0,
-              st.st_mode & S_IFMT == S_IFREG, st.st_size == validated.count,
+              st.st_mode & S_IFMT == S_IFREG, st.st_size == size,
               source.resolvingSymlinksInPath().path == source.path,
               target.deletingLastPathComponent().resolvingSymlinksInPath().path ==
                 target.deletingLastPathComponent().path else { throw POSIXError(.ESTALE) }
@@ -450,12 +488,11 @@ private final class LabOwnedTitlePath {
             guard [EXDEV, ENOTSUP, ENOSYS, EINVAL, EPERM].contains(code) else {
                 throw POSIXError(POSIXErrorCode(rawValue: code) ?? .EIO)
             }
-            guard try Data(contentsOf: source, options: .mappedIfSafe) == validated
-            else { throw POSIXError(.ESTALE) }
+            try verifyModule(input, under: src, size: size, pin: pin)
             let fd = openat(dst, output, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, 0o600)
             guard fd >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
             let file = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
-            try file.write(contentsOf: validated)
+            try verifyModule(input, under: src, size: size, pin: pin, copy: file)
             try file.close()
         } else {
             report(0)
@@ -463,12 +500,12 @@ private final class LabOwnedTitlePath {
         var published = stat()
         guard fstatat(dst, output, &published, AT_SYMLINK_NOFOLLOW) == 0,
               published.st_mode & S_IFMT == S_IFREG,
-              published.st_nlink == 1, published.st_size == validated.count,
+              published.st_nlink == 1, published.st_size == size,
               published.st_dev != st.st_dev || published.st_ino != st.st_ino,
-              target.resolvingSymlinksInPath().path == target.path,
-              try Data(contentsOf: target, options: .mappedIfSafe) == validated else {
+              target.resolvingSymlinksInPath().path == target.path else {
             throw POSIXError(.ESTALE)
         }
+        try verifyModule(output, under: dst, size: size, pin: pin)
     }
 
     // The Air client stays authoritative. The two direct imports come
@@ -492,7 +529,7 @@ private final class LabOwnedTitlePath {
         }
         // Validate all inputs before publishing any of them. A write race
         // fails this exclusive attempt and never overwrites a prior file.
-        var copies: [(URL, URL, Data, String)] = []
+        var copies: [(URL, URL, Int, String)] = []
         for (index, module) in modules.enumerated() {
             let (folder, name, size, pin) = module
             moduleStep = 10 + index
@@ -504,23 +541,22 @@ private final class LabOwnedTitlePath {
                   try source.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true,
                   try source.resourceValues(forKeys: [.fileSizeKey]).fileSize == size
             else { throw POSIXError(.ESTALE) }
-            let data = try Data(contentsOf: source)
-            guard data.count == size,
-                  SHA256.hash(data: data).map({ String(format: "%02x", $0) }).joined() == pin
-            else { throw POSIXError(.ESTALE) }
-            copies.append((source, target, data, pin))
+            try Self.verifyModule(source.path, size: size, pin: pin) { step in
+                self.moduleStep = 100 + 10 * index + step
+            }
+            copies.append((source, target, size, pin))
         }
         for (index, copy) in copies.reversed().enumerated() {
-            let (source, target, data, pin) = copy
+            let (source, target, size, pin) = copy
             moduleStep = 20 + index
             try requireOwner()
             moduleStep = 30 + index
-            try Self.publishModule(from: source, to: target, under: support, validated: data) { code in
+            try Self.publishModule(from: source, to: target, under: support, size: size, pin: pin) { code in
                 self.cloneResults.append(code)
             }
             moduleStep = 40 + index
-            guard target.resolvingSymlinksInPath().path == target.path,
-                  try fileHash(target) == pin else { throw POSIXError(.ESTALE) }
+            guard target.resolvingSymlinksInPath().path == target.path else { throw POSIXError(.ESTALE) }
+            try Self.verifyModule(target.path, size: size, pin: pin)
         }
         moduleStep = 50
         try requireOwner()

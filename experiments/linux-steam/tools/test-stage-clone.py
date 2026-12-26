@@ -12,10 +12,12 @@ out = parser.parse_args().output.resolve()
 out.mkdir(mode=0o700)
 path = Path(__file__).resolve().parents[1] / "tests/LabTitleClient.swift"
 source = path.read_text()
-start = source.index("    private static func publishModule(")
-end = source.index("\n    }", start) + 6
+start = source.index("    private static func verifyModule(")
+publish = source.index("    private static func publishModule(", start)
+end = source.index("\n    }", publish) + 6
 fixture = out / "Probe.swift"
 fixture.write_text("""import Foundation
+import CryptoKit
 enum Probe {
 """ + source[start:end] + """
     static func run() throws {
@@ -24,13 +26,31 @@ enum Probe {
         let input = root.appendingPathComponent("source")
         let output = root.appendingPathComponent("attempt")
         let bytes = try Data(contentsOf: input)
+        func pin(_ b: Data) -> String {
+            SHA256.hash(data: b).map { String(format: "%02x", $0) }.joined()
+        }
+        var steps: [Int] = []
+        try verifyModule(input.path, size: bytes.count, pin: pin(bytes)) { steps.append($0) }
+        precondition(steps == [0, 1, 2, 3])
+        let failed = root.appendingPathComponent("failed")
+        for size in [1, 65535, 65536, 65537, 131072] {
+            let part = bytes.prefix(size)
+            try part.write(to: failed)
+            try verifyModule(failed.path, size: size, pin: pin(part))
+            for wrong in [size - 1, size + 1] {
+                do { try verifyModule(failed.path, size: wrong, pin: pin(part)); fatalError("wrong size") }
+                catch { precondition((error as NSError).code == Int(ESTALE)) }
+            }
+            do { try verifyModule(failed.path, size: size, pin: pin(bytes)); fatalError("wrong digest") }
+            catch { precondition((error as NSError).code == Int(ESTALE)) }
+        }
         func reject(_ s: URL, _ t: URL, _ reference: Data) {
-            do { try publishModule(from: s, to: t, under: root, validated: reference) }
+            do { try publishModule(from: s, to: t, under: root, size: reference.count, pin: pin(reference)) }
             catch { return }
             fatalError("Unexpected publication")
         }
         var result: [Int32] = []
-        try publishModule(from: input, to: output, under: root, validated: bytes) { result.append($0) }
+        try publishModule(from: input, to: output, under: root, size: bytes.count, pin: pin(bytes)) { result.append($0) }
         precondition(result.count == 1)
         if let simulated = ProcessInfo.processInfo.environment["LAB_CLONE_ERROR"] {
             precondition(result == [Int32(simulated)!])
@@ -40,6 +60,8 @@ enum Probe {
         try fm.createSymbolicLink(at: link, withDestinationURL: input)
         reject(link, root.appendingPathComponent("unexpected"), bytes)
         reject(input, link, bytes)
+        do { try verifyModule(link.path, size: bytes.count, pin: pin(bytes)); fatalError("link") }
+        catch { precondition((error as NSError).code == Int(ELOOP)) }
         let alias = root.appendingPathComponent("alias")
         try fm.createSymbolicLink(at: alias, withDestinationURL: root)
         reject(input, alias.appendingPathComponent("escaped"), bytes)
@@ -49,7 +71,7 @@ enum Probe {
         let sub = root.appendingPathComponent("folder")
         try fm.createDirectory(at: sub, withIntermediateDirectories: false)
         let nested = sub.appendingPathComponent("nested")
-        try publishModule(from: input, to: nested, under: root, validated: bytes)
+        try publishModule(from: input, to: nested, under: root, size: bytes.count, pin: pin(bytes))
         let published = try Data(contentsOf: nested)
         precondition(published == bytes)
         let dangling = sub.appendingPathComponent("dangling")

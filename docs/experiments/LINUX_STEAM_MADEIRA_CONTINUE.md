@@ -1,4 +1,15 @@
 
+## Air 4, December 26 — 235 isolated ELOOP before the first module read
+
+Tested bounded 64 KiB SHA-256 streaming with distinct open, stat, read and digest steps. The host passed 26,547,864-byte synthetic publication, five chunk edges, bad sizes/digests, exclusive clone and fallback, and link refusals. The first private admission script pinned an old main revision. Verified main at 7ebe6bec74221fa124f0835e4106f3073ca4e156 and rechecked the same signed app, helper and Air profiles. Only terminal 234 was retired. Rotating Steam artwork and an intervening Home prewarm each stopped a check before a fresh observation. All 13 temporarily moved caches returned with verified bytes and timestamps.
+
+Air PID 86051 stayed on wave 2 with its existing login. After a guarded screensaver wake, the Ratatan card, native prepare and JIT were followed by exactly one Play at 05:49 UTC. Steam showed Starting launch and Cloud out of sync. AppID 2949320 reached Linux SDK stage 9 init 0 and prefix bind 0. The absolute O_NOFOLLOW_ANY open returned 62 (ELOOP) at step 100, before fstat, streaming or clone. Independent device readback still matched the pinned first DLL. This excludes a streaming digest failure in 235. The failing path component remains unproven. It does not resolve 234's generic error by itself.
+
+Input resumed and Game Info responded in the same process. There was no title submit, game frame, gameplay or normal game return. Next test the same support-relative directory walk already used for clonefileat for both the initial and final hash opens. Reject symlinks below support and retain all pins.
+
+See run83.dec26_b235_air235.
+
+
 ## Air 4, December 26 — 234 reached Play, stopped during first module validation
 
 For the retained original title with the executable window held,
