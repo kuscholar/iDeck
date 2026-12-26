@@ -1,4 +1,360 @@
 
+## Air 4, December 25 — 232 increased the one-shot span, signed and installed in place
+
+Follow-up for 231. The Linux game process log recorded the end of
+tracking at 02:42:34 UTC with a zero wrapper status. The matched native
+Wine join reported 0xc0000005. Zero wrapper status cannot establish a
+successful game exit. The shared observation still named sequence 1.
+After Game Info responded, Steam's webhelper logged Screensaver at
+02:49:12. Later black frames showed a loading indicator and the same
+cursor, with six pointer events and no additional Play. Long-term
+responsiveness remains unverified. The installed global-metadata.dat
+was 20685484 bytes, inconsistent with the failed full section length.
+The bounded size survey did not identify the file.
+
+232 changes the uncommitted, tagged hold and its receipt from 1120 to
+1280 MiB. Host altered-owner refusal and twelve eight-thread single
+release trials passed. Matching Lab and Helper profiles, strict signing,
+package and link checks passed. 1036 IPA entries verified. Rechecked
+the idle 231 screen, completed Wine join, manifest and owner before
+ending only PID 82810. A subsequent prewarm had no new receipt.
+An initial idle check refused the extra owner. A script namespace
+collision stopped the first backup before deletion. Verified two
+independent reads and backups, then rechecked live bytes before
+removing the old 268435456-byte JIT diagnostic dump. Free bytes
+235020288 to 497565696. No user content selected.
+
+At 799604736 free bytes the first installer failed setting the install
+UUID attribute with ENOSPC. The Air returned 231. Restored the four
+temporarily moved caches. A separate size-only survey timed out.
+Rechecked eight installer archives (502474042 bytes) against both
+backups and rechecked the stale boot and health receipts before each
+removal. With 1017520128 free bytes USB upgrade succeeded, version
+232. Restored all eight with matching digests and timestamps. Manifest
+unchanged and 499838976 available. No uninstall or authentication step.
+
+The first launch check found a background owner and stopped. Two
+Home checks identified the same prewarm. Foregrounding retained
+PID 83532 and did not start the requested guest. One iphone-control
+status timeout prevented any retirement until the next bounded
+check. Both fresh frames then exactly matched the known missing
+argument screen, with wave 0 and no input or guest. Rechecked the
+signed target, ended only this idle instance and cold launched PID
+83666. The first progress receipt had wave 1 with package extraction
+at 03:21:26 UTC on December 26. No new Play in this record. Next
+verify the retained session and measure admission and section mapping
+during one new authorized Play.
+
+See run83.dec25_b232_install232.
+
+
+## Air 4, December 25 — 231 recovered Steam input following a Ratatan access violation
+
+Verified the Lab and Helper profiles and 1036 IPA members. Two Home
+observations with the inactive 230 prewarm, matching receipts and
+manifest preceded an in-place upgrade. Restored four temporary verified
+caches (306759037 bytes) with hashes and timestamps unchanged. Available
+835866624 at upgrade, 501567488 after restore. The prewarmed 231 process
+82753 showed the missing retained argument screen, wave 0 and no guest or
+input. Ended only that inactive process after rechecks. The cold launch
+on the selected Air gave PID 82810. Steam verified at 02:36:19 UTC on Dec
+26 and logged on at 02:37:15. No second login. The first card comparison
+refused a changed screen before tapping. One card tap reached Ratatan.
+Out of Sync shown, no confirmed cloud overwrite or remote interruption.
+One preparation, Enable JIT, one new armed directory against 47 prior,
+and one Play. No manual Steam exit. Only LastPlayed changed in manifest.
+
+Sequence 1, wave 2, AppID 2949320, SDK stage 9 result 0. Module step 60
+with all three clone results zero. The fixed window held, 268435456
+bytes fit in 654311424. The 1120 MiB hold released at first reserve.
+Two 0x1ffff000 allocations at 0x7080000000 and 0x70a0e30000 succeeded.
+The read-only section of size 0x7aa8000 failed with 0xc0000017. The
+host reported ENOMEM for 0x7ab8000 and a largest gap of 43 MiB. The next
+exception was a null read in GameAssembly.dll at 0x71775a7ecc. This
+precedes the later 0x566c000 failures. Section identity unconfirmed.
+Wine joined with 0xc0000005. No repeat of 230's host abort in this run.
+Input resumed in the same wave after an error, retirement 126. Actual
+Game Info tap changed the Steam page and pointer count from 4 to 6
+with zero failed jobs. The static diagnostic banner did not report this
+native outcome. No game presents, no game input or normal exit.
+
+Next compare a 1280 MiB hold with identical release and launch checks.
+The extra 160 MiB may preserve one contiguous section after the two
+Unity reserves or move pressure earlier. Verify both Linux and Wine.
+
+See run83.dec25_b231_air231.
+
+
+## Air 4, December 25 — 230 reached GameAssembly, abort in host log parsing
+
+The retained client verified at 02:09:34 UTC on December 26 and logged
+on at 02:10:29. Big Picture accepted one Ratatan card tap. Observed the
+detail view, Out of Sync, one native preparation, one native Enable JIT
+and one Steam Play. No confirmed cloud overwrite or remote interruption.
+One fresh armed attempt, sequence 1, wave 2, SDK stage 9 with result 0.
+Only LastPlayed changed. All three target DLLs on the Air matched their
+pinned source hashes. The 229 publication failure is cleared for this run.
+No terminal clone_results are available to distinguish clone from fallback.
+
+Window held, 268435456 JIT bytes fit in 587169792. The deferred span
+armed 1174405120 bytes. A matching title submission recorded game.exe
+with the system allocator control. The JIT log shows GameAssembly.dll
+copied and loaded, then baselib.dll at 0xb502000 used of 0x10000000.
+The captured Lab frame was black. A subsequent frame failed. Health 64
+had footprint 2244465936. At about +27.44 seconds Wine logging ended
+with a Swift 192-byte allocation failure and NSMallocException. No live
+Lab owner remained and readback.json was absent. No game frame, usable
+input, normal exit or return verified. The static diagnostic hint does
+not identify the native result.
+
+The Air report matched PID 82248, build 230, image UUID
+c00e28a0-edac-3823-a0de-be76a71b09e4 at 0x104898000. EXC_CRASH,
+SIGABRT, faulting thread 186 in Swift allocation, string replacement,
+LogPattern.canonicalize and LogStore.handleRawLine via LogTail. The
+independent Foundation exception stack in the Wine log symbolicated
+to LogPattern.swift 66 and LogStore.swift 213/126 via wine_log_write
+and ios_xprobe_main. No matching Jetsam report in the minute searched.
+These identify two active parsers, not the cause of general allocation
+pressure. The 211 exclusion required IDECK_LAB_WINE_LOOKUP which the
+actual 230 Swift build did not define. The viewer never shows the list.
+
+231 covers the current original-title SDK build under the same bundle
+and retained argument guard. Fifteen host routing controls passed
+including file capture. Compare a new Play beyond the prior abort,
+watching for a different failing allocator or actual game frames.
+Never repeat the 230 Play or count its black frame as a return.
+
+See run83.dec25_b230_play230.
+
+
+## Air 4, December 25 — 230 descriptor-relative publisher installed
+
+230 preserved 229's module pins and launch checks. The synthetic alias
+control on APFS returned ELOOP on absolute clone, success under the
+trusted directory, and rejection for an internal symlink. Three pinned
+client modules, thirteen negative cases, ten window and eleven return
+checks passed on the host. The signed app and Helper matched the selected
+Air and both 229 profiles. All 1036 package entries matched.
+
+The old 229 failure returned visibly to the Ratatan page with the Play
+button. It subsequently entered the Steam screen saver. The changed image
+blocked the first retirement before any action. After checking two fresh
+idle frames and the exact terminal, input, owner and manifest, ended only
+81739. A change in background process list before installation blocked the
+first upgrade. All four temporary caches were restored with hashes and
+timestamps. Two fresh SpringBoard checks found the same background PID
+82107 with unchanged health 103. In-place upgrade to 230 returned success,
+four caches restored again with no mtime delta. The manifest matched.
+One launch with no active owner produced a new matching PID 82248.
+Steam began updating. Check the existing login, one Play, the new module
+outcome and Wine entry before attributing any failure to a later stage.
+
+See run83.dec25_b230_install230.
+
+
+## Air 4, December 25 — 229 matched single Play and first clone error
+
+The same boot verified Steam at 01:47:55 UTC on December 26 and logged
+on at 01:48:53 without another sign-in. Big Picture accepted the Ratatan
+card. A redundant navigation attempt failed the frame guard before any
+tap. The detail page showed Out of Sync. The private preparation tap
+succeeded even though its immediate screenshot failed. A fresh view
+confirmed the native JIT prompt. One Enable JIT, early window held,
+one new armed directory and one green Play. No explicit cloud overwrite
+or Remote Crab Game confirmation was observed. LastPlayed alone changed.
+
+The same PID, wave 2 and attempt recorded one 2949320 submission,
+SDK stage 9 result 0, prefix bind 0, module_step 30, clone_results [62]
+and module_error 62. This identifies the absolute clonefile call for
+vstdlib_s64.dll. The SDK defines 62 as ELOOP. All three inputs matched
+their pinned digests and all three destination reads returned AFC
+ObjectNotFound. The ELOOP rejection prevented fallback. No pool, span
+or Wine submit receipt. Terminal steam_compat_module_unconfirmed, zero
+presents, input resumed. No game or game exit established.
+
+A synthetic APFS host alias reproduced errno 62. The exact offending
+component on the Air remains unknown. 230 walks directory descriptors
+relative to the app's support directory with O_NOFOLLOW, clones via
+clonefileat with both original flags, and keeps ELOOP fatal. The trusted
+relative control returned zero. An internal alias was rejected. Full
+host publication passed with three pins and thirteen rejection cases.
+Test one fresh 230 Play for module progress, title submission and input.
+
+See run83.dec25_b229_firstclone.
+
+
+## Air 4, December 25 — 229 signed and activated
+
+The private package passed profile, helper, code and 1036 archive entry
+checks. On the host, the three pinned inputs including the Air readback
+passed the full publication method and thirteen rejection cases. Window
+and input return controls passed ten and eleven cases respectively.
+
+An attempted screen saver dismissal failed the image match before tapping.
+After a process check stopped the first retirement, both exact 228 owners,
+two idle frames and unchanged 228 terminal, manifest and input were checked.
+Only 81131 was ended. Two home screen inspections found background PID
+81634, unchanged health 169 and no new startup. The four temporarily
+offloaded package files matched two private backups. At install 867246080
+bytes were available. The USB in-place upgrade returned 229, all four
+hashes matched on restoration and all mtime deltas were zero. The manifest
+matched before launch. With no Lab owner, one launch returned 81739 and a
+matching new startup. Steam began installing an update again. Verify login
+and first publication on this build.
+
+See run83.dec25_b229_install229.
+
+
+## Air 4, December 25 — 228 single Play stopped at client publication
+
+The same Linux client updated and logged on without additional credentials.
+Big Picture accepted Ratatan selection. After Lab preparation and JIT,
+one green Play produced one AppID 2949320 submission, SDK stage 9 result 0,
+and a LastPlayed-only manifest change. The launcher overlay is not a game
+frame. The executable window was held before prefix preparation. This run
+did not exercise the new reservation recovery branch.
+
+The original Play ended with steam_compat_module_unconfirmed, binding 0,
+retirement 126, wave 2 retained, input resumed and zero presents. There is
+no pool, span or title submission receipt. Both Lab files in this attempt
+match the signed package. All three original client modules match the pins.
+All three targets returned AFC ObjectNotFound. This narrows the failure
+to validation or first publication, before Wine. It does not identify
+clonefile errno. No cloud decision, other computer interruption, normal
+game exit or in-game input was established.
+
+229 records validation, publication and readback steps plus clone outcomes.
+Try the checked exclusive byte write for unsupported clone operations,
+then recheck the pinned digest and prefix owner. A synthetic negative test
+found a stale-source case in the first draft. Source bytes are now checked
+again before exclusive creation. The APFS control and ten injected cases
+passed. Verify the exact failure or fallback and all three target hashes
+on the Air before interpreting any later Wine results.
+See run83.dec25_b228_airplay.
+
+
+## Air 4 in-place Lab 228, December 25 EST
+
+No new input or submission since the 225 refusal. Checked multiple
+saver frames, matched the terminal receipt again and stopped only
+the retired Lab. All thirteen installer caches matched their two
+private backup copies. On the first attempt the final process check
+stopped the upgrade. Restored three temporarily offloaded caches
+with hash checks and zero time delta. Two idle checks found the
+same different background PID 80896 on SpringBoard, identical 225
+startup, health and manifest, consistent with prewarming.
+
+Rechecked unchanged owner and receipts before the USB in-place
+upgrade. Four temporary installer caches totaling 306759037 bytes,
+889405440 available at installation, installed 228, 931291136
+available before restore. Matched all four hashes, zero mtime
+deltas, same game manifest and 591749120 available after restore.
+An initial script imported an old output directory and exclusive
+marker creation stopped before launch. Corrected the private path.
+No owner at activation. PID 81131 matched 228 at startup.
+The updater began extracting at 01:12:50 UTC December 26.
+No Play in this sample. See run83.dec25_b228_install.
+
+
+## Lab 228 preparatory reservation, December 25 EST
+
+Retain 227's ordered retirement, staged file clones and 225's 256 MiB
+original-title request. In the signed diagnostic title control only,
+check the window on the main thread before consuming the attempt,
+preparing the prefix or asking for JIT. When both early fields are
+empty, try Madeira's same exact 128 MiB range with no overwrite.
+Publish ownership only after exact success and no-access protection.
+On failure leave the existing occupant alone and stop before Play.
+The normal pool census, placement, ownership and launch checks still
+apply. This can recover a transient collision at image load. It cannot
+move a persistent mapping. Record the preparation outcome separately
+from the later pool claim. Correct the generated helper log's timing.
+
+Ten modeled allocation cases and eleven return controls passed. The
+first log edit matched three strings and was narrowed to the single
+message. The iOS build and package validation passed. The initial
+linkage check lacked its local reference PE. Restored the pinned
+comparison input in the private verifier and repeated the checks.
+The original Lab and helper profiles, leaf, selected Air, strict
+signature, ARM64 text and package contents were checked. This
+build alone does not establish physical admission or gameplay.
+See run83.dec25_b225_prepare228.
+
+
+## Air 4 original Play refused at the executable window, December 25 EST
+
+The same 225 process continued extracting while SpringBoard showed
+an iPad storage alert over the Lab. Dismissed only Not Now after a
+two-frame check. Steam completed its update at 00:36:09 UTC December
+26, verification at 00:36:22 and logged on at 00:37:17 without user
+credentials. The splash progressed to Big Picture, then Ratatan.
+Two changed card samples and a changed preparation alert stopped
+input before dispatch. One confirmed card selection opened details.
+Out of Sync appeared without a conflict choice or remote interruption.
+
+The embedded helper enabled JIT. One new preparation among 43 prior
+directories matched the process and wave, prefix status 0 and armed.
+A single green Play tap took the pointer count from two to four.
+The appmanifest changed only LastPlayed in the observed interval.
+The guest registered one subscription check for 2949320, stage 9
+and init result 0. The same token matched preparation, pool check
+and readback, sequence one. Steam displayed Launching executable.
+
+At 19:44:41 EST the helper reported attached. The largest eligible
+gap and released pool placeholder both measured 560 MiB for a
+256 MiB request. The separate 128 MiB window at 0x140000000 was
+not held. Fixed reservation returned 3 and the region lookup showed
+0x13e000000 plus 37 MiB, protection 1/3, tag 0 and no named dyld
+image at the queried address. This identifies overlap at Play.
+It does not identify the owner or prove the same region was present
+at image load. The generic holes log text saying the window is held
+contradicts the actual Boolean and the failed allocation.
+
+Runtime preflight refused before Wine submission. No span or title
+submission receipt, no presents. The game did not start. This does
+not test IL2CPP capacity. The same Steam process restored its detail
+page. One Game Info tap changed the view to game information and
+the input count reached six with zero failures. This demonstrates
+response after refusal only. No normal game exit or qualifying cycle.
+See run83.dec25_b225_window for private evidence hashes.
+
+
+## Air 4 verified duplicate cleanup, December 25 EST
+
+Build 225 remained on SpringBoard with PID 47678, guest wait 65024,
+zero guest entries, zero submissions and the same startup receipt.
+The Lab and helper on 225 and the private 227 candidate passed the
+device, identity, profile and signature checks. 227 was not installed.
+
+After approval, matched the prefix token to both preparation and
+readback digests, build, sequence and former process for each attempt.
+The first 11 historical diagnostics accounted for 30 staged files
+(216520520 bytes). Six additional replaced Lab processes accounted
+for 22 files (178400640 bytes). Some former processes had unconfirmed
+Wine shutdown. They were no longer present and were never counted
+as clean exits. The two directories lacking a matching final receipt
+were left alone.
+
+Compared each single-link regular copy to the live pinned sources or
+the signed 225 adapter. Wrote content-addressed private backups and
+inventories, verified the backups and compared again before each
+unlink. Read back 52 absences, checked originals again and matched the
+game manifest. No installer, prefix directory, executable, account
+file, game file or save was removed. 394921160 bytes is the logical
+total. Device free bytes varied during measurement. Do not equate
+those two quantities. See run83.dec25_b225_verified_stage_cleanup.
+
+The final check before launch reported 354852864 free bytes, up
+from 111538176 before the first removal. With the matching manifest
+and a second terminal sample, stopped only 47678 and activated the
+installed 225 control with its existing diagnostic allocator option.
+The startup matched new PID 80159. Steam logged pending update,
+installing at 00:32:43 UTC December 26 and extracting at 00:32:46.
+This clears the prior 250 MB gate. No Play in this sample. Check
+the completed installation, login, interactive controls and title
+receipts for this PID before attributing game progress.
+
+
 ## Air 4 update space recheck, December 23 EST
 
 PID 47678 on 225 still reported zero submitted requests and no live

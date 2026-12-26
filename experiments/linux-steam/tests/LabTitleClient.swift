@@ -110,6 +110,42 @@ private final class LabOwnedTitlePath {
         return input.window == nil && MetalHostView.shared.window == nil
     }
 
+    #if IDECK_LAB_POOL_ADMISSION && IDECK_LAB_ORIGINAL_TITLE
+    // Only the Lab's original-title route uses this before prefix staging.
+    // Reuse Madeira's fixed, non-overwriting claim if image load missed it.
+    // The process owns a successful reservation until the normal Wine handoff.
+    private enum WindowStatus: String {
+        case held, unavailable, inconsistent, occupied, protectionFailed, releaseFailed, reserved
+    }
+
+    @MainActor
+    private static func prepareExecutableWindow() -> WindowStatus {
+        let base: vm_address_t = 0x140000000
+        let size: vm_size_t = 0x8000000
+        guard !StikJITHelper.poolTaken,
+              (ProcessInfo.processInfo.environment["MADEIRA_NO_EXE_WINDOW"] ?? "0") == "0"
+        else { return .unavailable }
+        if madeira_early_window_base == base && madeira_early_window_size == size {
+            return .held
+        }
+        guard madeira_early_window_base == 0 && madeira_early_window_size == 0 else {
+            return .inconsistent
+        }
+        var address = base
+        let status = vm_allocate(mach_task_self_, &address, size, 0 /* VM_FLAGS_FIXED */)
+        guard status == KERN_SUCCESS else { return .occupied }
+        guard address == base,
+              vm_protect(mach_task_self_, address, size, 0, VM_PROT_NONE) == KERN_SUCCESS else {
+            // Only the allocation returned by our successful call belongs to us.
+            return vm_deallocate(mach_task_self_, address, size) == KERN_SUCCESS
+                ? .protectionFailed : .releaseFailed
+        }
+        madeira_early_window_base = base
+        madeira_early_window_size = size
+        return .reserved
+    }
+    #endif
+
     private var tokenString: String { token.uuidString.lowercased() }
 
     @MainActor
@@ -141,6 +177,20 @@ private final class LabOwnedTitlePath {
                 NSLog("IDECK_OWNED_TITLE_PATH_V1 operator_admission_not_ready")
                 return
             }
+            #if IDECK_LAB_POOL_ADMISSION && IDECK_LAB_ORIGINAL_TITLE
+            if original {
+                let state = prepareExecutableWindow()
+                LogStore.shared.log("Ratatan executable window before prefix \(state.rawValue)", level: .info)
+                guard state == .held || state == .reserved else {
+                    let notice = UIAlertController(title: "Ratatan could not start",
+                        message: "iDeck could not reserve the game’s memory range. Steam is still available. No launch was submitted.",
+                        preferredStyle: .alert)
+                    notice.addAction(UIAlertAction(title: "OK", style: .default))
+                    viewer.present(notice, animated: true)
+                    return
+                }
+            }
+            #endif
             attempted = true
             button.removeFromSuperview()
             let root = support.resolvingSymlinksInPath()
@@ -344,23 +394,73 @@ private final class LabOwnedTitlePath {
     }
 
     #if IDECK_LAB_STEAM_CLIENT64_PATH
-    // An independent inode per Play avoids sharing writes. Only an
-    // unsupported clone or a cross-volume copy uses the checked bytes.
-    private static func publishModule(from source: URL, to target: URL,
-                                      validated: Data) throws {
-        guard source.resolvingSymlinksInPath().path == source.path,
+    // Keep only numeric outcomes, never source paths or error descriptions.
+    private var moduleStep = 0
+    private var moduleError = 0
+    private var cloneResults: [Int32] = []
+
+    // Anchor traversal at the app-owned support directory. The system may
+    // expose the container through an alias. Reject links in every relative
+    // directory and in both leaf names, even when a path changes mid-copy.
+    private static func publishModule(from source: URL, to target: URL, under support: URL,
+                                      validated: Data, report: (Int32) -> Void = { _ in }) throws {
+        let directory = O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW
+        let base = open(support.path, directory)
+        guard base >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+        defer { close(base) }
+        func parent(_ url: URL) throws -> Int32 {
+            let prefix = support.pathComponents
+            let parts = url.pathComponents
+            guard parts.starts(with: prefix), parts.count > prefix.count,
+                  parts.dropFirst(prefix.count).allSatisfy({
+                      !$0.isEmpty && $0 != "." && $0 != ".." && !$0.contains("/") && !$0.utf8.contains(0)
+                  }) else { throw POSIXError(.EINVAL) }
+            var current = dup(base)
+            guard current >= 0 else { throw POSIXError(.EIO) }
+            for part in parts.dropFirst(prefix.count).dropLast() {
+                let next = openat(current, part, directory)
+                let code = errno
+                close(current)
+                guard next >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: code) ?? .EIO) }
+                current = next
+            }
+            return current
+        }
+        let src = try parent(source)
+        defer { close(src) }
+        let dst = try parent(target)
+        defer { close(dst) }
+        let input = source.lastPathComponent
+        let output = target.lastPathComponent
+        var st = stat()
+        guard fstatat(src, input, &st, AT_SYMLINK_NOFOLLOW) == 0,
+              st.st_mode & S_IFMT == S_IFREG, st.st_size == validated.count,
+              source.resolvingSymlinksInPath().path == source.path,
               target.deletingLastPathComponent().resolvingSymlinksInPath().path ==
-                target.deletingLastPathComponent().path else { throw POSIXError(.EPERM) }
+                target.deletingLastPathComponent().path else { throw POSIXError(.ESTALE) }
         let flags = UInt32(CLONE_NOFOLLOW_ANY | CLONE_NOOWNERCOPY)
-        if clonefile(source.path, target.path, flags) != 0 {
+        if clonefileat(src, input, dst, output, flags) != 0 {
             let code = errno
-            guard code == EXDEV || code == ENOTSUP else {
+            report(code)
+            guard [EXDEV, ENOTSUP, ENOSYS, EINVAL, EPERM].contains(code) else {
                 throw POSIXError(POSIXErrorCode(rawValue: code) ?? .EIO)
             }
-            try validated.write(to: target, options: .withoutOverwriting)
+            guard try Data(contentsOf: source, options: .mappedIfSafe) == validated
+            else { throw POSIXError(.ESTALE) }
+            let fd = openat(dst, output, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, 0o600)
+            guard fd >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+            let file = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
+            try file.write(contentsOf: validated)
+            try file.close()
+        } else {
+            report(0)
         }
-        guard target.resolvingSymlinksInPath().path == target.path,
-              try target.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true,
+        var published = stat()
+        guard fstatat(dst, output, &published, AT_SYMLINK_NOFOLLOW) == 0,
+              published.st_mode & S_IFMT == S_IFREG,
+              published.st_nlink == 1, published.st_size == validated.count,
+              published.st_dev != st.st_dev || published.st_ino != st.st_ino,
+              target.resolvingSymlinksInPath().path == target.path,
               try Data(contentsOf: target, options: .mappedIfSafe) == validated else {
             throw POSIXError(.ESTALE)
         }
@@ -388,7 +488,9 @@ private final class LabOwnedTitlePath {
         // Validate all inputs before publishing any of them. A write race
         // fails this exclusive attempt and never overwrites a prior file.
         var copies: [(URL, URL, Data, String)] = []
-        for (folder, name, size, pin) in modules {
+        for (index, module) in modules.enumerated() {
+            let (folder, name, size, pin) = module
+            moduleStep = 10 + index
             try requireOwner()
             let source = folder.appendingPathComponent(name)
             let target = exchangeFolder.appendingPathComponent(name)
@@ -403,13 +505,21 @@ private final class LabOwnedTitlePath {
             else { throw POSIXError(.ESTALE) }
             copies.append((source, target, data, pin))
         }
-        for (source, target, data, pin) in copies.reversed() {
+        for (index, copy) in copies.reversed().enumerated() {
+            let (source, target, data, pin) = copy
+            moduleStep = 20 + index
             try requireOwner()
-            try Self.publishModule(from: source, to: target, validated: data)
+            moduleStep = 30 + index
+            try Self.publishModule(from: source, to: target, under: support, validated: data) { code in
+                self.cloneResults.append(code)
+            }
+            moduleStep = 40 + index
             guard target.resolvingSymlinksInPath().path == target.path,
                   try fileHash(target) == pin else { throw POSIXError(.ESTALE) }
         }
+        moduleStep = 50
         try requireOwner()
+        moduleStep = 60
     }
     #endif
 
@@ -445,7 +555,11 @@ private final class LabOwnedTitlePath {
         }
         #if IDECK_LAB_STEAM_CLIENT64_PATH
         do { try stageClient64() }
-        catch { finish("steam_compat_module_unconfirmed"); return }
+        catch {
+            moduleError = (error as NSError).code
+            finish("steam_compat_module_unconfirmed")
+            return
+        }
         #endif
         guard live, ideck_air_live() == 1, jit_check_debugged(), StikJITHelper.ready, !StikJITHelper.poolTaken,
               wine_process_is_running() == 0, wineserver_is_running() == 0,
@@ -494,7 +608,7 @@ private final class LabOwnedTitlePath {
             }
             let code = ideck_title_span_arm()
             let info: [String: Any] = ["pid": getpid(), "wave": wave, "attempt": tokenString,
-                "code": code, "released": 0, "armed_bytes": code == 0 ? 1120 * 1024 * 1024 : 0]
+                "code": code, "released": 0, "armed_bytes": code == 0 ? 1280 * 1024 * 1024 : 0]
             do {
                 try JSONSerialization.data(withJSONObject: info, options: [.sortedKeys])
                     .write(to: root.appendingPathComponent("span.json"), options: [.withoutOverwriting])
@@ -647,6 +761,11 @@ private final class LabOwnedTitlePath {
                     receipt["title_surface"] = attached
                     receipt["present_delta"] = attached && presents >= self.firstPresent ? presents - self.firstPresent : 0
                 }
+                #if IDECK_LAB_STEAM_CLIENT64_PATH
+                receipt["module_step"] = self.moduleStep
+                receipt["module_error"] = self.moduleError
+                receipt["clone_results"] = self.cloneResults
+                #endif
                 receipt["last_method"] = ideck_wine_round_counter(0)
                 receipt["native_calls"] = ideck_wine_round_counter(1)
                 receipt["native_denied"] = ideck_wine_round_counter(2)

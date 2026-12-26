@@ -70,6 +70,20 @@ final class LogStore: ObservableObject {
         }
     }
 
+    // The retained Linux viewer never presents the SwiftUI log list.
+    // Keep file diagnostics independent of the UI parser on Wine threads.
+    private static let displaysRuntimeLog: Bool = {
+        // Original-title builds dropped the legacy lookup probe, but still
+        // retain Linux Steam. Neither viewer displays the SwiftUI log list.
+        #if IDECK_LAB_WINE_LOOKUP || (IDECK_LAB_ORIGINAL_TITLE && IDECK_LAB_SDK_FIRST)
+        if Bundle.main.bundleIdentifier == "com.kuschqin.ideck.freshtest",
+           ProcessInfo.processInfo.arguments.contains("linux-steam-retained-frontend") {
+            return false
+        }
+        #endif
+        return true
+    }()
+
     private init() {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
         logFileURL = docs.appendingPathComponent("madeira-log.txt")
@@ -92,25 +106,27 @@ final class LogStore: ObservableObject {
         }
         try? "".write(to: logFileURL, atomically: true, encoding: .utf8)
 
-        // Start batch flush timer on main thread. Interval depends on uiPaused.
-        DispatchQueue.main.async {
-            self.rescheduleFlush()
-        }
+        if Self.displaysRuntimeLog {
+            // Start batch flush timer on main thread. Interval depends on uiPaused.
+            DispatchQueue.main.async {
+                self.rescheduleFlush()
+            }
 
-        // Tail the log file. Reads everything Wine + DXMT + FEX write via
-        // dprintf(STDERR_FILENO, ...), wine_log_write, etc.
-        tail = LogTail(path: logFileURL.path) { [weak self] line in
-            self?.handleRawLine(line)
-        }
-        tail?.start()
+            // Tail the log file. Reads everything Wine + DXMT + FEX write via
+            // dprintf(STDERR_FILENO, ...), wine_log_write, etc.
+            tail = LogTail(path: logFileURL.path) { [weak self] line in
+                self?.handleRawLine(line)
+            }
+            tail?.start()
 
-        // Also accept programmatic logs from Swift/ObjC code via existing
-        // C callbacks (kept for compatibility with code that doesn't write
-        // to the log file).
-        wine_set_ui_log_callback { cStr in
-            guard let cStr = cStr else { return }
-            let message = String(cString: cStr)
-            LogStore.shared.handleRawLine(message)
+            // Also accept programmatic logs from Swift/ObjC code via existing
+            // C callbacks (kept for compatibility with code that doesn't write
+            // to the log file).
+            wine_set_ui_log_callback { cStr in
+                guard let cStr = cStr else { return }
+                let message = String(cString: cStr)
+                LogStore.shared.handleRawLine(message)
+            }
         }
         jit_set_log_callback { cStr in
             guard let cStr = cStr else { return }
@@ -190,6 +206,7 @@ final class LogStore: ObservableObject {
 
     /// Called from tail-file callback (background queue) or C callback.
     private func handleRawLine(_ raw: String) {
+        guard Self.displaysRuntimeLog else { return }
         stateLock.lock(); let suppressed = displaySuppressed; stateLock.unlock()
         if suppressed { return }
         // Filter out lines we never want in UI (excessive byte spam, etc.)

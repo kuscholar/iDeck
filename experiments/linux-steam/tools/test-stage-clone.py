@@ -25,11 +25,16 @@ enum Probe {
         let output = root.appendingPathComponent("attempt")
         let bytes = try Data(contentsOf: input)
         func reject(_ s: URL, _ t: URL, _ reference: Data) {
-            do { try publishModule(from: s, to: t, validated: reference) }
+            do { try publishModule(from: s, to: t, under: root, validated: reference) }
             catch { return }
             fatalError("Unexpected publication")
         }
-        try publishModule(from: input, to: output, validated: bytes)
+        var result: [Int32] = []
+        try publishModule(from: input, to: output, under: root, validated: bytes) { result.append($0) }
+        precondition(result.count == 1)
+        if let simulated = ProcessInfo.processInfo.environment["LAB_CLONE_ERROR"] {
+            precondition(result == [Int32(simulated)!])
+        }
         reject(input, output, bytes)
         let link = root.appendingPathComponent("link")
         try fm.createSymbolicLink(at: link, withDestinationURL: input)
@@ -38,7 +43,18 @@ enum Probe {
         let alias = root.appendingPathComponent("alias")
         try fm.createSymbolicLink(at: alias, withDestinationURL: root)
         reject(input, alias.appendingPathComponent("escaped"), bytes)
-        reject(input, root.appendingPathComponent("mismatch"), Data([0]))
+        reject(input, root.appendingPathComponent("mismatch"), Data(repeating: 0, count: bytes.count))
+        reject(alias.appendingPathComponent("source"), root.appendingPathComponent("unexpected"), bytes)
+        reject(input, root.appendingPathComponent("../escaped"), bytes)
+        let sub = root.appendingPathComponent("folder")
+        try fm.createDirectory(at: sub, withIntermediateDirectories: false)
+        let nested = sub.appendingPathComponent("nested")
+        try publishModule(from: input, to: nested, under: root, validated: bytes)
+        let published = try Data(contentsOf: nested)
+        precondition(published == bytes)
+        let dangling = sub.appendingPathComponent("dangling")
+        try fm.createSymbolicLink(at: dangling, withDestinationURL: root.appendingPathComponent("unexpected"))
+        reject(input, dangling, bytes)
     }
 }
 try Probe.run()
@@ -57,4 +73,41 @@ assert original.stat().st_ino != attempt.stat().st_ino
 with attempt.open("r+b") as f:
     f.write(b"isolated")
 assert original.read_bytes() == data and attempt.read_bytes() == b"isolated" + data[8:]
-print("Independent writes, collisions, symlinks and changed bytes checked")
+import errno
+import os
+# Replace only the syscall in a synthetic fixture, using the actual Swift publisher.
+mock = fixture.read_text().replace("clonefileat(src, input, dst, output, flags)",
+    "simulate(flags)").replace("enum Probe {", """
+func simulate(_ flags: UInt32) -> Int32 {
+    errno = Int32(ProcessInfo.processInfo.environment["LAB_CLONE_ERROR"]!)!
+    return -1
+}
+enum Probe {
+""")
+mock = mock.replace("        var result: [Int32] = []", """
+        if ProcessInfo.processInfo.environment["LAB_REFUSE"] != nil {
+            reject(input, output, bytes)
+            precondition(!fm.fileExists(atPath: output.path))
+            return
+        }
+        var result: [Int32] = []
+""")
+test = out / "Fallback.swift"
+test.write_text(mock)
+subprocess.run(["xcrun", "swiftc", "-module-cache-path", out / "modules",
+                test, "-o", out / "fallback"], check=True, timeout=90)
+for code in [errno.EPERM, errno.EINVAL, errno.ENOSYS, errno.EXDEV, errno.ENOTSUP,
+             errno.EEXIST, errno.ENOSPC, errno.EIO, errno.ELOOP, errno.EACCES]:
+    case = out / str(code)
+    case.mkdir()
+    (case / "source").write_bytes(data)
+    env = dict(os.environ, LAB_CLONE_ERROR=str(code))
+    refuse = code in [errno.EEXIST, errno.ENOSPC, errno.EIO, errno.ELOOP, errno.EACCES]
+    if refuse:
+        env["LAB_REFUSE"] = "1"
+    subprocess.run([out / "fallback"], cwd=case, env=env, check=True, timeout=20)
+    assert (case / "source").read_bytes() == data
+    if not refuse:
+        assert (case / "attempt").read_bytes() == data
+        assert not (case / "unexpected").exists() and not (case / "escaped").exists()
+print("Real publication, five exclusive fallbacks and five refusals checked")
