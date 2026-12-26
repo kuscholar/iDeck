@@ -71,7 +71,7 @@ assert ec.count('(low_ok || !ios_tail_carve_in_low( ios_tail_carves[') == 2, \
 low_carve = ec[ec.index('if (low_ok)\n'):]
 assert ec.index('/* ml438 (#74): serve from the free-list first') < ec.index('if (low_ok)\n') < \
     ec.index('size_t reserve_offset, tail_added, tail_skipped = 0;'), 'reuse first, then C, then the tail'
-assert 'ios_pool_low_take( &ios_jit_low_reserved, ios_jit_low_size_global, alloc_size, &loff )' in low_carve
+assert 'ios_pool_low_take( &ios_jit_low_reserved, low_limit, alloc_size, &loff )' in low_carve
 assert 'ios_tail_carves[ios_tail_carve_n].off = (size_t)((uintptr_t)jit_rx - (uintptr_t)ios_jit_rx_base_global);' \
     in low_carve, 'a C carve is recorded with its wrapping distance from the pool base'
 assert 'rw_words[w] = 0xd503201fu;' in low_carve, 'C carves are NOP-prefilled like tail carves'
@@ -135,11 +135,17 @@ assert 'guard poolRx >= exeWindow.base + exeWindow.size else {' in take, 'C only
 assert 'runs.contains(where: { $0.base < r.base && $0.size >= margin }) ? 0 : margin' in take, \
     'a run keeps the margin unless a lower run alone holds it'
 assert 'let available = r.size > keep ? r.size - keep : 0' in take
-assert 'let pick = fits.max(by: { $0.size < $1.size })' in take, 'the run that leaves the largest C'
+assert 'var pick = fits.max(by: { $0.size < $1.size })' in take, 'largest C is the baseline'
+assert 'let normal = pick?.size ?? 0' in take
+assert 'let allow = cef64KeepsLowPoolFree(ProcessInfo.processInfo.environment)' in take
+assert 'guard let keep = fragmentedKeep(lower: lower, margin: margin, upper: r.size,' in take
+assert 'normal: normal, enabled: allow) else { continue }' in take
+assert 'if n >= 64 << 20 && n > (pick?.size ?? 0) { pick = (r, keep, n) }' in take
+assert 'let fragmented = normal < 64 << 20 && (pick?.size ?? 0) >= 64 << 20' in take
 assert 'poolRunSize(available: available, wanted: available, pageFit: pageFit)' in take
 assert 'let target = best.base + best.size - size' in take
 assert 'freeRuns(0x100000000, best.base, minSize: size)' in take and 'plugs.append(' in take
-assert 'if c < lowFloor || c + size > exeWindow.base || c + size > poolRx {' in take, 'a stray placement is released'
+assert 'if c < lowFloor || c + size > exeWindow.base || c + size > poolRx || (fragmented && c != target) {' in take, 'reject a stray or misaligned split placement'
 alias = function(swift, 'private static func mapLowAlias(')
 assert 'let want = rw + (r.rx - first.rx)' in alias and 'VM_FLAGS_OVERWRITE' in alias, \
     'one reservation, every region at its own RX offset: one RX->RW distance'

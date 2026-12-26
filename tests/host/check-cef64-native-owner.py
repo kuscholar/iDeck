@@ -32,20 +32,20 @@ typedef int kern_return_t;
 #define VM_PROT_ALL 7
 #define VM_INHERIT_NONE 2
 static int mode,fail_at,calls,cleans,live;
-static uint64_t addresses[20],sizes[20];
+static uint64_t addresses[23],sizes[23];
 static int mach_task_self(void){return 7;}
 static int vm_map(int task,vm_address_t *a,vm_size_t size,uint64_t mask,int flags,int object,
                   uint64_t off,int copy,int current,int maximum,int inherit){
  assert(task==7 && !mask && !flags && !object && !off && !copy && !current && inherit==2);
- unsigned index=calls++;assert(index<20 && maximum==(index==3?7:3));
+ unsigned index=calls++;assert(index<23 && maximum==(index==3?7:3));
  if(mode==1 && index==(unsigned)fail_at)return 3;
  if(mode==2 && index==(unsigned)fail_at)*a+=UINT64_C(0x100000000000);
- for(unsigned i=0;i<20;i++)if(sizes[i])assert(*a>=addresses[i]+sizes[i] || addresses[i]>=*a+size);
+ for(unsigned i=0;i<23;i++)if(sizes[i])assert(*a>=addresses[i]+sizes[i] || addresses[i]>=*a+size);
  addresses[index]=*a;sizes[index]=size;live++;return 0;
 }
 static int vm_deallocate(int task,vm_address_t a,vm_size_t size){
- assert(task==7);unsigned i;for(i=0;i<20;i++)if(sizes[i]&&addresses[i]==a&&sizes[i]==size)break;
- assert(i<20);sizes[i]=0;live--;cleans++;return 0;
+ assert(task==7);unsigned i;for(i=0;i<23;i++)if(sizes[i]&&addresses[i]==a&&sizes[i]==size)break;
+ assert(i<23);sizes[i]=0;live--;cleans++;return 0;
 }
 static char *fake_args[]={(char *)"app",(char *)"madeira-steam64-experiment",0};
 static char **args=fake_args;
@@ -60,7 +60,7 @@ static const char *fixture_getenv(const char *name){if(!strcmp(name,"MADEIRA_CEF
 static unsigned winners;
 static void *claim_worker(void *unused){(void)unused;if(madeira_cef64_hold_claim(0))__atomic_fetch_add(&winners,1,__ATOMIC_RELAXED);return 0;}
 int main(int argc,char **argv){
- assert(argc==4);mode=atoi(argv[1]);fail_at=atoi(argv[2]);split=atoi(argv[3]);unsigned count=split==14?20:split>=12?17:split==11?16:split==10?15:split>=8?14:split==7?12:split==6?11:split>=4?13:split==3?11:split==2?9:split?8:6;
+ assert(argc==4);mode=atoi(argv[1]);fail_at=atoi(argv[2]);split=atoi(argv[3]);unsigned count=split==14?23:split>=12?17:split==11?16:split==10?15:split>=8?14:split==7?12:split==6?11:split>=4?13:split==3?11:split==2?9:split?8:6;
  if(mode==3)option=0;
  if(mode==4)option="10";
  if(mode==5)args_count=1;
@@ -71,7 +71,7 @@ int main(int argc,char **argv){
  if(mode && mode!=17&&mode!=20&&mode!=23){assert(madeira_cef64_hold_state()==-1 && !live && calls==fail_at+1 && cleans==fail_at+(mode==2));assert(!madeira_cef64_hold_claim(0));return 0;}
  assert(madeira_cef64_hold_state()==1 && calls==(int)count && live==(int)count && !cleans);
  if(split==5){assert(addresses[3]==UINT64_C(0x6000000000));assert(sizes[3]==UINT64_C(0x1000000000));}
- else if(split>=6){assert(addresses[3]==UINT64_C(0x7500000000));assert(sizes[3]==(split==14?UINT64_C(0x1c0000000):split==13?UINT64_C(0x220000000):split>=11?UINT64_C(0x240000000):split==10?UINT64_C(0x260000000):split==9?UINT64_C(0x280000000):split>=7?UINT64_C(0x2c0000000):UINT64_C(0x2ffff0000)));if(split>=7)assert(addresses[11]==UINT64_C(0x77c0000000));assert(madeira_cef64_standalone_layout());}
+ else if(split>=6){assert(addresses[3]==UINT64_C(0x7500000000));assert(sizes[3]==(split==14?UINT64_C(0x160000000):split==13?UINT64_C(0x220000000):split>=11?UINT64_C(0x240000000):split==10?UINT64_C(0x260000000):split==9?UINT64_C(0x280000000):split>=7?UINT64_C(0x2c0000000):UINT64_C(0x2ffff0000)));if(split>=7)assert(addresses[11]==UINT64_C(0x77c0000000));assert(madeira_cef64_standalone_layout());}
  else assert(addresses[3]==UINT64_C(0x7400000000));
  if(split==12){assert(addresses[0]==UINT64_C(0x7140000000));assert(addresses[1]==UINT64_C(0x70ffff0000));assert(addresses[8]==UINT64_C(0x7180000000));assert(addresses[16]==UINT64_C(0x71a0000000));}
  if(split>=13){assert(addresses[16]==UINT64_C(0x7720000000));assert(addresses[8]+sizes[8]==UINT64_C(0x7160000000));}
@@ -89,7 +89,7 @@ with tempfile.TemporaryDirectory() as d:
     subprocess.run(['clang','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-pthread',str(p/'t.c'),'-o',str(p/'t')],check=True)
     for split in (0,1,2,3,4,5,6,7,8,9,10,11,12,13,14):
         for mode in range(6):
-            for index in (range(20 if split==14 else 17 if split>=12 else 16 if split==11 else 15 if split==10 else 14 if split>=8 else 12 if split==7 else 11 if split==6 else 13 if split>=4 else 11 if split==3 else 9 if split==2 else 8 if split else 6) if mode in (1,2) else (0,)):
+            for index in (range(23 if split==14 else 17 if split>=12 else 16 if split==11 else 15 if split==10 else 14 if split>=8 else 12 if split==7 else 11 if split==6 else 13 if split>=4 else 11 if split==3 else 9 if split==2 else 8 if split else 6) if mode in (1,2) else (0,)):
                 subprocess.run([str(p/'t'),str(mode),str(index),str(split)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     subprocess.run([str(p/'t'),'12','0','8'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     subprocess.run([str(p/'t'),'14','0','9'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)

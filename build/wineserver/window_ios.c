@@ -2232,6 +2232,15 @@ void free_window_handle( struct window *win )
     detach_window_thread( win );
 
     if (win->parent) set_parent_window( win, NULL );
+#if defined(WINE_IOS)
+    /* A terminating Wine thread can reach here without pDestroyWindow.
+     * Queue retirement before freeing the full, generation-tagged handle.
+     * No client calls, wait for UIKit or synthetic close message here. */
+    {
+        extern void winios_retire_server_swapchain( unsigned int handle );
+        winios_retire_server_swapchain( win->handle );
+    }
+#endif
     free_user_handle( win->handle );
     win->handle = 0;
     release_object( win );

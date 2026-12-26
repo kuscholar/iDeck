@@ -202,6 +202,20 @@ static void ideck_cef64_fill_compact_slots(struct ideck_cef64_slot out[17])
     out[16]=(struct ideck_cef64_slot){UINT64_C(0x71a0000000),UINT64_C(0x20000000),"ninth-V8-table-512MiB-source-gap"};
 }
 
+/* One more complete three-table allocation, taken from the
+ * high end of the native arena before publishing its bounds. Never borrow
+ * a live placeholder or change the aggregate reservation. */
+static inline void ideck_cef64_fill_tail_fifteen_slots(struct ideck_cef64_slot out[23])
+{
+    ideck_cef64_fill_tail_twelve_slots(out);
+    out[3].name = "FEX-arena-5.5GiB-tail-fifteen-tables";
+    for (unsigned i = 20; i < 23; ++i) {
+        out[3].size -= UINT64_C(0x20000000);
+        out[i] = (struct ideck_cef64_slot){out[3].base + out[3].size,
+            UINT64_C(0x20000000), "V8-table-512MiB-fifth-group"};
+    }
+}
+
 #ifndef IDECK_CEF64_TOUCH_PAGE
 static int ideck_cef64_touch_page(vm_address_t address, uint64_t tag)
 {

@@ -35,22 +35,21 @@ No gaming PC stream is required.
 
 ## Install the alpha and help test
 
-The newest experimental checkpoint is **[v0.1.3-alpha.6 · Build 145](https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.6)**.
-Download its IPA and `SHA256SUMS`; matching source, Steam64 support-source,
-license and relink materials are attached to the same release. You must sign
-the IPA for your own device.
+**[Alpha 7 · Build 791](https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.7)** ·
+[Download IPA](https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/iDeck-0.1.3-alpha.7-build791.ipa) ·
+[SHA256SUMS](https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/SHA256SUMS) ·
+[Release notes](docs/release/RELEASE_NOTES_ALPHA7.md)
 
-**Less setup treasure hunt, more Steam.** The launcher now walks through four
-actions, with a direct Steam64 installer, visible pairing button and automatic
-checkmarks. The installer downloads and verifies the matched client from Valve;
-it keeps the old environment and offers repair/rollback.
+On an iPhone 15 Pro Max running iOS 27, the Build 791 test installation
+reached the Crab Game 3D menu five times in one Steam session. Each normal
+exit returned to **Play** with Steam Cloud up to date. Game Info and Activity
+both responded after the fifth exit. A separate launch stalled before login
+with a smaller JIT pool. [Test details and limits](docs/release/ALPHA7_VALIDATION.md)
 
-> **Still experimental:** Steam can freeze after the third game exit. This
-> release improves setup; it does not fix that game-return failure or guarantee
-> broad game support. The Build144 installer was reported complete by the user;
-> Build145's new UI was built, signed, installed and opened on the test iPhone,
-> but its complete revised first-run/gameplay flow has not been independently
-> validated. See the [Build145 test record](docs/release/BUILD145_RESULTS.md).
+**Upgrading from Alpha 6?** Back up saves, check Steam Cloud and install
+over the existing app with the same signing account and bundle ID.
+Keep the JIT extension and Memory+ setting. If Steam64 passes its checks,
+skip installation and enable JIT again. [iLoader upgrade steps](docs/JIT.md#updating-ideck-with-iloader)
 
 The IPA includes the local runtime and pinned **source-built open compatibility
 components** with notices. It includes no Valve Steam client/libcef, games or
@@ -59,13 +58,10 @@ Valve yourself. The matched older client/CEF snapshot has compatibility and
 security limitations; it is not the latest Steam/Chromium.
 
 1. **Download and verify.** Compare the IPA's SHA-256 with `SHA256SUMS`.
-2. **Sign and sideload.** Use your own Apple ID with a tool such as
-   [Sideloadly](https://sideloadly.io/) or
-   [AltStore Classic](https://faq.altstore.io/altstore-classic/your-altstore).
-   Free development signing is an option; follow the tool's account limits and
-   refresh instructions. Keep `MadeiraJITHelper.appex`, sign all nested code,
-   and retain development debugging permission (`get-task-allow`). A signature
-   alone does not enable JIT. These signers are options, not a verified support list.
+2. **Sign and sideload.** The tested setup used iLoader 2.4.5 over USB
+   with Memory+. Use your own development signing account and retain
+   `MadeiraJITHelper.appex`. Sign all nested code and allow debugging
+   (`get-task-allow`). [Installation and verification](docs/INSTALL_IPA.md)
 3. **Trust and open.** Connect/trust the device and complete Apple's developer
    and trust prompts when requested. Back up saves before upgrading an existing
    install; deleting the app can delete its local Steam data and games.
@@ -154,13 +150,13 @@ observed on the test iPhone. A PC game has started locally, with gameplay also
 reported by the tester. Text entry and the floating menu's Steam action have
 received positive device feedback.
 
-Build 143 improves menu handling and browsing in the tester’s report, but Steam
-can still freeze after the third game return. Startup and post-login transitions
-can also hang.
-Windows enumerating a controller is not proof that every Steam/game input path
-works. Bluetooth, reliable game return, longer sessions and iPad testing remain
-open. Recent logs reached successful login and `BrowserReady`; those events alone
-do not prove an interactive home screen.
+Use **Exit game → Steam** in the iDeck menu. Confirm the normal exit
+and handle any in-game save prompt. Wait for **Play** and current cloud
+status before launching again. If another device is playing or has a
+pending upload, cancel and resolve it on that device first.
+
+Long idle sessions can still leave too little address space to start a
+game. Bluetooth controller support, other titles and iPad need more tests.
 
 Compatibility is per game. Broad library support and anti-cheat compatibility
 are not promised. This is an experiment for people who enjoy opening the hood—
@@ -177,10 +173,9 @@ cd iDeck
 ```
 
 To rebuild a release, check out its tag and use its matching source/relink
-companions. Alpha.6 retains the exact FEX131 overlay/rebuild materials and adds a
-separate Steam64 support-source companion for Chromium/CEF and standalone Crashpad.
-Stage its hash-pinned open components with `tools/stage-steam64-compatibility.py`;
-see [Build145 rebuild notes](docs/release/BUILD145_RESULTS.md#source-and-relink-materials).
+companions. Alpha 7 keeps the FEX131 overlay and the Steam64 support
+sources. Include the [ARM64EC D3D11 upload patch](build/dxmt-ios/README.md#steam64-arm64ec-texture-uploads)
+when building the runtime. [Build 791 rebuild guide](docs/release/REBUILD.md#alpha-7-build-791)
 
 Follow [Getting started](docs/GETTING_STARTED.md), [Building](docs/BUILDING.md)
 and [JIT setup](docs/JIT.md). The public snapshot excludes compiled runtime

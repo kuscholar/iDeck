@@ -26,18 +26,14 @@ Valve 真正的 Windows Steam Big Picture，以及部分兼容的 PC 游戏，�
 
 ## 安装 Alpha，一起测试
 
-当前最新实验预发布为 **[v0.1.3-alpha.6 · Build 145](https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.6)**。
-下载 IPA 和 `SHA256SUMS`；同一发行页附带源码、Steam64 兼容组件源码、许可证与重链接材料。
-IPA 需要使用你自己的开发签名才能安装。
+**[Alpha 7 · Build 791](https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.7)** ·
+[下载 IPA](https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/iDeck-0.1.3-alpha.7-build791.ipa) ·
+[SHA256SUMS](https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/SHA256SUMS) ·
+[更新说明](docs/release/RELEASE_NOTES_ALPHA7.md#中文)
 
-**少一点找按钮，多一点 Steam。** 新启动器把安装整理成四步瀑布流程，Steam64 下载和
-配对按钮就在对应步骤里，完成后自动打勾。安装器从 Valve 下载并校验匹配文件，保留旧环境，
-并提供修复／回退入口。
+在一台运行 iOS 27 的 iPhone 15 Pro Max 上，Build 791 测试版在同一 Steam 会话中连续五次进入 Crab Game 3D 主菜单。每次正常退出后均自动恢复 **Play**，云同步完成。第五次退出后仍可切换游戏信息和动态。另一次启动因 JIT 池容量不足，在登录前卡住。[真机记录与限制](docs/release/ALPHA7_VALIDATION.md)
 
-> **仍是实验版：** 第三次退出游戏回 Steam 后仍可能冻结。本版改善安装体验，
-> 不代表这个稳定性问题已解决。用户反馈 Build144 的安装流程可以完成；Build145 新界面已完成
-> 编译、签名、真机安装和启动，但新版完整首次配置／游戏循环尚未独立验证。
-> 详见 [Build145 测试记录](docs/release/BUILD145_RESULTS.md)。
+**从 Alpha 6 升级**时，先备份本地存档，确认 Steam 云同步完成。继续使用原签名账号和应用标识符覆盖安装，保留 JIT 扩展与 Memory+。请勿卸载。现有 Steam64 通过检查后可以跳过安装，直接重新启用 JIT。[iLoader 升级步骤](docs/JIT.md#updating-ideck-with-iloader)
 
 IPA 包含本地运行时和带许可证的**源码构建开源兼容组件**，不包含 Valve 的 Steam 客户端／
 libcef、游戏或账号数据。Steam 由启动器下载，登录和 Steam Guard 由你在 Valve 界面中完成。
@@ -45,13 +41,7 @@ libcef、游戏或账号数据。Steam 由启动器下载，登录和 Steam Guar
 
 1. **下载并校验。** 对照 `SHA256SUMS` 检查 IPA 的 SHA-256。Mac 可运行
    `shasum -a 256 下载的文件.ipa`。
-2. **自己签名并侧载。** 可使用 [Sideloadly](https://sideloadly.io/) 或
-   [AltStore Classic](https://faq.altstore.io/altstore-classic/your-altstore)，
-   按工具的官方流程使用自己的 Apple ID。普通免费开发签名也是一种选择，需遵守
-   工具和账号的安装数量、有效期及续签限制。维护者不需要你的 Apple 密码。
-   **保留 `MadeiraJITHelper.appex` 扩展并签名所有嵌套代码**，App 与扩展的标识符、
-   开发描述文件必须匹配；JIT 需要允许调试的 `get-task-allow` 权限。
-   这些工具是安装选项，并非已经逐一验证的兼容名单。
+2. **自己签名并侧载。** 真机测试使用 iLoader 2.4.5、USB 和 Memory+。用自己的开发账号签名，保留 `MadeiraJITHelper.appex` 扩展，签名所有嵌套代码并保留调试权限（`get-task-allow`）。[安装与校验](docs/INSTALL_IPA.md)
 3. **信任并打开。** 连接设备并完成“信任此电脑”、开发者模式或开发者信任等系统提示
    （如有）。升级前备份存档；卸载 App 可能同时删除本地 Steam 数据、游戏和存档。
 4. **准备 Steam 与 JIT。** 按下方流程逐项完成。IPA 包含本地运行时，
@@ -118,10 +108,11 @@ Steam64 **不会扩大设备虚拟地址空间**。不支持的设备／签名�
 
 测试 iPhone 上已观察到真实 Steam 登录、保存登录、大屏幕模式和游戏库浏览；
 有 PC 游戏在本地启动，并收到测试者实际游玩的反馈。文字输入与悬浮菜单的 Steam 操作
-也收到正面反馈。Build 143 的菜单和浏览有所改善，但第三次返回 Steam 后仍可能
-卡住，启动和登录后跳转也仍可能卡住。蓝牙手柄、稳定返回 Steam、
-长时间游玩与 iPad 仍需验证；系统枚举出手柄不等于游戏一定响应，日志出现
-`BrowserReady` 也不等于界面可以操作。不承诺广泛游戏或反作弊兼容性。
+也收到正面反馈。
+
+使用 iDeck 菜单中的 **Exit game → Steam** 正常退出，处理游戏内的保存提示。等到 **Play** 重新出现且云同步完成后再启动游戏。若提示其他设备正在游戏或有待上传的存档，先取消，在原设备完成退出和同步。
+
+长时间待机后仍可能因地址空间不足而无法启动游戏。蓝牙手柄、其他游戏和 iPad 仍需验证，不保证反作弊兼容性。
 
 进展与证据：[技术说明](docs/IDECK.md)、[POC 结果](docs/BIG_PICTURE_POC_RESULTS.md)、
 [登录与跳转记录](docs/IDECK_LOGIN_TRANSITION_EVIDENCE.json)。
@@ -134,9 +125,7 @@ cd iDeck
 ```
 
 重建某个发行版时，请检出对应 tag 并使用同版源码／重链接附件。
-Alpha.6 保留准确的 FEX131 补充源码／构建材料，并新增独立的 Chromium／CEF、Crashpad
-兼容组件源码附件。请用 `tools/stage-steam64-compatibility.py` 准备固定哈希的开源组件，
-详见 [Build145 重建记录](docs/release/BUILD145_RESULTS.md#source-and-relink-materials)。
+Alpha 7 沿用 FEX131 补充源码与 Steam64 兼容组件源码，构建运行时还需应用 [ARM64EC D3D11 上传补丁](build/dxmt-ios/README.md#steam64-arm64ec-texture-uploads)。详见 [Build 791 重建说明](docs/release/REBUILD.md#alpha-7-build-791)。
 
 阅读 [Getting started](docs/GETTING_STARTED.md)、[构建说明](docs/BUILDING.md) 和
 [JIT 设置](docs/JIT.md)。公开 Git 仓库不包含预编译运行时资源，尚非一条命令即可完成的

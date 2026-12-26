@@ -694,6 +694,18 @@ int winios_window_census(struct winios_census_window *out, int max) {
     return n;
 }
 
+/* On the in-process server thread, consult only the atomic swapchain
+ * registry. Normal driver destruction already consumes this entry. The
+ * compositor removal is asynchronous and never calls back into Wine. */
+void winios_retire_server_swapchain(unsigned int handle) {
+    HWND hwnd = (HWND)(uintptr_t)handle;
+    if (!hwnd || !winios_swapchain_hwnd(hwnd)) return;
+    const char *session = getenv("MADEIRA_STEAM_UI_SESSION");
+    if (!session || strcmp(session, "1") || !winios_forget_swapchain_hwnd(hwnd)) return;
+    winios_remove_layer(hwnd);
+    fprintf(stderr, "[ideck-return] retired server swapchain hwnd=%p\n", hwnd);
+}
+
 void winios_pDestroyWindow(HWND hwnd) {
     WLOG("pDestroyWindow hwnd=%p", hwnd);
     uintptr_t pending = (uintptr_t)hwnd;

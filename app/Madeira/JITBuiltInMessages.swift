@@ -18,6 +18,8 @@ struct MadeiraJITRequest: Codable, Sendable {
     let targetPID: Int32?
     let pairingData: Data?
     let scriptBase64: String?
+    // Valid for this one request only. The host resolves its own device while active.
+    var discoveredPort: UInt16? = nil
 
     static func prepare(pairingData: Data) -> MadeiraJITRequest {
         MadeiraJITRequest(operation: .prepare, targetPID: nil,

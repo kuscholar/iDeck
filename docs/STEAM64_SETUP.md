@@ -1,11 +1,11 @@
-# Steam64 setup in the launcher (unreleased)
+# Steam64 setup in the launcher
 
-Build144 adds an explicit **Install / Upgrade to Steam64** action. Installing an
-IPA alone does not install Valve's proprietary client or change the selected
-prefix. Existing users opt in; iDeck does not silently move an account into a new
-prefix. The Build143/alpha.5 release did not contain this installer.
+Alpha 7 keeps the Steam64 installer introduced in Alpha 6. Installing the
+IPA alone leaves the selected environment unchanged. **Existing users**
+can skip installation when Steam64 passes its checks. Follow the
+[in-place upgrade guide](INSTALL_IPA.md) first.
 
-## User flow (Build145)
+## User flow
 
 The launcher is a four-action waterfall. Only the current unfinished action has
 a primary button; completed actions show checkmarks and are skipped automatically.
@@ -39,10 +39,10 @@ controlled settings without deleting either prefix. Legacy32 manual repair remai
 an explicit advanced action only for an existing legacy installation. Automatic
 checks and native address guards remain mandatory despite the shorter interface.
 
-Build144 fresh installation was reported complete by the user; this feedback
-establishes the installer path, not Steam login/gameplay stability. Build145's
-new UI is separately compiled/tested; see its device/validation evidence before
-claiming a new end-to-end result.
+[Build 791](release/ALPHA7_VALIDATION.md) used an existing installation
+and remembered login. Fresh downloads and the repair UI were outside the
+five-cycle test. If another device has a pending cloud upload, cancel and
+finish syncing on that device before launching here.
 
 The original `wine` prefix is untouched. `wine-steam64` is separate; login caches
 are never copied. Existing games/saves are preserved in their original location,
@@ -67,8 +67,8 @@ the prior device experiment. It is **not the newest Steam/Chromium**. Bootstrap
 updates are held by the existing matched-client launch policy. It retains
 Valve's authentication, licensing and crash reporting; no Valve executable or
 libcef is patched. Upgrading this snapshot requires a separate compatibility and
-security review, not following a moving manifest. Build143's third-game-exit
-freeze remains unresolved by this installer.
+security review. Alpha 7 changes the runtime and the return to Big Picture.
+See the [five-cycle results](release/ALPHA7_VALIDATION.md) for test limits.
 
 ## Engineering and release packaging
 
@@ -134,6 +134,7 @@ fixtures exercise rollback, malicious archives, private data and interruption.
 The optional real test verifies/extracts the18 packages, checks the complete
 stock client, composes the open components, and activates/restores a disposable
 configuration. It starts no Steam/Wine process and does not establish device
-installation, login, UI or repeated-game stability. Build145 is not published;
-fresh-device download/login, repair/rollback UI and repeated game cycles remain
-physical-device release gates.
+installation, login, UI or repeated-game stability. See the
+[Alpha 7 device report](release/ALPHA7_VALIDATION.md) for separate
+physical tests and the [rebuild guide](release/REBUILD.md#alpha-7-build-791)
+for the shipped components.

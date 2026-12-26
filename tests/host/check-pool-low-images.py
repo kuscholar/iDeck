@@ -31,6 +31,7 @@ helpers = ''.join(function(signature) for signature in (
     'static int ios_pool_free_put(',
     'static size_t ios_pool_alloc_range_ex(',
     'static size_t ios_pool_alloc_range(',
+    'static size_t ios_pool_low_code_limit(',
     'static size_t ios_pool_low_image_range(',
     'static int ios_pool_ledger_holds(',
     'static int ios_tail_carve_scan(',
@@ -67,8 +68,8 @@ fixture = r'''
 #define MB ((size_t)1 << 20)
 #define CHECK(c) do { if (!(c)) { fprintf(stderr, "failed line %d: %s\n", __LINE__, #c); exit(1); } } while (0)
 #define IOS_POOL_BIG_MIN (64u * 1024 * 1024)
-#define IOS_POOL_LEDGER_MAX 1024
-#define IOS_POOL_FREE_MAX 256
+''' + '\n'.join(next(line for line in source.splitlines() if line.startswith('#define ' + name + ' '))
+             for name in ('IOS_POOL_LEDGER_MAX', 'IOS_POOL_FREE_MAX')) + r'''
 #define IOS_POOL_REUSE_GRACE_SEC 3
 struct ios_pool_free { size_t off, size; time_t freed_at; int advised; };
 struct ios_pool_alloc { size_t off, size; void *peb; };
@@ -422,10 +423,52 @@ static void *allocate_code(void *arg)
     return NULL;
 }
 
+static void repeated_game_images(void)
+{
+    /* Four fragmented unloads can fill 256 records before D3D11 retires.
+     * Keep every other 256 KiB block busy. A fifth load needs 4.5 MiB. */
+    const size_t image_size = 0x480000, offset = 256 * MB;
+    const time_t now = time(NULL);
+    reset();
+    for (size_t i = 0; i < 4 * 72; i++)
+        CHECK(ios_pool_free_put(ios_pool_freelist, &ios_pool_free_count, IOS_POOL_FREE_MAX,
+                                i * 0x80000, 0x40000, now - 10, ios_pool_range_clean));
+    CHECK(ios_pool_free_put(ios_pool_freelist, &ios_pool_free_count, IOS_POOL_FREE_MAX,
+                            offset, image_size, now, ios_pool_range_clean));
+    CHECK(ios_pool_best_fit(ios_pool_freelist, ios_pool_free_count, image_size,
+                            now + IOS_POOL_REUSE_GRACE_SEC - 1, (size_t)-1, 0) == -1);
+    ios_pool_freelist[ios_pool_free_count - 1].freed_at -= IOS_POOL_REUSE_GRACE_SEC;
+    CHECK(image(image_size) == offset);
+    CHECK(ios_pool_free_count == 4 * 72 && ios_pool_ledger_count == 1);
+    CHECK(ios_pool_ledger[0].off == offset && ios_pool_ledger[0].size == image_size);
+    reset();
+}
+
 int main(void)
 {
+    repeated_game_images();
     check_recycled();
     reset();
+    {
+        size_t budget = 256 * MB, off;
+        volatile size_t used = 0x5010000;
+        unsetenv("MADEIRA_POOL_LOW_IMAGES");
+        CHECK(ios_pool_low_code_limit(budget, 128 * MB) == budget);
+        setenv("MADEIRA_POOL_LOW_IMAGES", "1", 1);
+        CHECK(!ios_pool_low_take(&used, ios_pool_low_code_limit(budget, 128 * MB), 128 * MB, &off));
+        CHECK(used == 0x5010000);
+        CHECK(ios_pool_low_take(&used, ios_pool_low_code_limit(budget, 64 * MB), 64 * MB, &off));
+        CHECK(!ios_pool_low_take(&used, ios_pool_low_code_limit(budget, 64 * MB), 64 * MB, &off));
+        CHECK(ios_pool_low_take(&used, ios_pool_low_code_limit(budget, 32 * MB), 32 * MB, &off));
+        CHECK(budget - used >= 64 * MB);
+        CHECK(ios_pool_low_code_limit(budget, 16 * MB) == budget);
+        budget = 304 * MB;
+        used = 0x5010000;
+        CHECK(ios_pool_low_take(&used, ios_pool_low_code_limit(budget, 128 * MB), 128 * MB, &off));
+        CHECK(!ios_pool_low_take(&used, ios_pool_low_code_limit(budget, 64 * MB), 64 * MB, &off));
+        CHECK(budget - used >= 64 * MB);
+        CHECK(ios_pool_low_code_limit(48 * MB, 32 * MB) == 0);
+    }
     unsetenv("MADEIRA_POOL_LOW_IMAGES");
     no_allocation(0x378000);
     setenv("MADEIRA_POOL_LOW_IMAGES", "0", 1);

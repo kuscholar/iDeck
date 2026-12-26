@@ -146,16 +146,144 @@ static int focus_existing_big_picture(void) {
     return_focus_status(1,0,focus_error,pid,attached,detached,focused,explorer,attempted,attach_error);
     return focused;
 }
+/* Bounded events for an explicit return. No input coordinates, titles or
+ * account identifiers. The next focus check replaces the status file. */
+static void return_event(const char *event) {
+    FILE *f=fopen("C:\\ideck-return-status.txt","a");
+    if(f){fprintf(f,"return=%s\n",event);fclose(f);}
+}
 static const char *return_to_steam(void) {
     int focused=focus_existing_big_picture();
     if(focused==-2)return "steam-window-unresponsive";
-    if(focused>=0)return focused?"steam-window-focused":"steam-focus-pending";
+    if(focused>0) {
+        /* Wine may restore the last frame shown before the game. Invalidate
+         * the foreground Big Picture surface and its children. Let Chromium
+         * repaint on its own queue. Do not inject any click or keystroke.
+         * The reply reports foreground status only, even if repaint fails. */
+        if(steam_window && GetForegroundWindow()==steam_window)
+            RedrawWindow(steam_window,NULL,NULL,RDW_INVALIDATE|RDW_ALLCHILDREN);
+        return "steam-window-focused";
+    }
+    if(focused==0)return "steam-focus-pending";
     if(!open_steam(L"steam://open/bigpicture"))return "steam-open-failed";
     Sleep(200);
     /* Request acceptance is not proof that the browser became responsive. */
     focused=focus_existing_big_picture();
     return focused==-2?"steam-window-unresponsive":focused>0?"steam-window-focused":"big-picture-requested";
 }
+/* Big Picture may keep the pre-game frame until the pointer re-enters
+ * its client area. After a completed exit, refresh hover at the real
+ * pointer position. Never click, send keys or refocus.
+ * Discard the request if another window takes over. */
+static HWND hover_window;
+static DWORD hover_thread,hover_pid;
+static ULONGLONG hover_due;
+static HWND hover_child;
+static POINT hover_pos,hover_screen;
+
+/* Wine handles SetCursorPos as a system cursor update. Send a move
+ * through the input queue instead. Invert Wine's 16-bit absolute scaling,
+ * rounding up so the position round-trips even near the screen edge. */
+static int steam_pointer_move(POINT pt) {
+    int width=GetSystemMetrics(SM_CXSCREEN),height=GetSystemMetrics(SM_CYSCREEN);
+    if(width<=0 || height<=0 || width>32767 || height>32767 ||
+       pt.x<0 || pt.y<0 || pt.x>=width || pt.y>=height)return 0;
+    INPUT input={0};
+    input.type=INPUT_MOUSE;
+    input.mi.dwFlags=MOUSEEVENTF_MOVE|MOUSEEVENTF_ABSOLUTE|MOUSEEVENTF_MOVE_NOCOALESCE;
+    input.mi.dx=(pt.x*65536+width-1)/width;
+    input.mi.dy=(pt.y*65536+height-1)/height;
+    return SendInput(1,&input,sizeof(input))==1;
+}
+
+static void schedule_steam_hover(void) {
+    HWND w=steam_window;
+    if(!w || GetForegroundWindow()!=w)return;
+    hover_thread=GetWindowThreadProcessId(w,&hover_pid);
+    if(!hover_thread || !hover_pid)return;
+    hover_child=NULL;
+    hover_window=w;
+    hover_due=GetTickCount64()+1500;
+    return_event("scheduled");
+}
+
+static void refresh_steam_hover(void) {
+    HWND w=hover_window;
+    if(!w)return;
+    DWORD owner=0;
+    if(GetForegroundWindow()!=w || GetWindowThreadProcessId(w,&owner)!=hover_thread ||
+       owner!=hover_pid || IsIconic(w) || !IsWindowVisible(w)) {
+        hover_window=NULL;
+        return_event("focus-changed");
+        return;
+    }
+    if(GetTickCount64()<hover_due) {
+        /* Cancel on intervening input even if the pointer comes back. */
+        POINT pos;
+        if(hover_child && (!GetCursorPos(&pos) ||
+           pos.x!=hover_screen.x || pos.y!=hover_screen.y ||
+           (GetAsyncKeyState(VK_LBUTTON)&0x8000) ||
+           (GetAsyncKeyState(VK_RBUTTON)&0x8000) ||
+           (GetAsyncKeyState(VK_MBUTTON)&0x8000)))hover_window=NULL;
+        return;
+    }
+    hover_window=NULL;
+    /* Revalidate the existing frame even when the foreground was already
+     * correct. Do not activate, resize, move or reorder the window. */
+    int frame=SetWindowPos(w,NULL,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|SWP_NOZORDER|
+                           SWP_NOACTIVATE|SWP_FRAMECHANGED|SWP_ASYNCWINDOWPOS);
+    return_event(frame?"frame-requested":"frame-unavailable");
+    POINT pt;
+    RECT rect;
+    if(!GetCursorPos(&pt) || (GetAsyncKeyState(VK_LBUTTON)&0x8000) ||
+       (GetAsyncKeyState(VK_RBUTTON)&0x8000) || (GetAsyncKeyState(VK_MBUTTON)&0x8000))return;
+    POINT screen=pt,latest;
+    HWND child=WindowFromPoint(pt);
+    if(!child || (child!=w && !IsChild(w,child)) ||
+       !GetWindowThreadProcessId(child,&owner) || owner!=hover_pid ||
+       !ScreenToClient(child,&pt) || !GetClientRect(child,&rect) ||
+       !PtInRect(&rect,pt) || GetForegroundWindow()!=w ||
+       !GetCursorPos(&latest) || latest.x!=screen.x || latest.y!=screen.y)return;
+    if(!hover_child) {
+        hover_child=child;
+        hover_pos=pt;
+        hover_screen=screen;
+        hover_window=w;
+        hover_due=GetTickCount64()+10000;
+        if(!steam_pointer_move(screen))hover_window=NULL;
+        return_event(hover_window?"initial-sent":"initial-failed");
+        return;
+    }
+    /* Steam can still show Resume after the exit acknowledgement and
+     * cloud sync. A small horizontal move may stay inside that button.
+     * After the transition, briefly move vertically in the same client.
+     * Never click, cross windows, or restore over a drag or new input. */
+    if(child!=hover_child || pt.x!=hover_pos.x || pt.y!=hover_pos.y ||
+       screen.x!=hover_screen.x || screen.y!=hover_screen.y)return;
+    POINT nearby=screen,local=pt;
+    int distance=rect.bottom/8;
+    if(distance<1)return;
+    if(distance>128)distance=128;
+    int delta=pt.y>=distance ? -distance : distance;
+    nearby.y+=delta;
+    local.y+=delta;
+    if(!PtInRect(&rect,local) || WindowFromPoint(nearby)!=child ||
+       !GetCursorPos(&latest) || latest.x!=screen.x || latest.y!=screen.y)return;
+    if(!steam_pointer_move(nearby)){return_event("move-failed");return;}
+    Sleep(180);
+    if(GetForegroundWindow()!=w || GetWindowThreadProcessId(w,&owner)!=hover_thread ||
+       owner!=hover_pid || !IsWindowVisible(w) || IsIconic(w) ||
+       !GetWindowThreadProcessId(child,&owner) || owner!=hover_pid ||
+       WindowFromPoint(screen)!=child || WindowFromPoint(nearby)!=child ||
+       (GetAsyncKeyState(VK_LBUTTON)&0x8000) || (GetAsyncKeyState(VK_RBUTTON)&0x8000) ||
+       (GetAsyncKeyState(VK_MBUTTON)&0x8000) || !GetCursorPos(&latest) ||
+       latest.x!=nearby.x || latest.y!=nearby.y)return;
+    POINT client=screen;
+    if(!ScreenToClient(child,&client) || client.x!=pt.x || client.y!=pt.y ||
+       !GetCursorPos(&latest) || latest.x!=nearby.x || latest.y!=nearby.y)return;
+    return_event(steam_pointer_move(screen)?"restored":"restore-failed");
+}
+
 static UINT key(WORD vk,DWORD flags) {
     INPUT input={0};input.type=INPUT_KEYBOARD;input.ki.wVk=vk;
     /* CEF derives KeyboardEvent.code from the Windows scan code. Wine preserves
@@ -313,12 +441,15 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE previous,PWSTR line,int show) {
             DWORD state=WaitForSingleObject(exiting,0);
             if(state==WAIT_OBJECT_0) {
                 CloseHandle(exiting);exiting=NULL;
-                ack(pending,return_to_steam());
+                const char *result=return_to_steam();
+                if(!strcmp(result,"steam-window-focused"))schedule_steam_hover();
+                ack(pending,result);
             } else if(GetTickCount64()>deadline) {
                 CloseHandle(exiting);exiting=NULL;ack(pending,"game-close-pending");
             }
         }
         if(read_request(id,command)&&strcmp(last,id)) {
+            hover_window=NULL;
             strcpy(last,id);
             if(!strcmp(command,"menu")) {
                 ack(id,steam_menu());
@@ -368,6 +499,7 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE previous,PWSTR line,int show) {
             } else ack(id,"invalid-command");
         }
         int menu_focused=menu_keys?menu_navigation():0;
+        refresh_steam_hover();
         Sleep(menu_focused?8:100);
     }
 }

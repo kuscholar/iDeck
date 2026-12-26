@@ -1,7 +1,45 @@
 # Alpha source and relink companion assets
 
-The alpha release carries three substantive packages plus an audit/notice asset
-and SHA-256 checksums. The IPA has no developer certificate or profile.
+## Alpha 7 Build 791
+
+Use the [seven release assets](https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.7).
+With all files in a clean directory run `shasum -a 256 -c SHA256SUMS`.
+Check all six entries. The inventory describes the public IPA before
+you sign it. Development certificates and profiles are supplied by the
+recipient.
+
+1. Extract the source companion. Follow `README-REBUILD.md` and
+   `SOURCE_MANIFEST.json` to restore pinned inputs. The separate Steam64
+   support-source archive is unchanged from Alpha 6, including its original
+   provenance labels. Follow [Steam64 staging](../STEAM64_SETUP.md#engineering-and-release-packaging).
+2. Use the tagged iDeck source with the supplied Wine and DXMT revisions
+   and unchanged FEX131 overlay. Rebuild Wine Unix and server components
+   with the iDeck changes. Build the [ARM64EC D3D11 upload patch](../../build/dxmt-ios/README.md#steam64-arm64ec-texture-uploads)
+   separately and stage its output in `arm64ec-windows/d3d11.dll`.
+   Include `ideck-control.exe` from `build/ideck-control/bundle.sh`.
+3. Follow [Building](../BUILDING.md). For an Xcode build pass
+   `CURRENT_PROJECT_VERSION=791` for both targets. Use coherent app and
+   helper identifiers. The public IPA retains the Alpha 6 identifiers.
+   The default Xcode identifier differs, so check your signed identity
+   before updating.
+4. To relink the main library, extract the relink companion in a
+   separate directory. Inspect `INPUTS.json` and `link-args.json`.
+   Replace any rebuilt libraries with compatible arm64 iOS archives and
+   run `python3 relink.py` with Xcode and the iPhoneOS SDK selected.
+   Copy the output into a disposable copy of `Payload/Madeira.app`,
+   preserve the matching helper and [re-sign](../INSTALL_IPA.md#modify-and-re-sign-on-macos).
+   The kit contains 37 inputs, including one combined Swift object.
+
+Build 791 reuses unchanged Alpha 6 runtime resources. Its main library
+was relinked and all 30 Mach-O `__TEXT` sections matched the tested
+build. This check covers the specific link inputs. A clean, offline
+rebuild of all dependencies has not been demonstrated. See
+[validation and limitations](ALPHA7_VALIDATION.md).
+
+## Historical packaging notes
+
+The following sections document earlier releases. Use their inputs only
+when rebuilding the corresponding older versions.
 
 ## Source package
 

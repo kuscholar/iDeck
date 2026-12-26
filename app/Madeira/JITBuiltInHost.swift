@@ -2,6 +2,9 @@
 // Madeira Converter Exception: see LICENSE-EXCEPTION.md
 
 import Foundation
+#if !targetEnvironment(simulator)
+import UIKit
+#endif
 
 /// The private NSExtension API (ExtensionFoundation) that starts an app extension of
 /// Madeira's own: the same calls LiveContainer uses to start its LiveProcess.
@@ -60,6 +63,29 @@ enum MadeiraBuiltInJIT {
 
     static var isAvailable: Bool { unavailableReason == nil }
 
+    #if !targetEnvironment(simulator)
+    private static var waitingForDiscovery = false
+
+    // Cold launches can request JIT before the first active scene. Never
+    // continue a deferred request across a transition into the background.
+    static func waitForForeground(
+        state: () -> UIApplication.State,
+        pause: () async throws -> Void
+    ) async -> Bool {
+        let deadline = ContinuousClock.now + .seconds(5)
+        for _ in 0..<100 {
+            guard !Task.isCancelled, ContinuousClock.now < deadline else { return false }
+            switch state() {
+            case .active: return true
+            case .inactive:
+                do { try await pause() } catch { return false }
+            default: return false
+            }
+        }
+        return false
+    }
+    #endif
+
     /// The helper's bundle ID in this installation, read from its own Info.plist; nil when
     /// a sideloader left it out.
     static var helperIdentifier: String? {
@@ -70,6 +96,58 @@ enum MadeiraBuiltInJIT {
     static func send(_ request: MadeiraJITRequest,
                      started: @escaping () -> Void = {},
                      completion: @escaping (Result<MadeiraJITRequest.Response, Error>) -> Void) {
+        #if !targetEnvironment(simulator)
+        if Bundle.main.object(forInfoDictionaryKey: "IDeckEnabled") as? Bool == true,
+           request.operation != .resetDDI {
+            guard !waitingForDiscovery else {
+                completion(.failure(NSError(domain: "MadeiraJITDiscovery", code: -5,
+                    userInfo: [NSLocalizedDescriptionKey: "Already checking the local pairing service."])))
+                return
+            }
+            waitingForDiscovery = true
+            Task { @MainActor in
+                let ready = await waitForForeground(state: { UIApplication.shared.applicationState },
+                                                    pause: { try await Task.sleep(for: .milliseconds(50)) })
+                guard ready else {
+                    waitingForDiscovery = false
+                    LogStore.shared.log("[jit-helper] Foreground not ready.", level: .error)
+                    completion(.failure(NSError(domain: "MadeiraJITDiscovery", code: -6,
+                        userInfo: [NSLocalizedDescriptionKey: "Open iDeck before checking the local pairing service."])))
+                    return
+                }
+                LogStore.shared.log("[jit-helper] Foreground ready for local discovery.")
+                let (status, selectedPort) = await Task.detached(priority: .userInitiated) {
+                    var port: UInt16 = 0
+                    let result = ideck_rsd_local_port(2500, &port)
+                    return (result, port)
+                }.value
+                waitingForDiscovery = false
+                guard UIApplication.shared.applicationState == .active else {
+                    completion(.failure(NSError(domain: "MadeiraJITDiscovery", code: -6,
+                        userInfo: [NSLocalizedDescriptionKey: "Return to iDeck and try again."])))
+                    return
+                }
+                guard status == 0, selectedPort >= 1024 else {
+                    let message = "Could not identify this device’s pairing service (\(status)). Keep iDeck open, check LocalDevVPN and Local Network access, then retry."
+                    LogStore.shared.log("[jit-helper] \(message)", level: .error)
+                    completion(.failure(NSError(domain: "MadeiraJITDiscovery", code: Int(status),
+                        userInfo: [NSLocalizedDescriptionKey: message])))
+                    return
+                }
+                LogStore.shared.log("[jit-helper] Foreground Remote Pairing discovery succeeded.")
+                var resolved = request
+                resolved.discoveredPort = selectedPort
+                startHelper(resolved, started: started, completion: completion)
+            }
+            return
+        }
+        #endif
+        startHelper(request, started: started, completion: completion)
+    }
+
+    private static func startHelper(_ request: MadeiraJITRequest,
+                                    started: @escaping () -> Void,
+                                    completion: @escaping (Result<MadeiraJITRequest.Response, Error>) -> Void) {
         func fail(_ code: Int, _ message: String) {
             LogStore.shared.log("[jit-helper] \(message)", level: .error)
             completion(.failure(NSError(domain: "MadeiraBuiltInJIT", code: code,

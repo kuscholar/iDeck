@@ -90,3 +90,20 @@ source layout and test limitations are in release/BUILD145_RESULTS.md. The
 component's original BSD/Apache/MIT terms are retained; our GPL/exception notices
 apply only where granted. A focused Chromium source snapshot is not represented
 as the full browser checkout or an offline whole-runtime rebuild.
+
+## Alpha 7 Build 791
+
+The [Build 791 rebuild guide](release/REBUILD.md#alpha-7-build-791) lists
+the source, relink and signing steps. The Alpha 6 Steam64 support-source
+archive is reused byte for byte. Its embedded release metadata identifies
+the original build. The Alpha 7 source archive includes the updated
+Wine integration, app and helper, control utility, DXMT patch and staging
+recipe. Apply that patch to the pinned DXMT sources for ARM64EC D3D11.
+The relink kit covers the main arm64 library. The license and audit
+companion includes component notices and the public IPA inventory.
+
+Keep release signing separate from test identities. Do not distribute
+device logs, test containers, account caches or game data. Verify both
+bundle IDs and versions, the nested signatures and the published hashes.
+See [device validation](release/ALPHA7_VALIDATION.md) for the scope of
+the separate test installation.

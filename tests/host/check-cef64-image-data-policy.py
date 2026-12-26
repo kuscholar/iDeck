@@ -37,6 +37,10 @@ static const char *mock_getenv(const char *key) {
 }
 #define getenv mock_getenv
 static int ios_cef64_owned_layout(void) { return held; }
+static int standalone,owner;
+static int madeira_cef64_standalone_layout(void) { return standalone; }
+static int ios_crab_game_owner(void) { return owner; }
+
 ''' + code + r'''
 static int accept(const char *path) {
  WCHAR buf[200]; size_t n=strlen(path); assert(n<200);
@@ -45,6 +49,32 @@ static int accept(const char *path) {
 }
 int main(void) {
  option="1";session="1";held=1;
+ standalone=owner=1;
+ WCHAR client[]=u"C:/Program Files/Steam/STEAMCLIENT64.dll";
+ UNICODE_STRING c={sizeof(client)-2,sizeof(client),client};
+ assert(ios_crab_client_data(&c,0x18ba000));
+ assert(!ios_crab_client_data(&c,0x18bb000));
+ owner=0;assert(!ios_crab_client_data(&c,0x18ba000));owner=1;
+ session="0";assert(!ios_crab_client_data(&c,0x18ba000));session="1";
+ option=NULL;assert(!ios_crab_client_data(&c,0x18ba000));option="1";
+ held=0;assert(!ios_crab_client_data(&c,0x18ba000));held=1;
+ standalone=0;assert(!ios_crab_client_data(&c,0x18ba000));standalone=1;
+ c.Length--;assert(!ios_crab_client_data(&c,0x18ba000));
+ WCHAR path[]=u"C:/Crab Game/UnityPlayer.dll";
+ UNICODE_STRING p={sizeof(path)-2,sizeof(path),path};
+ assert(!ios_crab_client_data(&p,0x18ba000));
+ assert(!ios_crab_assembly_data(&p,0x223d000));
+ assert(ios_crab_player_data(&p,0x1bc2000));
+ assert(!ios_crab_player_data(&p,0x1bc3000));
+ owner=0;assert(!ios_crab_player_data(&p,0x1bc2000));owner=1;
+ held=0;assert(!ios_crab_player_data(&p,0x1bc2000));held=1;
+ standalone=0;assert(!ios_crab_player_data(&p,0x1bc2000));standalone=1;
+ session=NULL;assert(!ios_crab_player_data(&p,0x1bc2000));session="1";
+ option="0";assert(!ios_crab_player_data(&p,0x1bc2000));option="1";
+ assert(!ios_crab_player_data(NULL,0x1bc2000));
+ p.Length--;assert(!ios_crab_player_data(&p,0x1bc2000));
+ p.Length++;path[14]='x';assert(!ios_crab_player_data(&p,0x1bc2000));
+
  assert(accept("libcef.dll"));assert(accept("C:\\Steam\\bin\\CEF.WIN64\\LIBCEF.DLL"));
  assert(accept("/bin/cef/libcef.dll"));
  const char *bad[]={"","steam.exe","steamclient64.dll","chrome_elf.dll","crashpad_handler.exe",

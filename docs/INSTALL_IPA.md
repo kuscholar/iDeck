@@ -1,48 +1,68 @@
-# iDeck alpha IPA
+# Install or update iDeck Alpha 7
 
-Download `iDeck-0.1.3-alpha.2-build56.ipa` and `SHA256SUMS` from the
-[alpha release](https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.2).
-The IPA is certificate-free ad-hoc signed. You must re-sign it with **your own**
-Apple development account/profile for your device. No paid account is required
-just to use the usual free-account development-signing route; its expiry and
-limits still apply. The maintainer does not need your Apple password.
+[Release and all seven files](https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.7) ·
+[中文安装指南](../README.zh-CN.md) · [Device results](release/ALPHA7_VALIDATION.md)
 
-1. Verify the download's SHA-256 against `SHA256SUMS`.
-2. Use your preferred IPA signer on a Mac/PC with your iPhone trusted/connected.
-   [Sideloadly](https://sideloadly.io/) and
-   [AltStore Classic](https://faq.altstore.io/altstore-classic/your-altstore)
-   describe their own installation, account and refresh workflows.
-3. **Keep the app extension** (`MadeiraJITHelper.appex`) and sign all nested code.
-   The app and helper must have coherent bundle IDs and matching development
-   profiles. JIT requires the app's debugging permission (`get-task-allow`);
-   a distribution-only signature is not interchangeable with that requirement.
-4. Complete the device's normal developer/trust prompts as needed. Open iDeck
-   and follow its pairing/JIT setup. Signing alone does not enable JIT.
-5. Supply a legitimate full Windows Steam/CEF client tree for the experimental
-   runtime as described in [setup](GETTING_STARTED.md) and
-   [Steam UI tests](../tests/steam-ui/README.md). The IPA does **not** contain
-   Steam, a Steam login, games or Microsoft redistributables. The supported
-   legacy-client acquisition/setup flow is still unfinished; this alpha is
-   intended for technical testers who can prepare those prerequisites.
-6. Sign in through Valve's own Steam UI and approve Steam Guard yourself.
-   Never send account credentials, tokens or pairing files in bug reports.
+## Before installing
 
-The alpha targets iOS 26+ and JIT through Madeira's existing workflow. Physical
-evidence is from an iPhone 15 Pro Max; iPad and general game support are not
-validated. Some startup/login transitions and games can fail. See the upstream
-[Madeira compatibility information](https://github.com/willfaust/Madeira#readme).
+- Use a trusted USB connection. Download
+  [iDeck-0.1.3-alpha.7-build791.ipa](https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/iDeck-0.1.3-alpha.7-build791.ipa)
+  and [SHA256SUMS](https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/SHA256SUMS)
+  into the same folder. In Terminal, from that folder, run the commands
+  below. Continue only if the verification line ends in `OK`.
+- **Updating an existing installation?** Exit the game, wait for Steam
+  Cloud, and back up local saves, including games without cloud support.
+  Keep the installed app and use the same signing team and final bundle
+  ID. If your signer would uninstall iDeck, create a second app or change
+  ownership, stop and review its settings. Uninstalling can erase the
+  local library. The public IPA uses the Alpha 6 identity. A lab build or
+  an Xcode build with another ID has a separate container.
 
-Build 56 includes the sequential prerequisite checklist and bilingual README.
-Open the launcher and tap **Check all prerequisites**; follow the action beside
-each incomplete step. See the [English guide](../README.md#before-steam-six-green-checks)
-or [中文说明](../README.zh-CN.md#打开-steam-前点亮六个勾).
+```sh
+grep -F '  iDeck-0.1.3-alpha.7-build791.ipa' SHA256SUMS | shasum -a 256 -c -
+```
 
-Build 56 passed local compilation, launcher-policy tests, relink, packaging and
-nested ad-hoc signature checks. The preceding Build 55 was installed on Kusch
-and its checklist was visually observed at 6/6 ready. That is earlier-build
-evidence, not a fresh Build 56 device/JIT/gameplay test. No different-account
-Sideloadly/AltStore validation is claimed; these are installation options rather
-than a certified compatibility list. Preserve the helper extension when signing.
+## Sign and install
+
+1. Select your iPhone in iLoader and choose **Import IPA**. Use your
+   own development signing account. The published IPA has ad-hoc
+   signatures and contains no developer profile. Keep the main app,
+   `MadeiraJITHelper.appex` and nested signatures together. Use matching
+   profiles with debugging permission (`get-task-allow`).
+2. The test installation used iLoader 2.4.5 over USB with Memory+
+   enabled and extended virtual addressing disabled. Verify the actual
+   signing and address checks in iDeck. Other tools, profiles and devices
+   can behave differently. Complete iOS trust and Developer Mode prompts
+   as required. See [iLoader and JIT](JIT.md#updating-ideck-with-iloader).
+3. Open iDeck. Keep a working Steam64 installation. On a new install,
+   choose **Install Steam64**, keep iDeck open and follow its restart
+   prompt. The launcher downloads the matching client from Valve.
+   [Steam64 setup and repair](STEAM64_SETUP.md) covers separate legacy
+   environments and rollback.
+4. Connect LocalDevVPN and pair if needed. On-device pairing uses iOS 27.
+   On iOS 26, import your own pairing file. Allow Local Network access.
+   With **Built-in StikJIT** selected, tap **Enable JIT**, wait for
+   confirmation and tap **Launch Steam Big Picture**. Each new app
+   process needs JIT again. Complete Steam Guard in Valve's UI.
+
+## Return from a game
+
+If Steam reports another device or a pending upload, cancel the launch.
+Exit and sync on that device before trying again. Do not overwrite a
+save when you are unsure which copy is current.
+
+Use **Exit game → Steam**, confirm and handle any in-game save prompt.
+Wait for **Play** and current cloud status before the next launch.
+If Steam stalls before login, check that no game is running, reopen iDeck
+and enable JIT again. The test device encountered a small JIT pool on one
+launch. Reinstalling Steam or deleting account data is unnecessary for
+this failure. A long idle session may also prevent later launches.
+
+The test covered one iPhone 15 Pro Max on iOS 27.0 with a separate test
+identity. It covered menu entry and exit in Crab Game. Other games,
+multiplayer, iPad, save restoration and the final public re-signing
+workflow on your device remain unverified. Never share credentials,
+pairing files, profiles or unredacted logs in reports.
 
 ## Modify and re-sign on macOS
 

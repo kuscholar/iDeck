@@ -1275,8 +1275,10 @@ void ios_eco_native_self( const char *who )
  *
  * Startup routine for a newly created thread.
  */
+extern void ideck_guest_boundary(void *,unsigned,int);
 static void start_thread( TEB *teb )
 {
+    ideck_guest_boundary(teb->Peb,2,0);
     struct ntdll_thread_data *thread_data = (struct ntdll_thread_data *)&teb->GdiTebBatch;
     BOOL suspend;
 
@@ -1833,8 +1835,10 @@ static NTSTATUS WINAPI ios_steam_ui_original_create_thread( HANDLE *handle, ACCE
     pthread_attr_setscope( &pthread_attr, PTHREAD_SCOPE_SYSTEM ); /* force creating a kernel thread */
     InterlockedIncrement( &nb_threads );
     ios_steam_ui_thread_stage="pthread";
+    ideck_guest_boundary(teb->Peb,1,0);
     if ((pthread_err = pthread_create( &pthread_id, &pthread_attr, (void * (*)(void *))start_thread, teb )))
     {
+        ideck_guest_boundary(teb->Peb,4,pthread_err);
         InterlockedDecrement( &nb_threads );
         virtual_free_teb( teb );
         status = STATUS_NO_MEMORY;

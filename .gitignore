@@ -199,3 +199,6 @@ app/Frameworks/StikJIT.xcframework/ios-arm64/StikJIT.framework/Modules/StikJIT.s
 
 # Source-built Steam64 support payload; stage from pinned artifacts, never Valve files.
 app/Madeira/Steam64Compatibility/
+
+# Staged DXMT sources and local ARM64EC build products
+build/dxmt-ios/arm64ec-stage/

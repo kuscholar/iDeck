@@ -1,5 +1,11 @@
 # iDeck
 
+For **Alpha 7**, start with [installation](INSTALL_IPA.md), [Steam64
+setup](STEAM64_SETUP.md) and the [Build 791 results](release/ALPHA7_VALIDATION.md).
+The original 32-bit proof of concept below describes an earlier setup.
+
+## Original integration notes
+
 User-directed product integration, 2026-10-23. iDeck runs Valve's genuine Windows
 Steam Big Picture locally through Madeira/Wine/FEX. It does not install Linux
 SteamOS, stream another computer, replace Steam UI, or bypass authentication or

@@ -1,0 +1,209 @@
+--- a/src/dxmt/dxmt_ring_bump_allocator.hpp
++++ b/src/dxmt/dxmt_ring_bump_allocator.hpp
+@@ -163,6 +163,17 @@
+   std::pair<typename Allocator::Block &, uint64_t>
+   allocate(uint64_t seq_id, uint64_t coherent_id, size_t size, size_t alignment);
+
++  // Only the serialized resource initializer calls this, immediately
++  // after a nil backing allocation. A sealed valid block may be reused
++  // after completion. An allocation with no backing must never return.
++  void
++  mark_latest_failed() {
++    std::lock_guard<mutex> lock(mutex_);
++    note_single_writer();
++    if (!fifo.empty())
++      fifo.back().failed = true;
++  }
++
+   void free_blocks(uint64_t coherent_id);
+
+ private:
+@@ -172,6 +183,7 @@
+     uint64_t last_used_seq_id;
+     uint64_t inc_time_to_live;
+     bool reusable_oversize = false;
++    bool failed = false;
+     Allocator::Block block;
+   };
+
+@@ -382,7 +394,7 @@
+   note_single_writer();
+   while (!fifo.empty()) {
+     auto &latest = fifo.back();
+-    if ((align(latest.allocated_size, alignment) + size) > latest.total_size) {
++    if (latest.failed || (align(latest.allocated_size, alignment) + size) > latest.total_size) {
+       break;
+     }
+     latest.last_used_seq_id = seq_id;
+@@ -407,7 +419,7 @@
+     auto expired = (coherent_id - front.last_used_seq_id) > kStagingBlockLifetime ||
+                    front.inc_time_to_live > kStagingBlockLifetime || coherent_id == -1ull;
+     auto adhoc = front.total_size != ring_block_size() && !front.reusable_oversize;
+-    if (expired || adhoc) {
++    if (front.failed || expired || adhoc) {
+       // can be deallocated
+       if (front.reusable_oversize) --reusable_oversize_blocks_;
+       fifo.pop();
+@@ -426,7 +438,7 @@
+   while (!fifo.empty()) {
+     auto &front = fifo.front();
+     if (front.last_used_seq_id < coherent_id) {
+-      if (ringOversizeReuseEnabled() && front.total_size < block_size) {
++      if (front.failed || (ringOversizeReuseEnabled() && front.total_size < block_size)) {
+         // A completed small block must not strand usable blocks behind it.
+         // No pointer into it remains in flight at this coherent sequence.
+         if (front.reusable_oversize) --reusable_oversize_blocks_;
+--- a/src/dxmt/dxmt_resource_initializer.cpp
++++ b/src/dxmt/dxmt_resource_initializer.cpp
+@@ -21,14 +21,6 @@
+ #define ALLOC_CLEAR(info)                                                                                              \
+   WMTRenderPassInfo *info;                                                                                             \
+   if (!allocateClear(&info)) {                                                                                         \
+-    flushInternal();                                                                                                   \
+-    continue;                                                                                                          \
+-  }
+-
+-#define ALLOC_GPU(buffer, size)                                                                                        \
+-  WMT::Buffer buffer;                                                                                                  \
+-  size_t buffer##_offset;                                                                                              \
+-  if (!(buffer = allocateGpuHeap(size, buffer##_offset))) {                                                            \
+     flushInternal();                                                                                                   \
+     continue;                                                                                                          \
+   }
+@@ -585,6 +577,7 @@
+       n++;
+     } else {
+       ERR("[bc-decode] ml654 OOM decoding ", width_sub, "x", height_sub, " — upload skipped");
++      return 0;
+     }
+   }
+
+@@ -597,15 +590,26 @@
+   size_t total_bytes_needed = bytes_per_image_needed * depth_sub;
+
+   std::lock_guard<dxmt::mutex> lock(mutex_);
+-  /* ml1243: flush BEFORE the block, not through ALLOC_GPU's failure path --
+-   * `continue` in a do/while(0) leaves the loop, so that path drops the upload. */
+   if (upload_bytes_since_flush_ &&
+       upload_bytes_since_flush_ + total_bytes_needed > kResourceInitializerFlushThreshold)
+     flushInternal();
+-  do {
++
++  // A flush submits every linked command. Reserve the CPU record without
++  // publishing it until the staging buffer and the entire copy are ready.
++  for (unsigned attempt = 0; attempt < 2; ++attempt) {
+     RETAIN(allocation);
+-    ALLOC_BLIT(wmtcmd_blit_copy_from_buffer_to_texture, copy);
+-    ALLOC_GPU(temp, total_bytes_needed);
++    auto *copy = allocateCpuHeap<wmtcmd_blit_copy_from_buffer_to_texture>();
++    if (!copy) {
++      flushInternal();
++      continue;
++    }
++    size_t temp_offset;
++    auto temp = allocateGpuHeap(total_bytes_needed, temp_offset);
++    if (!temp) {
++      gpu_command_heap_allocator.mark_latest_failed();
++      flushInternal();
++      continue;
++    }
+
+     for (auto depth = 0u; depth < depth_sub; depth++) {
+       if (bytes_per_row_increment != bytes_per_row_needed) {
+@@ -623,6 +627,7 @@
+       }
+     }
+
++    *copy = {};
+     copy->type = WMTBlitCommandCopyFromBufferToTexture;
+     copy->src = temp;
+     copy->src_offset = temp_offset;
+@@ -634,9 +639,14 @@
+     copy->level = level;
+     copy->origin = {0, 0, 0};
+
+-  } while (0);
+-
+-  return current_seq_id_;
++    copy->next.set(nullptr);
++    auto *cmd = reinterpret_cast<wmtcmd_base *>(copy);
++    blit_cmd_tail->next.set(cmd);
++    blit_cmd_tail = cmd;
++    return current_seq_id_;
++  }
++  ERR("[init-upload] could not stage texture upload after retry, bytes=", total_bytes_needed);
++  return 0;
+ }
+
+ std::uint64_t
+--- a/src/d3d11/d3d11_texture_device.cpp
++++ b/src/d3d11/d3d11_texture_device.cpp
+@@ -614,7 +614,8 @@
+
+   auto &initializer = pDevice->GetDXMTDevice().queue().initializer;
+
+-  auto initialize = [&](Rc<TextureAllocation> &&allocation) {
++  *ppTexture = nullptr;
++  auto initialize = [&](Rc<TextureAllocation> &&allocation) -> bool {
+     texture->rename(std::move(allocation));
+     if (!pInitialData) {
+       for (auto sub : EnumerateSubresources(physDesc)) {
+@@ -629,12 +630,14 @@
+          * after the first. */
+         auto &data = pInitialData[(sub.MipLevel + mip_bias) +
+                                   (size_t)sub.ArraySlice * finalDesc.MipLevels];
+-        initializer.initWithData(
++        if (!initializer.initWithData(
+             texture.ptr(), texture->current(), sub.ArraySlice, sub.MipLevel, data.pSysMem, data.SysMemPitch,
+             data.SysMemSlicePitch
+-        );
++        ))
++          return false;
+       }
+     }
++    return true;
+   };
+
+   auto shared_flag =
+@@ -662,7 +665,8 @@
+        * a fatal in the caller. */
+       static bool said = false;
+       if (!said) { said = true; ERR("DeviceTexture: no mach port for a shared texture; continuing unshared"); }
+-      initialize(std::move(allocation));
++      if (!initialize(std::move(allocation)))
++        return E_OUTOFMEMORY;
+       auto *tex = ref(new DeviceTexture<tag>(&finalDesc, std::move(texture), pDevice));
+       tex->SetMipBias(mip_bias);
+       *ppTexture = reinterpret_cast<typename tag::COM_IMPL *>(tex);
+@@ -701,7 +705,13 @@
+
+     // TODO: handle keyed mutex
+
+-    initialize(std::move(allocation));
++    if (!initialize(std::move(allocation))) {
++      D3DKMT_DESTROYALLOCATION destroy = {};
++      destroy.hDevice = create.hDevice;
++      destroy.hResource = create.hResource;
++      D3DKMTDestroyAllocation(&destroy);
++      return E_OUTOFMEMORY;
++    }
+     {
+       auto *tex = ref(new DeviceTexture<tag>(&finalDesc, std::move(texture), create.hResource,
+                                              create.hGlobalShare, pDevice));
+@@ -717,12 +727,14 @@
+     flags.set(TextureAllocationFlag::GpuReadonly);
+   if (single_subresource && (finalDesc.BindFlags & D3D11_BIND_DEPTH_STENCIL)) {
+     Rc<RenamableTexturePool> renamable = new RenamableTexturePool(texture.ptr(), 32, flags);
+-    initialize(renamable->getNext(0));
++    if (!initialize(renamable->getNext(0)))
++      return E_OUTOFMEMORY;
+     auto *tex = ref(new DeviceTexture<tag>(&finalDesc, std::move(texture), std::move(renamable), pDevice));
+     tex->SetMipBias(mip_bias);
+     *ppTexture = reinterpret_cast<typename tag::COM_IMPL *>(tex);
+   } else {
+-    initialize(texture->allocate(flags));
++    if (!initialize(texture->allocate(flags)))
++      return E_OUTOFMEMORY;
+     auto *tex = ref(new DeviceTexture<tag>(&finalDesc, std::move(texture), pDevice));
+     tex->SetMipBias(mip_bias);
+     *ppTexture = reinterpret_cast<typename tag::COM_IMPL *>(tex);

@@ -51,8 +51,9 @@ require(games.startswith('// SPDX-License-Identifier: GPL-3.0-or-later\n// Copyr
 require('/* SteamGames.swift in Sources */,' in project and 'path = "SteamGames.swift"' in project,
         'SteamGames.swift is built by the Xcode project')
 content_view = (app / 'ContentView.swift').read_text()
-require('SteamGamesSection(search: search, layout: layout, sort: sort, width: viewport.size.width,\n'
-        '                                      part: .installed, open: { selected = $0 })' in library,
+require('SteamGamesSection(search: search, layout: layout, sort: sort, width: viewport.size.width, '
+        'part: .installed, focused: controller.connected ? focused : nil, open: { selected = $0 })'
+        in ' '.join(library.split()),
         "Library: the Steam section is in the library and opens the library's Game details page")
 require('MadeiraDock.games(drive: drive)' in games and 'let drive = MadeiraDock.drive' in games,
         "the section lists exactly what Dock's own discovery finds")
