@@ -16,7 +16,7 @@ no device runs.
    switch.
 """
 from pathlib import Path
-import json, os, shutil, socket, subprocess, sys, tempfile, threading
+import json, os, shutil, socket, subprocess, sys, tempfile
 
 root = Path(__file__).resolve().parents[2]
 app = root / 'app/Madeira'
@@ -129,13 +129,26 @@ with tempfile.TemporaryDirectory() as tmp:
         srv = socket.socket()
         srv.bind(('127.0.0.1', 0))
         srv.listen(8)
-        threading.Thread(target=lambda: [srv.accept()[0].close() for _ in range(8)], daemon=True).start()
+        # The kernel queues the probe's handshake. Drain it after the child
+        # exits so no background accept races socket or interpreter teardown.
+        srv.setblocking(False)
+
+        def accepted():
+            try:
+                client, _ = srv.accept()
+            except BlockingIOError:
+                return False
+            client.close()
+            return True
+
         port = srv.getsockname()[1]
         up = run('127.0.0.1', port, False)
+        require(accepted(), 'the ordinary probe reached the listener')
         require(up['reachable'] and up['ms'] < 100, 'a listening port connects in %.1f ms (%s)' % (up['ms'], up['detail']))
         require(up['interface'].startswith('lo') and up['vpn'] is False,
                 'the route check names the interface traffic leaves by (%s), and lo0 is not a VPN' % up['interface'])
         held = run('127.0.0.1', port, True)
+        require(not accepted(), 'the VPN-only probe made no loopback connection')
         require(not held['reachable'] and held['ms'] < 50 and 'not a VPN' in held['detail'],
                 'a listener that accepts, reached other than through a VPN, does not count, and is never connected to (%.1f ms, %s)'
                 % (held['ms'], held['detail']))

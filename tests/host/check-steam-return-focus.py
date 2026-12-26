@@ -6,7 +6,8 @@ import tempfile
 
 root = Path(__file__).resolve().parents[2]
 source = (root / 'build/ideck-control/ideck-control.c').read_text()
-policy = source[source.index('static int focus_existing_big_picture(void)'):source.index('static const char *return_to_steam(void)')]
+start = source.index('static int focus_existing_big_picture(void)')
+policy = source[start:source.index('\n}', start) + 2]
 harness = r'''
 #include <assert.h>
 #include <stdint.h>

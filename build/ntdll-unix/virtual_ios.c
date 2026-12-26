@@ -555,7 +555,11 @@ struct ios_pool_alloc
 static struct ios_pool_alloc ios_pool_ledger[IOS_POOL_LEDGER_MAX];
 static int ios_pool_ledger_count;
 
-#define IOS_POOL_FREE_MAX 256
+/* Repeated Steam64 game exits filled 256 entries after three games.
+ * Dropping later returns permanently stranded usable pool space. Budget
+ * one free record per ledger slot. Split runs can still exhaust this
+ * bounded table, so retain the full-table refusal and all reuse checks. */
+#define IOS_POOL_FREE_MAX IOS_POOL_LEDGER_MAX
 #define IOS_POOL_REUSE_GRACE_SEC 3
 /* Darwin madvise: MADV_FREE marks pages volatile; MADV_FREE_REUSE is the
  * documented cancel. Guard for older SDK headers. */
@@ -3449,6 +3453,22 @@ static size_t ios_pool_alloc_range( size_t alloc_size, size_t pool_limit )
     if (off != (size_t)-1)
         ios_pool_check_range_exec( off, alloc_size, ios_pool_last_alloc_reused );
     return off;
+}
+
+/* With image overflow enabled the first two large FEX generations
+ * consumed 192 MiB of a 304 MiB region, leaving only 32 MiB after
+ * smaller buffers. Leave room for repeated image loads when choosing
+ * fresh large generations. Recycled buffers cost no new space and the
+ * 16 MiB fallback must remain available even during image pressure. */
+static size_t ios_pool_low_code_limit( size_t capacity, size_t want )
+{
+    const size_t margin = 64u * 1024 * 1024;
+    const char *env;
+
+    if (want <= 16u * 1024 * 1024) return capacity;
+    env = getenv( "MADEIRA_POOL_LOW_IMAGES" );
+    if (!env || strcmp( env, "1" )) return capacity;
+    return capacity > margin ? capacity - margin : 0;
 }
 
 /* Default-off overflow for small image copies. EC_CODE and images reserve
@@ -13510,8 +13530,16 @@ static void free_view( struct file_view *view )
  *
  * Remove view from the tree and update free ranges. virtual_mutex must be held by caller.
  */
+static void ideck_forget(struct file_view *);
+static void ideck_stack_forget(struct file_view *);
+static uintptr_t ideck_stack_deleting(struct file_view *);
+static void ideck_stack_return(uintptr_t);
+static void ideck_game_forget(struct file_view *);
 static void unregister_view( struct file_view *view )
 {
+    ideck_forget(view);
+    ideck_stack_forget(view);
+    ideck_game_forget(view);
     if (mmap_is_in_reserved_area( view->base, view->size ))
         free_ranges_remove_view( view );
     wine_rb_remove( &views_tree, &view->entry );
@@ -13802,6 +13830,41 @@ static void ios_vh_capture_free_site( const struct file_view *view, void *native
     }
     site->valid = 1;
 }
+
+static void *ideck_current_game;
+
+/* A live worker or an incomplete registry observation vetoes reclamation.
+ * Independent of the Mach dead-name check on every registered guest worker. */
+static int ideck_registry_busy(const void *prior)
+{
+    extern int ios_thread_registry_count(void);
+    extern uintptr_t ios_thread_registry_teb(int);
+    extern thread_t ios_thread_registry_mach(int);
+    int saved = errno, count = ios_thread_registry_count();
+    unsigned alive = 0, same = 0, uncertain = 0;
+    for (int i=0; i<count; ++i) {
+        thread_t port = ios_thread_registry_mach(i);
+        uintptr_t teb = ios_thread_registry_teb(i);
+        if (!port && !teb) continue;
+        if (!port || !teb) { ++uncertain; continue; }
+        struct thread_basic_info info;
+        mach_msg_type_number_t n = THREAD_BASIC_INFO_COUNT;
+        kern_return_t kr = thread_info(port,THREAD_BASIC_INFO,(thread_info_t)&info,&n);
+        if (kr == KERN_INVALID_ARGUMENT || kr == MACH_SEND_INVALID_DEST || kr == KERN_TERMINATED) continue;
+        if (kr) { ++uncertain; continue; }
+        ++alive;
+        PEB *owner = NULL;
+        mach_vm_size_t got = 0;
+        kr = mach_vm_read_overwrite(mach_task_self(),teb+offsetof(TEB,Peb),sizeof(owner),
+                                    (mach_vm_address_t)&owner,&got);
+        if (kr || got != sizeof(owner) || !owner ||
+            ios_thread_registry_teb(i)!=teb || ios_thread_registry_mach(i)!=port) ++uncertain;
+        else if (owner == prior) ++same;
+    }
+    errno = saved;
+    return same || uncertain || count<=0 || !alive;
+}
+
 static void ios_vh_note( char kind, const struct file_view *view )
 {
     struct ios_vh_rec *r;
@@ -13851,6 +13914,7 @@ static void ios_vh_dump( const void *addr )
  */
 static void delete_view( struct file_view *view ) /* [in] View */
 {
+    uintptr_t stack_return=ideck_stack_deleting(view);
     ios_vh_note( 'd', view );   /* madeira-bcd: view history */
     /* ml989: entered BEFORE any field of `view` is read, so "call never
      * entered" is distinguishable from "died reading the view". */
@@ -13866,6 +13930,7 @@ static void delete_view( struct file_view *view ) /* [in] View */
     if (view->protect & VPROT_ARM64EC) clear_arm64ec_range( view->base, view->size );
     if (ios_retire_trace_armed) ios_retire_mark( "D3e\n" );   /* ec range cleared */
     unregister_view( view );
+    if (stack_return) ideck_stack_return(stack_return);
     if (ios_retire_trace_armed) ios_retire_mark( "D4r\n" );   /* survived free_ranges asserts */
     free_view( view );
     if (ios_retire_trace_armed) ios_retire_mark( "D5<\n" );   /* delete_view complete */
@@ -16349,6 +16414,7 @@ static int ios_x64_image_nocopy_enabled(void)
  * retaining the large libcef saving. Never inferred from an executable name
  * or enabled on the ordinary path. All existing pure-x64 eligibility remains
  * mandatory at the call site. No Valve bytes or FEX translation are changed. */
+static PEB *ios_crab_game_owner(void);
 static int ios_cef64_data_basename(const WCHAR *name, size_t units, const char *expected)
 {
     size_t start = 0;
@@ -16365,6 +16431,45 @@ static int ios_cef64_data_basename(const WCHAR *name, size_t units, const char *
         if (c >= 'A' && c <= 'Z') c += 'a' - 'A';
         if (c != (unsigned char)expected[i]) return 0;
     }
+    return 1;
+}
+
+static int ios_crab_assembly_data(const UNICODE_STRING *name, size_t size)
+{
+    const char *session = getenv("MADEIRA_STEAM_UI_SESSION");
+    const char *policy = getenv("MADEIRA_CEF64_LIBCEF_DATA_ONLY");
+    if (!session || strcmp(session,"1") || !policy || strcmp(policy,"1") ||
+        size != 0x223d000 || !name || name->Length % sizeof(WCHAR) ||
+        !ios_cef64_data_basename(name->Buffer,name->Length/sizeof(WCHAR),"gameassembly.dll") ||
+        !ios_cef64_owned_layout() || !madeira_cef64_standalone_layout() || !ios_crab_game_owner())
+        return 0;
+    dprintf(2,"[ideck-assembly-data] Crab Game AMD64 GameAssembly.dll uses guest image only\n");
+    return 1;
+}
+
+static int ios_crab_player_data(const UNICODE_STRING *name, size_t size)
+{
+    const char *session = getenv("MADEIRA_STEAM_UI_SESSION");
+    const char *policy = getenv("MADEIRA_CEF64_LIBCEF_DATA_ONLY");
+    if (!session || strcmp(session,"1") || !policy || strcmp(policy,"1") ||
+        size != 0x1bc2000 || !name || name->Length % sizeof(WCHAR) ||
+        !ios_cef64_data_basename(name->Buffer,name->Length/sizeof(WCHAR),"unityplayer.dll") ||
+        !ios_cef64_owned_layout() || !madeira_cef64_standalone_layout() || !ios_crab_game_owner())
+        return 0;
+    dprintf(2,"[ideck-player-data] Crab Game AMD64 UnityPlayer.dll uses guest image only\n");
+    return 1;
+}
+
+static int ios_crab_client_data(const UNICODE_STRING *name, size_t size)
+{
+    const char *session = getenv("MADEIRA_STEAM_UI_SESSION");
+    const char *policy = getenv("MADEIRA_CEF64_LIBCEF_DATA_ONLY");
+    if (!session || strcmp(session,"1") || !policy || strcmp(policy,"1") ||
+        size != 0x18ba000 || !name || name->Length % sizeof(WCHAR) ||
+        !ios_cef64_data_basename(name->Buffer,name->Length/sizeof(WCHAR),"steamclient64.dll") ||
+        !ios_cef64_owned_layout() || !madeira_cef64_standalone_layout() || !ios_crab_game_owner())
+        return 0;
+    dprintf(2,"[ideck-client-data] Crab Game AMD64 steamclient64.dll uses guest image only\n");
     return 1;
 }
 
@@ -19273,6 +19378,12 @@ static int ios_cef64_fex_pack_direction( void *start, void *end, size_t size, in
         (ULONG_PTR)start != ios_fex_arena_base_unix || (ULONG_PTR)end != ios_fex_arena_end_unix ||
         size > ios_fex_arena_end_unix - ios_fex_arena_base_unix)
         return top_down;
+    /* Steam64's 5.5 GiB layout mixes 4 MiB aligned spans and guarded
+     * call-return stacks. Packing both from the top can leave only 8 MiB
+     * gaps for a 0x802000 request. Keep spans at the low end. */
+    if (size == 0x400000 && ios_fex_arena_base_unix == 0x7500000000ULL &&
+        ios_fex_arena_end_unix == 0x7660000000ULL)
+        return 0;
     return size < 0x1000000 ? 1 : 0;
 }
 #endif
@@ -19364,6 +19475,20 @@ static void *map_reserved_area_inner( void *limit_low, void *limit_high, size_t 
     return ptr;
 }
 
+#ifdef WINE_IOS
+/* The native split pool owns its entire address interval. A page in the
+ * gap may become free after setup. Some pool consumers classify addresses
+ * by the outer bounds, so it must stay unavailable to guest fixed maps. */
+static int ios_fixed_in_split_gap(uintptr_t addr, size_t size, uintptr_t rx,
+                                  size_t span, size_t lo, size_t hi)
+{
+    if (!size || !rx || !lo || lo >= hi || hi >= span || span > UINTPTR_MAX-rx)
+        return 0;
+    if (addr >= rx+hi) return 0;
+    return addr >= rx+lo || size > (rx+lo)-addr;
+}
+#endif
+
 /***********************************************************************
  *           map_fixed_area
  *
@@ -19378,6 +19503,18 @@ static NTSTATUS map_fixed_area( void *base, size_t size, int unix_prot )
 
     if ((UINT_PTR)base & host_page_mask) return STATUS_CONFLICTING_ADDRESSES;
     if (find_view_range( base, size )) return STATUS_CONFLICTING_ADDRESSES;
+#ifdef WINE_IOS
+    if ((ios_fixed_in_split_gap((uintptr_t)base, (size_t)(end-start),
+                               (uintptr_t)ios_jit_rx_base_global, ios_jit_pool_size_global,
+                               ios_jit_hole_off, ios_jit_hole_end) ||
+         ios_fixed_in_split_gap((uintptr_t)base, (size_t)(end-start),
+                               (uintptr_t)ios_jit_rx_base_global, ios_jit_pool_size_global,
+                               ios_jit_hole2_off, ios_jit_hole2_end)) &&
+        ios_cef64_owned_layout() && madeira_cef64_standalone_layout())
+    {
+        return STATUS_CONFLICTING_ADDRESSES;
+    }
+#endif
 
     LIST_FOR_EACH_ENTRY( area, &reserved_areas, struct reserved_area, entry )
     {
@@ -22649,7 +22786,9 @@ static NTSTATUS map_image_into_view( struct file_view *view, const UNICODE_STRIN
         nt->FileHeader.Machine == IMAGE_FILE_MACHINE_AMD64 &&
         nt->OptionalHeader.Magic == IMAGE_NT_OPTIONAL_HDR64_MAGIC &&
         !(view->protect & VPROT_ARM64EC) && !image_info->is_hybrid && !image_info->wine_builtin &&
-        ios_cef64_image_data_accepts(nt_name))
+        (ios_cef64_image_data_accepts(nt_name) || ios_crab_assembly_data(nt_name,nt->OptionalHeader.SizeOfImage) ||
+         ios_crab_player_data(nt_name,nt->OptionalHeader.SizeOfImage) ||
+         ios_crab_client_data(nt_name,nt->OptionalHeader.SizeOfImage)))
     {
         static int x64_images;
         view->protect |= VPROT_X64DATA;
@@ -23017,26 +23156,80 @@ static NTSTATUS map_image_view( struct file_view **view_ret, struct pe_image_inf
  */
 #ifdef WINE_IOS
 #include "cef64_image_spill.h"
+/* Under virtual_mutex. Large pure x64 images can exhaust both ordinary
+ * spill gaps before the next game's imports arrive. Use at most one
+ * unclaimed native hold, separate from the six Unity reservations, heap
+ * and stacks. Keep the claim for the process lifetime. Never recycle a
+ * slice, even after a partial load, a failed protection change or exit. */
+static NTSTATUS ideck_game_image_view(struct file_view **out, struct pe_image_info *image,
+                                      const UNICODE_STRING *name, SIZE_T size,
+                                      ULONG_PTR low, ULONG_PTR high, ULONG alloc)
+{
+    static uint64_t cursor;
+    const unsigned slot = 16;
+    const uint64_t base = UINT64_C(0x7720000000), capacity = UINT64_C(0x20000000);
+    struct cef64_image_interval holds[23] = {{0}};
+    uint64_t start, end, extra, length;
+    if (!name || !name->Buffer || !size || (size & 0xfff) || image->machine != 0x8664 ||
+        image->is_hybrid || image->wine_builtin || !(image->image_charact & IMAGE_FILE_DLL) ||
+        !ios_cef64_owned_layout() || !madeira_cef64_standalone_layout() ||
+        !ios_x64_image_nocopy_enabled() || ios_map_resource_view || ios_wow_base() ||
+        !ios_crab_game_owner() || madeira_cef64_hold_get(23, &extra, &length))
+        return STATUS_NO_MEMORY;
+    for (unsigned i = 0; i < 23; ++i)
+        if (!madeira_cef64_hold_get(i, &holds[i].base, &holds[i].size)) return STATUS_NO_MEMORY;
+    if (!cef64_image_spill_range(getenv("MADEIRA_CEF64_IMAGE_SPILL"),
+            getenv("MADEIRA_CEF64_SOURCE_LAYOUT"), 1, 1, 0, STATUS_NO_MEMORY,
+            image->machine, image->image_charact, image->image_flags, size, low, high, alloc,
+            holds, &start, &end) || !cef64_image_tail_range(holds, &start, &end) ||
+        holds[slot].base != base || holds[slot].size != capacity || low > base)
+        return STATUS_NO_MEMORY;
+    for (unsigned i = 0; i < 23; ++i)
+        if (i != slot && holds[i].base < base + capacity &&
+            holds[i].base + holds[i].size > base) return STATUS_NO_MEMORY;
+    uint64_t span = (size + 0xffff) & ~UINT64_C(0xffff);
+    if (span > capacity - cursor ||
+        !(ios_crab_assembly_data(name, size) || ios_crab_player_data(name, size) ||
+          ios_crab_client_data(name, size))) return STATUS_NO_MEMORY;
+    void *addr = (void *)(uintptr_t)(base + cursor);
+    if (find_view_range(addr, cursor ? span : capacity) ||
+        (!cursor && !madeira_cef64_hold_claim(slot))) return STATUS_NO_MEMORY;
+    cursor += span;
+    /* The native backing starts inaccessible with an RW maximum. Only
+     * Wine's guest metadata carries execute. Use the usual PE loader. */
+    if (mprotect(addr, span, PROT_READ | PROT_WRITE)) return STATUS_NO_MEMORY;
+    NTSTATUS status = create_view(out, addr, size, SEC_IMAGE | SEC_FILE | VPROT_COMMITTED |
+                                  VPROT_READ | VPROT_EXEC | VPROT_WRITECOPY);
+    if (status) mprotect(addr, span, PROT_NONE);
+    dprintf(2, "[ideck-game-image] slot=%u size=%#lx used=%#lx status=%x\n",
+            slot, (unsigned long)size, (unsigned long)cursor, (unsigned)status);
+    return status;
+}
 /* Called with virtual_mutex held. No reserve is replaced or released: normal
  * map_view must find genuinely free pages in the independently checked gap. */
 static NTSTATUS ios_cef64_image_spill_map( struct file_view **view, struct pe_image_info *image,
                                          SIZE_T size, ULONG_PTR low, ULONG_PTR high,
-                                         ULONG alloc, NTSTATUS prior )
+                                         ULONG alloc, NTSTATUS prior, const UNICODE_STRING *main_name )
 {
-    struct cef64_image_interval slots[20] = {{0}};
+    struct cef64_image_interval slots[23] = {{0}};
     PEB *peb = ios_jit_current_peb();
     RTL_USER_PROCESS_PARAMETERS *pp = peb ? peb->ProcessParameters : NULL;
     uint64_t begin, end, extra_base, extra_size;
     NTSTATUS status;
     if (prior != STATUS_NO_MEMORY || !ios_cef64_owned_layout()) return prior;
-    if (madeira_cef64_hold_get(20, &extra_base, &extra_size)) return prior;
-    for (unsigned i = 0; i < 20; i++)
+    if (madeira_cef64_hold_get(23, &extra_base, &extra_size)) return prior;
+    for (unsigned i = 0; i < 23; i++)
         madeira_cef64_hold_get(i, &slots[i].base, &slots[i].size);
+    int crab_main = main_name && !(image->image_charact & IMAGE_FILE_DLL) &&
+        !image->wine_builtin && !image->is_hybrid && image->contains_code &&
+        (image->dll_charact & IMAGE_DLLCHARACTERISTICS_DYNAMIC_BASE) &&
+        !(main_name->Length % sizeof(WCHAR)) && madeira_cef64_standalone_layout() &&
+        cef64_crab_main_path((const uint16_t *)main_name->Buffer, main_name->Length / sizeof(WCHAR));
     if (!cef64_image_spill_range(getenv("MADEIRA_CEF64_IMAGE_SPILL"),
             getenv("MADEIRA_CEF64_SOURCE_LAYOUT"), 1,
             pp && cef64_game_image_owner((const uint16_t *)pp->ImagePathName.Buffer,
                                          pp->ImagePathName.Length / sizeof(WCHAR)),
-            (uint32_t)prior, image->machine, image->image_charact, image->image_flags,
+            crab_main, (uint32_t)prior, image->machine, image->image_charact, image->image_flags,
             size, low, high, alloc, slots, &begin, &end)) return prior;
     status = map_view(view, NULL, size, MEM_TOP_DOWN,
                      SEC_IMAGE | SEC_FILE | VPROT_COMMITTED | VPROT_READ | VPROT_EXEC | VPROT_WRITECOPY,
@@ -23044,6 +23237,17 @@ static NTSTATUS ios_cef64_image_spill_map( struct file_view **view, struct pe_im
     dprintf(2, "[cef64-image-spill] prior=%x machine=%04x size=0x%lx gap=%p..%p mapped=%p status=%x; existing view/kernel/lease guards retained\n",
             (unsigned)prior, image->machine, (unsigned long)size, (void *)(uintptr_t)begin,
             (void *)(uintptr_t)(end + 1), status ? NULL : (*view)->base, (unsigned)status);
+    if (status == STATUS_NO_MEMORY && image->machine == 0x8664 &&
+        cef64_image_tail_range(slots, &begin, &end))
+    {
+        status = map_view(view, NULL, size, MEM_TOP_DOWN,
+                          SEC_IMAGE | SEC_FILE | VPROT_COMMITTED | VPROT_READ | VPROT_EXEC | VPROT_WRITECOPY,
+                          begin, end, 0);
+        dprintf(2, "[cef64-image-tail] size=0x%lx mapped=%p status=%x\n",
+                (unsigned long)size, status ? NULL : (*view)->base, (unsigned)status);
+    }
+    if (crab_main && !status)
+        dprintf(2, "[ideck-main-spill] mapped relocatable game executable in guest space\n");
     return status ? prior : status;
 }
 #endif
@@ -23051,7 +23255,7 @@ static NTSTATUS ios_cef64_image_spill_map( struct file_view **view, struct pe_im
 static NTSTATUS virtual_map_image( HANDLE mapping, void **addr_ptr, SIZE_T *size_ptr, HANDLE shared_file,
                                    ULONG_PTR limit_low, ULONG_PTR limit_high, ULONG alloc_type,
                                    USHORT machine, struct pe_image_info *image_info,
-                                   UNICODE_STRING *nt_name, BOOL is_builtin, off_t offset)
+                                   UNICODE_STRING *nt_name, BOOL is_builtin, off_t offset, BOOL main_image)
 {
     int unix_fd = -1, needs_close;
     int shared_fd = -1, shared_needs_close = 0;
@@ -23089,8 +23293,10 @@ static NTSTATUS virtual_map_image( HANDLE mapping, void **addr_ptr, SIZE_T *size
 
     status = map_image_view( &view, image_info, size, limit_low, limit_high, alloc_type, is_builtin );
 #ifdef WINE_IOS
+    if (status == STATUS_NO_MEMORY && !main_image)
+        status = ideck_game_image_view(&view, image_info, nt_name, size, limit_low, limit_high, alloc_type);
     if (status == STATUS_NO_MEMORY)
-        status = ios_cef64_image_spill_map(&view, image_info, size, limit_low, limit_high, alloc_type, status);
+        status = ios_cef64_image_spill_map(&view, image_info, size, limit_low, limit_high, alloc_type, status, main_image ? nt_name : NULL);
 #endif
     /* ml366: NAME the image whose placement failed. ml365's mmdevapi load
      * returned c0000017 with zero attributable evidence — the [va-scan]
@@ -23276,7 +23482,7 @@ static unsigned int virtual_map_section( HANDLE handle, PVOID *addr_ptr, ULONG_P
                                            !NtCurrentTeb()->Tib.ArbitraryUserPointer;
 #endif
             res = virtual_map_image( handle, addr_ptr, size_ptr, shared_file, limit_low, limit_high,
-                                     alloc_type, machine, image_info, &nt_name, FALSE, offset.QuadPart );
+                                     alloc_type, machine, image_info, &nt_name, FALSE, offset.QuadPart, FALSE );
 #ifdef WINE_IOS
             ios_map_resource_view = 0;
             ios_exe_win_resource_request = 0;
@@ -23981,7 +24187,7 @@ NTSTATUS virtual_map_builtin_module( HANDLE mapping, void **module, SIZE_T *size
     else
     {
         status = virtual_map_image( mapping, module, size, shared_file, limit_low, limit_high, 0,
-                                    machine, image_info, &nt_name, TRUE, offset );
+                                    machine, image_info, &nt_name, TRUE, offset, FALSE );
         virtual_fill_image_information( image_info, info );
     }
 
@@ -24020,7 +24226,7 @@ NTSTATUS virtual_map_module( HANDLE mapping, void **module, SIZE_T *size, SECTIO
     if (status == STATUS_IMAGE_ALREADY_LOADED)
     {
         status = virtual_map_image( mapping, module, size, shared_file, limit_low, limit_high, 0,
-                                    machine, image_info, &nt_name, FALSE, 0 );
+                                    machine, image_info, &nt_name, FALSE, 0, TRUE );
         virtual_fill_image_information( image_info, info );
     }
     if (shared_file) NtClose( shared_file );
@@ -24813,6 +25019,13 @@ NTSTATUS virtual_clear_tls_index( ULONG index )
 {
     struct ntdll_thread_data *thread_data;
     sigset_t sigset;
+#ifdef WINE_IOS
+    /* Each Windows process owns its TLS bitmap. The host TEB list spans
+     * all of them, and the global peb may belong to the last child.
+     * Compare native PEBs before touching either native or WoW64 slots. */
+    PEB *caller_peb = ios_jit_current_peb();
+    if (!caller_peb) return STATUS_INVALID_PARAMETER;
+#endif
 
     if (index < TLS_MINIMUM_AVAILABLE)
     {
@@ -24820,6 +25033,9 @@ NTSTATUS virtual_clear_tls_index( ULONG index )
         LIST_FOR_EACH_ENTRY( thread_data, &teb_list, struct ntdll_thread_data, entry )
         {
             TEB *teb = CONTAINING_RECORD( thread_data, TEB, GdiTebBatch );
+#ifdef WINE_IOS
+            if (teb->Peb != caller_peb) continue;
+#endif
 #ifdef _WIN64
             WOW_TEB *wow_teb = get_wow_teb( teb );
             if (wow_teb) wow_teb->TlsSlots[index] = 0;
@@ -24838,6 +25054,9 @@ NTSTATUS virtual_clear_tls_index( ULONG index )
         LIST_FOR_EACH_ENTRY( thread_data, &teb_list, struct ntdll_thread_data, entry )
         {
             TEB *teb = CONTAINING_RECORD( thread_data, TEB, GdiTebBatch );
+#ifdef WINE_IOS
+            if (teb->Peb != caller_peb) continue;
+#endif
 #ifdef _WIN64
             WOW_TEB *wow_teb = get_wow_teb( teb );
             if (wow_teb)
@@ -24915,12 +25134,20 @@ static int ios_exe_name_in_list( const WCHAR *path, size_t len, const char *list
 }
 
 /* The floor for a new guest thread stack of the calling pseudo-process. */
+static int ideck_stack_place(struct file_view **,SIZE_T,ULONG_PTR,ULONG_PTR);
 static SIZE_T ios_thread_stack_floor(void)
 {
     const char *list = getenv( "MADEIRA_SMALL_STACK_EXES" );
     PEB *peb;
     RTL_USER_PROCESS_PARAMETERS *pp;
 
+    /* Crab Game's guarded worker stack failed before it
+     * could finish startup. Keep the Chromium floor and the guard pages.
+     * The caller still applies max(reserve, commit, floor). */
+    const char *session = getenv("MADEIRA_STEAM_UI_SESSION");
+    if (session && !strcmp(session,"1") && ios_cef64_owned_layout() &&
+        madeira_cef64_standalone_layout() && ios_crab_game_owner())
+        return 4 * 1024 * 1024;
     if (!list || !*list) return 8 * 1024 * 1024;
     peb = ios_jit_current_peb();
     pp = peb ? peb->ProcessParameters : NULL;
@@ -25001,8 +25228,13 @@ NTSTATUS virtual_alloc_thread_stack( INITIAL_TEB *stack, ULONG_PTR limit_low, UL
 
     server_enter_uninterrupted_section( &virtual_mutex, &sigset );
 
-    status = map_view( &view, NULL, size, 0, VPROT_READ | VPROT_WRITE | VPROT_COMMITTED,
-                       limit_low, limit_high, 0 );
+    /* Only the exact guarded user or unguarded support stack shapes.
+     * Preserve the guard decision and the original map_view fallback. */
+    if (((guard_page && size==0x400000) ||
+         (!guard_page && size==0x100000 && limit_low==UINT64_C(0x100000000))) &&
+        ideck_stack_place(&view,size,limit_low,limit_high)) status=STATUS_SUCCESS;
+    else status = map_view( &view, NULL, size, 0, VPROT_READ | VPROT_WRITE | VPROT_COMMITTED,
+                            limit_low, limit_high, 0 );
     if (status != STATUS_SUCCESS) goto done;
 
 #ifdef VALGRIND_STACK_REGISTER
@@ -26286,6 +26518,7 @@ static int ios_cef64_adopt_view(struct file_view **out, void **base, SIZE_T size
         if (shape == 6 || shape == 8)
         {
             unsigned first = shape == 6 ? 6 : 8, last = shape == 6 ? 6 :
+                madeira_cef64_hold_get(22,&held_base,&held_size) ? 22 :
                 madeira_cef64_hold_get(19,&held_base,&held_size) ? 19 :
                 madeira_cef64_hold_get(16,&held_base,&held_size) ? 16 :
                 madeira_cef64_hold_get(15,&held_base,&held_size) ? 15 :
@@ -26298,7 +26531,7 @@ static int ios_cef64_adopt_view(struct file_view **out, void **base, SIZE_T size
         }
     }
     if (slot < 0) return 0;
-    int candidates[12] = {slot, standalone ? 9 : 11, standalone ? 10 : 12,11,12,13,14,15,16,17,18,19};
+    int candidates[15] = {slot, standalone ? 9 : 11, standalone ? 10 : 12,11,12,13,14,15,16,17,18,19,20,21,22};
     unsigned count = 1;
     /* Only an unfixed table request can choose the separately held table.
      * Splitting/replacing a live placeholder never releases its first lease.
@@ -26309,15 +26542,9 @@ static int ios_cef64_adopt_view(struct file_view **out, void **base, SIZE_T size
         static unsigned table_logs;
         count = 2;
         if (madeira_cef64_hold_get(candidates[2], &held_base, &held_size)) count = 3;
-        if (standalone && madeira_cef64_hold_get(candidates[3],&held_base,&held_size)) count=4;
-        if (standalone && madeira_cef64_hold_get(candidates[4],&held_base,&held_size)) count=5;
-        if (standalone && madeira_cef64_hold_get(candidates[5],&held_base,&held_size)) count=6;
-        if (standalone && madeira_cef64_hold_get(candidates[6],&held_base,&held_size)) count=7;
-        if (standalone && madeira_cef64_hold_get(candidates[7],&held_base,&held_size)) count=8;
-        if (standalone && madeira_cef64_hold_get(candidates[8],&held_base,&held_size)) count=9;
-        if (standalone && madeira_cef64_hold_get(candidates[9],&held_base,&held_size)) count=10;
-        if (standalone && madeira_cef64_hold_get(candidates[10],&held_base,&held_size)) count=11;
-        if (standalone && madeira_cef64_hold_get(candidates[11],&held_base,&held_size)) count=12;
+        while (standalone && count < sizeof(candidates)/sizeof(candidates[0]) &&
+               madeira_cef64_hold_get(candidates[count], &held_base, &held_size))
+            ++count;
         if (__sync_add_and_fetch(&table_logs, 1) <= 9)
             dprintf(2, "[cef64-owned] independent table bank count=%u; existing claims and backing retained\n", count);
     }
@@ -26343,6 +26570,18 @@ static int ios_cef64_adopt_view(struct file_view **out, void **base, SIZE_T size
     dprintf(2, "[cef64-owned] REFUSED slot=%d request-size=0x%lx; ownership/bounds/claim contract\n", slot, (unsigned long)size);
     ios_cef64_record_lease(1,slot,(uintptr_t)peb,(uintptr_t)*base,size,0,0,type,*status,-1);
     return 1;
+}
+
+#define IDECK_GAME_LIFETIME 1
+#include "cef64_game_reserve.h"
+#include "ideck_lifetime.h"
+#include "ideck_spans.h"
+#include "ideck_bank.h"
+#include "ideck_stack_bank.h"
+
+static int ideck_game_reservation_size(SIZE_T n)
+{
+    return n == 0x1ffff000 || n == 0x2b10000 || n == 0x4810000;
 }
 
 static NTSTATUS allocate_virtual_memory( void **ret, SIZE_T *size_ptr, ULONG type, ULONG protect,
@@ -26409,6 +26648,22 @@ static NTSTATUS allocate_virtual_memory( void **ret, SIZE_T *size_ptr, ULONG typ
     /* Reserve the memory */
 
     server_enter_uninterrupted_section( &virtual_mutex, &sigset );
+    /* The first jumbo request can precede the last worker death. Recheck
+       before a bounded number of fresh allocations by the new guest. */
+    if (!base && size==IDECK_GAME_SIZE && limit_low==IDECK_GAME_LO && limit_high==IDECK_GAME_END-1 &&
+        type==0x2000 && protect==4 && align==IDECK_GAME_SIZE && !attributes &&
+        ios_cef64_owned_layout() && madeira_cef64_standalone_layout()) {
+        void *actor=ios_jit_current_peb();
+        if (actor && actor==__atomic_load_n(&ideck_current_game,__ATOMIC_ACQUIRE) &&
+            actor==ios_crab_game_owner()) {
+            pthread_mutex_lock(&lifetime_lock);
+            struct ideck_lifetime *current=lifetime_lookup(actor);
+            unsigned k=(current && current->game && !current->stopped && !current->invalid &&
+                        current->probes<80) ? ++current->probes : 0;
+            pthread_mutex_unlock(&lifetime_lock);
+            if (k==8 || k==24 || k==48 || k==80) ideck_retire_previous(actor);
+        }
+    }
     ios_alloc_ec_code = (attributes & MEM_EXTENDED_PARAMETER_EC_CODE) != 0;   /* see ios_guest_anon_rwx_is_host_data */
 
     if ((type & MEM_RESERVE) || !base)
@@ -26424,11 +26679,26 @@ static NTSTATUS allocate_virtual_memory( void **ret, SIZE_T *size_ptr, ULONG typ
             else if (is_dos_memory) status = allocate_dos_memory( &view, vprot );
             else if (ios_cef64_adopt_view(&view, &base, size, type, protect, vprot,
                                           limit_low, limit_high, align, attributes, &status)) {}
-            else status = map_view( &view, base, size, type, vprot, limit_low, limit_high,
-                                    align ? align - 1 : granularity_mask );
+            else
+            {
+                if (ideck_try_heap_region(&view,base,size,type,protect,vprot,
+                                          limit_low,limit_high,align,attributes))
+                    status = STATUS_SUCCESS;
+                else
+                    status = map_view( &view, base, size, type, vprot, limit_low, limit_high,
+                                       align ? align - 1 : granularity_mask );
+                if (status == STATUS_NO_MEMORY)
+                    status = ios_game_reserve_tail(&view, base, size, type, protect, vprot,
+                                                   limit_low, limit_high, align, attributes, status);
+            }
 
             if (status == STATUS_SUCCESS)
             {
+                if (!base && size==0x400000 && (uintptr_t)view->base>=0x7500000000ULL &&
+                    (uintptr_t)view->base<0x7660000000ULL && ios_cef64_owned_layout() &&
+                    madeira_cef64_standalone_layout() && ios_crab_game_owner()) {
+                    ideck_record(view,ios_jit_current_peb(),limit_low,limit_high,align,type,protect,attributes,vprot);
+                }
                 base = view->base;
                 ios_place_note_new( base, ROUND_SIZE( 0, view->size, host_page_mask ) );   /* see ios_place_fresh */
                 if (vprot & VPROT_EXEC || force_exec_prot) mprotect_range( base, size, 0, 0 );
@@ -28173,7 +28443,8 @@ NTSTATUS WINAPI NtAllocateVirtualMemory( HANDLE process, PVOID *ret, ULONG_PTR z
             if (!ios_steered
                 && !*ret && !limit && (type & MEM_RESERVE) && !(type & MEM_COMMIT)
                 && *size_ptr >= 0x2000000 && *size_ptr < 0x40000000
-                && (ios_bigres_reserved_total > (8ull << 30) || ios_va_pressure))
+                && (ios_bigres_reserved_total > (8ull << 30) || ios_va_pressure ||
+                    ideck_first_game_arena(*ret, limit, *size_ptr, type, protect)))
             {
                 SIZE_T want = *size_ptr;
                 void *saved = *ret;
@@ -28218,7 +28489,13 @@ NTSTATUS WINAPI NtAllocateVirtualMemory( HANDLE process, PVOID *ret, ULONG_PTR z
                     *ret = saved; *size_ptr = want;
                     sst = ios_steam_ui_steer_allocate(ret, size_ptr, type, protect);
                 }
-                if (!sst && ios_steer_n < IOS_STEER_MAX)
+                /* Never register
+                 * these game reservations for later release by thread death.
+                 * Existing registrations from other callers are unchanged. */
+                if (!sst && ios_steer_n < IOS_STEER_MAX
+                    && !(ideck_game_reservation_size(want) && ios_cef64_owned_layout() &&
+                         madeira_cef64_standalone_layout() && ios_crab_game_owner())
+                   )
                 {
                     ios_steer[ios_steer_n].base = (uint64_t)(uintptr_t)*ret;
                     ios_steer[ios_steer_n].size = want;
@@ -28237,7 +28514,8 @@ NTSTATUS WINAPI NtAllocateVirtualMemory( HANDLE process, PVOID *ret, ULONG_PTR z
                     dprintf(2, "[steer] #%u size=0x%lx reserved_total=%lluMB armed=%s -> %s %p\n",
                             steer_n, (unsigned long)want,
                             (unsigned long long)(ios_bigres_reserved_total >> 20),
-                            ios_va_pressure ? "va-pressure" : "8GB-total",
+                            ios_va_pressure ? "va-pressure" :
+                            (ios_bigres_reserved_total > (8ull << 30) ? "8GB-total" : "ideck-first-arena"),
                             sst ? "FAILED, falling back" : "above ceiling", *ret);
                 }
                 if (!sst) { st = sst; ios_steered = 1; }
@@ -28693,6 +28971,17 @@ NTSTATUS WINAPI NtAllocateVirtualMemory( HANDLE process, PVOID *ret, ULONG_PTR z
                     dprintf( 2, "ml969: alias REFUSED for backing %#llx (collision, table full, or "
                              "range unsuitable) -- allocation is unchanged and stays high-only\n",
                              (unsigned long long)real );
+            }
+        }
+        if (!jumbo_hint && jumbo_size == 0x1ffff000 && ios_cef64_owned_layout() &&
+            madeira_cef64_standalone_layout()) {
+            void *actor = ios_crab_game_owner();
+            if (actor && __atomic_exchange_n(&ideck_current_game,actor,__ATOMIC_ACQ_REL)!=actor)
+            {
+                sigset_t guard;
+                server_enter_uninterrupted_section(&virtual_mutex,&guard);
+                ideck_retire_previous(actor);
+                server_leave_uninterrupted_section(&virtual_mutex,&guard);
             }
         }
         return st;
@@ -29341,9 +29630,9 @@ NTSTATUS WINAPI NtAllocateVirtualMemoryEx( HANDLE process, PVOID *ret, SIZE_T *s
          * what goes to the tail. Never for a WoW64 process: its FEX refuses an
          * executable allocation outside the pool span. */
         int low_ok = ios_jit_low_size_global && !ios_wow_base();
+        size_t low_limit = low_ok ? ios_pool_low_code_limit( ios_jit_low_size_global, alloc_size ) : 0;
         int low_fits = low_ok && alloc_size <= IOS_POOL_LOW_CARVE_MAX &&
-                       alloc_size <= ios_jit_low_size_global &&
-                       ios_jit_low_reserved <= ios_jit_low_size_global - alloc_size;
+                       alloc_size <= low_limit && ios_jit_low_reserved <= low_limit - alloc_size;
         int kept_large_carve = 0, reuse_all_carves = 0, retired_busy = 0;
         size_t tail_cap = ~(size_t)0, budget_cap = ~(size_t)0;
         void *carve_peb = ios_jit_current_peb();   /* madeira-bcd: the carve's owner, see ios_tail_carve_ready */
@@ -29507,7 +29796,7 @@ retry_code_carve_reuse:
         if (low_ok)
         {
             size_t loff;
-            if (low_fits && ios_pool_low_take( &ios_jit_low_reserved, ios_jit_low_size_global, alloc_size, &loff ))
+            if (low_fits && ios_pool_low_take( &ios_jit_low_reserved, low_limit, alloc_size, &loff ))
             {
                 void *jit_rx = (void *)(ios_jit_low_rx_global + loff);
                 volatile uint32_t *rw_words = (volatile uint32_t *)(ios_jit_low_rw_global + loff);
@@ -29547,7 +29836,7 @@ retry_code_carve_reuse:
             if (alloc_size <= IOS_POOL_LOW_CARVE_MAX && ios_jit_low_full_logged < 4)
             {
                 ios_jit_low_full_logged++;
-                dprintf(2, "[pool-low] region C has 0x%lx of 0x%lx left, not enough for carve 0x%lx: it goes to the "
+                dprintf(2, "[pool-low] region C has 0x%lx of 0x%lx left, budget or capacity excludes carve 0x%lx: it goes to the "
                         "pool tail (freed C carves are still reused first)\n",
                         (unsigned long)(ios_jit_low_size_global - ios_jit_low_reserved),
                         (unsigned long)ios_jit_low_size_global, (unsigned long)alloc_size);
@@ -30207,7 +30496,7 @@ static void ios_cef64_trace_free_locked(void *addr,SIZE_T requested,SIZE_T resol
     if(!trace||strcmp(trace,"1")||!session||strcmp(session,"1")||!madeira_cef64_standalone_layout())return;
     static unsigned records;
     if(!(type & MEM_RELEASE) || records>=4096)return; /* Decommit retains the reservation. */
-    for(unsigned slot=0;slot<20;slot++){
+    for(unsigned slot=0;slot<23;slot++){
         if(slot==3)continue; /* FEX is a separate native owner, not a guest lease. */
         uint64_t base,size;
         if(!madeira_cef64_hold_get(slot,&base,&size)||!size||
@@ -30513,6 +30802,8 @@ NTSTATUS WINAPI NtFreeVirtualMemory( HANDLE process, PVOID *addr_ptr, SIZE_T *si
     }
 #endif
     ios_cef64_trace_free_locked(addr,cef64_requested_size,size,type,status);
+    ideck_medium_release(addr,cef64_requested_size,size,type,status);
+    ios_game_rehold_locked(addr,cef64_requested_size,size,type,status);
     server_leave_uninterrupted_section( &virtual_mutex, &sigset );
 #ifdef WINE_IOS
     if (sc_rehold && status == STATUS_SUCCESS) ios_sc_rehold( sc_rehold );

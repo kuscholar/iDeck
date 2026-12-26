@@ -16,6 +16,10 @@ private struct DDIPaths {
 }
 
 private enum StikJIT {
+    struct Configuration {
+        init() {}
+        init(rsdPort: UInt16) {}
+    }
     enum Script { case customBase64(String) }
     struct DeviceSecurityState { let isTXMPresent: Bool? }
     enum PreparationStage { case unavailable }
@@ -26,11 +30,11 @@ private enum StikJIT {
     }
 
     static var isTXMPresent: Bool? { nil }
-    static func prepareDevice(pairingFile: URL, paths: DDIPaths,
+    static func prepareDevice(pairingFile: URL, paths: DDIPaths, configuration: Configuration,
                               progress: (PreparationStage) -> Void) -> JITReadiness {
         .unreachable(reason: "Built-in JIT is available only on a physical device.")
     }
-    static func enableJIT(targetPID: Int32, pairingFile: URL, ddiPaths: DDIPaths,
+    static func enableJIT(targetPID: Int32, pairingFile: URL, ddiPaths: DDIPaths, configuration: Configuration,
                           script: Script, forceScript: Bool,
                           preparationProgress: (PreparationStage) -> Void,
                           progress: (String) -> Void) throws {
@@ -61,6 +65,17 @@ private enum MadeiraJITWork {
                              txmPresent: StikJIT.isTXMPresent)
             }
 
+            let configuration: StikJIT.Configuration
+            if let port = request.discoveredPort {
+                guard port >= 1024 else {
+                    return .init(success: false, message: "Invalid local pairing service.", txmPresent: nil)
+                }
+                configuration = .init(rsdPort: port)
+            } else {
+                // The original Madeira host uses the framework's default configuration.
+                configuration = .init()
+            }
+
             guard let pairingData = request.pairingData, !pairingData.isEmpty else {
                 throw NSError(domain: "MadeiraJITHelper", code: 1,
                               userInfo: [NSLocalizedDescriptionKey: "The pairing file was not provided."])
@@ -72,7 +87,7 @@ private enum MadeiraJITWork {
             switch request.operation {
             case .prepare:
                 let readiness = StikJIT.prepareDevice(
-                    pairingFile: pairingURL, paths: paths,
+                    pairingFile: pairingURL, paths: paths, configuration: configuration,
                     progress: { NSLog("[MadeiraJIT] prepare: %@", String(describing: $0)) })
                 switch readiness {
                 case .ready(let security):
@@ -98,7 +113,7 @@ private enum MadeiraJITWork {
                 try StikJIT.enableJIT(
                     targetPID: targetPID,
                     pairingFile: pairingURL,
-                    ddiPaths: paths,
+                    ddiPaths: paths, configuration: configuration,
                     script: .customBase64(scriptBase64),
                     forceScript: true,
                     preparationProgress: {

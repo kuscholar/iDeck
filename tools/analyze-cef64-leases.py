@@ -37,7 +37,7 @@ def analyze(raw):
             raise ValueError("sequence gap, mixed files or excessive records")
         if event["event"] not in ("adopt", "refuse", "free"):
             raise ValueError("unknown operation")
-        if not 0 <= event["slot"] < 20 or event["slot"] == 3:
+        if not 0 <= event["slot"] < 23 or event["slot"] == 3:
             raise ValueError("not a guest lease slot")
         if event["remaining"] not in (-1, 0, 1):
             raise ValueError("invalid remaining-view observation")
@@ -56,6 +56,9 @@ def analyze(raw):
     if not records:
         raise ValueError("no complete observations")
     slots = {}
+    table_slots = set()
+    table_threads = set()
+    first_refusal = None
     for event in records:
         row = slots.setdefault(str(event["slot"]), {
             "successful_adopts": 0, "failed_adopts": 0, "refusals": 0,
@@ -67,6 +70,17 @@ def analyze(raw):
             row["observed_owners"].append(event["owner"])
         row["last_sequence"] = event["seq"]
         success = int(event["status"], 16) == 0
+        # A near-code reservation also has size 512 MiB. Count only the
+        # placeholder form. The refusal slot is the last candidate tried.
+        if (event["slot"] >= 8 and int(event["size"], 16) == 0x20000000
+                and int(event["type"], 16) == 0x42000):
+            if success and event["event"] == "adopt":
+                table_slots.add(event["slot"])
+                table_threads.add((event["pid"], event["tid"]))
+            elif not success and event["event"] == "refuse" and first_refusal is None:
+                first_refusal = dict(sequence=event["seq"], distinct_adopted_slots=len(table_slots),
+                                     distinct_adopting_threads=len(table_threads),
+                                     status=event["status"])
         if event["event"] == "adopt":
             row["successful_adopts" if success else "failed_adopts"] += 1
         elif event["event"] == "refuse":
@@ -81,6 +95,8 @@ def analyze(raw):
             row["successful_frees_with_view_remaining" if event["remaining"] else
                 "successful_frees_without_observed_view"] += 1
     return {"scope": "observations only; native claims remain retained; never permission to recycle",
+            "placeholder_tables": dict(adopted_slots=sorted(table_slots),
+                                       first_refusal=first_refusal),
             "observations": len(records), "partial_tail_ignored": partial,
             "budget_exhausted": budget, "complete_runtime_coverage": False, "slots": slots}
 

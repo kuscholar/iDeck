@@ -64,8 +64,8 @@ harness = r'''
 #define MB ((size_t)1 << 20)
 #define CHECK(c) do { if (!(c)) { fprintf(stderr, "failed line %d: %s\n", __LINE__, #c); exit(1); } } while (0)
 #define IOS_POOL_BIG_MIN (64u * 1024 * 1024)
-#define IOS_POOL_LEDGER_MAX 1024
-#define IOS_POOL_FREE_MAX 256
+''' + '\n'.join(next(line for line in source.splitlines() if line.startswith('#define ' + name + ' '))
+             for name in ('IOS_POOL_LEDGER_MAX', 'IOS_POOL_FREE_MAX')) + r'''
 #define IOS_POOL_REUSE_GRACE_SEC 3
 struct ios_pool_free { size_t off, size; time_t freed_at; int advised; };
 struct ios_pool_alloc { size_t off, size; void *peb; };

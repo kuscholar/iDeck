@@ -21,6 +21,25 @@ def record(seq=1, **changes):
 
 
 class AnalysisTests(unittest.TestCase):
+    def test_fifth_group_is_bounded(self):
+        for slot in range(20, 23):
+            report = module.analyze(record(slot=slot))
+            self.assertEqual(report["slots"][str(slot)]["successful_adopts"], 1)
+        with self.assertRaises(ValueError):
+            module.analyze(record(slot=23))
+
+    def test_table_refusal_uses_prior_distinct_adoptions_only(self):
+        data = record(slot=7) + record(2, slot=8, type="0x42000")
+        data += record(3, slot=8, type="0x42000")
+        data += record(4, slot=9, type="0x42000", status="0xc0000017")
+        data += record(5, slot=10, type="0x42000", size="0x10000")
+        data += record(6, slot=19, type="0x42000", event="refuse", status="0xc0000017")
+        data += record(7, slot=20, type="0x42000", tid=48)
+        tables = module.analyze(data)["placeholder_tables"]
+        self.assertEqual(tables["adopted_slots"], [8, 20])
+        self.assertEqual(tables["first_refusal"], dict(sequence=6, distinct_adopted_slots=1,
+                         distinct_adopting_threads=1, status="0xc0000017"))
+
     def test_failed_adopt_is_not_an_allocation(self):
         report = module.analyze(record(status="0xc0000017"))
         self.assertEqual(report["slots"]["8"]["successful_adopts"], 0)

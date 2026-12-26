@@ -328,6 +328,8 @@ static void ios_register_proc_socket(void *peb_id, int fd)
     ios_proc_sockets[idx].exiting = FALSE;
     { int d; for (d = 0; d < IOS_DEAD_PEB_MAX; d++) if (ios_dead_pebs[d] == peb_id) ios_dead_pebs[d] = NULL; }
     __sync_synchronize();
+    extern void ideck_guest_boundary(void *,unsigned,int);
+    ideck_guest_boundary(peb_id,0,0);
     ios_proc_sockets[idx].peb = peb_id;
 }
 
@@ -4701,6 +4703,8 @@ void process_exit_wrapper( int status )
         /* ml987: hand back the fixed-base main image BEFORE the socket closes.
          * NtUnmapViewOfSection needs a live server connection, and this is the
          * last moment we have one while still on the owning process's thread. */
+        extern void ideck_guest_boundary(void *,unsigned,int);
+        ideck_guest_boundary(dead_peb,3,status);
         ios_retire_own_fixed_base_image( dead_peb );
         ios_fdt_note_close( ios_proc_sockets[i].fd, "exit-master", dead_peb );
         close( ios_proc_sockets[i].fd );

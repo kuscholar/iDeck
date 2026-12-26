@@ -38,6 +38,7 @@ helpers = ''.join(function(signature) for signature in (
     'static size_t ios_pool_holes_tail_start(',
     'static int ios_pool_skip_pieces(',
     'int ios_jit_low_contains(',
+    'static size_t ios_pool_low_code_limit(',
     'static int ios_pool_low_take(',
     'static int ios_tail_carve_in_low(',
     'static int ios_pool_preserve_code_carve(',

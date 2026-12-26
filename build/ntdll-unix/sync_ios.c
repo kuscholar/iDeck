@@ -5,7 +5,9 @@
 #define NtWaitForKeyedEvent ios_original_NtWaitForKeyedEvent
 #define NtReleaseKeyedEvent ios_original_NtReleaseKeyedEvent
 #define NtCreateSection ios_original_NtCreateSection
+#define NtWaitForAlertByThreadId ios_original_NtWaitForAlertByThreadId
 #include "../../wine/dlls/ntdll/unix/sync.c"
+#undef NtWaitForAlertByThreadId
 #undef NtWaitForKeyedEvent
 #undef NtReleaseKeyedEvent
 #undef NtCreateSection
@@ -89,4 +91,27 @@ NTSTATUS WINAPI NtReleaseKeyedEvent(HANDLE h,const void *key,BOOLEAN alertable,c
     NTSTATUS status=ios_keyed_resolve(&h);
     if(!status) status=ios_original_NtReleaseKeyedEvent(h,key,alertable,timeout);
     ios_keyed_observe(requested,status,"release");return status;
+}
+
+
+/* A completed alert wait must not return into a retired PE image.
+ * No handle closing, no callbacks into guest code and no external
+ * thread termination. Only a registered worker can exit itself. */
+NTSTATUS WINAPI NtWaitForAlertByThreadId(const void *address, const LARGE_INTEGER *timeout)
+{
+    extern int ideck_finished_worker(void *);
+    extern pthread_key_t ios_teb_tls_key;
+    TEB *teb=NtCurrentTeb();
+    void *owner=teb ? teb->Peb : NULL;
+    NTSTATUS result=ios_original_NtWaitForAlertByThreadId(address,timeout);
+    /* Pinned ARM64EC runtime stamps the held lock in Instrumentation[8]
+     * and the in-flight flag in the following byte. */
+    if (owner && teb==NtCurrentTeb() && teb->Peb==owner &&
+        !*(volatile unsigned long long *)((char *)teb+0x16f8) &&
+        !*(volatile unsigned char *)((char *)teb+0x1700) &&
+        ideck_finished_worker(owner)) {
+        if (!pthread_setspecific(ios_teb_tls_key,NULL))
+            pthread_exit(NULL);
+    }
+    return result;
 }

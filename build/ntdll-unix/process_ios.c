@@ -1231,6 +1231,8 @@ static int sc_helper_kind( const WCHAR *image, int image_len, const WCHAR *cl, i
     return sc_switch_end( cl, cl_len, "--type=" ) >= 0 ? SC_CHILD : SC_BROWSER;
 }
 
+#include "ideck_unity_allocator.h"
+
 /* madeira-bcd: env.MADEIRA_CHILD_ARGS = "<exe name> <arguments>" appends the
  * arguments to the command line of every started process whose image file is
  * <exe name> (any directory, ASCII case ignored). GTA V's PlayGTAV.exe starts
@@ -2004,6 +2006,10 @@ NTSTATUS WINAPI NtCreateUserProcess( HANDLE *process_handle_ptr, HANDLE *thread_
                  * run: --js-flags=--jitless held in reserve if this fails. */
                 static const char brp[] = ",PartitionAllocBackupRefPtr,SegmentationPlatform"
                                           ",OptimizationTargetPrediction,OptimizationHints";
+                /* One shared AudioWorklet backing thread for the Steam UI.
+                 * Leave audio enabled and preserve the original feature list. */
+                static const char shared_audio[] = ",AudioWorkletThreadPool";
+                int al = steam_ui ? (int)sizeof(shared_audio) - 1 : 0;
                 int sl = (int)strlen( sp );
                 int dfl = sizeof(dfs) - 1, bl = sizeof(brp) - 1;
                 int df_end = -1;
@@ -2021,7 +2027,7 @@ NTSTATUS WINAPI NtCreateUserProcess( HANDLE *process_handle_ptr, HANDLE *thread_
                     }
                 }
                 if (df_end < 0) bl = 0;   /* no existing list -> splice nothing, report it */
-                WCHAR *nbuf = malloc( (cl_len + bl + sl + 1) * sizeof(WCHAR) );
+                WCHAR *nbuf = malloc( (cl_len + bl + al + sl + 1) * sizeof(WCHAR) );
                 if (nbuf)
                 {
                     int o = 0;
@@ -2030,6 +2036,7 @@ NTSTATUS WINAPI NtCreateUserProcess( HANDLE *process_handle_ptr, HANDLE *thread_
                         memcpy( nbuf, cl, df_end * sizeof(WCHAR) );
                         o = df_end;
                         for (j = 0; j < bl; j++) nbuf[o++] = (WCHAR)brp[j];
+                        for (j = 0; j < al; j++) nbuf[o++] = (WCHAR)shared_audio[j];
                         memcpy( nbuf + o, cl + df_end, (cl_len - df_end) * sizeof(WCHAR) );
                         o += (int)cl_len - df_end;
                     }
@@ -2043,6 +2050,8 @@ NTSTATUS WINAPI NtCreateUserProcess( HANDLE *process_handle_ptr, HANDLE *thread_
                     params->CommandLine.Buffer = nbuf;
                     params->CommandLine.Length = o * sizeof(WCHAR);
                     params->CommandLine.MaximumLength = params->CommandLine.Length + sizeof(WCHAR);
+                    if (steam_ui && bl && al)
+                        dprintf(2, "[ideck-audio] AudioWorkletThreadPool disabled in existing feature list\n");
                     if (steam_ui)
                         dprintf(2, "[steam-ui-process] cef-policy single-process=1 verbose=0 jitless=%d feature-splice=%d\n", jitless_on, bl != 0);
                     else dprintf(2, "[proc-gate] steamwebhelper: injected --single-process + CEF verbosity"
@@ -2077,6 +2086,11 @@ NTSTATUS WINAPI NtCreateUserProcess( HANDLE *process_handle_ptr, HANDLE *thread_
     {
         const char *extra = child_extra_args( getenv( "MADEIRA_CHILD_ARGS" ), params->ImagePathName.Buffer,
                                               params->ImagePathName.Length / sizeof(WCHAR) );
+        if (!extra)
+            extra = ideck_unity_allocator(getenv("MADEIRA_STEAM_UI_SESSION"),
+                    getenv("MADEIRA_CEF64_SOURCE_LAYOUT"), getenv("WINEPREFIX"),
+                    params->ImagePathName.Buffer, params->ImagePathName.Length / sizeof(WCHAR),
+                    params->CommandLine.Buffer, params->CommandLine.Length / sizeof(WCHAR));
         char display_args[160];
         if (!extra && ios_ratatan_fullscreen_args(getenv("MADEIRA_STEAM_UI_SESSION"),
                 params->ImagePathName.Buffer, params->ImagePathName.Length / sizeof(WCHAR),

@@ -39,6 +39,7 @@ helpers = ''.join(function(native, signature) for signature in (
     'static size_t ios_pool_hole_between(',
     'static size_t ios_pool_code_cap(',
     'int ios_jit_low_contains(',
+    'static size_t ios_pool_low_code_limit(',
     'static int ios_pool_low_take(',
     'static int ios_tail_carve_in_low(',
     'static int ios_pool_preserve_code_carve(',
@@ -51,6 +52,7 @@ c_fixture = r'''
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <pthread.h>
 #include <unistd.h>
 #include <time.h>
@@ -159,6 +161,25 @@ int main(void)
     CHECK(allocate(&request, &ret) == STATUS_SUCCESS && request == 16 * MB);
     CHECK(ios_jit_low_reserved == used);
     puts("PASS: full C, an exact-size retired carve and normal code-buffer requests retain the existing behavior");
+
+    reset(memory);
+    setenv("MADEIRA_POOL_LOW_IMAGES", "1", 1);
+    ios_jit_low_size_global = 256 * MB;
+    ios_jit_low_reserved = 0x5010000;
+    ios_jit_pool_size_global = 620 * MB;
+    jit_pool_offset = 0x1e634000;
+    ios_pool_head_reserve = 192 * MB;
+    request = 128 * MB;
+    CHECK(allocate(&request, &ret) == STATUS_NO_MEMORY);
+    CHECK(ios_jit_low_reserved == 0x5010000 && !ios_jit_tail_reserved);
+    request = 64 * MB;
+    CHECK(allocate(&request, &ret) == STATUS_SUCCESS);
+    CHECK(ios_jit_low_reserved == 0x9010000 && !ios_jit_tail_reserved);
+    ios_tail_carves[ios_tail_carve_n - 1].free = 1;
+    CHECK(allocate(&request, &ret) == STATUS_SUCCESS && request == 64 * MB);
+    CHECK(ios_jit_low_reserved == 0x9010000 && !ios_jit_tail_reserved);
+    unsetenv("MADEIRA_POOL_LOW_IMAGES");
+    puts("PASS: the image budget limits a new large generation and still accepts a recycled one");
 
     /* A 440MB low run less the unchanged 128MB margin leaves 312MB. With
      * 16MB rounding C has only 304MB: the helper's 32MB request misses by

@@ -5,6 +5,52 @@ use either the StikDebug app or its built-in StikJIT helper. Both methods send
 the same bundled `madeira-jit.js` debugger script to the current Madeira
 process.
 
+## Updating iDeck with iLoader
+
+1. Back up local saves first. Select the intended device and use the same
+   signing account and app identity as the existing install. Keep the installed
+   app. If the signer reports an ownership conflict, stop and review the
+   signing identity before continuing.
+2. In iLoader, choose **Import IPA**, select the verified iDeck IPA and retain
+   the bundled JIT extension. The tested configuration used Memory+.
+   Check the signing and address-space results in the launcher after installation.
+   The app cannot grant itself increased memory or extended virtual addressing.
+3. Open iDeck, keep the current Steam installation if it passes its checks,
+   connect LocalDevVPN and complete pairing if requested. Select **Built-in
+   StikJIT** if testing this path. Tap **Enable JIT**, wait for success, then
+   tap **Launch Steam Big Picture**. Repeat JIT activation on a fresh process.
+4. If Steam reports a pending save on another computer, cancel the launch and
+   resolve the sync on the originating computer before playing.
+
+## Local pairing service discovery in iDeck
+
+With Built-in StikJIT, **Check setup** and **Enable JIT** each look up the
+current device's Remote Pairing service while iDeck is in the foreground.
+Keep iDeck open until the check finishes. A saved pairing and a reachable
+LocalDevVPN connection alone cannot confirm that the JIT helper connected.
+
+On first use, iOS may ask for **Local Network** access. Tap **Allow**.
+If the check timed out while the prompt was open, return to iDeck and tap
+**Enable JIT** again. A failed discovery at this point does not require
+reinstalling Steam or deleting an existing pairing.
+
+The host uses Bonjour's LocalOnly scope for both browse and resolve, with
+one 2.5 second deadline and up to eight registrations. The request carries
+only the selected port in addition to its usual fields. No port is saved
+across requests. The helper still uses the framework's device address.
+Multiple records for the same port are accepted. Conflicting ports,
+an incomplete resolution, or no usable result stop the request before the
+helper starts. Check Local Network access, LocalDevVPN and pairing, return
+to iDeck, and try **Check setup** again. Resetting the developer image cache
+does not require service discovery.
+
+The iDeck product flag selects this behavior even when a sideloader renames
+the bundle. Standalone Madeira and the external StikDebug flow are unchanged.
+Run `tests/host/check-jit-bonjour.sh` on macOS to exercise the selection
+rules and request encoding with synthetic data. Validate the actual signed
+install separately using a fresh JIT success event followed by Steam login
+and interactive Big Picture navigation.
+
 ## Automatic selection
 
 The default **Automatic** method uses StikDebug when iOS reports that its

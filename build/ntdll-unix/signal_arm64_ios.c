@@ -4988,12 +4988,13 @@ skip_reclaim_band: ;
                 {
                     static int zombie_n;
                     kern_return_t zkr = thread_terminate( thread );
+                    kern_return_t terminated = zkr;
                     if (zkr != KERN_SUCCESS) zkr = thread_suspend( thread );
                     if (zombie_n++ < 16)
                         dprintf( 2, "[zombie] teb=%p of exited peb=%p faulted pc=0x%llx addr=0x%llx -- "
-                                    "ended this thread only (kr=%d)\n", (void *)thread_teb, zpeb,
+                                    "termination kr=%d final kr=%d\n", (void *)thread_teb, zpeb,
                                  (unsigned long long)__darwin_arm_thread_state64_get_pc( state ),
-                                 (unsigned long long)fault_addr, (int)zkr );
+                                 (unsigned long long)fault_addr, (int)terminated, (int)zkr );
                     handled = 1;   /* thread_set_state on the ended thread below is harmless */
                 }
             }

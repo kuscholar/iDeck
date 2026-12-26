@@ -929,6 +929,7 @@ static struct ideck_cef64_slot ideck_cef64_eight_slots[16];
 static struct ideck_cef64_slot ideck_cef64_compact_slots[17];
 static struct ideck_cef64_slot ideck_cef64_tail_nine_slots[17];
 static struct ideck_cef64_slot ideck_cef64_tail_twelve_slots[20];
+static struct ideck_cef64_slot ideck_cef64_fifteen_slots[23];
 static int ideck_cef64_standalone_kind;
 int madeira_cef64_hold_state(void) { return __atomic_load_n(&ideck_cef64_hold_status, __ATOMIC_ACQUIRE); }
 int madeira_cef64_standalone_layout(void) { return madeira_cef64_hold_state() == 1 && ideck_cef64_standalone_kind; }
@@ -1092,6 +1093,13 @@ __attribute__((constructor(99), used)) static void ideck_cef64_boot_holds(void)
         ideck_cef64_fill_tail_twelve_slots(ideck_cef64_tail_twelve_slots);
         ideck_cef64_active_slots=ideck_cef64_tail_twelve_slots;
         ideck_cef64_active_count=20;
+        /* Only the selected standalone Steam64 profile publishes the smaller
+         * arena. Other layouts keep their original geometry. */
+        if (ideck_cef64_standalone_kind) {
+            ideck_cef64_fill_tail_fifteen_slots(ideck_cef64_fifteen_slots);
+            ideck_cef64_active_slots = ideck_cef64_fifteen_slots;
+            ideck_cef64_active_count = 23;
+        }
     }
     if (ideck_cef64_active_count == 13 && wide && !strcmp(wide, "1")) {
         ideck_cef64_fill_wide_slots(ideck_cef64_wide_slots);
