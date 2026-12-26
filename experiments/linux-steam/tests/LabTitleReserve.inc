@@ -150,10 +150,9 @@ int ideck_title_span_arm_loader(unsigned long long *freed, unsigned long long *h
     return status;
 }
 
-// Invoked only for a local unhinted 0x1ffff000 no-access reserve.
-// A failed owner check preserves the mapping. Wine decides whether
-// and where the request succeeds, irrespective of our result.
-int ideck_title_span_on_reserve(void)
+// The first eligible caller consumes the arm. Even if validation
+// fails, a later caller cannot retry against a changed mapping.
+static int release_armed_title_span(void)
 {
     pthread_mutex_lock(&title_span_lock);
     int status = -1;
@@ -164,6 +163,21 @@ int ideck_title_span_on_reserve(void)
     }
     pthread_mutex_unlock(&title_span_lock);
     return status;
+}
+
+// Invoked only for a local unhinted 0x1ffff000 no-access reserve.
+// Wine still decides whether and where its request succeeds.
+int ideck_title_span_on_reserve(void)
+{
+    return release_armed_title_span();
+}
+
+// An early loader exit may precede the first reserve. The caller checks
+// the attempt, title and server joins and live owner before returning
+// unused address space to the process. No Wine view is released here.
+int ideck_title_span_after_join(void)
+{
+    return release_armed_title_span();
 }
 
 // Measure only the previous hold. An unmapped interval can still be

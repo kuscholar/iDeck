@@ -8,7 +8,13 @@ static void *reserve(void *out) {
     return NULL;
 }
 
+static void *after_join(void *out) {
+    *(int *)out = ideck_title_span_after_join();
+    return NULL;
+}
+
 int main(int argc, char **argv) {
+    assert(ideck_title_span_after_join() == -1);
     assert(ideck_title_release_spare() == KERN_INVALID_ARGUMENT);
     if (argc == 3) {
         unsigned int mib = 0;
@@ -42,6 +48,7 @@ int main(int argc, char **argv) {
     assert(ideck_title_span_arm()!=KERN_SUCCESS);
     assert(!ideck_title_span_prepare());
     assert(ideck_title_span_on_reserve()==-1);
+    assert(ideck_title_span_after_join() == -1);
     assert(title_span && !(title_span & 0xffff));
     assert(ideck_title_span_prepare()!=KERN_SUCCESS);
     vm_address_t orig=title_span;
@@ -75,7 +82,9 @@ int main(int argc, char **argv) {
     if (argc == 2 && (!strcmp(argv[1], "changed-owner") || !strcmp(argv[1], "loader-changed-owner"))) {
         // Shift the recorded start after arming. The mapping must survive.
         title_span += 0x4000;
-        assert(ideck_title_span_on_reserve() == KERN_INVALID_ADDRESS);
+        int result = split ? ideck_title_span_after_join() : ideck_title_span_on_reserve();
+        assert(result == KERN_INVALID_ADDRESS);
+        assert(ideck_title_span_after_join() == -1);
         title_span = orig;
         assert(title_span_validate_locked(false) == KERN_SUCCESS);
         assert(ideck_title_span_arm() != KERN_SUCCESS);
@@ -84,17 +93,25 @@ int main(int argc, char **argv) {
         assert(vm_deallocate(mach_task_self(), orig, retained_bytes) == KERN_SUCCESS);
         return 0;
     }
+    if (argc == 2 && (!strcmp(argv[1], "joined") || !strcmp(argv[1], "loader-joined"))) {
+        assert(ideck_title_span_after_join() == KERN_SUCCESS);
+        assert(ideck_title_span_on_reserve() == -1);
+        assert(ideck_title_span_after_join() == -1);
+        assert(ideck_title_span_gap() == (long long)retained_bytes);
+        return 0;
+    }
     assert(argc == 1 || split);
     pthread_t workers[8];
     int results[8], released = 0;
     for (int i = 0; i < 8; ++i)
-        assert(!pthread_create(&workers[i], NULL, reserve, &results[i]));
+        assert(!pthread_create(&workers[i], NULL, i % 2 ? after_join : reserve, &results[i]));
     for (int i = 0; i < 8; ++i) {
         assert(!pthread_join(workers[i], NULL));
         assert(results[i] == KERN_SUCCESS || results[i] == -1);
         released += results[i] == KERN_SUCCESS;
     }
     assert(released == 1 && !title_span);
+    assert(ideck_title_span_after_join() == -1);
     assert(ideck_title_span_gap() == (long long)retained_bytes);
     if (split) {
         // A new mapping occupying the former tail survives the eight callers.

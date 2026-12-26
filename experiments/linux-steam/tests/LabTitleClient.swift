@@ -767,7 +767,15 @@ private final class LabOwnedTitlePath {
                         ideck_title_client_ready(prefix.path) == 1 && ideck_wine_round_counter(2) == 0
                     let label = !joined ? "title_join_unverified" : !stillOwned ? "title_owner_lost" :
                         state.body_exit_code == 0 ? "title_joined_zero" : "title_joined_error"
-                    finish(label, status: status, safeToResume: joined && stillOwned, joinEvidence: evidence)
+                    var titleEvidence = evidence
+                    #if IDECK_LAB_TITLE_SPAN
+                    if joined && stillOwned {
+                        // Wine may have failed before its first large reserve.
+                        // Return only a still-armed, validated Lab placeholder.
+                        titleEvidence["unused_span_release"] = ideck_title_span_after_join()
+                    }
+                    #endif
+                    finish(label, status: status, safeToResume: joined && stillOwned, joinEvidence: titleEvidence)
                     return
                 }
                 var discovery: [String: Any]?

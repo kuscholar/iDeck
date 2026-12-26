@@ -1,3 +1,54 @@
+## Air 4, December 26 — 238 post-error display and unconsumed title hold
+
+No second Play or relaunch. On the same 94645 owner, health 152 to 156,
+CoreDevice failed to allocate its RSD device (0xE8000003). Rejected the
+stale refresh for PID 38596. The first USB precheck found changing JPEG
+bytes and stopped before sending. Rechecked two matching blank client
+areas excluding the clock and the stale receipt. Sent one display-only
+notification via the already paired USB service with autopair disabled.
+At health 168 to 171 the current wave 2 refresh sequence 1 completed.
+The paired analyzer matched the startup, health and 12 ms X11 snapshot.
+RFB decoded 188 to 189. X11 and RFB before and after sampled 64/64
+near-black center pixels. All nine root children were unmapped and
+focus was None at the X11 sample. The physical screen remained black
+with cursor and Lab controls at health 176. No new login or logoff
+line in the latest sample. No recovery or gameplay qualification.
+
+Re-examined the native log bound to the same submission. Health 71
+showed zero shared reserve attempts. The same observation directory
+contains the joined error receipt. The following native memory sample
+before the first host file mapping failure was at 4478409632 ms.
+65 host_file_mmap failures of 262144 bytes, errno 12. The fallback
+reached 16777216 bytes, 64 mapped and one capacity refusal. Serial
+46773 on tid 297, tgid 290 ended with file_backend -12 just before
+the Compositor signal 5 in libcef.so at file offset 0x6351060. Later
+steamwebhelper 408 signalled 11 at offset 0x5e55cf0. WebHelper logged
+11 renderer launch commands between 22:24:24 and 22:40:50 UTC. These
+are not 11 proven crashes. At the USB refresh the reserve counters
+were 96 attempts, 85 mapped and released, 11 capacity refusals.
+This locates a second failure after the Wine import failure. The
+sample argues against a display-only failure. It cannot establish
+whether more available virtual space would have prevented either one.
+
+238 has no release for an armed Lab span if Wine exits before the
+deferred request. No release marker or measured gap was observed.
+The new original-title exit path shares the same one-shot release as
+the reserve hook. It runs after a bound, verified initial and server
+join with live ownership, before Steam input resumes. The whole
+remaining hold must still match. A failed check consumes the attempt.
+wine_join.unused_span_release records the status, with -1 for no armed
+span. No retry on changed mappings. No release of game or guest views.
+
+Host only. Ten ASan/UBSan cases including mixed concurrent callers,
+changed owners and early join on both layouts passed. Both iOS Swift
+fragments typechecked and the arm64 C object compiled. Four Swift
+gate combinations with a counting stub called cleanup only when both
+predicates held. No change to the running executable. On the next
+private build keep the loader gap disabled to isolate cleanup first.
+Compare actual join status, unused release, shared reserve counters
+and paired X11/physical return before testing the loader gap separately.
+No claim of a game launch fix. See run83.dec26_b238_display.
+
 ## Air 4, December 26 — private rebuild and in-place upgrade to 238
 
 The user chose to retain local login, game and saves. No uninstall,
