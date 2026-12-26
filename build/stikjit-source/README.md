@@ -22,12 +22,18 @@ It is an iPhone device slice, not a simulator or Mac framework.
 To rebuild your own modifications, set `IDECK_ALLOW_MODIFIED_SOURCES=1`.
 This deliberately relaxes content checks while retaining the recorded baseline.
 
-The companion source asset includes both pinned sources and vendored Cargo
-dependencies. For offline rebuild, configure the idevice checkout's
-`.cargo/config.toml` to replace crates.io with the extracted
-`vendor/idevice` directory; retain its `.cargo-checksum.json` files. Pairing's
-separate vendor directory and Cargo.lock are also provided. The Apple SDK and
-Rust toolchain are installed separately and are not redistributed.
+Alpha 7 ships the pinned source exports in `sources/stikjit` and
+`sources/idevice` with their verification manifests. It omits the
+pre-vendored Cargo trees to exclude upstream test keys and certificates.
+Keep `sources/idevice/Cargo.lock` and the application source's
+`build/rppairing-ios/Cargo.lock`. The build scripts use `--locked`.
+
+For a build with an empty Cargo cache, provide network access for the
+locked dependencies. To prepare a separate offline build, run
+`cargo vendor --locked` from each workspace and follow the configuration
+Cargo prints for that workspace. Install the Apple SDK and Rust toolchain
+separately. The main library relink kit requires neither a Rust rebuild
+nor a Cargo download.
 
 Generate notices after fetching/vendoring dependencies:
 

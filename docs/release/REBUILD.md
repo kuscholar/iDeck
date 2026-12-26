@@ -11,7 +11,9 @@ recipient.
 1. Extract the source companion. Follow `README-REBUILD.md` and
    `SOURCE_MANIFEST.json` to restore pinned inputs. The separate Steam64
    support-source archive is unchanged from Alpha 6, including its original
-   provenance labels. Follow [Steam64 staging](../STEAM64_SETUP.md#engineering-and-release-packaging).
+   provenance labels. Alpha 7 supplies [locked Rust sources](../../build/stikjit-source/README.md)
+   without the Cargo vendor directories. A fresh Rust build needs network
+   access or a prepared local cache. Follow [Steam64 staging](../STEAM64_SETUP.md#engineering-and-release-packaging).
 2. Use the tagged iDeck source with the supplied Wine and DXMT revisions
    and unchanged FEX131 overlay. Rebuild Wine Unix and server components
    with the iDeck changes. Build the [ARM64EC D3D11 upload patch](../../build/dxmt-ios/README.md#steam64-arm64ec-texture-uploads)
@@ -32,7 +34,10 @@ recipient.
 
 Build 791 reuses unchanged Alpha 6 runtime resources. Its main library
 was relinked and all 30 Mach-O `__TEXT` sections matched the tested
-build. This check covers the specific link inputs. A clean, offline
+build. Repeating the link from the extracted kit changed only the
+`__stubs` and `__objc_stubs` sections. The linker exchanged two adjacent
+`_objc_msgSend` entries with identical bindings. The license and audit
+bundle includes both comparisons. A clean, offline
 rebuild of all dependencies has not been demonstrated. See
 [validation and limitations](ALPHA7_VALIDATION.md).
 
