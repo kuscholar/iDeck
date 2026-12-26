@@ -40,6 +40,8 @@ No gaming PC stream is required.
 [SHA256SUMS](https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/SHA256SUMS) ·
 [Release notes](docs/release/RELEASE_NOTES_ALPHA7.md)
 
+[Alpha 8 candidate](docs/release/RELEASE_NOTES_ALPHA8.md) · [Validation and limitations](docs/release/ALPHA8_VALIDATION.md)
+
 On an iPhone 15 Pro Max running iOS 27, the Build 791 test installation
 reached the Crab Game 3D menu five times in one Steam session. Each normal
 exit returned to **Play** with Steam Cloud up to date. Game Info and Activity
