@@ -68,7 +68,7 @@ int main(void) {
             char *tmp=args[1]; args[1]=args[2]; args[2]=tmp;
         } else if (flags&4) args[argc++]="linux-steam-original-ratatan-other";
         args[argc]=0;
-        unsigned max=lab && held && (flags&3)==3 ? 512:1024;
+        unsigned max=lab && held && (flags&3)==3 ? 528:1024;
         gap=i*M; last=(max+16)*M; protections=0;
         madeira_early_window_base=madeira_early_window_size=0;
         madeira_early_pool_base=madeira_early_pool_size=0;
