@@ -368,7 +368,12 @@ private final class LabOwnedTitlePath {
     private func admitPool(_ request: Int, _ largest: UInt, _ early: UInt, _ held: Bool) -> Bool {
         guard live, ideck_air_live() == 1, ideck_title_storage_active() == 1 else { return false }
         let fits = Self.poolFits(original: Self.original, request: request, largest: largest, held: held)
+        var spare: Int32 = -1
+        #if IDECK_LAB_TITLE_SPAN
+        if Self.original && fits { spare = ideck_title_release_spare() }
+        #endif
         let sample: [String: Any] = [
+            "spare_release": spare,
             "schema": 1, "token": tokenString, "pid": getpid(), "wave": wave,
             "build": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
             "request": request, "largest_eligible": largest, "early": early,
@@ -378,7 +383,7 @@ private final class LabOwnedTitlePath {
             try JSONSerialization.data(withJSONObject: sample, options: [.sortedKeys])
                 .write(to: root.appendingPathComponent("pool-check.json"), options: [.withoutOverwriting])
         } catch { return false }
-        return fits && live && ideck_air_live() == 1 && ideck_title_storage_active() == 1
+        return fits && (spare == -1 || spare == 0) && live && ideck_air_live() == 1 && ideck_title_storage_active() == 1
     }
     #endif
 

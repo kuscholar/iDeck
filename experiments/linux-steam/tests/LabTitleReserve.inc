@@ -13,6 +13,16 @@ static bool title_span_used, title_span_armed, title_span_attempted;
 static const vm_size_t title_span_bytes = 1280ULL << 20;
 static const unsigned title_span_tag = VM_MEMORY_APPLICATION_SPECIFIC_14;
 
+// For an original-title run the RX pool and its RW alias occupy distinct
+// address ranges. Preserve one spare gap only on a short early reservation.
+// No access, no fixed placement, no retries and no changes to JIT policy.
+extern unsigned long madeira_early_pool_size;
+static vm_address_t title_spare;
+static const vm_size_t spare_bytes = 256ULL << 20;
+static const unsigned spare_tag = VM_MEMORY_APPLICATION_SPECIFIC_13;
+static int spare_status = -1;
+static bool spare_consumed;
+
 static int ideck_title_span_prepare(void)
 {
     pthread_mutex_lock(&title_span_lock);
@@ -24,7 +34,18 @@ static int ideck_title_span_prepare(void)
                              VM_FLAGS_ANYWHERE | VM_MAKE_TAG(title_span_tag),
                              MEMORY_OBJECT_NULL, 0, FALSE, VM_PROT_NONE, VM_PROT_NONE,
                              VM_INHERIT_NONE);
-        if (status == KERN_SUCCESS) title_span = address;
+        if (status == KERN_SUCCESS) {
+            title_span = address;
+            if (madeira_early_pool_size >= spare_bytes &&
+                madeira_early_pool_size < spare_bytes * 2) {
+                vm_address_t spare = 0;
+                spare_status = vm_map(mach_task_self(), &spare, spare_bytes, 0xffff,
+                                      VM_FLAGS_ANYWHERE | VM_MAKE_TAG(spare_tag),
+                                      MEMORY_OBJECT_NULL, 0, FALSE, VM_PROT_NONE,
+                                      VM_PROT_NONE, VM_INHERIT_NONE);
+                if (spare_status == KERN_SUCCESS) title_spare = spare;
+            }
+        }
     }
     pthread_mutex_unlock(&title_span_lock);
     return status;
@@ -32,11 +53,11 @@ static int ideck_title_span_prepare(void)
 
 // Caller owns title_span_lock. Verify the entire tagged mapping both
 // when arming and immediately before the single attempted release.
-static int title_span_validate_locked(bool release)
+static int validate_hold_locked(vm_address_t base, vm_size_t bytes, unsigned tag, bool release)
 {
     int status = KERN_INVALID_ARGUMENT;
-    if (title_span) {
-        vm_address_t address = title_span;
+    if (base) {
+        vm_address_t address = base;
         vm_size_t size = 0;
         natural_t depth = 0;
         vm_region_submap_info_data_64_t info = {0};
@@ -44,13 +65,37 @@ static int title_span_validate_locked(bool release)
         status = vm_region_recurse_64(mach_task_self(), &address, &size, &depth,
                                         (vm_region_recurse_info_t)&info, &count);
         if (status == KERN_SUCCESS) {
-            if (depth || info.is_submap || address != title_span || size != title_span_bytes ||
-                info.user_tag != title_span_tag || info.protection != VM_PROT_NONE ||
+            if (depth || info.is_submap || address != base || size != bytes ||
+                info.user_tag != tag || info.protection != VM_PROT_NONE ||
                 info.max_protection != VM_PROT_NONE || info.inheritance != VM_INHERIT_NONE)
                 status = KERN_INVALID_ADDRESS;
             else if (release)
                 status = vm_deallocate(mach_task_self(), address, size);
         }
+    }
+    return status;
+}
+
+// -1 means a second gap was unnecessary or the optional hold failed.
+// A changed mapping must survive and blocks the run. A successful return
+// only frees the placeholder. Madeira must still obtain both mappings.
+int ideck_title_release_spare(void)
+{
+    pthread_mutex_lock(&title_span_lock);
+    int status = KERN_INVALID_ARGUMENT;
+    if (title_span && !spare_consumed && !title_span_armed && !title_span_attempted) {
+        spare_consumed = true;
+        status = title_spare ? validate_hold_locked(title_spare, spare_bytes, spare_tag, true) : -1;
+        if (status == KERN_SUCCESS) title_spare = 0;
+    }
+    pthread_mutex_unlock(&title_span_lock);
+    return status;
+}
+
+static int title_span_validate_locked(bool release)
+{
+    int status = validate_hold_locked(title_span, title_span_bytes, title_span_tag, release);
+    if (title_span) {
         if (release && status == KERN_SUCCESS) {
             released_title_span = title_span;
             title_span = 0;
@@ -62,7 +107,7 @@ static int title_span_validate_locked(bool release)
 int ideck_title_span_arm(void)
 {
     pthread_mutex_lock(&title_span_lock);
-    int status = (title_span_armed || title_span_attempted) ? KERN_INVALID_ARGUMENT : title_span_validate_locked(false);
+    int status = (title_spare || title_span_armed || title_span_attempted) ? KERN_INVALID_ARGUMENT : title_span_validate_locked(false);
     if (status == KERN_SUCCESS) title_span_armed = true;
     pthread_mutex_unlock(&title_span_lock);
     return status;

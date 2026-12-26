@@ -13,5 +13,10 @@ def stage(here,app,main,prep,once,sha):
                 }
                 if (hold != KERN_SUCCESS) {''')
     main.write_text(s)
+    header = app/'Madeira-Bridging-Header.h'
+    if header.exists():
+        with header.open('a') as f:
+            f.write('\nint ideck_title_release_spare(void);\n')
+        prep['inputs_sha256'][header.name]=sha(header)
     prep['inputs_sha256'][reserve.name]=sha(reserve)
     prep['inputs_sha256']['stage217.py']=sha(here/'stage217.py')

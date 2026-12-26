@@ -2,12 +2,41 @@
 #include <assert.h>
 #include "LabTitleReserve.inc"
 #include <string.h>
+unsigned long madeira_early_pool_size;
 static void *reserve(void *out) {
     *(int *)out = ideck_title_span_on_reserve();
     return NULL;
 }
 
 int main(int argc, char **argv) {
+    assert(ideck_title_release_spare() == KERN_INVALID_ARGUMENT);
+    if (argc == 3) {
+        unsigned int mib = 0;
+        assert(sscanf(argv[1], "%u", &mib) == 1);
+        madeira_early_pool_size = (unsigned long)mib << 20;
+        assert(ideck_title_span_prepare() == KERN_SUCCESS);
+        bool expected = mib >= 256 && mib < 512;
+        assert((title_spare != 0) == expected);
+        if (expected) {
+            assert(spare_status == KERN_SUCCESS);
+            assert(ideck_title_span_arm() != KERN_SUCCESS);
+            if (!strcmp(argv[2], "changed")) {
+                vm_address_t spare = title_spare;
+                title_spare += 0x4000;
+                assert(ideck_title_release_spare() == KERN_INVALID_ADDRESS);
+                title_spare = spare;
+                assert(validate_hold_locked(spare, spare_bytes, spare_tag, false) == KERN_SUCCESS);
+                assert(ideck_title_release_spare() == KERN_INVALID_ARGUMENT);
+                assert(ideck_title_span_arm() != KERN_SUCCESS);
+                return 0;
+            }
+        }
+        assert(ideck_title_release_spare() == (expected ? KERN_SUCCESS : -1));
+        assert(!title_spare && ideck_title_release_spare() == KERN_INVALID_ARGUMENT);
+        assert(ideck_title_span_arm() == KERN_SUCCESS);
+        assert(ideck_title_span_on_reserve() == KERN_SUCCESS);
+        return 0;
+    }
     assert(ideck_title_span_on_reserve()!=KERN_SUCCESS);
     assert(ideck_title_span_gap()==-1);
     assert(ideck_title_span_arm()!=KERN_SUCCESS);

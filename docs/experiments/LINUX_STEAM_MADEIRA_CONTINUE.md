@@ -1,4 +1,95 @@
 
+## Air 4, December 25 — 233 installed, CEF failed before Play
+
+One new condition after 232. For a 256 through 511 MiB early pool,
+hold another 256 MiB at an OS-selected address without access. Check
+identity, extent, tag and protections before releasing it once at
+pool admission. No changes to the 1280 MiB hold or executable checks.
+Eight HOST sizes, two changed mapping controls and twelve concurrent
+trials passed. Not evidence of alias placement on Air.
+
+Lab and Helper signed and verified. All 1036 IPA entries checked.
+The first owner comparison encountered different /var spellings and
+the helper. Fresh screen saver and terminal checks identified the
+obsolete 232 owner. Only the Lab was ended, its helper exited.
+Checked the background prewarm twice on Home with stale 232 receipts.
+Backed up 13 verified caches (595773471 bytes), checked live hashes,
+temporarily removed them for in-place install and restored every
+digest and timestamp. Available bytes 439037952 before, 1085886464
+at install and 460095488 after restore. No uninstall. Manifest matched.
+
+Cold PID 84507. 2 GiB and 1280 MiB holds succeeded. Steam updated
+and verified at 04:23:34 UTC December 26, logged on at 04:24:30,
+retained wave 2. Big Picture Recent Games responded to one Ratatan
+card tap after an artwork change stopped an earlier input. Two
+pointer jobs, no failures. Detail page showed grey Play, Out of Sync,
+then black and white frames with repeated WebHelper restarts. No
+remote interruption or cloud choice. No credentials entered.
+
+The first 2 MiB native file mmap ENOMEM preceded the first fault by
+about two seconds of sampler time. Guest 291 in WebHelper 286 saw
+clone3 return -11 before a libcef SIGTRAP. Pinned LinuxRunner
+d1419782da2e299fe22f1ddb85c70ae3d1e276b1 can propagate thread start
+failure here. This trace does not identify which allocation failed.
+Subsequent renderer processes 387 and 420 each faulted reading a
+different unmapped address at PC 0xe7fb2cf0, also seen on 78. Do not
+infer an identical cause. At health 100, 87 fallback attempts after
+ENOMEM, 63 mapped, 24 refused for capacity. At 126 the 16 MiB
+reserve had mapped and released 87 of 119, with 32 refusals. Native
+log counts plateaued earlier. Do not count backend lines as extra
+syscalls. Manifest unchanged, 391782400 free bytes at this sample.
+
+There was no preparation or Play on 233 through this observation.
+The 22:37:58 JIT entry predates this launch. Early pool size and
+spare placement are unconfirmed. No title, game exit or return.
+Next discriminate pre-Play VA pressure by bounding the original
+title's early placeholder to the two requested mappings and recording
+actual early and supplemental sizes at startup. Retain the Wine arena,
+title hold, JIT policy and all admission checks. Compare CEF and
+fallback counters before attempting a single Play.
+
+See run83.dec25_b233_air233.
+
+
+## Air 4, December 25 — 232 stopped at the writable JIT pool mapping
+
+PID 83666 wave 2. Linux Steam verified 03:25:07 UTC December 26
+and logged on at 03:26:02. Retained Big Picture accepted one Ratatan
+card selection after a changed frame blocked an earlier tap. Waited for
+the green Play button and confirmed preparation, JIT and one new armed
+attempt against 48 previous. The screen changed before the first Play
+tap could be sent. Observed the Steam screen saver, woke it with one
+neutral pointer tap, then issued exactly one Play on the restored page.
+Out of Sync shown. No cloud choice or remote interruption observed.
+
+AppID 2949320, sequence 1, SDK stage 9 result 0. Only LastPlayed changed
+in the manifest. Prefix bind 0, all three clones returned 0. The signed
+helper enabled JIT. The early placeholder was 352 MiB, already bounded
+at image load by a tag 2 mapping at 0x15e000000. Largest eligible hole
+352 MiB, admission request 256 MiB. RX placed at 0x148000000.
+The RW alias at the hint above RX and then kernel placement both failed
+with KERN_NO_SPACE (3). The earlier 231 placeholder was 624 MiB and both
+mappings succeeded there. The initial layout varies. A single pool fit
+does not guarantee its alias. No evidence connects this refusal to disk
+space or shows the 1280 MiB hold can solve the later section failure.
+
+The matching terminal recorded runtime_preflight_refused, no title
+submission, zero presents, retirement 126 and input resumed. A Game
+Info tap changed the screen on wave 2, pointer jobs 6 to 8, zero failed.
+No game input or normal exit. The Lab remained on this login.
+
+233 tests an additional 256 MiB no-access placeholder only when the
+initial window accommodates one pool but not two. Check the entire
+tagged mapping before releasing it for the allocator. No fixed placement,
+no executable allocation by the hold, no smaller pool and no change to
+Madeira checks. Eight host size boundaries, changed ownership for both
+holds and twelve eight-thread single-release tests passed. Next bind the
+release result to the actual alias outcome. A large early window is a
+control, not evidence that the spare helped.
+
+See run83.dec25_b232_play232.
+
+
 ## Air 4, December 25 — 232 increased the one-shot span, signed and installed in place
 
 Follow-up for 231. The Linux game process log recorded the end of
