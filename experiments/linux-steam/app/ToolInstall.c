@@ -546,6 +546,77 @@ static int install_tool(const struct ideck_tool_payload *p, int use_play_sdk, in
 }
 
 
+#if IDECK_LAB_STABLE_CHANNEL
+#include "NativeKernelLog.h"
+#if !IDECK_LAB_RETAINED_FRONTEND || !IDECK_LAB_NATIVE_LOG || !IDECK_LAB_COMPAT_TOOL
+#error Stable channel control requires the retained Lab, native receipts and compatibility tool
+#endif
+
+// Restore the Lab overlay's missing channel selector once, in the guest VFS,
+// before starting Steam. Never edit the updater manifests or change a selection.
+// The pinned manifest is a scope check only. Steam still verifies its own files.
+static int seed_stable_channel(int *published) {
+    static const char manifest[] = "/Steam/package/steam_client_steamdeck_stable_linuxarm64.manifest";
+    static const char installed[] = "/Steam/package/steam_client_steamdeck_stable_linuxarm64.installed";
+    static const char target[] = "/Steam/package/beta";
+    static const char stage[] = "/Steam/package/.ideck-lab-channel-stage";
+    static const char stable[] = "steamdeck_stable\n";
+    static const unsigned char pin[CC_SHA256_DIGEST_LENGTH] = {
+        0xdd,0x8c,0x64,0x95,0xa4,0xdd,0x51,0x99,0x32,0xc3,0x09,0x3f,0x20,0x45,0x5e,0x1b,
+        0x77,0xaf,0xbd,0xe7,0xa3,0x76,0x20,0x05,0xf2,0xcc,0x15,0xb4,0x4c,0x99,0x0d,0x57
+    };
+    *published = 0;
+    if (!current || current->pid != 1) return _EBUSY;
+    int err = directory("/Steam", 0);
+    if (!err) err = directory("/Steam/package", 0);
+    if (err) return err;
+    struct statbuf st;
+    err = generic_statat(AT_PWD, target, &st, false);
+    if (!err) {
+        if (!S_ISREG(st.mode)) return _EEXIST;
+        // Preserve either spelling of the same selection, including no LF.
+        return matches(target, stable, sizeof stable - 1, 0) &&
+               matches(target, stable, sizeof stable - 2, 0) ? _EEXIST : 0;
+    }
+    if (err != _ENOENT) return err;
+    err = generic_statat(AT_PWD, installed, &st, false);
+    if (err) return err;
+    if (!S_ISREG(st.mode) || st.size <= 0) return _ESTALE;
+    err = generic_statat(AT_PWD, manifest, &st, false);
+    if (err) return err;
+    if (!S_ISREG(st.mode) || st.size != 12582) return _ESTALE;
+    struct fd *fd = generic_open(manifest, O_RDONLY_ | O_NOFOLLOW_, 0);
+    if (IS_ERR(fd)) return (int)PTR_ERR(fd);
+    CC_SHA256_CTX ctx;
+    CC_SHA256_Init(&ctx);
+    unsigned char bytes[4096], digest[CC_SHA256_DIGEST_LENGTH];
+    size_t left = (size_t)st.size;
+    while (left) {
+        size_t count = left < sizeof bytes ? left : sizeof bytes;
+        ssize_t n = fd->ops->read(fd, bytes, count);
+        if (n <= 0 || (size_t)n > count) break;
+        CC_SHA256_Update(&ctx, bytes, (CC_LONG)n);
+        left -= (size_t)n;
+    }
+    int complete = !left && fd->ops->read(fd, bytes, 1) == 0;
+    int closed = fd_close(fd);
+    CC_SHA256_Final(digest, &ctx);
+    if (!complete || closed < 0 || memcmp(pin, digest, sizeof pin)) return _ESTALE;
+
+    int made = 0;
+    err = write_new(stage, stable, sizeof stable - 1, 0, &made);
+    if (!err) err = matches(stage, stable, sizeof stable - 1, 0);
+    if (!err) err = generic_linkat(AT_PWD, stage, AT_PWD, target);
+    if (!err) *published = 1;
+    if (made) {
+        int removed = generic_unlinkat(AT_PWD, stage);
+        if (!err) err = removed;
+    }
+    if (!err) err = matches(target, stable, sizeof stable - 1, 0);
+    return err;
+}
+#endif
+
 static int install_play_probe(const struct ideck_tool_payload *payload,
                                    const void *sdk, size_t sdk_size, int *created) {
     static const char sdk_path[] = "/ideck-diagnostics/play-sdk/libsteam_api.so";
@@ -599,6 +670,15 @@ static int install_play_probe(const struct ideck_tool_payload *payload,
     if (!error) error = install_tool(payload, 1, created);
     if (error && published && !matches(sdk_path, sdk, sdk_size, 0))
         (void)generic_unlinkat(AT_PWD, sdk_path);
+#if IDECK_LAB_STABLE_CHANNEL
+    if (!error) {
+        int published = 0;
+        error = seed_stable_channel(&published);
+        char line[112];
+        snprintf(line, sizeof line, "IDECK_LAB_CHANNEL_V1 error=%d published=%d", error, published);
+        ideck_native_log_line(line);
+    }
+#endif
     return error;
 }
 

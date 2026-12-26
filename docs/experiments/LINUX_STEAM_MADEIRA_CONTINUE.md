@@ -1,4 +1,53 @@
 
+## Air 4, December 26 — stable channel selector control, host only
+
+Read back 237 on iPad13,1, same inactive 88298 receipt at health 35 and
+same newer owner 88481 with Home in front. No new launch or Play. Free
+space samples ranged from 227250176 to 246333440 bytes. Kept all 38
+files in Steam/package. The 35 archives (684007006 bytes) all have
+names in the ARM64 stable manifest, plus metrics, installed inventory
+and manifest. This checks membership, not all archive contents.
+Two USB inventories agreed on both manifest hashes. The device manifest
+matches the private official 1792618285 reference. The 1551136-byte
+installed inventory contains the client path but a plain version string
+was not found. Do not infer a missing or invalid installation from that.
+
+The overlay initially seeds package/beta. It was absent at both reads.
+Steam recorded an empty selection overridden to steamdeck_stable in
+both the 07:20 and 07:43 UTC launches. Each fetched 1792618285, reported
+installed version 0 and extracted packages again. The [DroidDeck ARM64
+channel notes](https://github.com/Droid-Deck/DroidDeck/blob/main/docs/development/arm64-steam-client.md)
+suggest comparing this with a matching selector. No evidence yet of
+when it went missing or that restoring it changes updater behavior.
+
+The default-off --stable-channel-control build option on the Play SDK
+path tests that single difference in guest fakefs before starting Steam.
+A missing selector requires the exact pinned manifest, a nonempty regular
+installed inventory and valid directories. Publish the original overlay
+value by exclusive stage and non-replacing link. Keep an existing stable
+choice intact and refuse conflicts. Steam's ordinary updater and checks
+remain enabled. No live channel, package, game or account edits.
+
+Host ASan/UBSan against pinned LinuxRunner fakefs passed 13 cases each
+with branch and local inputs. An earlier wrapper changed unoptimized
+code even when off. Moved the control inside the guarded code path and
+rechecked the private 237 installer source. The original and disabled
+arm64 iOS objects were byte-identical without debug info. Enabled object
+compiled, missing retained frontend was refused. A private test path
+collision stopped the first revised harness before compiling. Corrected
+the output directory and reran both suites. No combined app build,
+signing, device validation or success claim for this option.
+
+Next get adequate device space outside the Lab. Recheck owner and
+manifest before the pending 237 game.exe stack test. Keep that test
+separate from the optional channel control. Compare cold-start version,
+extraction and channel presence after sign-in with unchanged normal
+update policy before attributing a storage benefit. Neither test
+replaces real game input and normal return to the same Linux login.
+
+See run83.dec26_b237_channel.
+
+
 ## Air 4, December 26 — 237 measured headroom after RX placement
 
 In the isolated title path only, increased the cap on the inaccessible early placeholder by one 16 MiB search step. Measured the adjacent gap once after RX placement and deferred the diagnostic log until after RW placement. No change to 256 MiB pool size, admission, debugger, protection or placement policy. Host allocator model passed 32,832 cases and refused both altered inputs. Same existing app and helper profiles verified. Retired idle 236 after checking changed screensaver artwork. A mistyped private cache script digest stopped a dry gate before changes. Restored the pin from the verified 236 script. Rechecked a Home prewarm and stale health 281 before upgrading. All 13 temporarily offloaded caches returned with the same hashes and mtimes. Manifest matched.

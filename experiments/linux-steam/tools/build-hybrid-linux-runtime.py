@@ -23,6 +23,8 @@ p.add_argument('--metal-drain',action='store_true',help='Track real Metal comman
 p.add_argument('--shared-library',action='store_true',help='Mount a separate app-private realfs Steam library, preserving default /Steam')
 p.add_argument('--owned-http-diagnostic', action='store_true',
                help='Compile the explicit one-shot owned Steam HTTP diagnostic mailbox')
+p.add_argument('--stable-channel-control',action='store_true',
+               help='Restore only a missing stable selector on the pinned ARM64 Steam Play SDK path')
 p.add_argument('--capture-launch',action='store_true',help='Capture one checked native request; response remains125, no game execution')
 p.add_argument('--dock-storage',action='store_true',help='New physical drive_c library layout and metadata mapping only')
 p.add_argument('--register-shared-library',action='store_true',help='Register the shared install location before first Steam guest, retaining prior metadata')
@@ -196,6 +198,7 @@ if a.x11_window_state:
     flags+=['-DIDECK_LAB_X11_STATE=1']
     sources += [lab/'app/X11StateInstall.c']
 if a.x11_state_request:flags+=['-DIDECK_LAB_X11_STATE_REQUEST=1']
+if a.stable_channel_control:flags+=['-DIDECK_LAB_STABLE_CHANNEL=1']
 if a.capture_launch:sources += [lab/'app/GameFilePolicy.c',lab/'app/GameFiles.c']
 if a.dock_storage:
     import re
@@ -245,6 +248,7 @@ for name,data in original['archives'].items():assert hashof(build/name)==data['s
  'sigpipe_policy':'shared-ignore-for-process' if wake_signal == 'SIGURG' else 'exact-per-wave',
  'host_wake_signal':wake_signal,'host_wake_patch_sha256':original.get('host_wake_patch_sha256'),
  'child_subreaper_patch_sha256':subreaper_patch_sha,
+ 'stable_channel_control_enabled':a.stable_channel_control,
  'steam_big_picture_startup_enabled':a.steam_big_picture,
  'steam_session_bus_enabled':a.steam_session_bus,
  'steam_runtime_launcher_enabled':a.steam_runtime_launcher,
