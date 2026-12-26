@@ -1,4 +1,58 @@
 
+## Air 4, December 26 — 234 reached Play, stopped during first module validation
+
+For the retained original title with the executable window held,
+cap the early no-access search at 512 MiB (two 256 MiB mappings).
+Unchanged Wine, FEX, Valve modules and runtime guards. Add a numeric
+startup receipt so a pre-Play failure no longer hides the layout.
+The fixed-gap HOST control passed 32832 cases under ASan/UBSan and
+refused both changed inputs. Run test-title-pool-hold.py against the
+pinned 233 staged JITAllocator.c. title_pool_hold.py transforms only
+that private staged source and its matching HybridLinuxMain.m. The
+prior project hash matched after normalizing exactly nine absolute
+build paths back to 227. The new manifest hashes the actual project.
+
+Deep strict Lab and Helper signatures, existing Air profiles and
+1036 IPA entries verified. At 233 health 204 the fallback counter
+had reached 42 capacity refusals. Rechecked white frames, idle
+PID 84507, two pointer jobs, no Play and unchanged game manifest.
+Retired only that Lab. Two SpringBoard checks matched a prewarm
+and stale health 242. Temporary offload and restore of the same 13
+verified cache files, 595773471 bytes, no timestamp delta. Free
+418238464 then 1035186176 for installation and 418672640 on restore.
+The Ratatan manifest matched. No uninstall or credential handling.
+
+Cold PID 85444, two holds 2147483648 and 1342177280 bytes. Early
+536870912, spare status -1, zero spare bytes. Steam verified 05:09:41
+UTC, logged on at 05:10:35, wave 2. 49 prior attempt directories.
+Unrelated advances of main to 1f4ef9b and 7ebe6be stopped two inputs
+before dispatch. Revalidated each against origin/main without editing
+main. Changing screen saver frames also blocked one tap. A confirmed
+screen saver wake, one Ratatan selection and grey then green Play.
+Prepared the title, verified JIT and exactly one armed directory.
+Sent one Play. Out of Sync shown, no save choice or remote interruption
+observed. Steam recorded AppID 2949320 at 05:21:06. Only LastPlayed
+changed in the first manifest readback.
+
+Sequence 1, SDK stage 9 result 0, prefix bind 0. The matched terminal
+reported steam_compat_module_unconfirmed, module step 10, error 256,
+no clones and retirement 126. This is the first module metadata/read
+block, before JIT pool admission. The code captures no error domain or
+underlying errno there. The on-Air steamclient64.dll read back at
+26547864 bytes with the expected digest. No evidence of a changed
+binary. Health 98 had zero fallback attempts and the native snapshot
+had zero MMAP_FAILURE or GUEST_FAULT records. These results do not
+prove the cap alone prevented the earlier failure.
+
+No Wine title submission, zero presents. Same wave accepted Game Info
+with pointer jobs 6 to 8, zero failed. A responsive failed-launch
+return is not a game exit. Next separate metadata from open, fstat,
+read and digest verification, streaming the pinned modules in bounded
+chunks to avoid needing a contiguous whole-file buffer.
+
+See run83.dec26_b234_air234.
+
+
 ## Air 4, December 25 — 233 installed, CEF failed before Play
 
 One new condition after 232. For a 256 through 511 MiB early pool,
