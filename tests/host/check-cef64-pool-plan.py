@@ -25,7 +25,7 @@ program = r'''
 import Foundation
 typealias vm_address_t = UInt
 enum Test {
-''' + function('poolDividers(') + '\n' + function('fragmentedKeep(') + '\n' + function('poolRunSize(') + '\n' + function('firstFitOutsideWindow(') + '\n' + function('cef64KeepsLowPoolFree(') + r'''
+''' + function('poolDividers(') + '\n' + function('fragmentedKeep(') + '\n' + function('poolRunSize(') + '\n' + function('steerPartialWindow(') + '\n' + function('firstFitOutsideWindow(') + '\n' + function('cef64KeepsLowPoolFree(') + r'''
 static func plan(_ holes: [(base: UInt, size: UInt)], _ wanted: Int,
                  _ env: [String: String], _ splitValue: String = "1",
                  _ windowHeld: Bool = true, _ pairOff: Bool = false)
@@ -90,6 +90,64 @@ assert(fallback([(0x130000000,640*M),(win.upperBound+1024*M,656*M)]) == 656*M)
 assert(fallback([(0x131000000,688*M)]) == 688*M)
 assert(fallback([(win.upperBound,688*M)]) == 688*M)
 assert(fallback([]) == 688*M)
+// Build 791 cold start. The largest hole begins 36 MiB inside the
+// window. A single first-fit request would consume C and lose B.
+let cold: [(UInt, UInt)] = [(0x11fd88000,575*M),(0x145c00000,608*M),(0x16c288000,317*M)]
+assert(fallback(cold,704*M) == 512*M)
+var held = [UInt: UInt]()
+func steer(_ runs: [(UInt, UInt)], _ wanted: UInt = 704*M, failAt: UInt? = nil,
+           pages: Bool = false) -> UInt? {
+    held.removeAll()
+    let plan = Test.steerPartialWindow(runs, window: win, ceiling: 0x180000000,
+                                      wanted: wanted, pageFit: pages, reserve: { base, size in
+        if base == failAt { return false }
+        assert(held[base] == nil)
+        held[base] = size
+        return true
+    }, release: { base, size in
+        assert(held.removeValue(forKey: base) == size)
+    })
+    assert(held.count == (plan?.pins.count ?? 0))
+    return plan?.size
+}
+assert(steer(cold) == 560*M)
+assert(held == [cold[0].0:575*M,cold[1].0:36*M])
+assert(steer(cold, pages:true) == 572*M)
+assert(steer(cold, failAt:cold[1].0) == nil && held.isEmpty)
+assert(steer(cold, failAt:cold[0].0) == nil && held.isEmpty)
+assert(steer([cold[1]],512*M) == 512*M && held.count == 1)
+assert(steer([cold[1]]) == nil)
+assert(steer([cold[1],(0x17c000000,317*M)]) == nil)
+assert(steer([cold[1]],608*M) == nil)
+assert(steer([(win.upperBound,704*M)]) == nil)
+assert(steer([(win.lowerBound-M,704*M)]) == nil)
+assert(steer([(cold[1].0,36*M),cold[2]]) == nil)
+assert(steer(cold,240*M) == nil)
+assert(steer([],0) == nil)
+assert(steer(cold,UInt.max) == nil && held.isEmpty)
+assert(steer(failed,688*M) == 624*M)
+assert(held == [failed[1].0:68*M]) // the smaller lower run cannot win
+// Sweep the free suffix independently of the usable bytes above it.
+// The selected size, eligibility for B and first-fit destination must be
+// invariant under changes inside the window.
+for suffix: UInt in [1, 16, 36, 64, 127] {
+    for usable: UInt in 240...720 {
+        let boundary = win.upperBound - suffix*M
+        let holes = [(UInt(0x119000000),600*M),(boundary,(suffix+usable)*M),
+                     (UInt(0x176000000),160*M)]
+        let result = steer(holes)
+        let a = min(704, usable/16*16)
+        let b = 704-a
+        if b == 0 || (64...160).contains(b) {
+            assert(result == a*M)
+            assert(held[boundary] == suffix*M)
+            assert((held[holes[0].0] != nil) == (600 >= a))
+        } else {
+            assert(result == nil && held.isEmpty)
+        }
+    }
+}
+print("PASS partial image window, first-fit pins, rollback and split budget")
 let page: UInt = 16384
 for request: UInt in [page, 64<<20, 112<<20, 256<<20] {
     for count: UInt in 0...8 {

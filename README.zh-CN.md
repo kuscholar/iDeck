@@ -31,6 +31,8 @@ Valve 真正的 Windows Steam Big Picture，以及部分兼容的 PC 游戏，�
 [SHA256SUMS](https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/SHA256SUMS) ·
 [更新说明](docs/release/RELEASE_NOTES_ALPHA7.md#中文)
 
+[Alpha 8 候选版说明](docs/release/RELEASE_NOTES_ALPHA8.md#中文) · [验证记录和局限](docs/release/ALPHA8_VALIDATION.md)
+
 在一台运行 iOS 27 的 iPhone 15 Pro Max 上，Build 791 测试版在同一 Steam 会话中连续五次进入 Crab Game 3D 主菜单。每次正常退出后均自动恢复 **Play**，云同步完成。第五次退出后仍可切换游戏信息和动态。另一次启动因 JIT 池容量不足，在登录前卡住。[真机记录与限制](docs/release/ALPHA7_VALIDATION.md)
 
 **从 Alpha 6 升级**时，先备份本地存档，确认 Steam 云同步完成。继续使用原签名账号和应用标识符覆盖安装，保留 JIT 扩展与 Memory+。请勿卸载。现有 Steam64 通过检查后可以跳过安装，直接重新启用 JIT。[iLoader 升级步骤](docs/JIT.md#updating-ideck-with-iloader)
