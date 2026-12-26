@@ -406,7 +406,7 @@ private final class LabOwnedTitlePath {
 
     // Read the pinned length in small pieces. A native read error, an
     // unexpected length and a changed digest are all terminal for this Play.
-    private static func verifyModule(_ path: String, under parent: Int32 = AT_FDCWD,
+    private static func verifyModule(_ path: String, under parent: Int32,
                                      size: Int, pin: String, copy: FileHandle? = nil,
                                      progress: (Int) -> Void = { _ in }) throws {
         progress(0)
@@ -445,33 +445,42 @@ private final class LabOwnedTitlePath {
     // Anchor traversal at the app-owned support directory. The system may
     // expose the container through an alias. Reject links in every relative
     // directory and in both leaf names, even when a path changes mid-copy.
-    private static func publishModule(from source: URL, to target: URL, under support: URL,
-                                      size: Int, pin: String, report: (Int32) -> Void = { _ in }) throws {
+    private static func moduleParent(_ url: URL, under support: URL) throws -> Int32 {
         let directory = O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW
         let base = open(support.path, directory)
         guard base >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
         defer { close(base) }
-        func parent(_ url: URL) throws -> Int32 {
-            let prefix = support.pathComponents
-            let parts = url.pathComponents
-            guard parts.starts(with: prefix), parts.count > prefix.count,
-                  parts.dropFirst(prefix.count).allSatisfy({
-                      !$0.isEmpty && $0 != "." && $0 != ".." && !$0.contains("/") && !$0.utf8.contains(0)
-                  }) else { throw POSIXError(.EINVAL) }
-            var current = dup(base)
-            guard current >= 0 else { throw POSIXError(.EIO) }
-            for part in parts.dropFirst(prefix.count).dropLast() {
-                let next = openat(current, part, directory)
-                let code = errno
-                close(current)
-                guard next >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: code) ?? .EIO) }
-                current = next
-            }
-            return current
+        let prefix = support.pathComponents
+        let parts = url.pathComponents
+        guard parts.starts(with: prefix), parts.count > prefix.count,
+              parts.dropFirst(prefix.count).allSatisfy({
+                  !$0.isEmpty && $0 != "." && $0 != ".." && !$0.contains("/") && !$0.utf8.contains(0)
+              }) else { throw POSIXError(.EINVAL) }
+        var current = dup(base)
+        guard current >= 0 else { throw POSIXError(.EIO) }
+        for part in parts.dropFirst(prefix.count).dropLast() {
+            let next = openat(current, part, directory)
+            let code = errno
+            close(current)
+            guard next >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: code) ?? .EIO) }
+            current = next
         }
-        let src = try parent(source)
+        return current
+    }
+
+    private static func verifyStagedModule(_ url: URL, under support: URL,
+                                           size: Int, pin: String,
+                                           progress: (Int) -> Void = { _ in }) throws {
+        let parent = try moduleParent(url, under: support)
+        defer { close(parent) }
+        try verifyModule(url.lastPathComponent, under: parent, size: size, pin: pin, progress: progress)
+    }
+
+    private static func publishModule(from source: URL, to target: URL, under support: URL,
+                                      size: Int, pin: String, report: (Int32) -> Void = { _ in }) throws {
+        let src = try moduleParent(source, under: support)
         defer { close(src) }
-        let dst = try parent(target)
+        let dst = try moduleParent(target, under: support)
         defer { close(dst) }
         let input = source.lastPathComponent
         let output = target.lastPathComponent
@@ -541,7 +550,7 @@ private final class LabOwnedTitlePath {
                   try source.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true,
                   try source.resourceValues(forKeys: [.fileSizeKey]).fileSize == size
             else { throw POSIXError(.ESTALE) }
-            try Self.verifyModule(source.path, size: size, pin: pin) { step in
+            try Self.verifyStagedModule(source, under: support, size: size, pin: pin) { step in
                 self.moduleStep = 100 + 10 * index + step
             }
             copies.append((source, target, size, pin))
@@ -556,7 +565,7 @@ private final class LabOwnedTitlePath {
             }
             moduleStep = 40 + index
             guard target.resolvingSymlinksInPath().path == target.path else { throw POSIXError(.ESTALE) }
-            try Self.verifyModule(target.path, size: size, pin: pin)
+            try Self.verifyStagedModule(target, under: support, size: size, pin: pin)
         }
         moduleStep = 50
         try requireOwner()

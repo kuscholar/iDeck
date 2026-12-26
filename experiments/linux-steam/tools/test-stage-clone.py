@@ -30,18 +30,18 @@ enum Probe {
             SHA256.hash(data: b).map { String(format: "%02x", $0) }.joined()
         }
         var steps: [Int] = []
-        try verifyModule(input.path, size: bytes.count, pin: pin(bytes)) { steps.append($0) }
+        try verifyStagedModule(input, under: root, size: bytes.count, pin: pin(bytes)) { steps.append($0) }
         precondition(steps == [0, 1, 2, 3])
         let failed = root.appendingPathComponent("failed")
         for size in [1, 65535, 65536, 65537, 131072] {
             let part = bytes.prefix(size)
             try part.write(to: failed)
-            try verifyModule(failed.path, size: size, pin: pin(part))
+            try verifyStagedModule(failed, under: root, size: size, pin: pin(part))
             for wrong in [size - 1, size + 1] {
-                do { try verifyModule(failed.path, size: wrong, pin: pin(part)); fatalError("wrong size") }
+                do { try verifyStagedModule(failed, under: root, size: wrong, pin: pin(part)); fatalError("wrong size") }
                 catch { precondition((error as NSError).code == Int(ESTALE)) }
             }
-            do { try verifyModule(failed.path, size: size, pin: pin(bytes)); fatalError("wrong digest") }
+            do { try verifyStagedModule(failed, under: root, size: size, pin: pin(bytes)); fatalError("wrong digest") }
             catch { precondition((error as NSError).code == Int(ESTALE)) }
         }
         func reject(_ s: URL, _ t: URL, _ reference: Data) {
@@ -60,10 +60,39 @@ enum Probe {
         try fm.createSymbolicLink(at: link, withDestinationURL: input)
         reject(link, root.appendingPathComponent("unexpected"), bytes)
         reject(input, link, bytes)
-        do { try verifyModule(link.path, size: bytes.count, pin: pin(bytes)); fatalError("link") }
+        do { try verifyStagedModule(link, under: root, size: bytes.count, pin: pin(bytes)); fatalError("link") }
         catch { precondition((error as NSError).code == Int(ELOOP)) }
         let alias = root.appendingPathComponent("alias")
         try fm.createSymbolicLink(at: alias, withDestinationURL: root)
+        // The container alias can precede support. Aliases below support must fail.
+        let support = root.appendingPathComponent("support")
+        try fm.createDirectory(at: support, withIntermediateDirectories: false)
+        let viaAlias = alias.appendingPathComponent("support")
+        let fixture = viaAlias.appendingPathComponent("fixture")
+        try bytes.write(to: fixture)
+        do { try verifyModule(fixture.path, under: AT_FDCWD, size: bytes.count, pin: pin(bytes))
+            fatalError("absolute alias") }
+        catch { precondition((error as NSError).code == Int(ELOOP)) }
+        try verifyStagedModule(fixture, under: viaAlias, size: bytes.count, pin: pin(bytes))
+        let staged = viaAlias.appendingPathComponent("staged")
+        // Keep publication's independent canonical-path requirement.
+        do {
+            try publishModule(from: fixture, to: staged, under: viaAlias, size: bytes.count, pin: pin(bytes))
+            fatalError("noncanonical publication")
+        } catch { precondition((error as NSError).code == Int(ESTALE)) }
+        try publishModule(from: support.appendingPathComponent("fixture"),
+                          to: support.appendingPathComponent("staged"),
+                          under: support, size: bytes.count, pin: pin(bytes))
+        try verifyStagedModule(staged, under: viaAlias, size: bytes.count, pin: pin(bytes))
+        func refusePath(_ file: URL, under base: URL) {
+            do { try verifyStagedModule(file, under: base, size: bytes.count, pin: pin(bytes)) }
+            catch { return }
+            fatalError("unexpected path")
+        }
+        refusePath(alias.appendingPathComponent("source"), under: root)
+        refusePath(input, under: support)
+        refusePath(support.appendingPathComponent("../source"), under: support)
+        refusePath(alias.appendingPathComponent("source"), under: alias)
         reject(input, alias.appendingPathComponent("escaped"), bytes)
         reject(input, root.appendingPathComponent("mismatch"), Data(repeating: 0, count: bytes.count))
         reject(alias.appendingPathComponent("source"), root.appendingPathComponent("unexpected"), bytes)

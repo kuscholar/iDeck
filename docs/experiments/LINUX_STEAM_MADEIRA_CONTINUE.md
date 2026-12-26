@@ -1,4 +1,19 @@
 
+## Air 4, December 26 — 236 tested support-relative module reads
+
+After the 235 failure and successful Game Info interaction, Steam later went blank at idle. Webhelper recorded a crash marker at 05:56:42 UTC. The 16 MiB shared fallback had two capacity refusals by health 135. No causal attribution to either the display change or the earlier open error. The first screen comparison stopped retirement. Two later checks confirmed the same blank frame, terminal 126, unchanged input, app ownership and no new launch. Only 235 PID 86051 was retired. A Home prewarm caused a second stop before two consistent Home checks and upgrade.
+
+Reused publication's support-relative traversal for both SHA-256 passes. The first synthetic host test encountered ESTALE when it also asked the publisher to accept a noncanonical destination. Kept that refusal, isolated publication to canonical paths and tested reading through the alias above support separately. The old absolute read reproduced ELOOP on this fixture. Relative reads passed while nested links and paths outside support failed. Real APFS publication, five exclusive fallbacks and five refusals passed. The signed app and helper used unchanged Air profiles. All 13 temporary cache files were restored with identical bytes and mtimes. The game manifest survived upgrade. PID 86683 started Linux at 06:07:01 UTC with the same 2048, 512 and 1280 MiB reservations.
+
+Logged on 06:11:42 UTC without new credentials. 51 prior attempts. Ratatan selected in Big Picture, native Prepare and JIT, one armed directory, exactly one Play. Steam recorded AppID 2949320 at 06:20:32. Cloud out of sync shown without a save choice or remote interrupt observed. Only LastPlayed changed in the manifest readback. Linux SDK stage 9 init 0. Prefix bind 0, module step 60, clones [0,0,0], error 0. All three published DLLs independently read back with their pins. The support-relative fix passed where 235 had ELOOP.
+
+Preflight saw only one gap at least 64 MiB, 512 MiB at 0x148000000. Executable window held, 256 MiB requested and RX at 0x148000000. RW retries at 0x158000000 and kernel placement both returned 3. No spare. Terminal runtime_preflight_refused, retirement 126, zero presents, no title submit. No Windows game or normal exit. One AFC health pull failed with UnknownError and the next succeeded. Input resumed on the same wave. Game Info responded with pointer jobs 4 to 6, no failed jobs, no new logoff through health 111.
+
+The pre-RX census alone cannot establish usable space after RX. Next measure the adjacent gap immediately before RW placement and compare one extra 16 MiB placeholder increment with the exact 512 MiB cap. Keep the 256 MiB request, admission and all non-overwrite checks.
+
+See run83.dec26_b236_air236.
+
+
 ## Air 4, December 26 — 235 isolated ELOOP before the first module read
 
 Tested bounded 64 KiB SHA-256 streaming with distinct open, stat, read and digest steps. The host passed 26,547,864-byte synthetic publication, five chunk edges, bad sizes/digests, exclusive clone and fallback, and link refusals. The first private admission script pinned an old main revision. Verified main at 7ebe6bec74221fa124f0835e4106f3073ca4e156 and rechecked the same signed app, helper and Air profiles. Only terminal 234 was retired. Rotating Steam artwork and an intervening Home prewarm each stopped a check before a fresh observation. All 13 temporarily moved caches returned with verified bytes and timestamps.
