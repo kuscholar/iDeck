@@ -21952,6 +21952,127 @@
     }
   },
   "run83": {
+    "dec27_b242_air": {
+      "source": "6879840b8699d5e1b0768e17d034e5d9e94ef3c9",
+      "device": "iPad13,1",
+      "build": 242,
+      "accepted_cycles": 0,
+      "inherit_inputs_from": "dec27_b239_air.build241",
+      "input_overrides_sha256": {
+        "LabTitleReserve.inc": "942491345610da9337e548c2c4aa10bc464018b36cdf16f8e643d179b8055750",
+        "project.pbxproj": "f824e4779cdd4a80915efa14809060ba7cb55c2b6e21c925f1fb110e31be70cc",
+        "build.py": "b6b11886300ee1034f3806dcef6be6d02ae0377bf24a7f5c6b25211b117d07c2",
+        "preflight.py": "0a6d944a499c0aaff1f470cb2cd4ec071f3b5f7d4ccfca92e323fdd4242979f1"
+      },
+      "control": "1440 MiB held, 64 MiB loader gap requested as on 241",
+      "files_sha256": {
+        "preparation.json": "e669eeb59cce8e46ff41b2d38dfa61d107d26bcdb8dac4edccb47b3a4b5be8fe",
+        "build-result.json": "f161ea85c2a3a8ac2f901fcee4235eacb2f9c526983f6e0518d89efff7133286",
+        "package-validation.json": "e56293f1eb6a8e994546309c87da1aa498255b8183e40fcfaef73062ddfaeb65",
+        "signed-owned-control/Madeira.app/Madeira": "85fe3dc1b94ce36c80b8cc52302ff9950f28e2e03019a098c0ced5b5c06f7b3d",
+        "signed-owned-control/Madeira.app/PlugIns/MadeiraJITHelper.appex/MadeiraJITHelper": "1f9e5cdba4c6a52c980b2be53f32a1025747fc23a63ca55c08be7856e9fc1743"
+      },
+      "stage_sha256": {
+        "LabTitleReserve.inc": "942491345610da9337e548c2c4aa10bc464018b36cdf16f8e643d179b8055750",
+        "title-span-control.c": "c9493db8975ec0b9afaec288e7d623147f8fb499001c897d251c7ef8d0c9a354",
+        "spancheck": "5ecbfd7897597f901b7982def8a398e6f0958f33ed61d5cc0bd671b2bdda1e79",
+        "linkage.py": "bb8dfc039caa9a3ebb64c8a2cdcf8146e7fcba4b6b9aeed2dfd8dc1482616019",
+        "signed-map.json": "f62b6b8beec8e88df9fcd58a5608c710daaba393228139d6189aef17a9e48682",
+        "unsigned-map.json": "729fc200757bb10cc0348de3bc7903eb373582739e64f3011ca0b0f8cfee4b68"
+      },
+      "archive_sha256": "aefc259a901c8d7adb71e8782d4f03ccaea8167a422b7fb8faa21bd467daf45f",
+      "ipa_sha256": "6dd183d8fd85f868f5c1b491ce7b0482db0b4a60663a56aa40a02aff79dc19bd",
+      "startup": {
+        "pre-startup.json": "0d31afdae0ee8f4c6bfba678c080c6daae104f89fc1fdf9b6b6fcab53c50e384",
+        "first-startup.json": "3d68467538497a6ec58763cb58bad12427864e12a75204fc28a56f483982e849",
+        "first-health.json": "6ffc2c581c283fa2f6b9aa55df791052bf12acd111b8b4d2e67b75c5b9262db5",
+        "post-game.private": "270b02226298ae622f13b6f43d5b1b472e48901e33f3f2b10066b9a48446686d"
+      },
+      "pre_upgrade": {
+        "before.jpg": "7ad61f52a876d85ec4a1dfa1b671847a5c7fa7f986d4e1886e3e6e70fa1f24d4",
+        "recent-health.json": "72d6e39635f7fed2dafd36cf98ded77f19f97f1e47d87b52365e2a98e54d309e",
+        "terminal.json": "54453db3e7d498f4b33db3310811c56890a1856b9a65c607b3f815182483a974"
+      },
+      "cold_shm": {
+        "status": 0,
+        "eligible": 2,
+        "removed": 2,
+        "scanned": 43,
+        "bytes": 52428832,
+        "native_sha256": "95d53b5d0912ecc354b438390275a822cc86ee544f7d782e981fabe5c666dad6"
+      },
+      "observed": {
+        "login_utc": "2026-12-27T06:43:46Z",
+        "connection_sha256": "b56be9fe226f81701071bc74deee82accee4bff7505cd8a65bc3692d8fe15528",
+        "baseline_sha256": "233a0382ae509249af4beb5b207fcb695b37fff3cb5526a212053002b97ce0af",
+        "previous_directories": 57,
+        "fresh": 1,
+        "prepare_sha256": {
+          "current-health.json": "686bdf98d0faacfd0502b00dc6ecc8541aa6b5c19109157487128cb30a40db26",
+          "prep.json": "5064705018ff7ac14667721e9828650868717d7fe0c8ec1d088ae88d2dbce09a",
+          "final.private": "270b02226298ae622f13b6f43d5b1b472e48901e33f3f2b10066b9a48446686d",
+          "new.private": "10a0fb13c1016865fb53ffebb50887c10dab99af596f6f6b039370ec5b700de7"
+        },
+        "views": {
+          "home": {
+            "health": 45,
+            "pointers": 0,
+            "sha256": {
+              "current-health.json": "bfa199cd543e000b61e9f7bea8fee19de0e24ec26b968e76b6754fde31724347",
+              "after.jpg": "bb9117b150a806591dcfa8cb2cc1a4096a0d349c6cd0b669763f63da7b463d59"
+            }
+          },
+          "card": {
+            "health": 47,
+            "pointers": 0,
+            "sha256": {
+              "current-health.json": "32b3080c04291d09eb3ab63e8a176d2fb43d97c051d692b065915bb1800a483e",
+              "after.jpg": "4618b5c17c5683a055273de0e015248acf4a2ba943a43982ed2f5db3941b73c0",
+              "before.jpg": "8fc03b5236199eea9819b6a834fc1d70230012ba665a4ab1b13aab6c92d1289b",
+              "second.jpg": "8fc03b5236199eea9819b6a834fc1d70230012ba665a4ab1b13aab6c92d1289b"
+            }
+          },
+          "transition": {
+            "health": 51,
+            "pointers": 2,
+            "sha256": {
+              "current-health.json": "3ef647fbca3b0be477ed729b129e26eaedfff827a142ea501293605ed22a7e17",
+              "after.jpg": "47f3d70d88fc5b0883546f68431bfbc8a10607d94ac5addd8d368e62bb33dfd0"
+            }
+          }
+        },
+        "prepare_view_sha256": {
+          "current-health.json": "e020b53388b18d2f586abc67a8a7ce034d41424401e7f003ffb56ba108deee87",
+          "before.jpg": "8809f66a5cb795fd4a89b58c81e5f50f31543dfd9f21e7614fd24eeb47f9c99e",
+          "second.jpg": "8809f66a5cb795fd4a89b58c81e5f50f31543dfd9f21e7614fd24eeb47f9c99e",
+          "tap.txt": "9f01e71361619155385101a62a656a9c92eb9dcc67c95e2df071638b0df5957a",
+          "prompt-status.txt": "dbdbda5544101eb722ef68d6b98f48c944e083b4fa28df2d826aeac5a1fc3190"
+        },
+        "stage": 1,
+        "status": 0,
+        "arm_receipt_available": false,
+        "sdk_sequence": 0,
+        "submitted": 0,
+        "play_count": 0,
+        "post_storage_bytes": {
+          "static": 533565440,
+          "dynamic": 6974001152,
+          "free": 10824556544
+        },
+        "terminal": {
+          "ips_sha256": "0298f1a6e25b979fdf89fdeb867aa0ec582a4a9d39cf9a3f9e3abf676080f358",
+          "native_sha256": "32b2c2860efe172cc5786ae0ce14b6ffad0f0f4695e4c75e6227b50148a1e577",
+          "type": "EXC_BAD_ACCESS",
+          "thread": 0,
+          "signal": "SIGSEGV",
+          "location": "QuartzCore CA::AttrList::copy_() +120 during UIAlertController layout",
+          "utc": "2026-12-27T06:48:15Z",
+          "last_footprint_bytes": 1596920168,
+          "address_space_at_fault_unknown": true
+        },
+        "gameplay_qualified": false
+      }
+    },
     "dec27_b239_air": {
       "source": "cfb83bbf3629dcbc232e8b6fa120e0851c5df886",
       "device": "iPad13,1",

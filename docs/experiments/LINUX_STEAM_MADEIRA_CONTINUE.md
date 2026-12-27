@@ -1,3 +1,44 @@
+## Air 4, December 27 — Build 242 failed while presenting the JIT prompt
+
+Keep 241 as the loader control. On disposable copies only, changed
+title_span_bytes from 1280U to 1440U MiB in tests/LabTitleReserve.inc
+and the expected retained size from 1216ULL to 1376ULL MiB in
+tests/title-span-control.c. The 64 MiB loader tail and launch flags
+stayed the same. All ten host ASan/UBSan span controls passed.
+
+Matched both signed executables and profiles. A lost HTTP/2 foreground
+reply stopped the first precheck. A fresh check showed the idle 241
+Steam screensaver, the same joined error and six pointer jobs. Upgraded
+only that Lab in place. Discarded the residual 241 startup as evidence.
+Home with no Lab owner preceded the new 242 launch. Its new receipt and
+sole owner matched. The cold scan again removed two stale files, totaling
+52,428,832 bytes. The game manifest matched before and after preparation.
+Lab usage was 7,507,566,592 bytes after the run. Air free space was
+10,824,556,544 bytes. Keep live files until eligible at cold start.
+
+The title hold succeeded at 1,509,949,440 bytes. Steam logged on at
+06:43:46 UTC without interaction. In Big Picture one card tap from
+Recent Games moved to Ratatan with two pointer jobs. Cloud showed out
+of sync without a conflict choice. No save action. The Lab Prepare tap
+at 06:48:14 UTC produced one new successful stage 1 prefix receipt.
+Both subsequent foreground reads showed Home. No Lab owner remained.
+No Enable JIT tap, arm receipt, Play, SDK request or game submission.
+
+The matching iOS crash report at 06:48:15 UTC records main-thread
+SIGSEGV at address 8 in QuartzCore CA::AttrList::copy_() +120 during
+UIAlertController layout. LabOwnedTitlePath.prepare dispatches
+requestJIT immediately after that receipt. No matching Jetsam report
+in the sampled window. The crash report shows the 1.4G and 2G holds.
+It does not establish remaining usable address space or the cause of
+the invalid access. The last sampled physical footprint was smaller
+than in the successful 241 preparation. No conclusion about the later
+Wine section mapping is possible on this run.
+
+Next keep the 241 loader control and measure the map immediately before
+presenting the JIT alert, including total and largest usable holes,
+before changing reservation timing. Keep the explicit action and all
+admission checks. No qualified cycles. See run83.dec27_b242_air.
+
 ## Air 4, December 27 — Build 239 storage and return control
 
 The old HTTP diagnostic root and the retained Steam guest are separate.
