@@ -21952,6 +21952,676 @@
     }
   },
   "run83": {
+    "dec27_b239_air": {
+      "source": "cfb83bbf3629dcbc232e8b6fa120e0851c5df886",
+      "device": "iPad13,1",
+      "build": 239,
+      "accepted_cycles": 0,
+      "inputs_sha256": {
+        "LabOwnedTitlePath.h": "ec6b45cad773cff08836c6225a57e07ace4748e2facaf6db2b7e9db7b90b509d",
+        "LabOwnedTitlePath.c": "c1a29fef79ed8e5e719e1a7544f5868d0e2e9d533893b0e000b7e2a38c19990d",
+        "LabOwnedTitlePath.swift": "e9ab8606164818e67b8de0d1fb9bc60b799d9712e0629f136fe47cc5c3e15033",
+        "TitlePrefixBinding.h": "c3531e8aa47ba40ee4e82509d4d0cee028f23202f6639a360360d651f2a1267d",
+        "TitlePrefixBinding.c": "cf182e0e1a452c1bcdeea115aedd0791302bffad333e934830790b885eb7d7f9",
+        "WineInitialJoin.h": "088e3de860226d66c125a19e08e3d5cdf8260e661fd5e2be991cb469b7894108",
+        "WineInitialJoin.c": "cac6cf0ca05a650d0484b1acd7aa8cd13cde84bd99463f75ab58ed5eeeaea52e",
+        "owned-title-path.exe": "01d3738f04339f3144698bafebac96061649e431dc1f1dac647cd3e99048585c",
+        "RetainedFrontend.h": "4676cf7d6e5a9ac54493e582a50b7a09a361b0d4b64a19d6ed1f6321d689097b",
+        "ToolInstall.h": "1ef42c64edfa340251628eef4bfe8302d66901ba08dbc8f3347c5ee74a8c6ae7",
+        "LinuxLabRuntime.h": "6bc59f86bf403f92a2e6f76cab73042eeaaba7d9a1f0a573a9751e4e431c80b2",
+        "LinuxSteamViewController.h": "9b4847ea01d94084dfb79faa0d675b66624be093e9a9e35f71a870ed61a2fa8a",
+        "LaunchProtocol.h": "d6719017716ec0e06e228380787c5f061a82e03c0a7a67cfb896b96be8a8ef49",
+        "GameFiles.h": "ab2f9cae907ab01da0c6aa0056865a7976b09dd1fc9abb66e66701f1614f9756",
+        "WindowsLaunchMap.h": "f44c2f1c57a3ed5d731b866dad12847743ed1cc4591ad92a1367c038391dbb92",
+        "WineProcessBridge.m": "b0cab62ecf51076da696c7f680008cf2a178e79b921a54a8bd8cc5429fdb6d54",
+        "WineServerBridge.m": "cb849b79113dc5dcc228e3b0d1ec29614bf0bdcceb6ed4f6e6040008757098fd",
+        "HybridLinuxMain.m": "dd66a4590ab80ade2bfa3a4de7d263d555244c97747b4694023d42a3b4697d56",
+        "Madeira-Bridging-Header.h": "a0707c7d4be7af6c060feb9f8b77257da0a1c25a808cfbf1e697ebcf222eb169",
+        "virtual_ios.c": "8f58806a4f753b7fab24e697f1b1a95cbc24edd13228587404ec652d03d7312b",
+        "libntdll_unix.a": "467f0657b052240a1fb587fd5e802b37601de7e80760e03d3413639b456f1c3b",
+        "env_ios.c": "24678e99b39e78c273908c922e63269442d1c7e55616f9d7151268043574a2d9",
+        "LabTitleReserve.inc": "7f5d635f0c7844517a2dd08084e22111e24a00b93aebdfe434c8496e18cb091d",
+        "stage217.py": "e8467424c47d266a067414aeb7b16fed4a0a92dfbe2f464c34c0c033e93c93af",
+        "SharedFileReserve.o": "bbd58af557e2af9b32c02ed5621a7193f66160996b454e756336e163d4d3bcf9",
+        "SharedFileReserve.c": "ec778373f897be3d390cb12a27613c2d48b3c994044d7c9240c74a18554bf561",
+        "SharedFileReserve.h": "a89ab2b108cc28f543f202f8baeafdb979f030f4d6c5e1b6561a7f322cd7f610",
+        "WinePlayTable.inc": "a6d9f107ebf40b8754b3388986694a63e90427d4f6d5023833dbd8ca958e1960",
+        "LogStore.swift": "65181404960bbd3cef5c1286703a39bfb02aefadb96e3678d1ce441ebb19765d",
+        "JITAllocator.c": "1e91528d350e61883fc28e483f9b93d722600234be6825a0a755b639dfb7af73",
+        "StikJITHelper.swift": "a0d3c887604646750f6513f87d6a6d6372b7ab5a09b536cea826cda9c5ee3616",
+        "lab_pool.py": "3f4c4555bf745ce178dcb3f00cb741dc3284797d9ff22d3bdfda574ff5720703",
+        "WineSDKFirst.inc": "1a62017de3ee4b5f67ba61b2ffe6e29cb9d289b913758ee0eb3485d44195c5b9",
+        "WineDiscoveryFile.inc": "8b100c93083f0a740a79c3b39cc4ec38a015cf2ddce987643491d6444a609d16",
+        "WineClientUnix.inc": "c8c57b2345bc9ce792c7a60d2f485f9341b5211fb3e226f9a84163499de0607c",
+        "ClientUnixTypes.h": "3eb82621bd1918abd257dc2f56e3d9f7c7d0570c5bd10cf62a6858de9c36860d",
+        "PlayPipe.h": "7c7bd1757954be24641240c83b63fa0c4587fbea710c82d29f753c839961d1dd",
+        "PlayQuery.h": "5d0eee5c529f94a15eefa83860fc6cd4ac95728315cc38d1b221dffed8d3a83b",
+        "lsteamclient.dll": "e6d14fbe42db9ff1a19e5e2659afee5da12315a53d2d82de25cee998c3d2dc6c",
+        "lsteamclient.LICENSE": "80fda9147f8ee707cd18d1d6d71b307063fa3a02057a7c789de47f7c003510f1",
+        "tools/check-client-package.py": "6e4e86651fa6269e587929700c320bc2954500eeffe0631be347d8dcd6a84e8d",
+        "tools/client_loader.py": "6d33aec6e72d2ca5669b4d4c09d401eae1013c9341f258f100c32536edc1fbd4",
+        "tools/client_unix.py": "da02adf4aba33dd018815f9aa64653949ca1bd6685e45462e348239209fd3ad4",
+        "LinuxSteamViewController.m": "f00174a06c3086a1f0d37025d3f97da677579d09b9ce0b825d631c178bdedb6a",
+        "LinuxSteamSession.h": "067c5bb01896257c481975ed4ed880011a97104a4cbfa5f0ec8610ab92e00f11",
+        "project.pbxproj": "6d76e133d90854cdcc4c9585b899945f2c908a9ca1173258948c7c687a6cda68",
+        "AirPlayQuery.h": "66a7da65645e71038d84e34831eccaa13bf0433072e86d84960dcdf1f9c3e491",
+        "libideck_linux_frontend.a": "bbb6a5b398bb2752229ef7b045960a01fc9e63024554591cfe17bcb2cc3154a0",
+        "LabBridge.o": "27b05ec8472e0cc49bb603238bfc41a2b1c7ae386c677637681896ec28717cb8",
+        "ToolInstall.o": "9760fe8d364174a48864a12e1b3572a1c5517d7062ce95edc87e0e95783133a8",
+        "GameFilePolicy.o": "a6b90f39b826d1b38a07bd630dd36074007b5b00d6c944d692461e45af8ef8ca",
+        "GameFiles.o": "39ed5825c8472dc181d89cdc60dcc441214ce8b3d78f65677b26466eaa44c661",
+        "SharedSteamLibrary.o": "c8ea02413a8c0faaebada210ef0fb1eb10eb831056d2327eb137a858ae9d0564",
+        "LinuxSteamViewController.o": "27d8078dc1189a7daa55a12792e7ee2ebe0e0a8e6ad86da54f3dc7d45a5eccbe",
+        "LinuxLabRuntime.o": "f079b7682c9c217acb00fd56cafa066d715970e3d9e7e90d36164ca441d2b60e",
+        "RetainedFrontend.o": "17f281cce8af37e069f033b17b5212c6eff5142483146dc10f0b090351db4707",
+        "SharedSteamLibrary.h": "44896366389a5df75bcc34ebe0be63991949681eb6f0a8c8fb4365f26b9f2df0",
+        "TitleStorage.inc": "c3f01a04f092f9a0d32d4bb67b0ccbb89c00949276c031456e8b0e38856801a5",
+        "GameFilePolicy.c": "91a84073c326c86407ce2653eff540d7eee56141ac57d2734f571ce0a4daa081",
+        "LaunchProtocol.c": "7a4bf62c2031f2344b18b4f1f527c0b05d34ff7c8c8a77d408c96de0ff0abd3b",
+        "NativeKernelLog.h": "55355d866e435fcac15d49382f7210d82add7dfb5cc20993a2694370f3eb5e26",
+        "AirPlayQuery.inc": "7599406c2fcb73d1e5a1ca3c7298d06b4b35ce655a2623fdaf4d0b00f420dc0c",
+        "WineLookupNames.inc": "31dc20e6c3e678484e2d73f1f11852f1819c01afd2bdf7bd898ae0fd4d1a74ce",
+        "LabBridge.c": "6a5bf96e003c1eb5129ab8fc0c75e96ccc5ebe2df6042cce3027a26a3e33a45e",
+        "WineClientMap.inc": "88128e382625c57aaac0b74c8bccc0645a3f3793124ffc113e816dda78b7119d",
+        "verify-hybrid-package.py": "1f74f581561d7a8bf2e6855bd73c508c057450da6143a16b35db17acc71b9075",
+        "WineClientSelector.inc": "51b68e9b1b61578ea24d8d638cd562b57146635bccea6010c4d6c9fa4e527e77",
+        "WineLookup.inc": "b40ca1b59e9483f730477f422f3812826ae4202f98c4c7e851103e06cb3806be",
+        "WineClientRegion.inc": "28c06fccc6f917bca762ed297b2e881b1da973fcfda4ddfa08472069aaefb055",
+        "SharedSteamLibrary.c": "fb2c74fc59876ab160fc71cbff301408acb2919824bde106cd6e3916bf661d18",
+        "GameFilePolicy.h": "388b09a7b06a445ba273eca1c555b429d45d1872486e30ed928f650873b1293d",
+        "GameFiles.c": "e4a70a64800d2846215d2278189f9b6be8e315b9eb23fbdfd8c3557b643019cf",
+        "AirClientService.inc": "24b62cbcf6a4c731be484a4527ed3f882e0afa4f0722550461755f54c45a28f8",
+        "ToolInstall.c": "efa33ccc70c4ee2d409e79955a06931e675836b7f4b0bd7e85cdf8108302be1e",
+        "WineRoundSelector.inc": "191eb0e5bd36a4b4daab11f956e9f9776b23ecfffda14e79d2ff142af6f23661",
+        "NativeKernelLog.c": "c1b8f56ffa413ef801f63c060302a638c358d8843b7ee36ac0fdfcc197482276",
+        "WineDiscovery.inc": "92e6427f2fc15322993b12ef9b5cc61060b2df38aeadfb492d6734f7282b88d2",
+        "WineRoundService.inc": "78d4dd3e393279b3195378d6b738990c22ca01e574327b861f89028e0b5e412e",
+        "windows-client-probe.c": "aad14f1e44c819241ad366393d2c8b253c1ea25e86c1eed843d9e57eb5c466bb",
+        "PlayPaired.cpp": "1ae97d0d275fd9745ad4161a0e7984b2bfe83c603acb5ed6c4e6164e0d35ff54",
+        "WineAdapterDirectory.inc": "536883bf1f5f843e5f3f80d56e23083954fc87dbe2bc92b988c5d55eef80d32a",
+        "glibc-start.S": "8aa4011f978a02769f5f647b99783bfabe6df0dd80415060eb88bf27bd9f5b10",
+        "WindowsClientView.inc": "878826441dde568485bbc3b20c6ddc7394c86952348a5d5065d774dbe39e329f",
+        "PlayFactoryWire.inc": "ac65e8a5c140ff11a5558cbb04bfe3b0f5b4330065d92ded365572967059e940",
+        "WindowsPlayEntry.inc": "095cd939bcc8958c07ad34f831589145e1dc6d84bc9dea87489fecd253ba8217",
+        "WindowsFactoryInput.inc": "44480bf95d1895fe9536f23efd9017d4b55db8722c57690b09ccf476882ec882",
+        "LoadedClientFactory.inc": "851a70d2f1bb0d19d46f1648c5447d362cc11f3446dafa1000208b1024e53b6d",
+        "PlayClient017.cpp": "cd42b4bdcf077c5c4e76df547040ee16493c594a262e85063f31962acac80b47",
+        "PlayClientViews.h": "11976d7baf9f3cc72a9206683cec922b675268579ef752494dce5a8393f068f6",
+        "PlayClientViews.inc": "64a092e41f9af94a3d2c3d3cc5c81a3498c66d1535d474077af77fbd4f4718ab",
+        "windows-play-rounds.c": "a0b01e26973ee3ae52d84b445cf2b1a81fb2f6b78fe15b5497bacf1702d4ae3b",
+        "PlayPipeReentry.inc": "0ac5220aae2a31d21d94af71bca8dfc186d2e7e93c065bc6709f33c1017f304e",
+        "compatibility.c": "8b9caab0a23331a4bf793d31b92009f18dda1b23b8004f62287c4bc4f3e596b5",
+        "PlayCallbackScope.inc": "e8c74e5cc3dbe74df0be697582bc3c56c5cf9d96b628004c51037b637e5d1c46",
+        "windows-client-views.c": "97560d1a14f9ce0bebf60d5f9721c728a9406567ecb3ee75a78cabca89841523",
+        "PlayDispatch.h": "51e7c5b7c7feae0e04bf75649b8e35bbd77f90b7c68507ed83d328c4ab9eb906",
+        "PlayRounds.inc": "ca2eb2b2f24a9192553f3c2a2e445ca4fa514a98b7a37fe5a1decf49960e0c89",
+        "PlayFactoryMethod.h": "ed0916ec12c14b079cc1fae32b43bfe346a18ad67a5abafa1410ee366f83968f",
+        "PlayRounds.h": "ea9d376ced665e08b01458a4fa96142d9f7e1a1638f97b9397c5d62d1115853f",
+        "WindowsWineDispatch.inc": "4af8b4a17c9c5846d557aec8b5b24db9cbc75688924b6423ca4d2750425a499c",
+        "PlayPipe.inc": "9ad86e3bbe973da274d3bdd85eb6602db2eb7daf7678d2841d08856f3d48d353",
+        "SteamPlaySDK.h": "4adbc9708aae11e8583ab12f221516effae3f753b0354a42f1b629734a5924df",
+        "steam-launch-sdk-observer.c": "931f5cbf0dffe063c50f5261eaaf4a2f3f35a7a011f65798ead947b9ebfad6b1",
+        "PlayAppsMethod.h": "00d86f4caf18f2af8f15725d87c0d28819940b759aef578cb90d6f4581aee3a1",
+        "PlayFactoryCalls.inc": "2027f5160ec81eb4cf3ec76c52805c5b5dbe0c1a4b209927d6cf447e5d5244da",
+        "PlayDispatch.inc": "074aa7064c13fe2d725c6af5442ffdfde17d7296891dc7294f5b5a35e2cf27ff",
+        "gen.py": "57c56d0efaf1a6bc7523a06fd40fbbff569d56ccfbbcf405d8dcd0c6e52187ff",
+        "assemble.py": "f74e76d76fc72e5025d410c783ddd4fa4af5c4499910644ba904075a0b73cb31",
+        "client017_abi.py": "dea694e48c8e5bcc46217c76f2a1a501873445353c980828f87679992ace2cec",
+        "Client017ABI.h": "d276e913804b98799da10b8e90dc79461507a2f18de24c47e6c58562ea6eddf9",
+        "prepare.py": "233373540f08393da9fd176ec44a1147d1da0d336aed60f447dd65773a61fb11",
+        "native213.py": "ea0dbc7e98f7c9412e2528b76355c4fcc7ed5f961d573c08b2981b293c0c19a3",
+        "client_loader.py": "6d33aec6e72d2ca5669b4d4c09d401eae1013c9341f258f100c32536edc1fbd4",
+        "cross.py": "29555894af4cc2590f00db207477a16f5e86cabb328f2e84af82bfe34028f59b",
+        "guard.c": "67ed2d5dc746cbeea2be2826c16ce128d9c77e470565740facad81d1caa4d7f0",
+        "mode.inc": "5130aa867d809ef076d725346b9eb75c40fd3ac305650633d64a50320b6efa2a",
+        "LabMappingOwnership.inc": "cd639088112b1d63f2048ac49e59f29a7124a4a5802c74f8942dc0d54c313c15",
+        "fresh.py": "a6cb7b99860d4f9df906c7035a8f2f2d496bb3cc543c7332d3b8d21313bbdfc0",
+        "wine.py": "ef73b3f9401a6aa4ff42a07f8309f43cf09171ecac741bffd6e33b5387585a4f",
+        "ntdll.dll": "db85a43627162de1bc17d35cf3a4bb6a56af90e05afe37a368efa2350ce12410",
+        "wine-provider-detach.patch": "db1491c05e69f9a3fd9e694507c516296feced5ce895eddb5612b4049a54c759",
+        "TitleClient.inc": "6d7776410be93e2d9069ebe6a6caad9bd34ae66194e7abfa3552f63c4033a119",
+        "storage.py": "aef865868af9e6cfe7ada11355699428fe98e1bd4baef01a364cf20343ba0692",
+        "compile.py": "0141067ab1bad8a549dadc37a39975a5d87fa1b5991fff25146ef8679850117b",
+        "derive.py": "a99652e750217d269a74502f7f54b32167d38677fcddeb73c4084a0bf02f08d0",
+        "build.py": "9b61fabea896f81374462cec7a75cd734ecc664a2ed4bed5536795c0d93be3f1",
+        "native227.py": "d85dea1418b65d0b79f8d2b08ec4c5daa270cc04d759d1c4b4be7694329241b5",
+        "wrap227.py": "ff919801ccd67441b7fd1b818a860c99a8986724e0aac098975e6c82400e4c32",
+        "stage-play-retirement.py": "1d8ebea2d5639f85ab1702660d7d53b1353425cbf0c636967285a597a3efe672",
+        "libc.so.6": "70fa4c4cf57eabeb96097cce47582d02379c4cd1de3db3e98ade4dd7089a1b13",
+        "title_pool_hold.py": "1bb8e5d25ed611708bd22af9b9df6e8c1b81342bca15f33c429ede6ef66428da",
+        "stage-cold-shm.py": "b61c31c6601aadab02ac433062878d55f62f3b98ef00a5a74c3f043248c082b0",
+        "LabColdShm.inc": "73e39b3dceb68deb09f1b162eb41dee604591b8920cb4c4831e944df2b552714",
+        "preflight.py": "402fd6920021ca954200b17e696553f3036cfc8bc562547561aa42d1ca6e3a90"
+      },
+      "files_sha256": {
+        "cold-shm-control.c": "ba7f4c9f0432effa4eeb0ef7ae7eaaac02ebb66e70c9630f7a20146834d7321b",
+        "LabColdShm.inc": "73e39b3dceb68deb09f1b162eb41dee604591b8920cb4c4831e944df2b552714",
+        "stage-cold-shm.py": "b61c31c6601aadab02ac433062878d55f62f3b98ef00a5a74c3f043248c082b0",
+        "ToolInstall.c": "efa33ccc70c4ee2d409e79955a06931e675836b7f4b0bd7e85cdf8108302be1e",
+        "HybridLinuxMain.m": "dd66a4590ab80ade2bfa3a4de7d263d555244c97747b4694023d42a3b4697d56",
+        "base227.o": "af4003422dbc22da71d778c9129c02b8d8c56dca4904d59a4a2749aa905427c1",
+        "patched.o": "9760fe8d364174a48864a12e1b3572a1c5517d7062ce95edc87e0e95783133a8",
+        "test-shm": "e39089e495cb29084494d1ed4a7c43d1d7bd3da829ea99ff01431c67f2e4b25d",
+        "linkage.py": "bb8dfc039caa9a3ebb64c8a2cdcf8146e7fcba4b6b9aeed2dfd8dc1482616019",
+        "signed-map.json": "417fca8f8d91ec39fb26bb448ea5ed4e6d35e28562ca8d4fa6fed5d15704a69a",
+        "unsigned-map.json": "5b43a88e90d2bf997f07873d545698894bf2d181efb022a033e213835ad78496",
+        "stage-local-ack.py": "c46c2a7bfb3595c47e75b59c552bb9ac7be7348a33719a3a448af0b7b5358067",
+        "check-local-ack.py": "74daef2461eefcb1b61b95c9e01dfe320a393ebff0210ba23eb97ae8910596e6"
+      },
+      "artifacts_sha256": {
+        "preparation.json": "10b51dbf5d7bcf8edd336a5a634d27077aad6ee3434d881db98dc8eae844012c",
+        "build-result.json": "f161ea85c2a3a8ac2f901fcee4235eacb2f9c526983f6e0518d89efff7133286",
+        "package-validation.json": "f3ef64b032369b64b46818f4b56b178e5af6743c2cdcedbcb7c094623da61a72",
+        "signed-owned-control/Madeira.app/Madeira": "3c5c327d47ea7aab968d761283872bd87e7122da80ac54f9b32780bdb8af9de1",
+        "signed-owned-control/Madeira.app/PlugIns/MadeiraJITHelper.appex/MadeiraJITHelper": "3e70c3f8ad510e66441c59770e1528a0ac5ecd2d1ad2183f29e1026a44375a9b"
+      },
+      "unchanged_sha256": {
+        "arm64ec-windows/xtajit64.dll": "a3365a0d47f02efab8b31f4ae178e742769bcb827fd87c41c5db49de25ee590c",
+        "prefix-template.tar.gz": "7fe642c4e07910d5956e43bac243e01fd079c271391f22283dd1e377e876cc9f"
+      },
+      "compatibility_sha256": {
+        "ideck-madeira": "60a29fea2b741efe223b5ed349e3f2f0a5f8322cfd42ebdee63e3fd1148e6def",
+        "steam-runtime-launcher-service": "5ac0d6b7ee54a44b91bb759ea13552caac97e084872969f3ab99b47dab307ba6",
+        "x11-window-state": "5698a971feb2be66468cd65cd1acaabe7e41f7bcc445243b172a8a98fabf61ed",
+        "compatibilitytool.vdf": "d07191480e0e777074f9888087e181b9b72153d2a8d4986dde42a861fe5945b5",
+        "toolmanifest.vdf": "1bf9e84774d6e8e6ca28d1f9f77deca9a295b873d9b4313f36c91787bd445de8",
+        "steam-runtime-launch-client": "50be2d4cc4f7ac171de6fe2ec345764f0e380a218ab9be96cc6f06be541bfb75",
+        "libsteam_api.so": "6010ff5049f0154a270092cb93729f1fc691d28e3b8a6f5fc6f8fcccfbd1e508"
+      },
+      "modules_sha256": {
+        "advapi32.dll": "32e159efd039c92c7463623f0c44b5a219c875ba4bbee4ff087445bbcbc771a5",
+        "kernel32.dll": "91ff5ec8cf5b72ef081f93ee7f16069be15101c9f39b6c3d65b5445e10f5c69b",
+        "ucrtbase.dll": "f43f7110434978853c83ba4d66a6d8d718b8ecd544eae2b4063767675eb83e59",
+        "ntdll.dll": "db85a43627162de1bc17d35cf3a4bb6a56af90e05afe37a368efa2350ce12410",
+        "user32.dll": "a5d21cb52c40c093d35f096573dde0f46672613e4c922874ce8b826ad485a367",
+        "ws2_32.dll": "0d92b310a2c9726fc56aedc506c049ab43280bd7ec3e2a44dc8b023707858590"
+      },
+      "ipa_sha256": "30b8629c6f9dee6d55f8747c434ea86d7b90b4719c3eae54a4995fc8b7a6f96a",
+      "diagnostic_cleanup": {
+        "index_sha256": "f02894c804b8310e59300b7b186daafc991ba5c1a3484fabe75ed2e34c75d13e",
+        "backup_verified": [
+          "f02894c804b8310e59300b7b186daafc991ba5c1a3484fabe75ed2e34c75d13e",
+          4039363245,
+          25076
+        ],
+        "summary": {
+          "removed_files": 25076,
+          "removed_logical": 4038560813,
+          "retained_bytes": 7626832
+        },
+        "before_free": 566894592,
+        "after_free": 4594442240,
+        "after": {
+          "build": "238",
+          "static": 533549056,
+          "dynamic": 13781303296,
+          "shm": 7086950168,
+          "count": 309,
+          "eligible_names": 270
+        }
+      },
+      "host": "ASan/UBSan disarmed plus eleven scenarios, on first call only. No runtime or game claim.",
+      "condition": "Original title small stack, system allocator, joined span cleanup enabled, loader split off.",
+      "air_cleanup": {
+        "upgrade": "238 terminal, foreground Home, previous PID confirmed, 239 in place, no uninstall. Old 238 idle receipt changed before first activation. Rechecked Home and zero owners.",
+        "original_manifest_sha256": "027ae32516438f99809d8774031f2b32b70cafcbfc51f551efc42f9c6c18aa4e",
+        "idle_startup_sha256": "eec206fae1688f68ce58832a2664e02a58fc2b7e20911e084979069dc20860b9",
+        "new_startup_sha256": "12a67dc484ff6fa3d146b7503fde946c1f22e105bc798e1b46254596b3f41e92",
+        "health_sha256": "6166bb31c8f0dff1600c8daf524341ed2be2ce37caea847afacac5fcba049712",
+        "native_sha256": "199f65fdb34e8563554453c12fe3a1469b87273aa04cead4c6165458ba02868c",
+        "before_free": 4536471552,
+        "after_free": 11658485760,
+        "scanned": 311,
+        "eligible": 270,
+        "removed": 270,
+        "logical_bytes": 7077892320,
+        "status": 0,
+        "after": {
+          "build": "239",
+          "static": 533565440,
+          "dynamic": 6698381312,
+          "shm": 9057848,
+          "count": 39,
+          "eligible_names": 0
+        }
+      },
+      "stall": {
+        "last_health": 66,
+        "steam_tid": 120,
+        "syscall": 203,
+        "cycles": 160974216,
+        "identical_samples": 42,
+        "frame_calls": 10,
+        "play": 0,
+        "guest_entries": 102,
+        "instruments": "PID not found, no trace",
+        "sha256": {
+          "native.private": "00d8cb839562e9511baa9bf90db7602e1dc0ef186dceadc1e96f1f24303fa754",
+          "current-health.json": "256f0b052171478ddec6d9adc0a6eb6d595b294bb3f179726ba469d9577d32be",
+          "current-startup.json": "12a67dc484ff6fa3d146b7503fde946c1f22e105bc798e1b46254596b3f41e92",
+          "connection_log.private": "be1b629f79d2c8640d3343d2b9571192a3da571bb3378ae316f8beb2bf9f14ee"
+        },
+        "physical_sha256": "d3b0cb2799231ee8cbe99367bec2f8fe2fc59e0a8c7b2f3955fd3cb5308a56bc",
+        "before_upgrade": {
+          "unchanged_samples": 104,
+          "health": 143,
+          "sha256": {
+            "before.jpg": "4eb76323296881883e420142a177ead550b0c849233f56434266bc24a3a6b99b",
+            "first-health.json": "79a2d283885b6bfc8530c10fc488687948aa8640df826eed75a2990db72d5c80",
+            "native.private": "8aa1c18792d0b2d263f590387066a5e523567d3b039b8e2ef973f4abd94ba29f",
+            "connection.private": "be1b629f79d2c8640d3343d2b9571192a3da571bb3378ae316f8beb2bf9f14ee",
+            "last-health.json": "2e31a95b6f703f5ba1f2e40f2eb59900a6bf95e9fa3944604dac7e2422c54ace"
+          }
+        }
+      },
+      "local_ack": {
+        "hypothesis": "A quick AF_LOCAL close after accept may leave the connector waiting. The sampled syscall alone does not establish this.",
+        "source_sha256": "547b9f0855f6754a723b95943cc5b6a7c098ba550685b7e95c252bfe4f73ab5e",
+        "object_sha256": "7470ab27804a8adfb88390d25f312bd84b1869f98a7b3f3c3bf16663dc612f0f",
+        "previous_archive_sha256": "e82904bea232201d85c00ddf67ee9e47eb14fc7f17fde9888bb018a03affa6c2",
+        "control_cases_per_variant": 13,
+        "stock_text_dump_sha256": "631b7ed77568c28e450bf3509c19b92be0125cfc4c1e5be14a8ee5bc572ee966",
+        "modified_text_dump_sha256": "181fc6046efaefaf3251a70d5795d6d85592c51d5c34582be5b3f41810dbdb76",
+        "changes": {
+          "prior": "e82904bea232201d85c00ddf67ee9e47eb14fc7f17fde9888bb018a03affa6c2",
+          "old_sock": "7470ab27804a8adfb88390d25f312bd84b1869f98a7b3f3c3bf16663dc612f0f",
+          "new_sock": "3151baeb05666e9009648f61294d27fc018bb2c5a073decf233c2f94278f6fb5",
+          "unchanged": 80
+        }
+      },
+      "build240": {
+        "source": "cfb83bbf3629dcbc232e8b6fa120e0851c5df886",
+        "files_sha256": {
+          "preparation.json": "995534dc95109f8cf0204a143b0dc1fe821961d11a045f4d682096a7ecaa087e",
+          "build-result.json": "f161ea85c2a3a8ac2f901fcee4235eacb2f9c526983f6e0518d89efff7133286",
+          "package-validation.json": "7e8c76575b1d43303ba833fdba4a1645884dcfa2374107e42ca1b64c5dcf0e8f",
+          "signed-owned-control/Madeira.app/Madeira": "4d62b5f4c8e0b8547d335b799ee6f8c2b40c1eed1bd78316a554af8bab9cb868",
+          "signed-owned-control/Madeira.app/PlugIns/MadeiraJITHelper.appex/MadeiraJITHelper": "dc1c6590ed8df2dcdd2ad0d5716dbb7341e1b2a0a379106f654de4f05e73a5bb"
+        },
+        "ipa_sha256": "06508b4a25d1f81aee080deab1557dbc8fd1ffa31b661c1de8388d1256f02893",
+        "signed_map_sha256": "1478523190ec07b41cd0f861065351a48df580a8553dd6f12ac4a85ed7d64e4c",
+        "unsigned_map_sha256": "ec66759e0e85d83502e1b431917edcc25da4a2137d38c3a2ae1c8ec06dfeb6dc",
+        "modules_sha256": {
+          "advapi32.dll": "32e159efd039c92c7463623f0c44b5a219c875ba4bbee4ff087445bbcbc771a5",
+          "kernel32.dll": "91ff5ec8cf5b72ef081f93ee7f16069be15101c9f39b6c3d65b5445e10f5c69b",
+          "ucrtbase.dll": "f43f7110434978853c83ba4d66a6d8d718b8ecd544eae2b4063767675eb83e59",
+          "ntdll.dll": "db85a43627162de1bc17d35cf3a4bb6a56af90e05afe37a368efa2350ce12410",
+          "user32.dll": "a5d21cb52c40c093d35f096573dde0f46672613e4c922874ce8b826ad485a367",
+          "ws2_32.dll": "0d92b310a2c9726fc56aedc506c049ab43280bd7ec3e2a44dc8b023707858590"
+        },
+        "startup": {
+          "sha256": {
+            "first-health.json": "b303899fecae03b2daafe6913bb9b8fcce104b433425591a6b5dd5a04ecaeb42",
+            "first-startup.json": "4ef25dacecdb79b58a58599b9dedb15f503f2e99eac1d35a95b50c759d8cbaa5",
+            "post-game.private": "027ae32516438f99809d8774031f2b32b70cafcbfc51f551efc42f9c6c18aa4e"
+          },
+          "native_sha256": "6f13977246eac6e5823622b90e60a5c2dd8b20c3f972e6158521c200a1c45de2",
+          "cold_shm": {
+            "status": 0,
+            "scanned": 41,
+            "eligible": 0,
+            "removed": 0
+          }
+        },
+        "inherit_inputs_from": "dec27_b239_air.inputs_sha256",
+        "input_overrides_sha256": {
+          "project.pbxproj": "ff1fb3c924db8fe8a73aaad8388845f31ec0afec231143576979cd20c49395f1",
+          "build.py": "8ec2a3f5accda29ab0f4a86bf3c9afb58f17d55d29c4812b9aadecdb286976cd",
+          "preflight.py": "fdb3140b11e5bc854c6ea8230d54caa2e901fc70b57222789d370fb6e5b930b0",
+          "stage-local-ack.py": "c46c2a7bfb3595c47e75b59c552bb9ac7be7348a33719a3a448af0b7b5358067",
+          "check-local-ack.py": "74daef2461eefcb1b61b95c9e01dfe320a393ebff0210ba23eb97ae8910596e6",
+          "fs_sock.c": "1502f90c9a4ec9be9d287225c2c5c2bb10c50f13957e53e976291d2650dc9e17",
+          "fs_sock.c.o": "3151baeb05666e9009648f61294d27fc018bb2c5a073decf233c2f94278f6fb5",
+          "libish.a": "aefc259a901c8d7adb71e8782d4f03ccaea8167a422b7fb8faa21bd467daf45f"
+        },
+        "play": {
+          "connection_sha256": "788d5fe5999d63fb793f1dc9a6b0604a95a6c6ff833431e1d25ec0f9fb48eb35",
+          "logged_on_utc": "2026-12-27T06:00:13Z",
+          "local_peer_marker_through_health74": false,
+          "previous_directories": 55,
+          "fresh": 1,
+          "prepare_sha256": {
+            "prep.json": "1f8573b21d63e722987c4f974bfe815f87eeafd6ab1d1cbed388788767b4a0c0",
+            "armed.json": "c09595398a1834e543d8f3359b9a6305b1cc6129d7afff547246f51d06a565d0",
+            "final.private": "027ae32516438f99809d8774031f2b32b70cafcbfc51f551efc42f9c6c18aa4e",
+            "new.private": "33abd0790684975eeb5698c6d99101d8b175e8a0d85c053c6a189cefbdac5c2f"
+          },
+          "terminal_sha256": {
+            "current-health.json": "fe2d57772d5d42a9f853875865d138ca2eae05225e03ff59e3e911051cb42f68",
+            "prep.json": "1f8573b21d63e722987c4f974bfe815f87eeafd6ab1d1cbed388788767b4a0c0",
+            "armed.json": "c09595398a1834e543d8f3359b9a6305b1cc6129d7afff547246f51d06a565d0",
+            "final.private": "c6cd371575fe23b45d0f28f6c560a6f8330ecc87e5ab45f95df80aa49e03e8ef",
+            "new.private": "33abd0790684975eeb5698c6d99101d8b175e8a0d85c053c6a189cefbdac5c2f",
+            "pool.json": "d2589dfe7edc6ef3f87ede8f36982222f1d76744b2d76f021e2f04552a6d27af",
+            "span.json": "b91d25dcb5c29bc0f019b69f351dc0006fc2f805aa37c6e234926885e0e6c091",
+            "title-submit.json": "6b23df6f61f040280e744a56281d0f00d199ea51da41d8a832a3967044c48e91",
+            "terminal.json": "56a8b559e338e0c67fdbcb73697510ebfbff91cb91acc4eb14b3336cfdaf7eb8"
+          },
+          "runtime_sha256": {
+            "native.private": "3ac284707b5d64c895f1cf1cb29a956e0fb380fe958471c9389a42072ea170bf",
+            "wine.private": "4c9dec771d140dcd23f6a14460b42a038d78722bbdf16da1c4e82157ed027290",
+            "connection_log.private": "788d5fe5999d63fb793f1dc9a6b0604a95a6c6ff833431e1d25ec0f9fb48eb35",
+            "gameprocess_log.private": "d27249e8f5a1e44a1c31aff8e4000e39b6776e4d884496cb1f355525311fac9a",
+            "current-health.json": "bbbe77ffcba6daff1a14ab121b311c515583ebc4925ad0eb1d5ac4d25beab840"
+          },
+          "views": {
+            "home": {
+              "health": 41,
+              "pointers": 0,
+              "sha256": {
+                "current-health.json": "de78975644d0138e6fa5056efa1cb8d7f58ed3f89608bafd68a67a6d444f58d3",
+                "after.jpg": "08226549ea002c753508a3b8716a2e18d92f07b3b82e6e2c0bfd8bafc3320fd9"
+              }
+            },
+            "card": {
+              "health": 43,
+              "pointers": 0,
+              "sha256": {
+                "current-health.json": "d74270d9250132d8cdff4df26f2472c275b36fc2a8b288113a23f3c0c5a170d9",
+                "after.jpg": "6b827a755a94aca4a2c4d6e84f47e6d4b64a282e8dab5c8f1edb5fa047fb14ee",
+                "before.jpg": "01ca54506714119895ba70b20e021d34c8356aef8f2fecf0fad692a671e0c3f1",
+                "second.jpg": "9ec34127152a35c5cd62365f3f385da42cd29fa6a590d80fb62b5eb80b8438fa"
+              }
+            },
+            "detail_tap": {
+              "health": 49,
+              "pointers": 2,
+              "sha256": {
+                "current-health.json": "3890c3a60da658734aed015273e7963b7c2e8d6cfcf42112b01bb7efda3f5270",
+                "after.jpg": "9a303be1a96e2720b2d58ace9e0cc4030ba93da5460d0d26c86f6830a7bf4c4f",
+                "before.jpg": "280fd4aa3a0a356e008e9693c260da7c69ed1f225476ea19d81ceda09b8140cd",
+                "second.jpg": "280fd4aa3a0a356e008e9693c260da7c69ed1f225476ea19d81ceda09b8140cd"
+              }
+            },
+            "details": {
+              "health": 53,
+              "pointers": 4,
+              "sha256": {
+                "current-health.json": "1f227b4e57c3338a6222fd10d1214d1303f5ee76a00cf03a79c5a5dc058f0f5a",
+                "after.jpg": "295503af6d97bcbc9537e8d49550d7fa9bb8c6037fe16ac68563d7f39d0e39b9"
+              }
+            },
+            "prepare": {
+              "health": 56,
+              "pointers": 4,
+              "sha256": {
+                "current-health.json": "b27324331d5d0a9084a26d28fd41e17b885a60ecd91cdde036225b27f31263ea",
+                "after.jpg": "cac223231f809cf24f91c9bf13aa811f72ff6a54cdab6efc86f56ad140779545",
+                "before.jpg": "295503af6d97bcbc9537e8d49550d7fa9bb8c6037fe16ac68563d7f39d0e39b9",
+                "second.jpg": "295503af6d97bcbc9537e8d49550d7fa9bb8c6037fe16ac68563d7f39d0e39b9"
+              }
+            },
+            "play_once": {
+              "health": 67,
+              "pointers": 4,
+              "sha256": {
+                "current-health.json": "6b2da9531fb67df3e775eae6bbb0d0d0868879e79235533b9f8562e158fb8cda",
+                "after.jpg": "ebfd25efdf14ceeec98a8f8c95469f7f9699da0a9381f2139aadc9e35ea69b63",
+                "before.jpg": "f2c48d4860d1ada254038ffec72fb48c269d7d2071de37cdde863160960823cb",
+                "second.jpg": "f2c48d4860d1ada254038ffec72fb48c269d7d2071de37cdde863160960823cb"
+              }
+            },
+            "launching": {
+              "health": 70,
+              "pointers": 6,
+              "sha256": {
+                "current-health.json": "ba179a1ea8b5b56ffd38bfa05340a2d147785204c8df1d7ca22837b2e034d3b1",
+                "after.jpg": "d80e88c2fdb74aa7a8f0d4fb7401949d481c9ef1ed08a3ca4ecc80afa325efab"
+              }
+            },
+            "returned_after_error": {
+              "health": 76,
+              "pointers": 6,
+              "sha256": {
+                "current-health.json": "a14576cc64a645ff5bb9b4bd2c4038039d4c169845cedcac4c27485909f0a6a6",
+                "after.jpg": "f66a33e824f94f417eae878aa94360cc77bb123a31697ad1c266a8707c9d9087"
+              }
+            },
+            "tab_tap": {
+              "health": 79,
+              "pointers": 6,
+              "sha256": {
+                "current-health.json": "0d6b8133b59914ec05300e4e71653f59fd2b2cef1a87e2d73b17d6ae3bb8720c",
+                "after.jpg": "fb1981e1a333fae0e2fa72e8433080b462cd3c36d676998b69c080099b4096f3",
+                "before.jpg": "f66a33e824f94f417eae878aa94360cc77bb123a31697ad1c266a8707c9d9087",
+                "second.jpg": "f66a33e824f94f417eae878aa94360cc77bb123a31697ad1c266a8707c9d9087"
+              }
+            },
+            "game_info": {
+              "health": 84,
+              "pointers": 8,
+              "sha256": {
+                "current-health.json": "998382530c24bc38e6c90f23bae69b814c49593a362cac05f14fd481a298adc9",
+                "after.jpg": "7a7c9aec4a94e488c51e8b924ca7e2426de1c03fbd09b146f00da5849d69ae10"
+              }
+            }
+          },
+          "join": {
+            "body_reported": true,
+            "body_source": 2,
+            "bound": true,
+            "create_error": 0,
+            "created": 1,
+            "joined": 1,
+            "observer_error": 0,
+            "server_error": 0,
+            "server_join": 2,
+            "server_outcome": 1,
+            "unused_span_release": 0
+          },
+          "result": "title_joined_error",
+          "status": -1073741515,
+          "release_gap": 1342177280,
+          "present_delta": 0,
+          "app": 2949320,
+          "gameplay_qualified": false,
+          "post_storage": {
+            "build": "240",
+            "static": 533565440,
+            "dynamic": 6739542016,
+            "shm": 61486680,
+            "count": 41,
+            "eligible_names": 2
+          }
+        }
+      },
+      "build241": {
+        "source": "cfb83bbf3629dcbc232e8b6fa120e0851c5df886",
+        "inherit_inputs_from": "dec27_b239_air.build240",
+        "input_overrides_sha256": {
+          "project.pbxproj": "983b3fb3613f2f85f0d25225a8ff6acf61018e6ae54c41e04bfa83fdbf8078a5",
+          "build.py": "253ddd6f5d5b1e0466bb41acd0bf4954d707e6c08694c0d7a2483326af26510f",
+          "preflight.py": "552b8611b0b1c0c23da15b305b251ac75b99ed78fc7b6da4b3d9b7562fda1dde"
+        },
+        "control": "IDECK_LAB_LOADER_GAP on, otherwise 240",
+        "files_sha256": {
+          "preparation.json": "617634bd6de8502a332ae9b611d242a0f164682a39ce1fcbe317643fff6f0a33",
+          "build-result.json": "f161ea85c2a3a8ac2f901fcee4235eacb2f9c526983f6e0518d89efff7133286",
+          "package-validation.json": "e1a7af2e31c6b1c6da1af7c6428a55839a4bee81045df81be9ab36c30b4f7af2",
+          "signed-owned-control/Madeira.app/Madeira": "dd94eb31133de11300e01b7693d096f7a51f57ded2952ffaa21d9ad01867d80f",
+          "signed-owned-control/Madeira.app/PlugIns/MadeiraJITHelper.appex/MadeiraJITHelper": "2b67c78f3c9112dd15ab5698bb4dc57882886448a98c1c060f052d505602481c"
+        },
+        "ipa_sha256": "33fd4881381a8252528eec83abf5d33053ff5ebd525a09094ee223038ec722ff",
+        "signed_map_sha256": "e2164a04ffd984e6570803f821db7a37031497855fc700ea32ab5184f22209c4",
+        "unsigned_map_sha256": "25ee6a4fca8f8ba1644570ef3e8df8c31f0d00119c6985be0e2435bbbe3915bb",
+        "startup": {
+          "pre-startup.json": "48b59026d1ebee22cd058e3a37330104fab553739720c457b33add869071cfb9",
+          "first-startup.json": "0d31afdae0ee8f4c6bfba678c080c6daae104f89fc1fdf9b6b6fcab53c50e384",
+          "first-health.json": "3eb1901aea25de123787332ab3926826e256ba1ff953218045a283f35990e4aa",
+          "post-game.private": "c6cd371575fe23b45d0f28f6c560a6f8330ecc87e5ab45f95df80aa49e03e8ef"
+        },
+        "pre_upgrade": {
+          "before.jpg": "a2b44bc2f1774bdf843eae08aeb96de444f84ee7d4c051e9626bc8048b3944b9",
+          "recent-health.json": "5d8cb909acfb5712e83ad6416cd43dcb4ec924d20c039e8242d98847c73a7baa",
+          "terminal.json": "56a8b559e338e0c67fdbcb73697510ebfbff91cb91acc4eb14b3336cfdaf7eb8"
+        },
+        "cold_shm": {
+          "status": 0,
+          "eligible": 2,
+          "removed": 2,
+          "scanned": 43,
+          "bytes": 52428832,
+          "native_sha256": "0a4cad91ed3b01023c42bfbada41e81e28a820d4fd21519c856a0ec262aaca8a"
+        },
+        "play": {
+          "connection_sha256": "53b996659f251054a8ffd521476d7440b6bbad2fd7b3aa7902ad54326d14039f",
+          "logged_on_utc": "2026-12-27T06:21:44Z",
+          "local_peer_marker_through_health64": false,
+          "previous_directories": 56,
+          "fresh": 1,
+          "prepare_sha256": {
+            "prep.json": "0e318b1d84ac16306457d6e542f239b69985d0a589784af91de53d8350247d19",
+            "armed.json": "f0b167da9a6b7d3c57d6d0eee49e11f2a1e7300cbafb416b01f9f622bb0c2e2f",
+            "final.private": "c6cd371575fe23b45d0f28f6c560a6f8330ecc87e5ab45f95df80aa49e03e8ef",
+            "new.private": "5bbab4cd47a732fea6452030825e2080c900c784ed7ecaaa0078c4e97c8a5deb"
+          },
+          "terminal_sha256": {
+            "current-health.json": "009af6f1a123948f19503b59f890a92cacbb091e91b69057b77f219ca3039880",
+            "prep.json": "0e318b1d84ac16306457d6e542f239b69985d0a589784af91de53d8350247d19",
+            "armed.json": "f0b167da9a6b7d3c57d6d0eee49e11f2a1e7300cbafb416b01f9f622bb0c2e2f",
+            "final.private": "270b02226298ae622f13b6f43d5b1b472e48901e33f3f2b10066b9a48446686d",
+            "new.private": "5bbab4cd47a732fea6452030825e2080c900c784ed7ecaaa0078c4e97c8a5deb",
+            "pool.json": "412ae9f34293000fba2223ed26ae2f358668529e7781dcc5e1150c315d0dfcca",
+            "span.json": "1ef02f76d9498595fd2a625ed7f2dc0e68945e5ee8288dc350ed3141f1396226",
+            "title-submit.json": "58f028cdcc325805b0fde16a73093ef2b8d159bd8db2bb99e28b94c9aec19816",
+            "terminal.json": "54453db3e7d498f4b33db3310811c56890a1856b9a65c607b3f815182483a974"
+          },
+          "runtime_sha256": {
+            "native.private": "bd6a161b2da01916da7a7574c9a4dfd3ee359a14f70964f2f07e6d720e6c6108",
+            "wine.private": "1754fe2234864dc5c15839ba4eb12e6b3d8b771da244d39000fd23e849f4aa55",
+            "connection_log.private": "53b996659f251054a8ffd521476d7440b6bbad2fd7b3aa7902ad54326d14039f",
+            "gameprocess_log.private": "5efb73e540cd94e006e1b7384c948706424ef61a72840a6b2a431e9a66153180",
+            "current-health.json": "367666787636bc7595fce9450e561f1208150b7460c7357707112638adb9b937"
+          },
+          "views": {
+            "home": {
+              "health": 42,
+              "pointers": 0,
+              "sha256": {
+                "current-health.json": "ff2ebf83af38f917144923c8866ad37ba0a730a1ccc439e5c8005e3d160dacdd",
+                "after.jpg": "2604ab701f37ddcd5c64a707eaab5dc20c4bb474cbbec9b27b8d5ef11bf40aff"
+              }
+            },
+            "card": {
+              "health": 44,
+              "pointers": 0,
+              "sha256": {
+                "current-health.json": "1937830e6ca90ed97976683a9a719b5a81f819601e4eb3ea28f4092a422ee6ec",
+                "after.jpg": "69b55a2b1ec367dbc191359a074dcfb62f93d356286903237ab977e173f933fc",
+                "before.jpg": "fa1aa11da30b8a79561d3a51afba32118e56611f894539994ed6313236ade11a",
+                "second.jpg": "fa1aa11da30b8a79561d3a51afba32118e56611f894539994ed6313236ade11a"
+              }
+            },
+            "details": {
+              "health": 46,
+              "pointers": 2,
+              "sha256": {
+                "current-health.json": "63d3951020bf56732e376502551b450bc3238937bde4755d964cd369818ce335",
+                "after.jpg": "774ddfc6fde8a1edfef3a0da5f5ae8e95c50e5d9b64bc9edf8e674a98a171d5e"
+              }
+            },
+            "prepare": {
+              "health": 48,
+              "pointers": 2,
+              "sha256": {
+                "current-health.json": "64b3e75f3b219139c6a9422bc27a3c9cbf33be2ca391e1a3f8f514f50123458f",
+                "after.jpg": "03d7e7599ae71f71de46ccfc9434eb0cf9a3bc110dc16c149fab0e2e0c356e73",
+                "before.jpg": "0591a67de1c243f9c02d267e346db903630b5b1d01db749cc6a936f231fd19cd",
+                "second.jpg": "0591a67de1c243f9c02d267e346db903630b5b1d01db749cc6a936f231fd19cd"
+              }
+            },
+            "play_once": {
+              "health": 58,
+              "pointers": 2,
+              "sha256": {
+                "current-health.json": "f47e56ad31ed1a205c1045afd78c35655ef6b546d5f77f4315cd55a477537e69",
+                "after.jpg": "4e38380f3a9259debafea8c0a6c23e7f402c1cef52d1746b67423edac1765601",
+                "before.jpg": "651bd9c8fc2c230a849096204c996538b7db9cab15177868b6a73c7608e1b7a1",
+                "second.jpg": "651bd9c8fc2c230a849096204c996538b7db9cab15177868b6a73c7608e1b7a1"
+              }
+            },
+            "post": {
+              "health": 60,
+              "pointers": 4,
+              "sha256": {
+                "current-health.json": "c556e5ead74683c6aed07a141cf125857223fa0535f5f094edbe1baea904bc83",
+                "after.jpg": "9736d195d84307681583b0c5794385a11e8e3f1ea240273c976ff6bce600ab58"
+              }
+            },
+            "activity": {
+              "health": 67,
+              "pointers": 4,
+              "sha256": {
+                "current-health.json": "16eed93a0e16027cb86a28edfec99cd812efadc49b79c574b796cf0cd1239b35",
+                "after.jpg": "4cea1f7a4c39a1186761127bcf1e157d2511d0d032c9546a75839573bb28b9b4"
+              }
+            },
+            "tab_tap": {
+              "health": 69,
+              "pointers": 4,
+              "sha256": {
+                "current-health.json": "2b4e73332399adb593464ea0c05079201b8db38e5fa24b8dfe07aa962e1f4861",
+                "after.jpg": "5745487089b40d9b01119b2a5f5a5a48d5ec5d1ac22fe48b96f0dece9d70bc98",
+                "before.jpg": "4cea1f7a4c39a1186761127bcf1e157d2511d0d032c9546a75839573bb28b9b4",
+                "second.jpg": "4cea1f7a4c39a1186761127bcf1e157d2511d0d032c9546a75839573bb28b9b4"
+              }
+            },
+            "game_info": {
+              "health": 72,
+              "pointers": 6,
+              "sha256": {
+                "current-health.json": "8d5ff109f611f2ea832fdd7c9896dda3c10c8829390a2b32bca1c76de4dfc14c",
+                "after.jpg": "f5cba7195cd9d1af05086f97489db2035e95cfcced5bd8b8afb636a5e517d84b"
+              }
+            }
+          },
+          "join": {
+            "body_reported": true,
+            "body_source": 2,
+            "bound": true,
+            "create_error": 0,
+            "created": 1,
+            "joined": 1,
+            "observer_error": 0,
+            "server_error": 0,
+            "server_join": 2,
+            "server_outcome": 1,
+            "unused_span_release": -1
+          },
+          "result": "title_joined_error",
+          "status": -1073741819,
+          "release_gap": -1,
+          "present_delta": 0,
+          "app": 2949320,
+          "gameplay_qualified": false,
+          "post_storage": {
+            "build": "241",
+            "static": 533565440,
+            "dynamic": 6976311296,
+            "shm": 61486680,
+            "count": 41,
+            "eligible_names": 2
+          },
+          "size_comparison": {
+            "0x7aa8000": [],
+            "0x566c000": [
+              [
+                "GameAssembly.dll",
+                90619904
+              ]
+            ],
+            "0x230b000": [
+              [
+                "UnityPlayer.dll",
+                36741544
+              ]
+            ]
+          },
+          "loader_bytes": 67108864,
+          "armed_bytes": 1275068416
+        }
+      }
+    },
     "dec26_b238_display": {
       "source": "5cc9f37772d40af95dc1107b7eac1f1bc1e54b11",
       "device": "selected iPad13,1",

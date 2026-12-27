@@ -1,3 +1,147 @@
+## Air 4, December 27 — Build 239 storage and return control
+
+The old HTTP diagnostic root and the retained Steam guest are separate.
+The old root was idle. Archived and rechecked 25,076 single-link regular
+files against a sorted metadata inventory and per-file digests, then
+retired just that root and removed the verified files and empty directories.
+Two unreadable hard-linked entries remain in place inside the retired
+tree. The first step removed 4,038,560,813 logical bytes. Air free space
+went from 566,894,592 to 4,594,442,240 bytes. Lab data still measured
+13,781,303,296 bytes, including 7,086,950,168 under guest /dev/shm.
+
+The private original-title build now arms one cleanup before guest exec.
+Apply tests/stage-cold-shm.py to disposable Lab inputs. Place
+tests/LabColdShm.inc next to ToolInstall.c and rebuild that member.
+The first successful SDK installation checks the directory through
+fakefs. Restrict removal to the observed 26,214,416-byte u0-Shm_ class
+with 6 to 8 lowercase hex digits, single link, regular, uid 0 and
+matching guest inode on two checks. Refuse incomplete scans or changes.
+Never sweep live waves, game data, saves or login state. Test with
+clang -fsanitize=address,undefined -Iapp tests/cold-shm-control.c from
+experiments/linux-steam and run the control outside the repository.
+The disarmed case and eleven scenarios passed on the host.
+
+Both signatures and signed code hashes checked. The old 238 terminal
+receipt and Home were confirmed. After the in-place upgrade a different
+238 idle receipt remained on disk. Rechecked Home, zero live owners
+and the unchanged game manifest before one 239 activation. The fresh
+receipt matched the sole process. The cold scan reported status 0,
+311 scanned, 270 eligible and 270 removed (7,077,892,320 logical bytes).
+Independent readback found 39 remaining entries totaling 9,057,848
+regular-file bytes and zero matching names of that size. The Lab now
+measured 533,565,440 static and 6,698,381,312 dynamic bytes at that
+sample. Free space reached 11,658,485,760 bytes. Disk recovery alone
+does not establish Wine virtual address availability.
+
+239 reached a black Lab screen with an X cursor after the client update.
+The connection log reported Logged Off at 05:34:32 UTC, successful
+connectivity tests at 05:34:34 and no subsequent Logged On through
+health 66. Frame calls stayed at 10 and no Play was sent. A PID-only
+five-second Instruments request could not find the process. Subsequent
+receipts still matched. An earlier working launch also had the same
+futex operation failure, so its presence does not distinguish the stall.
+
+On 239 the Steam main thread stayed at ARM64 syscall 203 (connect)
+and 160974216 guest cycles for 42 consecutive samples. This identifies
+a stalled call. It does not identify the socket domain or prove which
+part of connect stalled. The linked LinuxRunner fs_sock.c.o matched the
+archived TCP build byte for byte. The AF_LOCAL accept path notifies
+under peer_lock after publishing the peer. A fast close can then clear
+the pointer before connect reacquires that lock. Its original loop can
+wait again even though accept completed. The bounded control extracts
+the actual accept, close and wait statements. It reproduced both orders
+of close before wait or before reacquisition. The new condition admits
+a cleared pointer only on a tracked stream or sequenced packet with
+both shutdown bits set. The host connect result and normal accept
+protocol remain required. No timeout is turned into success.
+
+Run tests/check-local-ack.py with the pinned private generated fs_sock.c
+in a scratch directory. Thirteen original and thirteen changed cases
+passed under ASan and UBSan, including spurious wakeups, missing
+accept and wrong type. Current SDK stock arm64 text matched the old
+object. Both compiles produced 20 warnings, including preexisting
+syscall function casts. Build 240 changes only this member of 81 in
+libish.a, adding at most eight closed-after-accept messages. The loader
+split remains off and the post-join release remains enabled.
+
+Rechecked the black screen and no new input or login before the upgrade.
+The 239 log contained 104 samples of the same blocked main thread.
+The first precheck halted on a host script name collision before any
+device change. Fixed that check, repeated the observations, ended the
+verified idle Lab and upgraded in place. A residual 239 idle receipt
+was still on disk. Verified no owner before starting 240. The new
+startup matched its sole owner and the manifest was unchanged. At
+health 3 the cold scan ran again, found zero eligible files and removed
+none. No user data was selected for cleanup.
+
+At 06:00:13 UTC Steam logged on without a new prompt. No close marker
+through health 74. This run passed the previous startup stall but did
+not demonstrate that the modified wait caused recovery. Two card inputs
+during and after artwork loading led to Ratatan details. The Lab's
+separate prefix preparation and Enable JIT are still diagnostic steps.
+One new attempt beyond 55 matched the preparation, submit and terminal
+records. One Play at (114,385) led to Launching executable. The Cloud
+indicator said out of sync. No choice of saves was shown in the sampled
+frames. No manual overwrite. Only LastPlayed changed in the manifest.
+
+App 2949320, SDK stage 9 result 0, one submission, game.exe and the
+system allocator. The diagnostic banner is stale in this path. Wine
+attempted the game but did not produce a frame or game-side native
+call. Both 0x245a000-byte scans failed (163434 and 228969 tries,
+first errno 12). NtMapViewOfSection and UnityPlayer.dll reported
+c0000017 before c0000135. This differs from 238 which failed later
+on imports. Both joins completed. unused_span_release was zero
+and the gap measured 1342177280 bytes. Reserve refusals remained
+zero at health 74. The same wave 2 showed Play again at health 76,
+then responded to the Game Info tap with the actual tab contents
+at 84. Recovery from failed launch only. Still zero full cycles.
+The Lab measured 7,273,107,456 bytes after this attempt with two new
+matching shared files. Leave them alone until the next cold scan.
+
+241 enabled only IDECK_LAB_LOADER_GAP to validate and release a
+64 MiB tail before the original title loader, keeping a checked 1216
+MiB hold. A screen mismatch stopped the first upgrade check. The Lab
+was showing rotating Steam screensaver artwork. Rechecked the matching
+terminal and unchanged input count before upgrading in place. Home
+and two identical idle health receipts confirmed a prewarmed instance
+with no guest, input or submit. Ended that idle instance, then launched
+with the same seven arguments and game.exe small-stack setting. The
+manifest stayed unchanged. At health 3 the cold scan removed exactly
+two matching entries (52,428,832 bytes), consistent with the preceding
+inventory. This handles the observed file class on cold starts. It
+does not delete active allocations or impose a live-session limit.
+
+At 06:21:44 UTC Linux Steam logged on again without account input.
+One Ratatan card tap opened details. One preparation and JIT action,
+one new attempt beyond 56 and one green Play. AppID 2949320, SDK
+stage 9 result 0, sequence 1, unchanged wave 2. Only LastPlayed
+changed in the manifest. No save conflict choice observed. No local
+accept-close marker through health 64. The 64 MiB tail release and
+1216 MiB arm succeeded. Wine verified 1819 executable copy pages of
+UnityPlayer.dll and logged its load. First reserve release succeeded,
+followed by two successful 0x1ffff000 reserves. GameAssembly.dll loaded.
+
+A later read-only section of 0x7aa8000 bytes failed with c0000017.
+The native 0x7ab8000 placement search reported a largest gap of 22 MiB.
+A null read followed at GameAssembly.dll+0x3ac7ecc and both joins
+completed with title error c0000005. No unused hold remained to release.
+No native game calls or presents. This resembles the 231 failure.
+The timing alone does not prove the failed section caused the null read.
+A metadata-only check of 18 entries in the game root, data directory
+and the IL2CPP metadata path found no 4 KiB rounded length matching
+0x7aa8000. Later failures match the rounded lengths of UnityPlayer.dll
+and GameAssembly.dll. Length is insufficient to identify a handle.
+The original login stayed usable after the error. A Game Info tap
+changed the visible Activity tab and pointer jobs from four to six
+at health 72. The directory had two new candidate files again. Leave
+them for cold cleanup. No full cycles, no success marker.
+
+Next isolate one larger contiguous hold with the same 64 MiB tail
+and unchanged launch checks. Measure startup cost and RX/RW admission
+as well as the later section. A 22 MiB gap cannot service that call.
+Collect nonidentifying section extent and offset if the failure persists.
+See run83.dec27_b239_air for all three runs.
+
 ## Air 4, December 26 — 238 post-error display and unconsumed title hold
 
 No second Play or relaunch. On the same 94645 owner, health 152 to 156,
