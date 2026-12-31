@@ -1,5 +1,9 @@
 # Physical and touch controllers through XInput
 
+> **Beta 1 · Build 810** · Beta 1 uses a floating gamepad panel with separate touch settings for Steam and games. [Playing games](USAGE.md) · [中文使用教程](USAGE.zh-CN.md)
+>
+> The implementation notes below describe the earlier Madeira interface.
+
 Paired GameController devices and the existing landscape touch editor feed
 Windows games through a shared XInput snapshot. Up to four physical extended
 profiles have stable slots; disconnecting one does not renumber the others.

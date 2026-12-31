@@ -1,8 +1,26 @@
-# iDeck
+# iDeck · Beta 1 architecture
 
-For **Alpha 7**, start with [installation](INSTALL_IPA.md), [Steam64
-setup](STEAM64_SETUP.md) and the [Build 791 results](release/ALPHA7_VALIDATION.md).
-The original 32-bit proof of concept below describes an earlier setup.
+[Install](INSTALL_IPA.md) · [Setup and JIT](GETTING_STARTED.md) · [Playing games](USAGE.md) · [中文教程](GETTING_STARTED.zh-CN.md) · [Build from source](BUILDING.md)
+
+The [0.2.0 Beta 1 release](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1) uses the native Steam backend in Build 810. The iPhone hosts Valve's Mac Steam client through a compatibility layer. Windows games still need a separate compatibility runtime. All of this runs on the phone.
+
+| Stage | How it works in 810 |
+| --- | --- |
+| Setup | The [SwiftUI flow](../app/Madeira/SteamUIExperiment.swift#L526-L561) uses the [native launcher](../app/NativeSteam/Launcher.swift) to check installation, connection, pairing, JIT, signing and address space. Only the next incomplete step is actionable. |
+| Download | [ValveUpdate.m](../app/NativeSteam/ValveUpdate.m) prepares the bundled Windows runtime, then verifies downloads from Valve. It selects Mac client and browser packages, shared resources and the support files required by Windows games. Steam and games are outside the IPA. |
+| Pairing and JIT | [JITNetwork.swift](../app/Madeira/JITNetwork.swift#L33-L156) checks the local route. [Unlock.m](../app/NativeSteam/Unlock.m) advertises the pairing service and locates the developer service for the bundled Unlock extension. The host checks JIT again before opening Steam. |
+| Launch | [Runtime.m](../app/NativeSteam/Runtime.m) prepares the Steam home folder and hands control to Steam in a foreground landscape window. The browser address check measures virtual address availability, independently of the signing check for Increased Memory Limit. |
+| Input and graphics | [Overlay.swift](../app/NativeSteam/Overlay.swift) manages the floating menu and touch settings. The [iDeck layout](../app/NativeSteam/iDeckPadLayout.h) uses the [controller bridge](../app/NativeSteam/ControlsBridge.m). The Windows runtime draws on Madeira, Wine, FEX, DXMT and Mesa. |
+
+## Differences from Alpha
+
+- The released app identifier is `com.kuscholar.ideck.native`. The embedded extension is `Unlock.appex`, with a bundle identifier ending in `.JITHelper`. A signing tool may change the final identifiers.
+- Steam handles login and account changes. Beta 1 keeps its data in its own app container. It does not import the old Wine prefix, library or saves from Alpha.
+- The [native source kit](BUILDING.md) and [component record](../app/NativeSteam/PROVENANCE.md) document the host, runtime and third-party sources. The earlier Madeira Xcode scheme still builds the older target.
+
+## Historical reference
+
+For the Windows Steam client used by earlier versions, see the [Alpha install guide](INSTALL_IPA_ALPHA8.md), [Steam64 setup](STEAM64_SETUP.md), [earlier build notes](GETTING_STARTED_ALPHA8.md) and [Alpha 8 results](release/ALPHA8_VALIDATION.md). Device observations below belong to their original builds.
 
 ## Original integration notes
 

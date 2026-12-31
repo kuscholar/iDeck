@@ -1,5 +1,9 @@
 # Library front end
 
+> **Beta 1 · Build 810** · In Beta 1, sign in, manage your library and check cloud saves inside Steam. [Playing games](USAGE.md) · [中文使用教程](USAGE.zh-CN.md)
+>
+> The implementation notes below describe the earlier Madeira interface.
+
 Madeira starts in a game library. The original diagnostic screen (the
 "developer interface") is still there: **Settings › Interface › Use developer
 interface** switches to it, and its **Use New Interface** button switches back.

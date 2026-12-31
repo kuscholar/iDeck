@@ -1,4 +1,6 @@
-# iDeck v0.1.3-alpha.8 candidate
+# iDeck v0.1.3-alpha.8 · Build 793
+
+[Alpha 8 release](https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.8) · [Beta 1 installation](../INSTALL_IPA.md) · [Beta 1 中文安装教程](../INSTALL_IPA.zh-CN.md)
 
 [Validation](ALPHA8_VALIDATION.md) · [Upgrade instructions](../JIT.md#updating-ideck-with-iloader)
 

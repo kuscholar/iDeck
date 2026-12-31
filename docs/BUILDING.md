@@ -1,4 +1,85 @@
-# Building Madeira from a clean checkout (reproducibility record, 2026-09-16)
+# Building iDeck
+
+[简体中文](BUILDING.zh-CN.md) · [Beta 1 release](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1) · [Source guide][sources]
+
+## Beta 1 · Build 810
+
+The native source kit builds the iDeck host, Unlock extension, presentation
+library and Mac compatibility library. The steps below reuse the 154 Windows
+runtime files from the released IPA. Steam downloads separately during setup.
+These instructions come from a static review of the published kit. A clean
+end-to-end build and byte-identical IPA remain unverified.
+
+Use an Apple silicon Mac with Xcode (reference iPhoneOS SDK 27.2), Git, Bash,
+Python 3.9+ and Rust with the `aarch64-apple-ios` target. The reference kit
+uses Rust and Cargo 1.99.1. Keep spaces out of the kit, work and home paths.
+
+### Build and assemble the app
+
+Save the [native source kit][kit], [Build 810 IPA][ipa] and [SHA256SUMS][sums]
+in a fresh directory outside the checkout. GitHub's automatic source archive
+omits the kit's nested archives and scripts. Open a shell in the download
+directory and replace the example bundle ID with one you control.
+
+```bash
+set -eu
+BASE=$(pwd -P)
+NAME=iDeck-0.2.0-build810
+KIT="$BASE/$NAME-native-sources"
+WORK="$BASE/work810"
+BUNDLE=org.example.ideck810
+
+for file in "$NAME-native-sources.tar.gz" "$NAME.ipa"; do
+    grep -F "  $file" SHA256SUMS | shasum -a 256 -c -
+done
+tar -xzf "$NAME-native-sources.tar.gz"
+cd "$KIT"
+bash unpack.sh "$WORK"
+bash rebuild.sh "$WORK"
+unzip -p "$BASE/$NAME.ipa" Payload/iDeck.app/DuoWindows.zip > "$WORK/DuoWindows.zip"
+bash assemble.sh "$WORK" "$WORK/DuoWindows.zip" "$BUNDLE"
+```
+
+- Let `unpack.sh` create `WORK`. It requires a new directory outside the kit.
+  For local edits, pause after unpacking and change `$WORK/iDeck` as described
+  in `MODIFY.md`. Keep `$WORK/DroidDeck-iOS` free of extra files, including
+  `.DS_Store`. The source verifier checks the entire directory.
+- Use a fresh working tree for each build. For unchanged sources, the optional
+  comparison `(cd "$WORK" && shasum -a 256 -c "$KIT/REFERENCE.sha256")`
+  covers the four linked files before packaging signatures.
+- `assemble.sh` creates `$WORK/assembled/Payload/iDeck.app`. Follow the kit's
+  `PACKAGING.md` to create an IPA or sign a development copy. Sign the app
+  and its `.JITHelper` extension together. The host needs Increased Memory
+  Limit. See [installation](INSTALL_IPA.md) for device setup.
+
+### Rebuilding the Windows runtime separately
+
+Start with `README.md` in the [Wine recipe archive][wine] and the
+[source guide][sources]. Use the [runtime sources][runtime],
+[component supplement][components] and [pinned input list][inputs] on a
+case-sensitive filesystem. The Wine recipes use Linux amd64 and Docker.
+The runtime source download is a plain `.tar`. Extract it into an empty
+folder and run `sh reproduce.sh "$R"` there, with `R` set to the absolute
+path of a new restore directory. A new link requires its own `windows.state`
+paired with `libwindows.dylib`. The steps above keep the original pair together.
+
+[kit]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810-native-sources.tar.gz
+[ipa]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810.ipa
+[sums]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SHA256SUMS
+[sources]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SOURCE-ACCESS.md
+[wine]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810-wine-recipes.tar.gz
+[runtime]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810-runtime-source.tar
+[components]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810-components.tar.gz
+[inputs]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810-upstream-inputs.tsv
+
+---
+
+## Earlier Madeira build record
+
+For Alpha-era iDeck, see the [archived setup and build guide](GETTING_STARTED_ALPHA8.md).
+
+This historical record began on 2026-09-16. Its verification notes apply to
+the earlier Madeira build. For Beta 1, use the native kit above.
 
 This is the "scripts to control compilation and installation" record the
 LGPL relink obligation depends on (docs/LICENSING.md). Each step says
@@ -14,7 +95,7 @@ the submodule commits (FEX, its nested rpmalloc fork, wine branch
 recursive clone fails at the first submodule until every fork is pushed. This document is the
 remediation; steps marked UNVERIFIED have not yet been re-run from scratch.
 
-## Inputs that are not in the repository
+### Inputs that are not in the repository
 
 | Input | Why absent | How to obtain | Verified from clean |
 |---|---|---|---|
@@ -25,7 +106,7 @@ remediation; steps marked UNVERIFIED have not yet been re-run from scratch.
 | `build/wine-mono/wine-mono-11.0.0/` (optional) | Wine Mono, the .NET Framework runtime Wine's mscoree loads (not Microsoft code; licences in `build/wine-mono/COPYING` and `THIRD-PARTY-NOTICES.md`), 41.6 MB download, 228 MB unpacked | `bash build/wine-mono/fetch.sh` downloads `wine-mono-11.0.0-x86.tar.xz` from https://dl.winehq.org/wine/wine-mono/11.0.0/ and checks its SHA-256; `--source` also fetches the matching source tarball. Version and hashes are pinned in `build/wine-mono/pin.sh`, which does not follow `WINE_MONO_VERSION` in `wine/dlls/mscoree/mscoree_private.h`. The Xcode phase "Bundle Wine Mono" runs `build/wine-mono/bundle.sh`, which copies it into `Madeira.app/wine-mono` without the `lib/mono/*-api` reference assemblies and patches the bundled `mscorlib.dll`: **a dirty hack** (4 IL bytes: `GC.Collect` with `GCCollectionMode.Optimized` returns, for Terraria), pinned to the exact file by SHA-256 so the build stops on any other mscorlib; TODO: replace it with a Wine Mono built from source or an upstream fix (see the TODO in `bundle.sh`). Without the folder the app builds without Mono, and .NET Framework programs fail with "Wine Mono is not installed". **Release builds leave Wine Mono out** (2026-10-06): the packaging step deletes `Madeira.app/wine-mono`, and the app downloads it from WineHQ on first use (setup or Settings › .NET Framework, `app/Madeira/WineMono.swift`) | fetch + bundle run on the development machine 2026-10-05; not from a clean checkout |
 | A free Apple ID; StikDebug or a pairing file plus LocalDevVPN | signing and JIT runtime requirements | see `docs/JIT.md` | n/a |
 
-## Native build chains (all in the repository)
+### Native build chains (all in the repository)
 
 Run in this order after the inputs above are in place. Outputs are
 git-ignored and consumed by the app project.
@@ -71,7 +152,7 @@ git-ignored and consumed by the app project.
    -> `app/Madeira/aarch64-windows/xtajit.dll`) and the aarch64 `wow64.dll` /
    `wow64win.dll`; see docs/WOW64.md, "Building". UNVERIFIED on macOS.
 
-## Status of the LGPL relink question
+### Status of the LGPL relink question
 
 A recipient of a built package can obtain the complete corresponding
 source of every LGPL library (Wine fork, GnuTLS, Nettle, GMP, FFmpeg) from the

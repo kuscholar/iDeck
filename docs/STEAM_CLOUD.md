@@ -1,5 +1,9 @@
 # Steam Cloud saves
 
+> **Beta 1 · Build 810** · In Beta 1, sign in, manage your library and check cloud saves inside Steam. [Playing games](USAGE.md) · [中文使用教程](USAGE.zh-CN.md)
+>
+> The implementation notes below describe the earlier Madeira interface.
+
 Madeira syncs the save files of installed Steam games with the signed-in
 account's Steam Cloud. It uses the app's own Steam connection (the one the
 library and downloads use, `docs/STEAM_LIBRARY.md`), which is closed

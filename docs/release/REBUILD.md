@@ -1,5 +1,7 @@
 # Alpha source and relink companion assets
 
+> For [Beta 1 · Build 810](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1), use the [native build guide](../BUILDING.md) and [runtime source index](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SOURCE-ACCESS.md). The recipes below are for Alpha releases.
+
 ## Alpha 7 Build 791
 
 Use the [seven release assets](https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.7).
@@ -29,7 +31,7 @@ recipient.
    Replace any rebuilt libraries with compatible arm64 iOS archives and
    run `python3 relink.py` with Xcode and the iPhoneOS SDK selected.
    Copy the output into a disposable copy of `Payload/Madeira.app`,
-   preserve the matching helper and [re-sign](../INSTALL_IPA.md#modify-and-re-sign-on-macos).
+   preserve the matching helper and [re-sign](../INSTALL_IPA_ALPHA8.md#modify-and-re-sign-on-macos).
    The kit contains 37 inputs, including one combined Swift object.
 
 Build 791 reuses unchanged Alpha 6 runtime resources. Its main library
@@ -91,7 +93,7 @@ key, provisioning profile or login cache is needed or supplied.
 
 The portable link command was run successfully. A modified static-library symbol
 was also linked and verified during preparation. This is local evidence; Build 67 was installed and the user confirmed Steam file recovery restored use.
-This does not validate all gameplay or another-account sideloading. Build 55 checklist observation is recorded separately. See [IPA installation](../INSTALL_IPA.md).
+This does not validate all gameplay or another-account sideloading. Build 55 checklist observation is recorded separately. See [IPA installation](../INSTALL_IPA_ALPHA8.md).
 
 ## Rebuild the application shell
 

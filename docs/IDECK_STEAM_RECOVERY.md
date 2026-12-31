@@ -1,5 +1,9 @@
 # Steam client recovery
 
+> **Earlier versions** · The Windows Steam recovery tools below apply to earlier builds.
+>
+> **Beta 1 · Build 810** · [Install](INSTALL_IPA.md) · [Setup and JIT](GETTING_STARTED.md) · [中文教程](GETTING_STARTED.zh-CN.md)
+
 ## Observed failure and limits
 
 User reported a Steam crash during logout/account switching, followed by a failed

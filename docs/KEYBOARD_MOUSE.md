@@ -1,5 +1,9 @@
 # Hardware keyboard, mouse and trackpad
 
+> **Beta 1 · Build 810** · Beta 1 uses a floating gamepad panel with separate touch settings for Steam and games. [Playing games](USAGE.md) · [中文使用教程](USAGE.zh-CN.md)
+>
+> The implementation notes below describe the earlier Madeira interface.
+
 A Bluetooth or USB keyboard and mouse (or an iPad trackpad) reach Windows
 programs as real key and mouse events: held keys with their own up events,
 modifiers as keys, mouse motion, five mouse buttons and the wheel. The mouse

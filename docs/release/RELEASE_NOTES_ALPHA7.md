@@ -1,6 +1,6 @@
 # iDeck v0.1.3-alpha.7
 
-[Build 791 IPA](https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/iDeck-0.1.3-alpha.7-build791.ipa) · [Installation](../INSTALL_IPA.md) · [Device validation](ALPHA7_VALIDATION.md) · [中文](#中文)
+[Build 791 IPA](https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/iDeck-0.1.3-alpha.7-build791.ipa) · [Installation](../INSTALL_IPA_ALPHA8.md) · [Device validation](ALPHA7_VALIDATION.md) · [中文](#中文)
 
 Crab Game reached its 3D menu and returned to Steam automatically five
 times in one session. Steam showed Play and completed cloud sync after

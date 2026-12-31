@@ -1,5 +1,9 @@
 # JIT setup
 
+> **Earlier versions** · The StikJIT, imported pairing files and Shortcuts instructions below cover older builds. Beta 1 uses the bundled Unlock extension and **Pair with DroidDeck**.
+>
+> **Beta 1 · Build 810** · [Install](INSTALL_IPA.md) · [Setup and JIT](GETTING_STARTED.md) · [中文教程](GETTING_STARTED.zh-CN.md)
+
 Madeira needs an attached debugger to create executable memory on iOS. It can
 use either the StikDebug app or its built-in StikJIT helper. Both methods send
 the same bundled `madeira-jit.js` debugger script to the current Madeira
@@ -29,7 +33,7 @@ but had only a 512 MiB pool. Steam's browser helper failed before
 login. With no game running, close and reopen iDeck and enable JIT
 again. A fresh process may get a different memory layout. Back up saves
 and wait for cloud sync before closing a session that has run a game.
-See [installation](INSTALL_IPA.md) and [test limits](release/ALPHA7_VALIDATION.md).
+See [installation](INSTALL_IPA_ALPHA8.md) and [test limits](release/ALPHA7_VALIDATION.md).
 
 ## Local pairing service discovery in iDeck
 

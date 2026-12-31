@@ -1,5 +1,9 @@
 # Steam library and downloads
 
+> **Beta 1 · Build 810** · In Beta 1, sign in, manage your library and check cloud saves inside Steam. [Playing games](USAGE.md) · [中文使用教程](USAGE.zh-CN.md)
+>
+> The implementation notes below describe the earlier Madeira interface.
+
 Madeira shows the games a Steam account owns, installs and updates them from
 Steam's content servers, and removes them again. An installed game starts
 through Madeira Dock like any other Steam game in the prefix.

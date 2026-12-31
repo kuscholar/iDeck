@@ -39,9 +39,9 @@ in [the 64-bit installation investigation](docs/IDECK_64BIT_INSTALL.md).
 ## Native Steam backend
 
 Thank you to **Kurt Himebauch and the DroidDeck contributors** for
-[DroidDeck for iOS 0.3.22](https://github.com/Droid-Deck/DroidDeck-iOS/tree/59ea9b4ab5e0a7c77fd4dde6e756d020215ee4fb).
+[DroidDeck for iOS 0.3.22](https://gitlab.com/droiddeck/DroidDeck-iOS/-/tree/59ea9b4ab5e0a7c77fd4dde6e756d020215ee4fb).
 Their work underpins iDeck's native Steam launcher, pairing, client updates,
-window presentation and controller transport. The Build 810 candidate
+window presentation and controller transport. The [Beta 1 release](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1)
 builds the host, Unlock extension, presentation library, Mac shim and
 MangoHud integration locally. The Metal shader and Windows inputs come
 from the pinned upstream version. The relink tool follows the upstream
@@ -66,7 +66,7 @@ Steam backend. No upstream endorsement is implied.
   architecture research; historical observations are distinguished from new tests.
 - [DroidDeck for Android](https://github.com/Droid-Deck/DroidDeck) inspired
   the original iDeck snapshot's handheld experience. The iOS source and
-  runtime used by iDeck Next are credited separately above.
+  runtime used by iDeck Beta 1 are credited separately above.
 - **Valve**: Steam, Big Picture and PC gaming ecosystem. Valve's proprietary
   client, games and authentication materials are not licensed by this repository
   and are not included in the public source payload.

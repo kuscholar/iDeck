@@ -1,5 +1,7 @@
 # iDeck third-party notices — snapshot note, 2026-10-24
 
+> **Beta 1 · Build 810** · See the [native component notices](app/NativeSteam/Notices/README.md), [credits](CREDITS.md) and [license archive](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810-licenses.tar.gz). The snapshot history follows.
+
 See [CREDITS.md](CREDITS.md), [NOTICE](NOTICE) and
 [distribution requirements](docs/DISTRIBUTION.md). This source snapshot does not
 publish compiled app/runtime payloads; the inventory below is inherited from

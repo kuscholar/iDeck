@@ -1,75 +1,56 @@
-# Install or update iDeck Alpha 7
+# Install iDeck 0.2.0 Beta 1 · Build 810
 
-[Release and all seven files](https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.7) ·
-[中文安装指南](../README.zh-CN.md) · [Device results](release/ALPHA7_VALIDATION.md)
+[简体中文](INSTALL_IPA.zh-CN.md) · [Beta 1 release](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1) · [Older Alpha guide](INSTALL_IPA_ALPHA8.md)
 
-## Before installing
+Use an **iPhone running iOS 27 or later**, a computer and a USB data cable. Install iDeck directly on the phone. **LiveContainer is unsupported** because iOS cannot register iDeck’s embedded Unlock extension there.
 
-- Use a trusted USB connection. Download
-  [iDeck-0.1.3-alpha.7-build791.ipa](https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/iDeck-0.1.3-alpha.7-build791.ipa)
-  and [SHA256SUMS](https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/SHA256SUMS)
-  into the same folder. In Terminal, from that folder, run the commands
-  below. Continue only if the verification line ends in `OK`.
-- **Updating an existing installation?** Exit the game, wait for Steam
-  Cloud, and back up local saves, including games without cloud support.
-  Keep the installed app and use the same signing team and final bundle
-  ID. If your signer would uninstall iDeck, create a second app or change
-  ownership, stop and review its settings. Uninstalling can erase the
-  local library. The public IPA uses the Alpha 6 identity. A lab build or
-  an Xcode build with another ID has a separate container.
+> **Before you install** · The LocalDevVPN App Store listing was unavailable when we checked. Keep any installed copy. If you don’t have it, read the [local tunnel and JIT requirements](GETTING_STARTED.md#2-connect-localdevvpn) first. You can open Setup without the tunnel, but launching Steam requires a working connection to the phone’s developer service.
 
-```sh
-grep -F '  iDeck-0.1.3-alpha.7-build791.ipa' SHA256SUMS | shasum -a 256 -c -
+## Keep your existing installation
+
+- **Coming from Alpha 8?** Quit your game, let Steam Cloud finish syncing and back up local saves outside iDeck, especially for games without cloud saves. Keep Alpha installed. Beta uses a separate app identity and does not automatically import Alpha’s login, games or saves. Make sure you have a free signing slot. Cancel if your signer proposes replacing Alpha or uninstalling an existing app.
+- **Renewing Beta?** Keep the same signing account, team and final bundle ID. Install over the existing Beta. Apple’s [Personal Team limits](https://developer.apple.com/help/account/basics/about-your-developer-account/) include three apps per device and seven-day profiles. Renew before expiry to avoid interruptions.
+
+## Download and verify
+
+Download [iDeck-0.2.0-build810.ipa](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810.ipa) and [SHA256SUMS](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SHA256SUMS). The IPA is 61,517,171 bytes and includes the Windows compatibility files. Steam downloads later in Setup. You can skip the source archives.
+
+Check the original IPA before signing. Run the command for your computer from the download folder.
+
+| System | Command |
+|---|---|
+| macOS Terminal | `shasum -a 256 iDeck-0.2.0-build810.ipa` |
+| Windows PowerShell | `Get-FileHash .\iDeck-0.2.0-build810.ipa -Algorithm SHA256` |
+| Linux terminal | `sha256sum iDeck-0.2.0-build810.ipa` |
+
+Compare the result with this release digest, ignoring letter case.
+
+```text
+8bf532976711096fd1e30de62954c68ef866ac1cd575d276799cc17291e3f22e
 ```
 
-## Sign and install
+If it differs, download the IPA again from the release page.
 
-1. Select your iPhone in iLoader and choose **Import IPA**. Use your
-   own development signing account. The published IPA has ad-hoc
-   signatures and contains no developer profile. Keep the main app,
-   `MadeiraJITHelper.appex` and nested signatures together. Use matching
-   profiles with debugging permission (`get-task-allow`).
-2. The test installation used iLoader 2.4.5 over USB with Memory+
-   enabled and extended virtual addressing disabled. Verify the actual
-   signing and address checks in iDeck. Other tools, profiles and devices
-   can behave differently. Complete iOS trust and Developer Mode prompts
-   as required. See [iLoader and JIT](JIT.md#updating-ideck-with-iloader).
-3. Open iDeck. Keep a working Steam64 installation. On a new install,
-   choose **Install Steam64**, keep iDeck open and follow its restart
-   prompt. The launcher downloads the matching client from Valve.
-   [Steam64 setup and repair](STEAM64_SETUP.md) covers separate legacy
-   environments and rollback.
-4. Connect LocalDevVPN and pair if needed. On-device pairing uses iOS 27.
-   On iOS 26, import your own pairing file. Allow Local Network access.
-   With **Built-in StikJIT** selected, tap **Enable JIT**, wait for
-   confirmation and tap **Launch Steam Big Picture**. Each new app
-   process needs JIT again. Complete Steam Guard in Valve's UI.
+## Sign and install over USB
 
-## Return from a game
+The IPA has ad hoc signatures and no device profiles. Your signer must sign the app, its nested libraries and **Unlock.appex** together for your phone. Use development signing with debugging allowed (`get-task-allow`) and [Increased Memory Limit](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.kernel.increased-memory-limit) on the main app.
 
-If Steam reports another device or a pending upload, cancel the launch.
-Exit and sync on that device before trying again. Do not overwrite a
-save when you are unsure which copy is current.
+1. Install [iloader](https://iloader.app/) on your computer. Follow its [platform prerequisites](https://github.com/nab138/iloader#how-to-use), including iTunes on Windows.
+2. Connect and unlock the iPhone. Tap **Trust** if prompted and enter the device passcode. Open iloader, select the correct phone and sign in with your own Apple Account.
+3. Choose **Import IPA** and select the verified file. If offered, keep the extension and enable **Increased Memory Limit**. Let signing and installation finish. If the tool asks to revoke certificates, check which other apps use them before proceeding.
+4. If iOS reports an untrusted developer, open **Settings → General → VPN & Device Management**. Under **Developer App**, choose your own account and follow the trust prompts.
+5. Turn on **Settings → Privacy & Security → Developer Mode**. Restart when prompted, unlock the phone and confirm **Enable**. If the switch is missing, complete device pairing with your computer first. See [Apple’s Developer Mode guide](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device).
 
-Use **Exit game → Steam**, confirm and handle any in-game save prompt.
-Wait for **Play** and current cloud status before the next launch.
-If Steam stalls before login, check that no game is running, reopen iDeck
-and enable JIT again. The test device encountered a small JIT pool on one
-launch. Reinstalling Steam or deleting account data is unnecessary for
-this failure. A long idle session may also prevent later launches.
+## Check the first launch
 
-The test covered one iPhone 15 Pro Max on iOS 27.0 with a separate test
-identity. It covered menu entry and exit in Crab Game. Other games,
-multiplayer, iPad, save restoration and the final public re-signing
-workflow on your device remain unverified. Never share credentials,
-pairing files, profiles or unredacted logs in reports.
+Open iDeck. Look for **Set up and play** with **Install Steam** as the first step. In **Advanced options → Runtime diagnostics**, confirm `iDeck 810 · Native Steam`, `Signing: OK` and `Browser address space: OK`.
 
-## Modify and re-sign on macOS
+| If you see | What to do |
+|---|---|
+| Device missing or installation fails | Unlock the phone, reconnect over USB and confirm trust. Check available space, signing slots and profile validity. Keep the existing app installed. |
+| `Signing: check profile and extension` | Re-sign the original IPA with a compatible tool. Keep Unlock and the main app’s memory entitlement. For manual signing, check the [profile requirements](../tools/resign-app.py). The supplied IDs are `com.kuscholar.ideck.native` and `com.kuscholar.ideck.native.JITHelper`. |
+| `Browser address space: unavailable` | Fully quit iDeck and reopen it. If the warning persists, record the iPhone model, iOS version and diagnostic message. Leave your app data intact. |
 
-The release's source and relink assets preserve component licenses. To modify
-an LGPL static library, rebuild it for the matching iOS arm64 ABI, replace the
-archive in the relink kit and run `python3 relink.py`. Replace the extracted
-IPA's `Madeira.debug.dylib` with the output. Obtain your own main/helper development
-profiles and use `tools/resign-app.py` from the source asset; see
-[the audit](IPA_RELEASE_AUDIT.md). Recipients can modify and debug those changes.
-Your own identity/profiles are required; the maintainer's key is not.
+Build 810 was used on an iPhone after an in-place update. The iloader steps above are general guidance. A clean install of the public IPA through iloader remains unverified.
+
+**Next** · [Install Steam, pair the phone and enable JIT](GETTING_STARTED.md) · [Game controls and usage](USAGE.md)
