@@ -29,7 +29,7 @@ iDeck 让 Steam 大屏幕模式直接在手机上运行。你可以在 Steam 里
 | --- | --- |
 | 1 · 安装 Steam | 点 **Install Steam**。让 iDeck 保持在前台，等待它准备内置的 Windows 运行库并从 Valve 下载 Steam。 |
 | 2 · 连接 LocalDevVPN | 连接本机隧道后回到 iDeck。如果还没打勾，点 **Check again**。 |
-| 3 · 配对这台 iPhone | 点 **Pair in iDeck**，允许访问本地网络。前往 **设置 → 隐私与安全性 → 开发者模式 → 与 DroidDeck 配对（Pair with DroidDeck）**。这个名字来自配对助手。确认后回到 iDeck。 |
+| 3 · 配对这台 iPhone | 点 **Pair in iDeck**，允许访问本地网络。前往 **设置 → 隐私与安全性 → 开发者模式**，选择[设置页提示的配对名称](docs/GETTING_STARTED.zh-CN.md#3-配对这台-iphone)，确认后回到 iDeck。 |
 | 4 · 启用 JIT | 点 **Enable JIT**，让 iDeck 保持在前台，直到 **Launch Steam Big Picture** 可以点击。彻底关闭应用后，下次打开要重新启用 JIT。 |
 
 将手机转为横屏，点 **Launch Steam Big Picture**，在 Steam 内登录。进入**库（Library）**，选择游戏，点**安装（Install）**，完成后点**开始游戏（Play）**。轻点悬浮手柄图标即可打开 Steam 菜单、键盘或触控手柄。在游戏内存档并正常退出，等 **Play** 恢复且云同步完成后再换设备。

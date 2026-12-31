@@ -32,10 +32,10 @@ The [connection check](../app/Madeira/JITNetwork.swift#L33-L52) looks for a VPN 
 ## 3. Pair this device
 
 1. Tap **Pair in iDeck** and allow **Local Network** access. If iOS opens Settings, continue there.
-2. Go to **Settings → Privacy & Security → Developer Mode**. With Developer Mode enabled, select **Pair with DroidDeck**. This name comes from the pairing helper included in iDeck. You do not need to install DroidDeck.
+2. Go to **Settings → Privacy & Security → Developer Mode**. Select the name shown by Setup. The released **Beta 1 (810)** shows **Pair with DroidDeck**. Builds from the updated source show **Pair with iDeck** for new requests. Both use the built-in helper.
 3. Confirm on this iPhone. If prompted for your passcode, enter it only in the iOS system prompt. Return to iDeck and check that the pairing card is complete.
 
-Pairing is usually a one-time step. If the entry is missing after you first grant access, return to iDeck, let any pending attempt finish, then tap **Pair in iDeck** again. Start pairing before looking for the entry in Settings.
+Pairing is usually a one-time step. Keep a working pairing even if iOS still lists the earlier name. If the entry is missing after you first grant access, return to iDeck, let any pending attempt finish, then tap **Pair in iDeck** again. Start pairing before looking for the entry in Settings.
 
 ## 4. Enable JIT and open Steam
 

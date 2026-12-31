@@ -4,7 +4,7 @@
 
 ## 运行方式
 
-用户仍按 iDeck 的四步流程安装 Steam、连接 LocalDevVPN、在设备上配对、启用 JIT，然后点 Launch Steam Big Picture。自动打开默认关闭。运行诊断列出上游项目、提交、致谢和随包许可文件。系统设置里的配对名称沿用上游的 **DroidDeck**，应用图标、标题和设置界面使用 iDeck。
+用户仍按 iDeck 的四步流程安装 Steam、连接 LocalDevVPN、在设备上配对、启用 JIT，然后点 Launch Steam Big Picture。自动打开默认关闭。运行诊断列出上游项目、提交、致谢和随包许可文件。发布版 810 的系统配对名称沿用上游名称。后续源码通过 [Host.patch](../../app/NativeSteam/Host.patch) 将新的配对请求统一为 **iDeck**，保留已有的配对记录和组件致谢。
 
 | 模块 | 负责的工作 |
 | --- | --- |

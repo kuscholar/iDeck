@@ -2,12 +2,24 @@
 
 **iDeck 0.2.0 · Build 810 · 2026-12-30**
 
-iDeck builds on [DroidDeck-iOS 0.3.22](https://github.com/Droid-Deck/DroidDeck-iOS/tree/59ea9b4ab5e0a7c77fd4dde6e756d020215ee4fb)
+iDeck builds on [DroidDeck-iOS 0.3.22](https://gitlab.com/droiddeck/DroidDeck-iOS/-/tree/59ea9b4ab5e0a7c77fd4dde6e756d020215ee4fb)
 by Kurt Himebauch and the DroidDeck contributors. Thank you for the original
 implementation. iDeck retains its own interface, identity and release
 decisions. See [credits](../../CREDITS.md) and [bundled notices](Notices/README.md).
 The [experiment record](../../docs/experiments/IDECK_NEXT.md) covers earlier
 development builds. This record describes the Build 810 package for local signing.
+
+## Changes after the 810 release
+
+On 2026-12-31 iDeck added [Host.patch](Host.patch) for the pinned DroidDeck-iOS
+sources by Kurt Himebauch and contributors. The patch adapts the pairing name
+in `unlock/src/lib.rs` and the host messages in `app/shell.m` and
+`app/OwnGames.m`. [Presentation.patch](Presentation.patch) also adapts the
+messages and shared log filename in `app/App.m` and `app/Games.m`. The patches
+apply to temporary copies under the original GPL-3.0-only terms. Existing
+pairing files and saved game identifiers are retained. The released
+[810 source](https://github.com/kuscholar/iDeck/tree/v0.2.0-beta.1) predates
+these changes.
 
 ## Source and binary inputs
 

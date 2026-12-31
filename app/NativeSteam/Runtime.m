@@ -92,7 +92,7 @@ static BOOL browserLayout(void) {
     size_t fixed = fixed_place(&base);
     NSString *build = NSBundle.mainBundle.infoDictionary[@"CFBundleVersion"];
     return [NSString stringWithFormat:
-        @"iDeck %@ · Native Steam\niOS %@\nSigning: %@\nBrowser address space: %@\nGame image reservation: %zu MiB\nSteam and Windows runtime: %@\nPairing record: %@\nJIT: %@\n\nSteam compatibility by the DroidDeck-iOS team (0.3.22, 59ea9b4).",
+        @"iDeck %@ · Native Steam\niOS %@\nSigning: %@\nBrowser address space: %@\nGame image reservation: %zu MiB\nSteam and Windows runtime: %@\nPairing record: %@\nJIT: %@",
         build, UIDevice.currentDevice.systemVersion,
         self.signingOK ? @"OK" : @"check profile and extension", self.layoutOK ? @"OK" : @"unavailable",
         fixed >> 20, self.steamReady ? @"installed" : @"incomplete", self.paired ? @"present" : @"missing",

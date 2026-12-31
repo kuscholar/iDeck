@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Madeira Converter Exception: see LICENSE-EXCEPTION.md
 //
-// iDeck's setup UI drives the standalone runtime via Runtime.h. The Settings
-// pairing host follows DroidDeck-iOS v0.3.22 (app/Setup.m). See PROVENANCE.md.
+// iDeck's setup UI drives the standalone runtime via Runtime.h. The pairing
+// flow is adapted from DroidDeck-iOS v0.3.22. See PROVENANCE.md.
 #if IDECK_NATIVE_STEAM
 import Combine
 import GameController
@@ -279,9 +279,11 @@ struct NativeDiagnostics: View {
                         .font(.system(.footnote, design: .monospaced))
                         .textSelection(.enabled)
                 }
-                Section("Credits and licenses") {
-                    Link("DroidDeck-iOS source · 59ea9b4",
-                         destination: URL(string: "https://github.com/Droid-Deck/DroidDeck-iOS/tree/59ea9b4ab5e0a7c77fd4dde6e756d020215ee4fb")!)
+                DisclosureGroup("Credits and licenses") {
+                    Text("With thanks to Kurt Himebauch and the DroidDeck-iOS contributors for the Steam integration and pairing helper.")
+                        .font(.footnote)
+                    Link("DroidDeck-iOS 0.3.22 source · 59ea9b4",
+                         destination: URL(string: "https://gitlab.com/droiddeck/DroidDeck-iOS/-/tree/59ea9b4ab5e0a7c77fd4dde6e756d020215ee4fb")!)
                     ForEach(files, id: \.self) { url in
                         NavigationLink(url.lastPathComponent) {
                             ScrollView {

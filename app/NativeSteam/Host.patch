@@ -1,0 +1,30 @@
+--- a/unlock/src/lib.rs
++++ b/unlock/src/lib.rs
+@@ -23,5 +23,6 @@
+ };
+
+-const NAME: &str = "DroidDeck";
++// iDeck, 2026-12-31. Advertise the iDeck name for new pairings.
++const NAME: &str = "iDeck";
+ const PAGE: u64 = 0x4000;
+ const BURST: usize = 256; // requests sent before their answers are read
+--- a/app/OwnGames.m
++++ b/app/OwnGames.m
+@@ -86,5 +86,5 @@
+         [[NSFileCoordinator new] coordinateReadingItemAtURL:from options:0 error:&late byAccessor:^(NSURL *url) {
+             NSArray *in = programs(url.path);
+-            if (!in.count) { bad = [NSError errorWithDomain:@"DroidDeck" code:1 userInfo:@{NSLocalizedDescriptionKey: @"There is no Windows program in that folder"}]; return; }
++            if (!in.count) { bad = [NSError errorWithDomain:@"iDeck" code:1 userInfo:@{NSLocalizedDescriptionKey: @"There is no Windows program in that folder"}]; return; }
+             NSError *e = nil;
+             if (![FILES copyItemAtPath:url.path toPath:part error:&e] || ![FILES moveItemAtPath:part toPath:to error:&e]) bad = e;
+--- a/app/shell.m
++++ b/app/shell.m
+@@ -93,6 +93,6 @@
+ EX void shell_leave_debugger(void) { if (has_debugger()) ask(NULL, 0, NULL, LEAVE); }
+
+-static NSString *const NOT_FOUND = @"DroidDeck can't load Steam on this iOS version yet.", *const NOT_CHANGED = @"The app was not unlocked. StikDebug is the only app known to do that so far. "
+-    "Press Try again. If StikDebug has a script chosen for DroidDeck, remove it: the app brings its own.";
++static NSString *const NOT_FOUND = @"iDeck can't load Steam on this iOS version yet.";
++static NSString *const NOT_CHANGED = @"iDeck couldn't start Steam. Enable JIT in iDeck and try again.";
+
+ // Files that dyld gets from memory

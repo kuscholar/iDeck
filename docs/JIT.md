@@ -1,6 +1,6 @@
 # JIT setup
 
-> **Earlier versions** · The StikJIT, imported pairing files and Shortcuts instructions below cover older builds. Beta 1 uses the bundled Unlock extension and **Pair with DroidDeck**.
+> **Earlier versions** · The StikJIT, imported pairing files and Shortcuts instructions below cover older builds. Use the bundled Unlock extension and [the pairing name shown by your build](GETTING_STARTED.md#3-pair-this-device).
 >
 > **Beta 1 · Build 810** · [Install](INSTALL_IPA.md) · [Setup and JIT](GETTING_STARTED.md) · [中文教程](GETTING_STARTED.zh-CN.md)
 

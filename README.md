@@ -29,7 +29,7 @@ Once the signed app opens, follow the highlighted card under **Set up and play**
 | --- | --- |
 | 1 · Install Steam | Tap **Install Steam**. Keep iDeck open while it prepares the included Windows runtime and downloads Steam from Valve. |
 | 2 · Connect LocalDevVPN | Connect the local tunnel, return to iDeck and tap **Check again** if needed. |
-| 3 · Pair this device | Tap **Pair in iDeck**, allow Local Network access, then open **Settings → Privacy & Security → Developer Mode → Pair with DroidDeck**. That name comes from the helper. Return to iDeck. |
+| 3 · Pair this device | Tap **Pair in iDeck**, allow Local Network access, then open **Settings → Privacy & Security → Developer Mode**. Confirm the [pairing name shown in Setup](docs/GETTING_STARTED.md#3-pair-this-device) and return to iDeck. |
 | 4 · Enable JIT | Tap **Enable JIT**. Keep iDeck in front until **Launch Steam Big Picture** becomes available. Repeat JIT activation after a full restart. |
 
 Turn your phone sideways, tap **Launch Steam Big Picture** and sign in through Steam. Open **Library**, choose a game, then **Install** and **Play**. Tap the floating gamepad for **Steam**, **Keyboard** and **Touch controls**. Save and quit in the game, then wait for **Play** and any cloud sync to finish before switching devices.

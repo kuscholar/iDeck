@@ -1043,7 +1043,7 @@ struct IDeckLauncher: View {
         case .pairing:
             if flow.complete(step) { return "Pairing is ready. You normally only do this once." }
 #if IDECK_NATIVE_STEAM
-            return "Tap Pair in iDeck and allow local network access if asked. In Settings › Privacy & Security › Developer Mode, tap Pair with DroidDeck, then return to iDeck."
+            return "Tap Pair in iDeck and allow local network access if asked. In Settings › Privacy & Security › Developer Mode, tap Pair with iDeck, then return here."
 #else
             if OnDevicePairing.isSupported { return "Tap Pair in iDeck, then follow the instructions below. In iOS Settings, the pairing host is named Madeira." }
             return "On-device pairing needs iOS 27. Import this device’s pairing file through JIT setup."
@@ -1191,8 +1191,6 @@ struct IDeckLauncher: View {
                     Text("Sign in inside Steam when it opens. Use a controller or touch to navigate.")
                         .font(.caption).foregroundStyle(.secondary)
                     advancedOptions
-                    Text("With thanks to the DroidDeck-iOS team.")
-                        .font(.caption).foregroundStyle(.secondary)
 #else
                     Text("Sign in inside Steam when it opens. A controller, direct touch and the floating menu are available after launch.")
                         .font(.caption).foregroundStyle(.secondary)

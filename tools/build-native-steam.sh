@@ -13,27 +13,34 @@ pin=59ea9b4ab5e0a7c77fd4dde6e756d020215ee4fb
 mkdir -p "$out/tmp" "$out/build"
 export TMPDIR="$out/tmp" CLANG_MODULE_CACHE_PATH="$out/modules"
 export CARGO_TARGET_DIR="$out/objects" IPHONEOS_DEPLOYMENT_TARGET=16.0
+# Both input formats build from a disposable tree. Never edit the pinned sources.
+work=$(mktemp -d "$TMPDIR/native-source.XXXXXXXX")
 if [[ ! -e "$upstream/.git" && -f "$upstream/DROIDDECK.sha256" ]]; then
-    work=$(mktemp -d "$TMPDIR/native-source.XXXXXXXX")
     python3 -B tools/verify-native-source.py "$upstream" --stage host --output "$work"
-    upstream="$work"
     export CARGO_HOME="$work/cargo-home"
-    export CARGO_TARGET_AARCH64_APPLE_IOS_RUSTFLAGS="${CARGO_TARGET_AARCH64_APPLE_IOS_RUSTFLAGS:-} --remap-path-prefix=$work=/DroidDeck-iOS"
 else
     [[ "$(git -C "$upstream" rev-parse HEAD)" == "$pin" ]]
     [[ -z $(git -C "$upstream" status --porcelain -- app unlock) ]] ||
         { echo "Use a clean upstream checkout" >&2; exit 1; }
+    git -C "$upstream" archive "$pin" app/shell.m app/OwnGames.m unlock | tar -xf - -C "$work"
 fi
+upstream="$work"
+export CARGO_TARGET_AARCH64_APPLE_IOS_RUSTFLAGS="${CARGO_TARGET_AARCH64_APPLE_IOS_RUSTFLAGS:-} --remap-path-prefix=$work=/iDeck"
 src=app/NativeSteam
 obj="$out/build"
-# Derive only a private build copy. Do not load development overrides from Documents/.
+# Apply the iDeck display name to the Rust host and user-facing errors before
+# building the shared pairing library. No saved pairing records are touched.
+patch="$PWD/$src/Host.patch"
+(
+    cd "$work"
+    echo '748eb8eff02ac351ba4a301ddce2d49f443704d70b67ff9b3f28d00782ba7a21  app/shell.m' | shasum -a 256 -c -
+    git apply --no-index --whitespace=error "$patch"
+)
+# Do not load development overrides from Documents/.
 python3 -B - "$upstream/app/shell.m" "$obj/shell.m" <<'PY'
-import hashlib, pathlib, sys
+import pathlib, sys
 src, dst = map(pathlib.Path, sys.argv[1:])
-data = src.read_bytes()
-if hashlib.sha256(data).hexdigest() != '748eb8eff02ac351ba4a301ddce2d49f443704d70b67ff9b3f28d00782ba7a21':
-    raise SystemExit("Unexpected shell.m")
-text = data.decode()
+text = src.read_text(encoding="utf-8")
 text = text[text.index('#import'):]
 text = text[:text.index('    NSString *dev = ')] + text[text.index('    run_folder = '):]
 text = text[:text.index('        NSString *from = [dev ')] + '        NSString *from = ' + text[text.index('[NSBundle.mainBundle.bundlePath stringByAppendingPathComponent:f]'):]
@@ -60,7 +67,7 @@ cargo build --offline --locked --release --target aarch64-apple-ios --manifest-p
 # Compile the companion with the same locked pairing library as its host.
 # The helper source and extension entry point come from DroidDeck-iOS 59ea9b4.
 xcrun --sdk iphoneos clang --target=arm64-apple-ios16.0 -fobjc-arc -O1 -g0 -Wall \
-    -fmacro-prefix-map="$upstream"=/DroidDeck-iOS -framework Foundation \
+    -fmacro-prefix-map="$upstream"=/iDeck -framework Foundation \
     -Wl,-e,_NSExtensionMain -fapplication-extension "$upstream/unlock/helper.m" \
     "$out/objects/aarch64-apple-ios/release/libunlock.a" -framework Security \
     -framework SystemConfiguration -Wl,-dead_strip -Wl,-S -Wl,-x -o "$obj/Unlock"

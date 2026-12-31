@@ -33,7 +33,7 @@ Use **Touch controls** to show or hide the virtual controller. By default it’s
 
 Save in the game, wait for saving to finish, then use the game’s **Quit** or **Exit to Desktop** command. If needed, open **Steam**, select the running game and use its exit option. Wait for Steam to show **Play** again and for any Steam Cloud sync to finish before switching devices or closing iDeck. Keep a separate backup of local saves.
 
-If an alert says the previous game didn’t close completely, fully close iDeck in the app switcher and reopen it. The alert may still say **Close DroidDeck**. That button closes iDeck.
+If an alert says the previous game didn’t close completely, fully close iDeck in the app switcher and reopen it. In the released Build 810 the button may still say **Close DroidDeck**. In builds from the updated source it says **Close iDeck**. Both close iDeck.
 
 ## Next time you open iDeck
 

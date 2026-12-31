@@ -396,6 +396,11 @@
  void cef_host_start(void) {
 --- a/app/App.m
 +++ b/app/App.m
+@@ -272,3 +272,3 @@
+         say(right ? @"iOS gives apps on this device too few addresses for Steam."
+-                  : @"iOS gives this install too few addresses for Steam.\nInstall DroidDeck again with Apple's \u201cIncreased Memory Limit\u201d right, which iloader gives it. That may help.");
++                  : @"iOS couldn't reserve enough address space for Steam.\nCheck that iDeck was signed with Apple's \u201cIncreased Memory Limit\u201d entitlement.");
+         return;
 @@ -349,7 +349,6 @@
      [v addSubview:title];
      watch_start();
@@ -404,6 +409,30 @@
      [NSTimer scheduledTimerWithTimeInterval:10 repeats:YES block:^(NSTimer *x) { watch_memory(); dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
          tell_memory();
          if (!unlink([documents stringByAppendingPathComponent:@"sample.txt"].fileSystemRepresentation)) sample_threads();
+--- a/app/Games.m
++++ b/app/Games.m
+@@ -493,3 +493,3 @@
+ static void ask_to_close(void) {
+-    tell(@"The game can't start", @"The last game didn't close completely. Close DroidDeck and open it again, then you can play.", @"Close DroidDeck", ^{ _exit(0); });
++    tell(@"The game can't start", @"The previous game didn't close completely. Close iDeck, then reopen it to play again.", @"Close iDeck", ^{ _exit(0); });
+ }
+@@ -505,3 +505,3 @@
+         if (name.length) s = [s stringByReplacingOccurrencesOfString:name withString:@"(name)" options:NSCaseInsensitiveSearch range:NSMakeRange(0, s.length)];
+-        NSURL *to = [NSURL fileURLWithPath:[NSTemporaryDirectory() stringByAppendingPathComponent:[@"DroidDeck-" stringByAppendingString:n]]];
++        NSURL *to = [NSURL fileURLWithPath:[NSTemporaryDirectory() stringByAppendingPathComponent:[@"iDeck-" stringByAppendingString:n]]];
+         if ([[s dataUsingEncoding:NSISOLatin1StringEncoding] writeToURL:to atomically:YES]) [files addObject:to];
+@@ -536,4 +536,4 @@
+     if (right) tell(@"Games can't run on this device", @"iOS gives apps fewer addresses here than Windows games need. Steam works, games don't.", nil, nil);
+-    else tell(@"Games can't run in this install", @"DroidDeck was installed without Apple's \u201cIncreased Memory Limit\u201d right. Steam works without it, games don't.\n\n"
+-              "Install the app again with a tool that gives it this right, such as iloader.", nil, nil);
++    else tell(@"Games can't run in this install", @"Windows games need Apple's \u201cIncreased Memory Limit\u201d entitlement. "
++              "Check that iDeck was signed with a profile that includes it.", nil, nil);
+     return false;
+@@ -552,3 +552,3 @@
+     note_to_share("the game ended with %d before it drew anything", code);
+-    tell(@"The game ended before it showed anything", @"It may not work in DroidDeck yet. The log can show why: share it and add it to an issue on GitHub.", @"Share the log", ^{ share_logs(); });
++    tell(@"The game ended before it showed anything", @"This game may not work in iDeck yet. Check the log for personal information before sharing it in a GitHub issue.", @"Share the log", ^{ share_logs(); });
+ }
 --- a/app/Gamescope.m
 +++ b/app/Gamescope.m
 @@ -3,19 +3,30 @@

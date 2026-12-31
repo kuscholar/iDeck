@@ -28,7 +28,7 @@ bool unlock_possible(void) {
 }
 bool unlock_paired(void) { return [NSFileManager.defaultManager fileExistsAtPath:pairing_file()]; }
 
-// Pairing. iOS 27 finds the announced service, and asks for the passcode once "Pair with DroidDeck" is tapped in its Settings.
+// Pairing. iOS 27 finds the announced service, and asks for the passcode once "Pair with iDeck" is tapped in its Settings.
 
 static NSNetService *service;
 static NSMutableDictionary *record;
