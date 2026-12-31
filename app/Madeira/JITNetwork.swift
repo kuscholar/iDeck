@@ -186,6 +186,7 @@ enum JITShortcutFile {
 /// (madeira://jit-network/...). Off unless Settings › JIT › Madeira JIT shortcut
 /// turns it on (madeira.cfg env.MADEIRA_JIT_SHORTCUT = 1): without the shortcut the
 /// Shortcuts app would only report that it is missing.
+#if !IDECK_NATIVE_STEAM
 @MainActor final class JITNetworkShortcut: ObservableObject {
     static let shared = JITNetworkShortcut()
     static let name = "Madeira JIT"
@@ -326,3 +327,4 @@ enum JITShortcutFile {
         waiting(outcome)
     }
 }
+#endif

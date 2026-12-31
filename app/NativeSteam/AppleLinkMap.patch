@@ -1,0 +1,6 @@
+--- a/wine/state.py
++++ b/wine/state.py
+@@ -5 +5,2 @@
+-OURS = re.compile(r"libntdll_unix\.a|libwin32u_unix\.a|libwineserver\.a|obj-steam/lib\.a|/mesa-ios/obj/|libMoltenVK\.a|lib(gnutls|hogweed|nettle|gmp)\.a|/(WineProcessBridge|WineServerBridge)\.m\.o|/(JITAllocator|wine_stubs)\.c\.o")
++# iDeck: Apple ld emits bare mesa-ios/obj paths when linking from the kit root.
++OURS = re.compile(r"libntdll_unix\.a|libwin32u_unix\.a|libwineserver\.a|obj-steam/lib\.a|(?:^|/)mesa-ios/obj/|libMoltenVK\.a|lib(gnutls|hogweed|nettle|gmp)\.a|/(WineProcessBridge|WineServerBridge)\.m\.o|/(JITAllocator|wine_stubs)\.c\.o")

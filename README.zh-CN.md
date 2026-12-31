@@ -1,5 +1,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md)
 
+> **[iDeck 0.2.0 Beta 1 · Build 810](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1)** 使用原生 Steam 后端。请先看本版的[安装说明](BUILD-810.md)和[源码指南](SOURCE-ACCESS.md)。下文的 Alpha 8 指南适用于上一版后端。
+
 <p align="center">
   <img src="docs/assets/ideck/icon.png" width="156" alt="iDeck">
 </p>

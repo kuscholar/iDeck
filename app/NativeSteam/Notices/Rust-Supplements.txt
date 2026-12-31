@@ -1,0 +1,270 @@
+Native Steam • Supplementary Rust credits and notices
+
+ns-keyed-archive 0.1.5 — Jackson Coxson
+MIT OR Apache-2.0. See also Apache-2.0.txt.
+MIT text from the same project's later revision
+1814f8c12537f5c89e96b579e855c1ee86fbf22b, LICENSE-MIT.
+
+MIT License
+
+Copyright (c) 2025 Jackson Coxson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+plist-macro 0.1.6 — Jackson Coxson
+MIT, as stated in the published Cargo.toml and README.md.
+The following permission terms and disclaimer are from SPDX's MIT
+reference text v3.26.0. The generic copyright template is omitted.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Additional copyright lines from the headers of bundled Rust source files
+
+These credits supplement the package notices. Some entries cover
+platform-specific code that the iOS build may omit.
+
+base64ct-1.8.3
+Copyright (c) 2014 Steve "Sc00bz" Thomas (steve at tobtu dot com).
+
+curve25519-dalek-4.1.3
+Copyright (c) 2016-2018 Henry de Valence
+Copyright (c) 2016-2018 Isis Lovecruft, Henry de Valence
+Copyright (c) 2016-2019 Henry de Valence
+Copyright (c) 2016-2020 Henry de Valence
+Copyright (c) 2016-2021 isis agora lovecruft
+Copyright (c) 2016-2021 isis lovecruft
+Copyright (c) 2018-2019 Henry de Valence
+Copyright (c) 2019 Henry de Valence.
+Copyright (c) 2019 Oleg Andreev
+
+der-0.7.10
+Copyright (c) 2016 The humantime Developers
+
+ed25519-dalek-2.2.0
+Copyright (c) 2017-2019 isis lovecruft
+
+find-msvc-tools-0.1.18
+Copyright 2015 The Rust Project Developers. See the COPYRIGHT
+
+futures-channel-0.3.34
+Copyright (c) 2010-2011 Dmitry Vyukov. All rights reserved.
+
+lazy_static-1.5.1
+Copyright 2016 lazy-static.rs Developers
+
+libm-0.2.16
+Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+Copyright (C) 2004 by Sun Microsystems, Inc. All rights reserved.
+Copyright (c) 2005 David Schultz <das@FreeBSD.ORG>
+Copyright (c) 2021-2022 Alexei Sibidanov.
+Copyright 2004 Sun Microsystems, Inc.  All Rights Reserved.
+
+num-bigint-0.4.8
+Copyright 2013-2014 The Rust Project Developers. See the COPYRIGHT
+
+num-bigint-dig-0.8.6
+Copyright 2013-2014 The Rust Project Developers. See the COPYRIGHT
+Copyright 2018 Friedel Ziegelmayer
+Copyright 2018 Stichting Organism
+
+num-integer-0.1.47
+Copyright 2013-2014 The Rust Project Developers. See the COPYRIGHT
+
+num-iter-0.1.46
+Copyright 2013-2014 The Rust Project Developers. See the COPYRIGHT
+
+num-traits-0.2.19
+Copyright 2013-2014 The Rust Project Developers. See the COPYRIGHT
+
+rand-0.10.5
+Copyright 2013-2017 The Rust Project Developers.
+Copyright 2017 The Rust Project Developers.
+Copyright 2018 Developers of the Rand project.
+Copyright 2018-2020 Developers of the Rand project.
+Copyright 2018-2023 Developers of the Rand project.
+Copyright 2018-2024 Developers of the Rand project.
+Copyright 2021 Developers of the Rand project.
+
+rand-0.8.8
+Copyright 2013 The Rust Project Developers.
+Copyright 2013-2017 The Rust Project Developers.
+Copyright 2017 The Rust Project Developers.
+Copyright 2018 Developers of the Rand project.
+Copyright 2018-2020 Developers of the Rand project.
+Copyright 2021 Developers of the Rand project.
+
+rand-0.9.5
+Copyright 2013 The Rust Project Developers.
+Copyright 2013-2017 The Rust Project Developers.
+Copyright 2017 The Rust Project Developers.
+Copyright 2018 Developers of the Rand project.
+Copyright 2018-2020 Developers of the Rand project.
+Copyright 2018-2023 Developers of the Rand project.
+Copyright 2018-2024 Developers of the Rand project.
+Copyright 2021 Developers of the Rand project.
+
+rand_chacha-0.3.1
+Copyright 2018 Developers of the Rand project.
+Copyright 2019 The CryptoCorrosion Contributors
+Copyright 2020 Developers of the Rand project.
+
+rand_chacha-0.9.0
+Copyright 2018 Developers of the Rand project.
+Copyright 2019 The CryptoCorrosion Contributors
+Copyright 2020 Developers of the Rand project.
+
+rand_core-0.6.4
+Copyright 2017-2018 The Rust Project Developers.
+Copyright 2018 Developers of the Rand project.
+Copyright 2019 Developers of the Rand project.
+
+rand_core-0.9.5
+Copyright 2017-2018 The Rust Project Developers.
+Copyright 2018 Developers of the Rand project.
+Copyright 2019 Developers of the Rand project.
+
+ring-0.17.14
+Copyright (c) 2002, Oracle and/or its affiliates. All rights reserved.
+Copyright (c) 2014, Google Inc.
+Copyright (c) 2014, Intel Corporation.
+Copyright (c) 2014, Intel Corporation. All Rights Reserved.
+Copyright (c) 2015 CloudFlare, Inc.
+Copyright (c) 2015, CloudFlare Ltd.
+Copyright (c) 2015, Google Inc.
+Copyright (c) 2015, Intel Inc.
+Copyright (c) 2019, Google Inc.
+Copyright (c) 2020, CloudFlare Ltd.
+Copyright (c) 2022, ARM Inc.
+Copyright 1995-2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 1995-2018 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 1999-2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 1999-2018 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2001-2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2002-2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2005-2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2007-2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2009-2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2010-2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2010-2018 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2011-2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2012-2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2013-2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2014 The BoringSSL Authors
+Copyright 2014-2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2014-2020 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2015 Brian Smith.
+Copyright 2015 The BoringSSL Authors
+Copyright 2015-2016 Brian Smith.
+Copyright 2015-2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2015-2017 Brian Smith.
+Copyright 2015-2019 Brian Smith.
+Copyright 2015-2020 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2015-2021 Brian Smith.
+Copyright 2015-2022 Brian Smith.
+Copyright 2015-2023 Brian Smith.
+Copyright 2015-2024 Brian Smith.
+Copyright 2015-2025 Brian Smith.
+Copyright 2016 Brian Smith.
+Copyright 2016 David Judd.
+Copyright 2016 Simon Sapin.
+Copyright 2016 The OpenSSL Project Authors. All Rights Reserved.
+Copyright 2016-2017 Brian Smith.
+Copyright 2016-2019 Brian Smith.
+Copyright 2016-2021 Brian Smith.
+Copyright 2016-2023 Brian Smith.
+Copyright 2016-2024 Brian Smith.
+Copyright 2016-2025 Brian Smith.
+Copyright 2017 Brian Smith.
+Copyright 2017-2023 Brian Smith.
+Copyright 2017-2025 Brian Smith.
+Copyright 2018 Brian Smith.
+Copyright 2018 Trent Clarke.
+Copyright 2018-2024 Brian Smith.
+Copyright 2018-2025 Brian Smith.
+Copyright 2019-2024 Brian Smith.
+Copyright 2019-2025 Brian Smith.
+Copyright 2020 Brian Smith.
+Copyright 2020 The BoringSSL Authors
+Copyright 2021 Brian Smith.
+Copyright 2022 Brian Smith.
+Copyright 2023 Brian Smith.
+Copyright 2023 The BoringSSL Authors
+Copyright 2024 Brian Smith.
+Copyright 2024 The BoringSSL Authors
+Copyright 2024-2025 Brian Smith.
+Copyright 2025 Brian Smith.
+
+rustc_version-0.4.1
+Copyright 2016 rustc-version-rs developers
+
+rustls-webpki-0.103.17
+Copyright 2015 Brian Smith.
+Copyright 2015-2016 Brian Smith.
+Copyright 2015-2020 Brian Smith.
+Copyright 2015-2021 Brian Smith.
+Copyright 2022 Rafael Fernández López.
+Copyright 2023 Daniel McCarney.
+
+shlex-2.0.1
+Copyright 2015 Nicholas Allegra (comex).
+
+siphasher-1.0.5
+Copyright 2012-2015 The Rust Project Developers. See the COPYRIGHT
+Copyright 2014 The Rust Project Developers. See the COPYRIGHT
+
+socket2-0.6.7
+Copyright 2015 The Rust Project Developers.
+
+spin-0.9.9
+Copyright 2014 The Rust Project Developers. See the COPYRIGHT
+
+subtle-2.6.1
+Copyright (c) 2016-2018 isis lovecruft, Henry de Valence
+
+untrusted-0.9.0
+Copyright 2015-2021 Brian Smith.
+
+uuid-1.30.0
+Copyright 2013-2014 The Rust Project Developers.
+Copyright 2018 The Uuid Project Developers.
+
+x25519-dalek-2.0.1
+Copyright (c) 2017-2021 isis lovecruft
+Copyright (c) 2019-2021 DebugSteven
+
+zerocopy-0.8.66
+Copyright 2018 The Fuchsia Authors
+Copyright 2019 The Fuchsia Authors
+Copyright 2022 The Fuchsia Authors
+Copyright 2023 The Fuchsia Authors
+Copyright 2024 The Fuchsia Authors
+Copyright 2025 The Fuchsia Authors

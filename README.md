@@ -1,5 +1,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md)
 
+> **[iDeck 0.2.0 Beta 1 · Build 810](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1)** uses the native Steam backend. Start with the [installation instructions](BUILD-810.md) and [source guide](SOURCE-ACCESS.md) for this build. The Alpha 8 guide below covers the earlier backend.
+
 <p align="center">
   <img src="docs/assets/ideck/icon.png" width="156" alt="iDeck">
 </p>

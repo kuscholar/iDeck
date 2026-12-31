@@ -36,12 +36,37 @@ Shanks' LGPL Wine MR10558, posted 2026-04-03. Original authorship and LGPL terms
 are retained in `build/wine-pe/steam-ui-machine-attributes.patch` and documented
 in [the 64-bit installation investigation](docs/IDECK_64BIT_INSTALL.md).
 
+## Native Steam backend
+
+Thank you to **Kurt Himebauch and the DroidDeck contributors** for
+[DroidDeck for iOS 0.3.22](https://github.com/Droid-Deck/DroidDeck-iOS/tree/59ea9b4ab5e0a7c77fd4dde6e756d020215ee4fb).
+Their work underpins iDeck's native Steam launcher, pairing, client updates,
+window presentation and controller transport. The Build 810 candidate
+builds the host, Unlock extension, presentation library, Mac shim and
+MangoHud integration locally. The Metal shader and Windows inputs come
+from the pinned upstream version. The relink tool follows the upstream
+Wine link order and uses its state table generator. iDeck supplies the SwiftUI interface,
+floating menu, adapted iDeck touch controls, window sizing and local service
+resolver. The projects are independently maintained.
+
+We also thank **Jackson Coxson and the Rust contributors** for device
+communication, **Sam Lantinga and the SDL contributors** for controller
+support, and **flightlessmango and the MangoHud contributors** for the
+performance overlay. The [component credits and licenses](app/NativeSteam/Notices/README.md)
+include the font designers, graphics libraries, Windows compatibility
+projects and [134 Rust dependencies](app/NativeSteam/Notices/Rust.md).
+
+The [source and modification record](app/NativeSteam/PROVENANCE.md) covers
+the native backend introduced on 2026-12-30. Alpha 8 used the Windows
+Steam backend. No upstream endorsement is implied.
+
 ## Research and experience inspiration
 
 - [deezhizyu/madeira](https://github.com/deezhizyu/madeira): historical Steam/CEF
   architecture research; historical observations are distinguished from new tests.
-- [DroidDeck](https://github.com/Droid-Deck/DroidDeck): handheld Steam experience
-  inspiration. No code/artwork imported for the iDeck snapshot; no affiliation.
+- [DroidDeck for Android](https://github.com/Droid-Deck/DroidDeck) inspired
+  the original iDeck snapshot's handheld experience. The iOS source and
+  runtime used by iDeck Next are credited separately above.
 - **Valve**: Steam, Big Picture and PC gaming ecosystem. Valve's proprietary
   client, games and authentication materials are not licensed by this repository
   and are not included in the public source payload.

@@ -17,6 +17,37 @@ separate executable and mutable pages for an iOS16KiB host page. The overlay
 is experimental, separately built, and requires the same Wine source/licensing
 materials when distributed. No Valve binary is included in this repository.
 
+## Native Steam backend, 2026-12-30
+
+This backend incorporates work by **Kurt Himebauch and the DroidDeck
+contributors** from [DroidDeck-iOS 0.3.22](https://github.com/Droid-Deck/DroidDeck-iOS/tree/59ea9b4ab5e0a7c77fd4dde6e756d020215ee4fb).
+The upstream README identifies GPL-3.0 and its Rust library specifies
+GPL-3.0-only. Keep the [upstream GPLv3](app/NativeSteam/Notices/DroidDeck-LICENSE.txt),
+[original third-party notices](app/NativeSteam/Notices/DroidDeck-NOTICE.md)
+and [additional component notices](app/NativeSteam/Notices/README.md)
+with the applicable artifacts. iDeck's additional permissions do not
+extend to DroidDeck's work.
+
+Build 810 adapts the launcher, device setup, installer and presentation
+code. The host, Unlock extension, Steam interface and MangoHud are compiled
+locally. The controller uses iDeck's layout and button faces with upstream
+input transport. The Mac shim is rebuilt from the upstream
+sources and SDL. The generated Metal shader matches the pinned source tree.
+Build 810 retains the original Windows files. Experimental relinks replace
+the native library and its generated state table as one pair.
+
+See the [native source and modification record](app/NativeSteam/PROVENANCE.md)
+for source revisions, binary identities and outstanding verification.
+The [Rust inventory](app/NativeSteam/Notices/Rust.md) covers this build's
+iOS dependencies. The [compatibility layer notices](app/NativeSteam/Notices/Runtime-Proton.txt)
+distinguish the Proton helper from the separately downloaded Steam client
+and preserve the Steamworks SDK terms found in the upstream tree.
+
+The inherited Madeira notices below describe a different build. Their
+statements on the combined application, license exceptions and linked
+libraries apply only in that context. Use the native inventory and each
+component's file-level terms when reviewing this backend.
+
 ---
 
 # Third-party components
