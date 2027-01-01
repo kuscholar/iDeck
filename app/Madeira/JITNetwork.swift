@@ -17,19 +17,10 @@ import Foundation
 import Network
 import UIKit
 
-/// Whether LocalDevVPN's loopback reaches this device's lockdownd at 10.7.0.1:62078
-/// (the address StikDebug uses). Two steps, neither depending on what lockdownd says
-/// (over USB it answers a plain QueryType; through the tunnel it closed the connection):
-/// 1. The route: the interface traffic to 10.7.0.1 would leave by, asked of the kernel
-///    with an unsent UDP connect (no packets, microseconds). Not a VPN interface means
-///    LocalDevVPN is not routing it, so a network that accepts any connection (a proxy;
-///    the 18 Pro's Wi-Fi has one) is never asked.
-///    It must also be LocalDevVPN's interface, whose address is in 10.7.0.0/16 (10.7.1.1
-///    on the 18 Pro): another VPN carrying all traffic (172.19.0.1 there) also routes
-///    10.7.0.1 and accepts the connection, but the JIT helper then reads "early eof".
-/// 2. Through LocalDevVPN: a TCP connection, at most `timeout`. Through a working
-///    tunnel it opens in milliseconds; over cellular data, where the tunnel does not
-///    work, it fails. Nothing is sent, and it is closed at once.
+/// Check the kernel route (an unsent UDP connect) before opening a TCP connection to
+/// lockdownd. iDeck also accepts tunnels with a different source subnet when they
+/// can reflect a TCP connection back to this app. An ordinary proxy can complete a
+/// handshake on any port, so a successful connect alone would give false positives.
 enum LoopbackProbe {
     static let address = "10.7.0.1"
     static let port: UInt16 = 62078
@@ -40,12 +31,12 @@ enum LoopbackProbe {
         let detail: String
     }
 
-    struct Route {
+    struct Route: Equatable {
         let interface: String
         let address: String
         /// utun (packet tunnels such as LocalDevVPN), ipsec or ppp.
         var isVPN: Bool { ["utun", "ipsec", "ppp"].contains { interface.hasPrefix($0) } }
-        /// LocalDevVPN's own tunnel: a VPN interface whose address is in its 10.7.0.0/16.
+        /// LocalDevVPN and compatible tunnels traditionally use 10.7.0.0/16.
         var isLocalDevVPN: Bool { isVPN && address.hasPrefix("10.7.") }
     }
 
@@ -99,34 +90,60 @@ enum LoopbackProbe {
         return nil
     }
 
-    /// Blocks for at most `timeout`; use `check(timeout:completion:)` from the main thread.
+    static func ready(_ fd: Int32, for events: Int16, until deadline: TimeInterval) -> Bool {
+        let remaining = deadline - ProcessInfo.processInfo.systemUptime
+        guard remaining > 0 else { return false }
+        var pfd = pollfd(fd: fd, events: events, revents: 0)
+        let milliseconds = Int32(min(Double(Int32.max), ceil(remaining * 1000)))
+        // Darwin can report only POLLHUP on refusal. Let SO_ERROR or recv
+        // supply the actual error instead of reporting a spurious timeout.
+        return poll(&pfd, 1, milliseconds) > 0 && (pfd.revents & Int16(POLLNVAL)) == 0
+    }
+
+    /// Leaves the connected socket nonblocking. Both connections share one time budget.
+    static func connectTCP(_ fd: Int32, to dest: sockaddr_in, until deadline: TimeInterval) -> String? {
+        var addr = dest
+        var one: Int32 = 1
+        var len = socklen_t(MemoryLayout<Int32>.size)
+        guard setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &one, len) == 0,
+              fcntl(fd, F_SETFL, O_NONBLOCK) == 0 else { return String(cString: strerror(errno)) }
+        if connect(fd, &addr) == 0 { return nil }
+        guard errno == EINPROGRESS else { return String(cString: strerror(errno)) }
+        guard ready(fd, for: Int16(POLLOUT), until: deadline) else { return "timed out" }
+        var error: Int32 = 0
+        guard getsockopt(fd, SOL_SOCKET, SO_ERROR, &error, &len) == 0 else { return String(cString: strerror(errno)) }
+        return error == 0 ? nil : String(cString: strerror(error))
+    }
+
+    /// Blocks for at most `timeout`. Use `check(timeout:completion:)` from the main thread.
     /// `requireVPN` is false only for host tests, whose listeners are on lo0.
-    static func check(timeout: TimeInterval = 0.4, requireVPN: Bool = true) -> Result {
-        let start = CFAbsoluteTimeGetCurrent()
+    /// In the native launcher, `verifyReflection` also exercises a known 10.7 tunnel.
+    static func check(timeout: TimeInterval = 0.4, requireVPN: Bool = true, verifyReflection: Bool = false) -> Result {
+        let start = ProcessInfo.processInfo.systemUptime
+        let deadline = start + timeout
         func done(_ ok: Bool, _ detail: String) -> Result {
-            Result(reachable: ok, milliseconds: (CFAbsoluteTimeGetCurrent() - start) * 1000, detail: detail)
+            Result(reachable: ok, milliseconds: (ProcessInfo.processInfo.systemUptime - start) * 1000, detail: detail)
         }
         guard let route = route() else { return done(false, "no route") }
         if requireVPN, !route.isVPN { return done(false, "routed via \(route.interface), not a VPN") }
+        guard let addr = target() else { return done(false, "bad address") }
+        #if IDECK_NATIVE_STEAM
+        if verifyReflection || !route.isLocalDevVPN {
+            guard LocalTunnel.reflect(from: route.address, to: addr, until: deadline) else {
+                return done(false, "no TCP reflection via \(route.interface) \(route.address)")
+            }
+            guard Self.route() == route else { return done(false, "tunnel changed during check") }
+        }
+        #else
         if requireVPN, !route.isLocalDevVPN {
             return done(false, "routed via \(route.interface) \(route.address): another VPN, not LocalDevVPN")
         }
-        guard var addr = target() else { return done(false, "bad address") }
+        #endif
         let fd = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP)
         guard fd >= 0 else { return done(false, "socket: \(String(cString: strerror(errno)))") }
         defer { close(fd) }
-        var one: Int32 = 1
-        setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &one, socklen_t(MemoryLayout<Int32>.size))
-        _ = fcntl(fd, F_SETFL, fcntl(fd, F_GETFL, 0) | O_NONBLOCK)
-        if connect(fd, &addr) != 0 {
-            guard errno == EINPROGRESS else { return done(false, String(cString: strerror(errno))) }
-            var pfd = pollfd(fd: fd, events: Int16(POLLOUT), revents: 0)
-            let ready = poll(&pfd, 1, Int32(max(1, (start + timeout - CFAbsoluteTimeGetCurrent()) * 1000)))
-            guard ready > 0 else { return done(false, ready == 0 ? "timed out via \(route.interface)" : String(cString: strerror(errno))) }
-            var err: Int32 = 0
-            var len = socklen_t(MemoryLayout<Int32>.size)
-            getsockopt(fd, SOL_SOCKET, SO_ERROR, &err, &len)
-            guard err == 0 else { return done(false, "\(String(cString: strerror(err))) via \(route.interface)") }
+        if let error = connectTCP(fd, to: addr, until: deadline) {
+            return done(false, "\(error) via \(route.interface)")
         }
         return done(true, "connected via \(route.interface) \(route.address)")
     }
@@ -146,6 +163,10 @@ enum LoopbackProbe {
             var result = check(timeout: 0.4)
             while !result.reachable, CFAbsoluteTimeGetCurrent() < deadline {
                 Thread.sleep(forTimeInterval: 0.25)
+                #if IDECK_NATIVE_STEAM
+                // The WireGuard interface can appear after iDeck returns to the foreground.
+                WireGuardTunnel.ensureRunning()
+                #endif
                 result = check(timeout: 0.4)
             }
             let final = result

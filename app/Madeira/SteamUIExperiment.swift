@@ -529,7 +529,11 @@ enum IDeckSetupStep: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .steam: return "Install Steam"
+#if IDECK_NATIVE_STEAM
+        case .connection: return "Connect a local VPN"
+#else
         case .connection: return "Connect LocalDevVPN"
+#endif
         case .pairing: return "Pair this device"
         case .jit: return "Enable JIT"
         }
@@ -1023,12 +1027,13 @@ struct IDeckLauncher: View {
         switch step {
 #if IDECK_NATIVE_STEAM
         case .steam: return "Install Steam"
+        case .connection: return "Set up local VPN"
         case .pairing: return "Pair in iDeck"
 #else
         case .steam: return SteamUIExperiment.steam64 ? "Install / Repair Steam64" : "Install Steam64"
+        case .connection: return LocalDevVPN.actionTitle
         case .pairing: return OnDevicePairing.isSupported ? "Pair in iDeck" : "Import pairing file"
 #endif
-        case .connection: return LocalDevVPN.actionTitle
         case .jit: return "Enable JIT"
         }
     }
@@ -1039,7 +1044,12 @@ struct IDeckLauncher: View {
             if flow.complete(step) { return "Steam and its browser are ready." }
             return "Downloads Steam and its browser from Valve and prepares the local runtime automatically. Keep iDeck open. Existing accounts, games and saves are preserved."
         case .connection:
-            return flow.complete(step) ? "The device connection is ready." : "Open LocalDevVPN, tap Connect, then return here. This connection is needed to enable JIT."
+            if flow.complete(step) { return "The device connection is ready." }
+#if IDECK_NATIVE_STEAM
+            return "Use WireGuard on Wi-Fi, Clash Mi, Clash Meta or an existing LocalDevVPN installation for pairing and JIT."
+#else
+            return "Open LocalDevVPN, tap Connect, then return here. This connection is needed to enable JIT."
+#endif
         case .pairing:
             if flow.complete(step) { return "Pairing is ready. You normally only do this once." }
 #if IDECK_NATIVE_STEAM
@@ -1203,11 +1213,14 @@ struct IDeckLauncher: View {
             .onChange(of: selection) { _, value in withAnimation { proxy.scrollTo(value, anchor: .center) } }
         }
 #if IDECK_NATIVE_STEAM
-        .sheet(isPresented: $showDiagnostics) { NativeDiagnostics(state: state) }
+        .sheet(isPresented: $showDiagnostics) {
+            NativeDiagnostics(state: state).presentationCompactAdaptation(.none)
+        }
+        .sheet(isPresented: $state.showingConnection) {
+            NativeConnectionSetup(state: state).presentationCompactAdaptation(.none)
+        }
         .onAppear { state.appear() }
         .onDisappear { state.disappear() }
-        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in state.resume() }
-        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in state.suspend() }
 #else
         .onAppear { state.checkPrerequisites(); LibraryController.shared.configure(enabled: true, ownsInput: true) }
         .onChange(of: scenePhase) { _, phase in if phase == .active { state.checkPrerequisites() } }
@@ -1227,6 +1240,7 @@ struct IDeckLauncher: View {
 #endif
         .onReceive(commands) { command in
 #if IDECK_NATIVE_STEAM
+            guard !state.showingConnection else { return }
             if showDiagnostics {
                 if command == "back" { showDiagnostics = false }
                 return

@@ -8,6 +8,25 @@
 +const NAME: &str = "iDeck";
  const PAGE: u64 = 0x4000;
  const BURST: usize = 256; // requests sent before their answers are read
+@@ -321,3 +322,12 @@
+ }
+
++/// Release an unpublished or timed-out host without a connected socket.
++///
++/// # Safety
++/// The caller transfers the sole unused pointer returned by unlock_host.
++#[unsafe(no_mangle)]
++pub unsafe extern "C" fn unlock_discard_host(host: *mut Host) {
++    drop(unsafe { Box::from_raw(host) });
++}
++
+ /// Pairs with the iPhone that has connected to the announced service, and writes the pairing to path. Frees host.
+--- a/unlock/unlock.h
++++ b/unlock/unlock.h
+@@ -9,2 +9,3 @@
+ void *unlock_host(void (*tell)(const char *key, const char *value));
++void unlock_discard_host(void *host);
+ bool unlock_pair(void *host, int fd, const char *path, UnlockSay say);
 --- a/app/OwnGames.m
 +++ b/app/OwnGames.m
 @@ -86,5 +86,5 @@

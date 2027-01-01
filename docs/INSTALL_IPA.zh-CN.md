@@ -5,6 +5,8 @@
 准备一台运行 **iOS 27 或更高版本的 iPhone**、一台电脑和一根 USB 数据线。请将 iDeck 直接安装到手机上。**不支持 LiveContainer**，因为 iOS 无法在其中注册 iDeck 内置的 Unlock 扩展。
 
 > **安装前请注意** · 我们核对时无法打开 LocalDevVPN 的 App Store 页面。已经安装的用户请保留现有副本。还没安装的用户请先看[本机隧道与 JIT 要求](GETTING_STARTED.zh-CN.md#2-连接-localdevvpn)。没有隧道也能进入设置页，但启动 Steam 前需要连通手机的开发者服务。
+>
+> **Beta 2（Build 812）仍在开发中。** 下方的下载和校验值只适用于 811。如果手上是 812，第 2 步请看[本机 VPN 设置](GETTING_STARTED.zh-CN.md#beta-2-的-vpn-设置)。新用户可以在 Wi-Fi 下选择 WireGuard，无需安装 LocalDevVPN。
 
 ## 保留现有安装和存档
 

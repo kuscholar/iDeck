@@ -1,5 +1,44 @@
 # JIT setup
 
+## Native Steam
+
+Use **Set up and play** and the bundled Unlock extension on iOS 27 or later.
+Keep a working pairing. Choose the instructions for the build shown under
+**Advanced options → Runtime diagnostics**.
+
+- **Beta 1 · Build 811 (released)** opens [LocalDevVPN](GETTING_STARTED.md#2-connect-localdevvpn). Keep it if installed. This build cannot export VPN profiles.
+- **Beta 2 · Build 812 (in development)** offers [WireGuard on Wi-Fi, Clash Mi, Clash Meta or an installed LocalDevVPN](GETTING_STARTED.md#beta-2-vpn-setup). Keep `iDeck.conf` on this iPhone. It contains a private key. Import `iDeck.yaml` as a separate Clash profile only if direct internet traffic is acceptable.
+
+Before JIT activation, the [812 connection check](../app/Madeira/JITNetwork.swift)
+looks for a VPN route to `10.7.0.1` and tries TCP port `62078`. For tunnel
+addresses outside `10.7.x.x`, it also checks that a test connection
+[returns to iDeck](../app/NativeSteam/LocalTunnel.swift). Return to iDeck and
+wait for the checkmark or tap **Check again**. A VPN icon alone is insufficient.
+
+**Enable JIT** separately [discovers the phone's local developer service](../app/NativeSteam/Unlock.m).
+On 812, iDeck hands its [local WireGuard peer](../app/NativeSteam/WireGuardTunnel.swift)
+to Unlock during activation when that tunnel is in use. Keep iDeck in front
+and the VPN connected until **JIT is ready**. Then restore your previous VPN
+and profile manually if needed. Reconnect before enabling JIT on a new launch.
+
+### Developer checks on macOS
+
+Run `python3 tests/host/check-wireguard-profile.py` for local export and
+handoff checks. Add `--interop` with Go 1.23.1 or newer to exercise the pinned
+[wireguard-go](https://git.zx2c4.com/wireguard-go/tree/?id=b3bc704ef0ee)
+test peer. The first run can download Go modules. The fixture uses disposable
+keys, an in-memory TUN and UDP on 127.0.0.1. It checks packets before, during
+and after the helper handoff in a single process. The Go code is test-only.
+
+To check the actual extension on iPhone, start with a fresh test container.
+Confirm that the VPN step fails with no tunnel, enable only the test profile,
+then verify pairing and JIT. Check Steam Cloud before each game launch.
+Count a cycle only after a game frame, a normal quit, and an automatic
+return to a usable Steam library in the same session. Stop on a cloud
+conflict. Restore the previous VPN and profile after testing.
+
+## Earlier builds
+
 > **Earlier versions** · The StikJIT, imported pairing files and Shortcuts instructions below cover older builds. Use the bundled Unlock extension and [the pairing name shown by your build](GETTING_STARTED.md#3-pair-this-device).
 >
 > **Beta 1 · Build 811** · [Install](INSTALL_IPA.md) · [Setup and JIT](GETTING_STARTED.md) · [中文教程](GETTING_STARTED.zh-CN.md)

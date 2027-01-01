@@ -16,13 +16,10 @@ public func IDeckCreateLauncher() -> UnsafeMutableRawPointer {
     return Unmanaged.passRetained(controller).toOpaque()
 }
 
-// Same user-initiated action as Madeira/JITSetup.swift. Probing the current
-// route never opens an app or changes the user's VPN.
+// Only open an existing installation on request. Probing the current route
+// never opens an app or changes the user's VPN.
 @MainActor
 enum LocalDevVPN {
-    static let actionTitle = "Connect LocalDevVPN"
-    private static let store = URL(string: "https://apps.apple.com/us/app/localdevvpn/id6755608044")!
-
     static func open(completion: @escaping @MainActor @Sendable (Bool) -> Void) {
         var connect = URLComponents()
         connect.scheme = "localdevvpn"
@@ -31,10 +28,7 @@ enum LocalDevVPN {
             connect.queryItems = [URLQueryItem(name: "scheme", value: scheme)]
         }
         guard let url = connect.url else { completion(false); return }
-        UIApplication.shared.open(url) { opened in
-            if opened { completion(true) }
-            else { UIApplication.shared.open(store, options: [:], completionHandler: completion) }
-        }
+        UIApplication.shared.open(url, options: [:], completionHandler: completion)
     }
 }
 
@@ -43,11 +37,32 @@ final class NativeLauncherState: ObservableObject {
     private let runtime = IDNativeRuntime.shared
     @Published private(set) var checkingPrerequisites = true
     @Published private(set) var lastChecked: Date?
-    @Published private var openError: String?
+    @Published var showingConnection = false
+    @Published private(set) var connectionError: String?
+    enum Profile { case wireGuard, clash }
+    struct Export: Identifiable {
+        let url: URL
+        let id = UUID()
+    }
+    @Published var sharedProfile: Export? {
+        didSet {
+            // The system can dismiss the share sheet by swipe or cancellation.
+            // Remove only our temporary copy, never the user's imported file.
+            if sharedProfile == nil, let url = oldValue?.url {
+                try? FileManager.default.removeItem(at: url)
+                // A foreground probe can complete while the share sheet is up.
+                if !busy && flow.complete(.connection) {
+                    showingConnection = false
+                    advanceIfRequested()
+                }
+            }
+        }
+    }
     private var connection: LoopbackProbe.Result?
     private var probeID = 0
     private var visible = false
     private var active = false
+    private var activityObservers = Set<AnyCancellable>()
     private var previousStep: IDeckSetupStep?
     private var wasInstalling = false
     private var wasEnabling = false
@@ -60,7 +75,7 @@ final class NativeLauncherState: ObservableObject {
     var launching: Bool { runtime.launching }
     var busy: Bool { !active || checkingPrerequisites || preparing || pairingActive || enabling || launching }
     var progress: Double { min(1, max(0, runtime.progress)) }
-    var error: String? { openError ?? runtime.error }
+    var error: String? { runtime.error }
     var status: String? { runtime.status }
     var autoStart: Bool {
         get { runtime.autoStart }
@@ -72,7 +87,7 @@ final class NativeLauncherState: ObservableObject {
     }
     var diagnostics: String {
         let route = connection?.detail ?? (runtime.jitReady ? "Already active" : "Checking…")
-        return runtime.diagnostics + "\nLocalDevVPN: " + route
+        return runtime.diagnostics + "\nDevice connection: " + route
     }
     var repairRequiresRestart: Bool { runtime.restartRequired }
 
@@ -99,17 +114,30 @@ final class NativeLauncherState: ObservableObject {
     }
 
     func appear() {
-        visible = true
-        runtime.changed = { [weak self] in
-            // A callback can be synchronous inside refresh(), install() etc.
-            // Never re-enter the runtime or start a new refresh from here.
-            DispatchQueue.main.async { self?.runtimeChanged() }
+        if !visible {
+            visible = true
+            // Observe the app for the entire setup session. A system share
+            // sheet may cover the presenting SwiftUI view during an app switch.
+            let center = NotificationCenter.default
+            center.publisher(for: UIApplication.willResignActiveNotification)
+                .sink { [weak self] _ in self?.suspend() }.store(in: &activityObservers)
+            center.publisher(for: UIApplication.didBecomeActiveNotification)
+                .sink { [weak self] _ in self?.resume() }.store(in: &activityObservers)
+            runtime.changed = { [weak self] in
+                // A callback can be synchronous inside refresh(), install() etc.
+                // Never re-enter the runtime or start a new refresh from here.
+                DispatchQueue.main.async { self?.runtimeChanged() }
+            }
         }
         if UIApplication.shared.applicationState == .active { resume() }
     }
 
     func disappear() {
+        // A compact-height presentation can temporarily hide the root launcher.
+        // Its VPN controls, controller and pending probe still use this state.
+        guard !showingConnection, sharedProfile == nil else { return }
         visible = false
+        activityObservers.removeAll()
         runtime.changed = nil
         suspend()
     }
@@ -131,7 +159,7 @@ final class NativeLauncherState: ObservableObject {
 
     func checkPrerequisites() {
         guard active, !launching else { return }
-        openError = nil
+        connectionError = nil
         checkingPrerequisites = true
         runtime.refresh()
         checkConnection()
@@ -146,8 +174,10 @@ final class NativeLauncherState: ObservableObject {
             checked()
             return
         }
-        // A just-enabled tunnel may need a moment to route on app resume.
-        LoopbackProbe.waitUntilReachable(within: 0.65) { [weak self] result in
+        // A newly enabled WireGuard tunnel may still be handshaking on resume.
+        // Generating the profile alone never satisfies the connection check.
+        WireGuardTunnel.ensureRunning()
+        LoopbackProbe.waitUntilReachable(within: WireGuardTunnel.isConfigured ? 5 : 0.65) { [weak self] result in
             guard let self, self.probeID == current, self.active else { return }
             self.connection = result
             self.checked()
@@ -158,6 +188,13 @@ final class NativeLauncherState: ObservableObject {
         checkingPrerequisites = false
         previousStep = flow.next
         lastChecked = Date()
+        if showingConnection && sharedProfile == nil {
+            if flow.complete(.connection) {
+                showingConnection = false
+            } else {
+                connectionError = "Couldn’t reach this device. Turn on the iDeck tunnel or profile, then check again."
+            }
+        }
         advanceIfRequested()
     }
 
@@ -182,7 +219,7 @@ final class NativeLauncherState: ObservableObject {
     }
 
     private func advanceIfRequested() {
-        guard automatic != .off, runtime.autoStart, !busy else { return }
+        guard automatic != .off, runtime.autoStart, !busy, !showingConnection else { return }
         guard error == nil else { automatic = .off; return }
         if flow.launchReady {
             launch()
@@ -197,16 +234,49 @@ final class NativeLauncherState: ObservableObject {
     func perform(_ step: IDeckSetupStep) {
         guard !busy, flow.actionable(step) else { return }
         if step != .connection { automatic = .off }
-        openError = nil
+        connectionError = nil
         switch step {
         case .steam: runtime.install()
-        case .connection:
-            LocalDevVPN.open { [weak self] opened in
-                if !opened { self?.openError = "Open LocalDevVPN, connect, then come back and tap Check again." }
-            }
+        case .connection: showingConnection = true
         case .pairing: runtime.pair()
         case .jit: runtime.enableJIT()
         }
+    }
+
+    func connectLocalDevVPN() {
+        guard showingConnection, !busy, flow.actionable(.connection), sharedProfile == nil else { return }
+        connectionError = nil
+        LocalDevVPN.open { [weak self] opened in
+            if !opened {
+                self?.connectionError = "iDeck couldn’t open LocalDevVPN. If you don’t have it installed, use WireGuard or Clash."
+            }
+        }
+    }
+
+    func exportProfile(_ profile: Profile) {
+        guard showingConnection, !busy, flow.actionable(.connection), sharedProfile == nil else { return }
+        connectionError = nil
+        do {
+            let url: URL
+            switch profile {
+            case .wireGuard: url = try WireGuardTunnel.profileURL()
+            case .clash: url = try LocalTunnel.clashProfileURL()
+            }
+            sharedProfile = Export(url: url)
+        } catch {
+            connectionError = profile == .wireGuard
+                ? "Couldn’t create iDeck.conf. Unlock this device, connect to Wi-Fi and try again."
+                : "Couldn’t create iDeck.yaml. Check the available storage and try again."
+        }
+    }
+
+    func finishSharing(_ profile: Export, failed: Bool) {
+        // An activity callback may arrive after dismissal or a second export.
+        guard sharedProfile?.id == profile.id else { return }
+        if failed {
+            connectionError = "Couldn’t export the profile. Try Save to Files, then import it in your VPN app."
+        }
+        sharedProfile = nil
     }
 
     func cancelInstall() {
@@ -284,6 +354,8 @@ struct NativeDiagnostics: View {
                         .font(.footnote)
                     Link("DroidDeck-iOS 0.3.22 source · 59ea9b4",
                          destination: URL(string: "https://gitlab.com/droiddeck/DroidDeck-iOS/-/tree/59ea9b4ab5e0a7c77fd4dde6e756d020215ee4fb")!)
+                    Link("WireGuard integration thanks to slashplayed · © 2026 Straw Dynamics (MIT)",
+                         destination: URL(string: "https://github.com/paulstraw/slashplayed")!)
                     ForEach(files, id: \.self) { url in
                         NavigationLink(url.lastPathComponent) {
                             ScrollView {
@@ -302,6 +374,86 @@ struct NativeDiagnostics: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
+        }
+    }
+}
+
+// Use a single file URL so WireGuard can recognize the tunnel name and
+// Files can preserve the extension for either Clash client.
+private struct ProfileShare: UIViewControllerRepresentable {
+    let url: URL
+    let finished: (Bool) -> Void
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        let share = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+        if url.pathExtension == "conf" {
+            share.excludedActivityTypes = [.airDrop, .mail, .message, .copyToPasteboard, .print]
+        }
+        share.completionWithItemsHandler = { _, _, _, error in finished(error != nil) }
+        return share
+    }
+    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+}
+
+struct NativeConnectionSetup: View {
+    @ObservedObject var state: NativeLauncherState
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    Text("Use one local VPN for pairing and JIT. Connecting may disconnect your current VPN. Return here after connecting and iDeck will check automatically.")
+                        .font(.subheadline)
+                }
+                Section("WireGuard · Recommended") {
+                    Link("Get WireGuard on the App Store", destination: URL(string: "https://apps.apple.com/app/wireguard/id1441195209")!)
+                    Text("Connect to Wi-Fi. Open iDeck.conf only in WireGuard. It contains a private key. Never send it to anyone.")
+                        .font(.subheadline)
+                    Button { state.exportProfile(.wireGuard) } label: {
+                        Label("Export iDeck.conf", systemImage: "square.and.arrow.up")
+                    }.buttonStyle(.borderedProminent).disabled(state.busy)
+                    Text("Allow the VPN configuration, then switch on iDeck in WireGuard. If already imported, just switch it on.")
+                        .font(.subheadline)
+                    DisclosureGroup("WireGuard missing from the share sheet?") {
+                        Text("Save to Files on this device. In WireGuard, tap + and import iDeck.conf from Files. Delete the saved copy after importing.")
+                            .font(.subheadline)
+                    }
+                }
+                Section("Clash Mi or Clash Meta") {
+                    Text("Save iDeck.yaml to Files. Import it as a new profile, select it and start the VPN (TUN). Internet traffic may go directly, without a proxy.")
+                        .font(.subheadline)
+                    Button { state.exportProfile(.clash) } label: {
+                        Label("Export iDeck.yaml", systemImage: "square.and.arrow.up")
+                    }.disabled(state.busy)
+                }
+                Section("Already have LocalDevVPN?") {
+                    Button("Connect LocalDevVPN") { state.connectLocalDevVPN() }.disabled(state.busy)
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                if state.checkingPrerequisites {
+                    ProgressView("Checking this device…").padding().frame(maxWidth: .infinity).background(.regularMaterial)
+                } else if let error = state.connectionError {
+                    Label(error, systemImage: "exclamationmark.triangle")
+                        .font(.subheadline).padding().frame(maxWidth: .infinity).background(.regularMaterial)
+                }
+            }
+            .navigationTitle("Local VPN")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Check again") { state.checkPrerequisites() }.disabled(state.busy)
+                }
+            }
+        }
+        .sheet(item: $state.sharedProfile) { profile in
+            ProfileShare(url: profile.url) { failed in state.finishSharing(profile, failed: failed) }
+                .presentationCompactAdaptation(.none)
+        }
+        .onReceive(state.commands) { command in
+            if command == "back", state.sharedProfile == nil { dismiss() }
         }
     }
 }

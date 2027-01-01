@@ -5,7 +5,7 @@
 // Unlocking the app without StikDebug, on iOS 27 and later: Unlock.m, with the helper in unlock/.
 #import <UIKit/UIKit.h>
 #include <unlock/unlock.h>
-// App-only status. The Rust and extension ABIs are unchanged.
+// App-only status. The helper extension does not use this status.
 enum { UNLOCK_NO_LOCAL_SERVICE = 100 };
 bool in_livecontainer(void);
 bool unlock_possible(void);  // this iOS can do it, and the helper came along when the app was installed

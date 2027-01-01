@@ -28,13 +28,24 @@ import Combine
 @MainActor final class UIApplication {
     enum State { case active, inactive }
     static let shared = UIApplication()
+    static let willResignActiveNotification = Notification.Name("testWillResignActive")
+    static let didBecomeActiveNotification = Notification.Name("testDidBecomeActive")
     var applicationState = State.active
+
+    func setActive(_ active: Bool) {
+        applicationState = active ? .active : .inactive
+        NotificationCenter.default.post(name: active ? Self.didBecomeActiveNotification : Self.willResignActiveNotification,
+                                        object: self)
+    }
 }
 
 @MainActor enum LoopbackProbe {
     struct Result { let reachable: Bool; let detail: String }
     static var pending: [@MainActor (Result) -> Void] = []
     static func waitUntilReachable(within: TimeInterval, completion: @escaping @MainActor (Result) -> Void) {
+        precondition(WireGuardTunnel.started, "Ensure the peer is running before probing")
+        WireGuardTunnel.started = false
+        precondition(WireGuardTunnel.isConfigured ? within >= 4 : within < 1)
         pending.append(completion)
     }
     static func answer(_ reachable: Bool) {
@@ -43,10 +54,31 @@ import Combine
     }
 }
 
+@MainActor enum WireGuardTunnel {
+    static var started = false, isConfigured = false, locked = false
+    static func ensureRunning() { started = true }
+    static func profileURL() throws -> URL {
+        if locked { throw CocoaError(.fileWriteNoPermission) }
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("iDeck.conf")
+        try Data("fixture".utf8).write(to: file)
+        isConfigured = true
+        return file
+    }
+}
+
+@MainActor enum LocalTunnel {
+    static func clashProfileURL() throws -> URL {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("iDeck.yaml")
+        try Data("fixture".utf8).write(to: file)
+        return file
+    }
+}
+
 @MainActor enum LocalDevVPN {
+    static var installed = true
     static func open(completion: @escaping @MainActor @Sendable (Bool) -> Void) {
         IDNativeRuntime.shared.record("open")
-        completion(true)
+        completion(installed)
     }
 }
 
@@ -89,6 +121,8 @@ import Combine
 
     static func runtime(autoStart: Bool = false) -> IDNativeRuntime {
         precondition(LoopbackProbe.pending.isEmpty && Timer.current == nil)
+        LocalDevVPN.installed = true
+        WireGuardTunnel.isConfigured = false
         let runtime = IDNativeRuntime()
         runtime.autoStart = autoStart
         IDNativeRuntime.shared = runtime
@@ -171,9 +205,12 @@ import Combine
         precondition(r.actions == ["refresh", "install", "cancel", "install"])
         precondition(state.diagnostics.contains("Unavailable"))
         state.perform(.connection)
+        precondition(state.showingConnection && !r.actions.contains("open"))
+        state.connectLocalDevVPN()
         state.suspend()
         state.resume()
         LoopbackProbe.answer(true)
+        precondition(!state.showingConnection)
         state.perform(.pairing)
         precondition(r.actions.suffix(3) == ["open", "refresh", "pair"] && state.pairingActive)
         r.pairingActive = false
@@ -195,6 +232,102 @@ import Combine
         precondition(r.actions.suffix(3) == ["pair", "enable", "launch"])
         state.disappear()
         print("PASS install progress and retry, explicit VPN, pairing, next-start preference and duplicate taps")
+    }
+
+    static func profiles() async {
+        let r = runtime(autoStart: true)
+        let state = NativeLauncherState()
+        state.appear()
+        LoopbackProbe.answer(false)
+        state.exportProfile(.wireGuard)
+        state.connectLocalDevVPN()
+        precondition(!WireGuardTunnel.isConfigured && r.actions == ["refresh"])
+        state.perform(.connection)
+        LocalDevVPN.installed = false
+        state.connectLocalDevVPN()
+        precondition(state.showingConnection && state.connectionError != nil)
+        WireGuardTunnel.locked = true
+        state.exportProfile(.wireGuard)
+        precondition(state.sharedProfile == nil && state.connectionError?.contains("Unlock") == true)
+        WireGuardTunnel.locked = false
+        state.exportProfile(.wireGuard)
+        let original = state.sharedProfile!
+        let wire = original.url
+        precondition(wire.lastPathComponent == "iDeck.conf" && FileManager.default.fileExists(atPath: wire.path))
+        state.exportProfile(.clash)
+        precondition(state.sharedProfile?.url == wire && state.connectionError == nil)
+        state.sharedProfile = nil // Interactive dismissal can bypass the activity callback.
+        precondition(!FileManager.default.fileExists(atPath: wire.path))
+        state.exportProfile(.clash)
+        state.finishSharing(original, failed: true) // This must not remove the new export.
+        let clash = state.sharedProfile!.url
+        precondition(clash.lastPathComponent == "iDeck.yaml" && FileManager.default.fileExists(atPath: clash.path))
+        state.finishSharing(state.sharedProfile!, failed: true)
+        precondition(state.connectionError != nil && !FileManager.default.fileExists(atPath: clash.path))
+        state.exportProfile(.wireGuard)
+        state.finishSharing(state.sharedProfile!, failed: false)
+        precondition(!FileManager.default.fileExists(atPath: wire.path))
+        state.suspend()
+        state.resume()
+        LoopbackProbe.answer(false)
+        await drain()
+        precondition(state.showingConnection && state.connectionError != nil && !r.enabling)
+        state.exportProfile(.wireGuard)
+        state.suspend()
+        state.resume()
+        LoopbackProbe.answer(true)
+        await drain()
+        precondition(state.showingConnection && !r.enabling)
+        state.sharedProfile = nil
+        precondition(!state.showingConnection && state.connectionError == nil && r.enabling)
+        precondition(r.actions == ["refresh", "open", "refresh", "refresh", "enable"])
+        state.disappear()
+        print("PASS explicit VPN choice, private export cleanup, missing app and probe-gated auto-start")
+    }
+
+    static func compactPresentation() async {
+        let r = runtime()
+        r.paired = false
+        let state = NativeLauncherState()
+        let app = UIApplication.shared
+        state.appear()
+        LoopbackProbe.answer(false)
+        state.perform(.connection)
+        state.disappear() // A compact presentation can cover the launcher.
+        precondition(state.showingConnection && !state.busy && r.changed != nil)
+        app.setActive(false) // Switch to the App Store.
+        precondition(state.busy && Timer.current == nil)
+        app.setActive(true)
+        LoopbackProbe.answer(false)
+        precondition(state.showingConnection && !state.busy)
+        state.appear() // Rotate while setup is presented.
+        state.disappear()
+        state.exportProfile(.wireGuard)
+        let profile = state.sharedProfile!
+        app.setActive(false)
+        state.finishSharing(profile, failed: false)
+        precondition(state.busy && !FileManager.default.fileExists(atPath: profile.url.path))
+        app.setActive(true)
+        LoopbackProbe.answer(true)
+        precondition(!state.showingConnection && !state.busy)
+        state.appear()
+        state.perform(.pairing)
+        app.setActive(false) // The user finishes pairing in Settings.
+        r.pairingActive = false
+        r.paired = true
+        r.changed?()
+        await drain()
+        precondition(state.busy && Timer.current == nil)
+        app.setActive(true)
+        LoopbackProbe.answer(true)
+        Timer.sample() // The controller should be active again.
+        state.perform(.jit)
+        precondition(r.actions == ["refresh", "refresh", "refresh", "pair", "refresh", "enable"])
+        state.disappear()
+        app.setActive(false)
+        app.setActive(true)
+        precondition(Timer.current == nil && r.changed == nil && LoopbackProbe.pending.isEmpty)
+        print("PASS compact presentation, App Store, share handoff, Settings return and launcher teardown")
     }
 
     static func failedActivation() async {
@@ -268,6 +401,8 @@ import Combine
     static func main() async {
         await automaticGates()
         await setup()
+        await profiles()
+        await compactPresentation()
         await failedActivation()
         controller()
     }

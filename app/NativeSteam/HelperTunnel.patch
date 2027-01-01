@@ -1,0 +1,25 @@
+--- a/unlock/helper.m
++++ b/unlock/helper.m
+@@ -4,4 +4,9 @@
+ #include <unistd.h>
+ #include "unlock.h"
++
++// iDeck 2027-01-01. Keep the device-local WireGuard peer available while
++// the launcher is suspended. Release it before returning control.
++extern bool ideck_peer_begin(NSDictionary *config);
++extern void ideck_peer_end(void);
+
+ // Apple's own files, which Xcode installs on every iPhone it is used with. Apple signs them for this iPhone while they are being installed.
+@@ -47,4 +52,6 @@
+         NSString *images = [NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES)[0] stringByAppendingPathComponent:@"image"];
+         int r = UNLOCK_NOT_REACHED;
++        NSDictionary *peer = d[@"iDeckLocalPeer"];
++        if (peer) say(ideck_peer_begin(peer) ? "Local WireGuard peer ready" : "No WireGuard response, checking local service");
+         for (int i = 0; i < 2; i++) {
+             r = unlock_run([d[@"address"] UTF8String], [d[@"port"] intValue], pairing.bytes, pairing.length, images.fileSystemRepresentation, [d[@"pid"] intValue], say);
+@@ -53,4 +60,5 @@
+             if (!fetch_images(images)) break;
+         }
++        if (peer) ideck_peer_end();
+         send_app('E', [NSString stringWithFormat:@"%d", r].UTF8String);
+         close(app);

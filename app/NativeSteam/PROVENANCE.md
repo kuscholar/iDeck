@@ -17,9 +17,35 @@ in `unlock/src/lib.rs` and the host messages in `app/shell.m` and
 `app/OwnGames.m`. [Presentation.patch](Presentation.patch) also adapts the
 messages and shared log filename in `app/App.m` and `app/Games.m`. The patches
 apply to temporary copies under the original GPL-3.0-only terms. Existing
-pairing files and saved game identifiers are retained. The released
-[810 source](https://github.com/kuscholar/iDeck/tree/v0.2.0-beta.1) predates
-these changes.
+pairing files and saved game identifiers are retained. The [Beta 1 tag](https://github.com/kuscholar/iDeck/tree/v0.2.0-beta.1) now points to Build 811.
+
+## Beta 2 local connections
+
+On 2027-01-01 iDeck added [spwg.swift](spwg.swift) from
+[slashplayed](https://github.com/paulstraw/slashplayed/blob/8f77a0a4304f55bff8fffdbb97cdada1edcfc63f/apps/client/spwg.swift)
+by Straw Dynamics (2026, [MIT](Notices/Slashplayed-MIT.txt)). The imported
+file after its four attribution lines is Git blob
+`9f1cd714a55a059a27d504f97fe4b8f53c436b77`.
+[WireGuardTunnel.swift](WireGuardTunnel.swift) adapts the [launcher design](https://github.com/paulstraw/slashplayed/blob/8f77a0a4304f55bff8fffdbb97cdada1edcfc63f/apps/client/spwireguard.swift)
+for iDeck. It generates keys on demand, excludes them from backups, exports
+a device-specific profile and uses loopback UDP ports 51940 and 51941. Only
+10.7.0.1/32 is routed. This peer is for local developer services only.
+[HelperTunnel.patch](HelperTunnel.patch) changes the pinned DroidDeck
+`unlock/helper.m` (GPL-3.0-only) in the temporary build tree. The helper
+runs the peer while the launcher is paused and releases it before replying.
+
+[LocalTunnel.swift](LocalTunnel.swift) implements a separate Clash profile
+and a TCP loopback check. References include DroidDeck's `app/loopback.yaml`
+(direct proxy entry for Clash Mi), [iLoader X's client guide](https://iamgasgass.github.io/iLoaderX/loopback.html)
+and [sing-tun v0.4.30](https://github.com/MetaCubeX/sing-tun/blob/v0.4.30/stack_gvisor_tcp.go)
+(address swap with unchanged TCP ports). iDeck exports the YAML offline.
+
+The pairing fix in `Unlock.m` and `PairingAnnouncement.m` keeps the original
+host identity and socket during transient Bonjour failures. The Settings
+handoff waits for stable publication and an active app. An additional
+`Host.patch` change to `unlock/src/lib.rs` and `unlock/unlock.h` releases
+an unused host when the listener stops without a connection. Existing
+pairing records are retained.
 
 ## Source and binary inputs
 

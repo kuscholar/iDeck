@@ -5,6 +5,8 @@
 Use an **iPhone running iOS 27 or later**, a computer and a USB data cable. Install iDeck directly on the phone. **LiveContainer is unsupported** because iOS cannot register iDeck’s embedded Unlock extension there.
 
 > **Before you install** · The LocalDevVPN App Store listing was unavailable when we checked. Keep any installed copy. If you don’t have it, read the [local tunnel and JIT requirements](GETTING_STARTED.md#2-connect-localdevvpn) first. You can open Setup without the tunnel, but launching Steam requires a working connection to the phone’s developer service.
+>
+> **Beta 2 (Build 812) is in development.** The download and checksum below apply to 811. If you have 812, use [Set up local VPN](GETTING_STARTED.md#beta-2-vpn-setup) at step 2. New users can choose WireGuard on Wi-Fi without installing LocalDevVPN.
 
 ## Keep your existing installation
 

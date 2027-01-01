@@ -15,6 +15,8 @@ of this repository, not merely an incidental dependency.
 
 | Project / contributors | Role | Terms / notices |
 |---|---|---|
+| [slashplayed](https://github.com/paulstraw/slashplayed/tree/8f77a0a4304f55bff8fffdbb97cdada1edcfc63f), Straw Dynamics | WireGuard loopback peer and the host-to-helper handoff design | [MIT](app/NativeSteam/Notices/Slashplayed-MIT.txt) |
+| [iLoader X](https://iamgasgass.github.io/iLoaderX/loopback.html), [DroidDeck](app/NativeSteam/PROVENANCE.md) and [sing-tun](https://github.com/MetaCubeX/sing-tun/tree/v0.4.30) | Clash client setup, profile compatibility and loopback behavior | References for iDeck's own exporter and connectivity check |
 | [Wine](https://www.winehq.org/), Wine authors, and [Will Faust's iOS branch](https://github.com/willfaust/wine/tree/madeira-lgpl) | Windows API and process compatibility | Pinned branch LGPL-2.1-or-later; `wine/LICENSE-MADEIRA.md`, file notices, `docs/wine-lgpl-provenance.md` |
 | [FEX-Emu](https://github.com/FEX-Emu/FEX), Ryan Houdek and contributors; Will Faust's port | x86/x64 instruction translation on ARM64 | MIT upstream; Madeira modifications GPL-3.0-or-later as specified in `FEX/LICENSE-MADEIRA.md` |
 | [DXMT](https://github.com/3Shain/dxmt), Feifan He and contributors; Will Faust's port | Direct3D to Metal | MIT upstream plus fork notices; `dxmt/LICENSE-MADEIRA.md` |

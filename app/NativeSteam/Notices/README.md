@@ -7,6 +7,10 @@ Windows runtime made this version of iDeck possible. We also thank
 **Will Faust and the Madeira contributors** for bringing the underlying
 compatibility and graphics components to iOS.
 
+Thank you to **Straw Dynamics** for the [slashplayed WireGuard peer](https://github.com/paulstraw/slashplayed/tree/8f77a0a4304f55bff8fffdbb97cdada1edcfc63f)
+and handoff design. See [Slashplayed-MIT.txt](Slashplayed-MIT.txt). The
+Clash instructions draw on DroidDeck and [iLoader X](https://iamgasgass.github.io/iLoaderX/loopback.html).
+
 iDeck is independently maintained. No endorsement by DroidDeck, Madeira,
 Valve or Apple is implied. Steam and games are obtained separately under
 their owners' terms.

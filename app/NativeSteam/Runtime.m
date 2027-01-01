@@ -236,7 +236,7 @@ static BOOL browserLayout(void) {
             case UNLOCK_NO_LOCAL_SERVICE:
                 self.error = @"Open iDeck in the foreground. Check Local Network permission and try again."; break;
             case UNLOCK_NOT_REACHED:
-                self.error = @"Could not reach this iPhone. Check LocalDevVPN and retry."; break;
+                self.error = @"Could not reach this iPhone. Check the local VPN and retry."; break;
             case UNLOCK_NOT_PAIRED:
                 self->_pairRejected = YES;
                 self.paired = NO;

@@ -19,6 +19,7 @@ iDeck 让 Steam 大屏幕模式直接在手机上运行。你可以在 Steam 里
 
 - **iPhone 需要 iOS 27 或更高版本。** 使用支持调试和提高内存上限（Increased Memory Limit）的开发签名，保留并同时签名 `Unlock.appex` 扩展。请将 iDeck 作为独立应用安装，LiveContainer 无法启动这个扩展。
 - **先确认本机 VPN 可用。** Beta 1 通过 LocalDevVPN 连接这台 iPhone 的开发者服务。已安装的用户请保留它。2026 年 12 月 31 日核对时，811 内置的 App Store 链接返回 404。没有[可用的本机隧道](docs/GETTING_STARTED.zh-CN.md#2-连接-localdevvpn)，就无法继续启用 JIT。
+- **正在测试 Beta 2（Build 812）？** 开发版新增[本机 VPN 设置](docs/GETTING_STARTED.zh-CN.md#beta-2-的-vpn-设置)，推荐在 Wi-Fi 下使用 WireGuard，也可选择 Clash Mi、Clash Meta 或已安装的 LocalDevVPN。上方下载链接仍为 811。
 - **还在用 Alpha？** 保留旧应用，等 Steam 云同步完成，另行备份本地存档。有空余签名名额时，给 Beta 1 使用不同的应用标识，和 Alpha 并排安装。游戏、登录状态和存档不会自动迁移，删除旧应用可能丢失本地数据。
 
 ## 从首次打开到进入游戏

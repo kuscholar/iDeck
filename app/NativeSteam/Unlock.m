@@ -4,6 +4,7 @@
 // iDeck, 2026-12-30: local-only discovery, no address overrides, preserve pairing.
 // Pairs the app with the iPhone it runs on, starts the helper that unlocks the app, and hears from it how it went.
 #import "Unlock.h"
+#import "PairingAnnouncement.h"
 #import "rsd_local_port.h"
 #include <arpa/inet.h>
 #include <unistd.h>
@@ -30,7 +31,7 @@ bool unlock_paired(void) { return [NSFileManager.defaultManager fileExistsAtPath
 
 // Pairing. iOS 27 finds the announced service, and asks for the passcode once "Pair with iDeck" is tapped in its Settings.
 
-static NSNetService *service;
+static IDPairingAnnouncement *announcement;
 static NSMutableDictionary *record;
 static NSString *service_name;
 static void on_record(const char *key, const char *value) {
@@ -39,34 +40,29 @@ static void on_record(const char *key, const char *value) {
 }
 static void say(const char *text) { shell_note("pairing: %s", text); }
 
-@interface Announced : NSObject <NSNetServiceDelegate>
-@property(nonatomic, copy) void (^ready)(void), (^failed)(void);
-@end
-@implementation Announced
-- (void)netServiceDidPublish:(NSNetService *)s { self.ready(); }
-- (void)netService:(NSNetService *)s didNotPublish:(NSDictionary *)error { shell_note("pairing: %s", error.description.UTF8String); self.failed(); }
-@end
-
 void pair_begin(void (^ready)(void), void (^done)(NSString *)) {
-    static Announced *announced;
-    if (service) { ready(); return; }
+    if (announcement) { done(@"Pairing is already in progress."); return; }
     struct sockaddr_in a = {.sin_len = sizeof a, .sin_family = AF_INET};
     socklen_t n = sizeof a;
     int s = socket(AF_INET, SOCK_STREAM, 0);
     if (bind(s, (void *)&a, n) || listen(s, 1) || getsockname(s, (void *)&a, &n)) { close(s); done(@"This app could not open a connection."); return; }
     record = [NSMutableDictionary new];
     void *host = unlock_host(on_record);
-    service = [[NSNetService alloc] initWithDomain:@"" type:@"_remotepairing-pairable-host._tcp." name:service_name port:ntohs(a.sin_port)];
-    service.TXTRecordData = [NSNetService dataFromTXTRecordDictionary:record];
-    announced = [Announced new];
-    announced.ready = ready;
-    // The worker owns the descriptor. Do not close a descriptor that the
-    // worker may already have returned to the system.
-    dispatch_queue_t state = dispatch_queue_create("org.ideck.pairing", DISPATCH_QUEUE_SERIAL);
-    __block bool failed = false;
-    announced.failed = ^{ dispatch_sync(state, ^{ failed = true; }); };
-    service.delegate = announced;
-    [service publish];
+    NSString *name = service_name;
+    NSData *txt = [NSNetService dataFromTXTRecordDictionary:record];
+    record = nil;
+    service_name = nil;
+    // Reuse the listening socket and host identity across discovery retries.
+    IDPairingAnnouncement *attempt = [[IDPairingAnnouncement alloc] initWithService:^{
+        NSNetService *service = [[NSNetService alloc] initWithDomain:@""
+            type:@"_remotepairing-pairable-host._tcp." name:name port:ntohs(a.sin_port)];
+        service.TXTRecordData = txt;
+        return service;
+    } active:^BOOL{
+        return UIApplication.sharedApplication.applicationState == UIApplicationStateActive;
+    } ready:ready];
+    announcement = attempt;
+    [attempt start];
     // iOS stops an app soon after another one is in front. This gives it half a minute; after that, pairing goes on when the player is back.
     __block UIBackgroundTaskIdentifier more = [UIApplication.sharedApplication beginBackgroundTaskWithExpirationHandler:^{
         [UIApplication.sharedApplication endBackgroundTask:more]; more = UIBackgroundTaskInvalid;
@@ -75,9 +71,7 @@ void pair_begin(void (^ready)(void), void (^done)(NSString *)) {
         int c = -1;
         NSTimeInterval deadline = NSProcessInfo.processInfo.systemUptime + 120;
         while (NSProcessInfo.processInfo.systemUptime < deadline) {
-            __block bool stop;
-            dispatch_sync(state, ^{ stop = failed; });
-            if (stop) break;
+            if (attempt.failed) break;
             struct pollfd fd = {s, POLLIN, 0};
             int count = poll(&fd, 1, 250);
             if (!count || (count < 0 && errno == EINTR)) continue;
@@ -85,15 +79,15 @@ void pair_begin(void (^ready)(void), void (^done)(NSString *)) {
             break;
         }
         close(s);
+        dispatch_async(dispatch_get_main_queue(), ^{ [attempt stop]; });
+        if (c < 0) unlock_discard_host(host);
         shell_note("pairing: %s", c < 0 ? "stopped" : "device connected");
         [NSFileManager.defaultManager createDirectoryAtPath:pairing_file().stringByDeletingLastPathComponent withIntermediateDirectories:YES attributes:nil error:nil];
         bool ok = c >= 0 && unlock_pair(host, c, pairing_file().fileSystemRepresentation, say);
         dispatch_async(dispatch_get_main_queue(), ^{
-            service.delegate = nil;
-            [service stop]; service = nil;
-            announced = nil;
+            announcement = nil;
             if (ok) [[NSURL fileURLWithPath:pairing_file()] setResourceValue:@YES forKey:NSURLIsExcludedFromBackupKey error:nil];
-            done(ok ? nil : failed ? @"iDeck needs the Local Network permission for this. Allow it in Settings, Apps, iDeck, and try again."
+            done(ok ? nil : c < 0 && attempt.failed ? @"Could not advertise iDeck. Check Local Network in Settings → Apps → iDeck, then tap Pair in iDeck."
                                   : c < 0 ? @"Pairing timed out. Tap Pair in iDeck to try again."
                                   : @"The iPhone did not finish pairing. Try again.");
             if (more != UIBackgroundTaskInvalid) [UIApplication.sharedApplication endBackgroundTask:more];
@@ -103,6 +97,9 @@ void pair_begin(void (^ready)(void), void (^done)(NSString *)) {
 }
 
 // Unlocking
+
+extern NSDictionary *ideck_tunnel_handoff(void);
+extern void ideck_tunnel_resume(void);
 
 static void hear(int s, void (^said)(int)) {
     int c = poll(&(struct pollfd){s, POLLIN}, 1, 10000) > 0 ? accept(s, NULL, NULL) : -1, outcome = UNLOCK_FAILED;
@@ -117,6 +114,7 @@ static void hear(int s, void (^said)(int)) {
     }
     free(line);
     if (f) fclose(f); else if (c >= 0) close(c);
+    ideck_tunnel_resume();
     dispatch_async(dispatch_get_main_queue(), ^{ said(outcome); });
 }
 // Resolve the service registered by this device only. Do not cache its port
@@ -150,11 +148,14 @@ static void start_helper(NSArray<NSString *> *part, void (^said)(int)) {
     if (!pairing.length) { close(s); said(UNLOCK_NOT_PAIRED); return; }
     if (bind(s, (void *)&a, n) || listen(s, 1) || getsockname(s, (void *)&a, &n)) { close(s); said(UNLOCK_FAILED); return; }
     NSExtensionItem *item = [NSExtensionItem new];
-    item.userInfo = @{@"answer": @(ntohs(a.sin_port)), @"address": part[0], @"port": @([part[1] intValue]), @"pairing": pairing, @"pid": @(getpid())};
     NSError *e = nil;
     static NSExtension *running;
     running = [NSClassFromString(@"NSExtension") extensionWithIdentifier:helper().bundleIdentifier error:&e];
     if (!running) { shell_note("no helper: %s", e.localizedDescription.UTF8String); close(s); said(UNLOCK_FAILED); return; }
+    NSMutableDictionary *info = [@{@"answer": @(ntohs(a.sin_port)), @"address": part[0], @"port": @([part[1] intValue]), @"pairing": pairing, @"pid": @(getpid())} mutableCopy];
+    NSDictionary *peer = ideck_tunnel_handoff();
+    if (peer) info[@"iDeckLocalPeer"] = peer;
+    item.userInfo = info;
     [running beginExtensionRequestWithInputItems:@[item] completion:^(NSUUID *request) { shell_note("helper: %s", request ? "started" : "did not start"); }];
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{ hear(s, said); });
 }

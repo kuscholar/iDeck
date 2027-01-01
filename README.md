@@ -19,6 +19,7 @@ iDeck runs Steam Big Picture locally. Sign in through Steam, open your library a
 
 - **iPhone with iOS 27 or later.** Sign the IPA and its `Unlock.appex` extension together with a development profile that supports debugging and Increased Memory Limit. Install iDeck as a standalone app. LiveContainer cannot launch the helper.
 - **Check your VPN first.** Beta 1 uses LocalDevVPN to reach the iPhone's developer services. Keep an existing installation. The App Store link in Build 811 returned 404 on December 31, 2026. Without a [working local tunnel](docs/GETTING_STARTED.md#2-connect-localdevvpn), setup stops before JIT.
+- **Testing Beta 2 (Build 812)?** This development build adds [local VPN setup](docs/GETTING_STARTED.md#beta-2-vpn-setup) with WireGuard on Wi-Fi, Clash Mi, Clash Meta or an existing LocalDevVPN installation. The IPA linked above is Build 811.
 - **Coming from Alpha?** Keep the old app, let Steam Cloud finish syncing and back up local saves. With a free signing slot, install Beta 1 alongside Alpha using a different app identifier. Games, logins and saves do not migrate automatically. Deleting the old app can erase local data.
 
 ## From Setup to your first game

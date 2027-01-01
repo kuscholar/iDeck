@@ -261,3 +261,11 @@ into a signed app.
 `LiveContainer/` and `research/LiveContainer/` are AGPL-3.0 reference copies
 used for local research. Both are gitignored, untracked, and no part of them is
 linked into or shipped with the app. They form no part of the combined work.
+
+## Local WireGuard connection, 2027-01-01
+
+The native launcher and helper use the [slashplayed peer](https://github.com/paulstraw/slashplayed/blob/8f77a0a4304f55bff8fffdbb97cdada1edcfc63f/apps/client/spwg.swift)
+by Straw Dynamics. Copyright (c) 2026 Straw Dynamics. Retain the
+[MIT license](app/NativeSteam/Notices/Slashplayed-MIT.txt) in both source and
+binary distributions. See the [integration notes](app/NativeSteam/PROVENANCE.md#beta-2-local-connections).
+The external VPN apps are installed separately.
