@@ -1,6 +1,6 @@
 # Alpha source and relink companion assets
 
-> For [Beta 1 · Build 810](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1), use the [native build guide](../BUILDING.md) and [runtime source index](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SOURCE-ACCESS.md). The recipes below are for Alpha releases.
+> For [Beta 1 · Build 811](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1), use the [native build guide](../BUILDING.md) and [runtime source index](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SOURCE-ACCESS.md). The recipes below are for Alpha releases.
 
 ## Alpha 7 Build 791
 

@@ -1,4 +1,4 @@
-# Install iDeck 0.2.0 Beta 1 · Build 810
+# Install iDeck 0.2.0 Beta 1 · Build 811
 
 [简体中文](INSTALL_IPA.zh-CN.md) · [Beta 1 release](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1) · [Older Alpha guide](INSTALL_IPA_ALPHA8.md)
 
@@ -8,25 +8,27 @@ Use an **iPhone running iOS 27 or later**, a computer and a USB data cable. Inst
 
 ## Keep your existing installation
 
+**Updating from 810?** Back up your saves and install over the existing Beta using the same signing account, team and final bundle ID. Keep a working pairing. There’s no need to pair again just to change the displayed name.
+
 - **Coming from Alpha 8?** Quit your game, let Steam Cloud finish syncing and back up local saves outside iDeck, especially for games without cloud saves. Keep Alpha installed. Beta uses a separate app identity and does not automatically import Alpha’s login, games or saves. Make sure you have a free signing slot. Cancel if your signer proposes replacing Alpha or uninstalling an existing app.
 - **Renewing Beta?** Keep the same signing account, team and final bundle ID. Install over the existing Beta. Apple’s [Personal Team limits](https://developer.apple.com/help/account/basics/about-your-developer-account/) include three apps per device and seven-day profiles. Renew before expiry to avoid interruptions.
 
 ## Download and verify
 
-Download [iDeck-0.2.0-build810.ipa](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810.ipa) and [SHA256SUMS](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SHA256SUMS). The IPA is 61,517,171 bytes and includes the Windows compatibility files. Steam downloads later in Setup. You can skip the source archives.
+Download [iDeck-0.2.0-build811.ipa](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build811.ipa) and [SHA256SUMS](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SHA256SUMS). The IPA is 61,517,337 bytes and includes the Windows compatibility files. Steam downloads later in Setup. You can skip the source archives.
 
 Check the original IPA before signing. Run the command for your computer from the download folder.
 
 | System | Command |
 |---|---|
-| macOS Terminal | `shasum -a 256 iDeck-0.2.0-build810.ipa` |
-| Windows PowerShell | `Get-FileHash .\iDeck-0.2.0-build810.ipa -Algorithm SHA256` |
-| Linux terminal | `sha256sum iDeck-0.2.0-build810.ipa` |
+| macOS Terminal | `shasum -a 256 iDeck-0.2.0-build811.ipa` |
+| Windows PowerShell | `Get-FileHash .\iDeck-0.2.0-build811.ipa -Algorithm SHA256` |
+| Linux terminal | `sha256sum iDeck-0.2.0-build811.ipa` |
 
 Compare the result with this release digest, ignoring letter case.
 
 ```text
-8bf532976711096fd1e30de62954c68ef866ac1cd575d276799cc17291e3f22e
+f6b4dc09dce16419c53de84df1da374e3e8425e0ccd6ed0b92a4d215a92b5c9d
 ```
 
 If it differs, download the IPA again from the release page.
@@ -43,7 +45,7 @@ The IPA has ad hoc signatures and no device profiles. Your signer must sign the 
 
 ## Check the first launch
 
-Open iDeck. Look for **Set up and play** with **Install Steam** as the first step. In **Advanced options → Runtime diagnostics**, confirm `iDeck 810 · Native Steam`, `Signing: OK` and `Browser address space: OK`.
+Open iDeck. Look for **Set up and play** with **Install Steam** as the first step. In **Advanced options → Runtime diagnostics**, confirm `iDeck 811 · Native Steam`, `Signing: OK` and `Browser address space: OK`.
 
 | If you see | What to do |
 |---|---|
@@ -51,6 +53,6 @@ Open iDeck. Look for **Set up and play** with **Install Steam** as the first ste
 | `Signing: check profile and extension` | Re-sign the original IPA with a compatible tool. Keep Unlock and the main app’s memory entitlement. For manual signing, check the [profile requirements](../tools/resign-app.py). The supplied IDs are `com.kuscholar.ideck.native` and `com.kuscholar.ideck.native.JITHelper`. |
 | `Browser address space: unavailable` | Fully quit iDeck and reopen it. If the warning persists, record the iPhone model, iOS version and diagnostic message. Leave your app data intact. |
 
-Build 810 was used on an iPhone after an in-place update. The iloader steps above are general guidance. A clean install of the public IPA through iloader remains unverified.
+On an iPhone 15 Pro Max running iOS 27, we used iLoader to install Build 811 in a fresh app container with a test bundle ID. We verified pairing, JIT and the Steam Big Picture home screen. We haven’t verified installation with the public bundle ID or five consecutive game sessions.
 
 **Next** · [Install Steam, pair the phone and enable JIT](GETTING_STARTED.md) · [Game controls and usage](USAGE.md)

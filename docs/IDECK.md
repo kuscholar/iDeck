@@ -2,9 +2,9 @@
 
 [Install](INSTALL_IPA.md) · [Setup and JIT](GETTING_STARTED.md) · [Playing games](USAGE.md) · [中文教程](GETTING_STARTED.zh-CN.md) · [Build from source](BUILDING.md)
 
-The [0.2.0 Beta 1 release](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1) uses the native Steam backend in Build 810. The iPhone hosts Valve's Mac Steam client through a compatibility layer. Windows games still need a separate compatibility runtime. All of this runs on the phone.
+The [0.2.0 Beta 1 release](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1) uses the native Steam backend in Build 811. The iPhone hosts Valve's Mac Steam client through a compatibility layer. Windows games still need a separate compatibility runtime. All of this runs on the phone.
 
-| Stage | How it works in 810 |
+| Stage | How it works in 811 |
 | --- | --- |
 | Setup | The [SwiftUI flow](../app/Madeira/SteamUIExperiment.swift#L526-L561) uses the [native launcher](../app/NativeSteam/Launcher.swift) to check installation, connection, pairing, JIT, signing and address space. Only the next incomplete step is actionable. |
 | Download | [ValveUpdate.m](../app/NativeSteam/ValveUpdate.m) prepares the bundled Windows runtime, then verifies downloads from Valve. It selects Mac client and browser packages, shared resources and the support files required by Windows games. Steam and games are outside the IPA. |

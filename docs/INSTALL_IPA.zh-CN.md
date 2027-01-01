@@ -1,4 +1,4 @@
-# 安装 iDeck 0.2.0 Beta 1 · Build 810
+# 安装 iDeck 0.2.0 Beta 1 · Build 811
 
 [English](INSTALL_IPA.md) · [Beta 1 发布页](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1) · [早期 Alpha 安装指南](INSTALL_IPA_ALPHA8.md)
 
@@ -8,25 +8,27 @@
 
 ## 保留现有安装和存档
 
+**从 810 更新时**，请先备份存档，沿用原签名账号、团队和最终应用标识覆盖安装。已有配对可用时无需重新配对。
+
 - **从 Alpha 8 迁移**时，先退出游戏，等 Steam 云同步完成，再把本地存档备份到 iDeck 之外，尤其要备份不支持云存档的游戏。保留 Alpha，确认账号还有可用的签名安装名额。Beta 使用独立的应用标识，不会自动迁移 Alpha 的登录状态、游戏或存档。如果签名工具提示覆盖 Alpha 或卸载现有应用，请取消。
 - **给 Beta 续签**时，沿用原来的签名账号、团队和最终应用标识，直接覆盖安装现有 Beta。[Apple 个人团队的限制](https://developer.apple.com/help/account/basics/about-your-developer-account/)包括每台设备最多安装三个开发签名应用，描述文件有效期为七天。建议提前续签。
 
 ## 下载并校验
 
-下载 [iDeck-0.2.0-build810.ipa](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810.ipa) 和 [SHA256SUMS](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SHA256SUMS)。IPA 大小为 61,517,171 字节，已包含 Windows 兼容文件。Steam 会在后续设置时下载。安装时无需下载源码包。
+下载 [iDeck-0.2.0-build811.ipa](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build811.ipa) 和 [SHA256SUMS](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SHA256SUMS)。IPA 大小为 61,517,337 字节，已包含 Windows 兼容文件。Steam 会在后续设置时下载。安装时无需下载源码包。
 
 签名前，在下载目录里按电脑系统选择一条命令，计算原始 IPA 的 SHA-256。
 
 | 系统 | 命令 |
 |---|---|
-| macOS 终端 | `shasum -a 256 iDeck-0.2.0-build810.ipa` |
-| Windows PowerShell | `Get-FileHash .\iDeck-0.2.0-build810.ipa -Algorithm SHA256` |
-| Linux 终端 | `sha256sum iDeck-0.2.0-build810.ipa` |
+| macOS 终端 | `shasum -a 256 iDeck-0.2.0-build811.ipa` |
+| Windows PowerShell | `Get-FileHash .\iDeck-0.2.0-build811.ipa -Algorithm SHA256` |
+| Linux 终端 | `sha256sum iDeck-0.2.0-build811.ipa` |
 
 校验值应与下方一致，字母大小写不影响比较。如果不一致，请从发布页重新下载。
 
 ```text
-8bf532976711096fd1e30de62954c68ef866ac1cd575d276799cc17291e3f22e
+f6b4dc09dce16419c53de84df1da374e3e8425e0ccd6ed0b92a4d215a92b5c9d
 ```
 
 ## 通过 USB 签名并安装
@@ -41,7 +43,7 @@
 
 ## 首次打开
 
-打开 iDeck，找到 **Set up and play**，第一步应为 **Install Steam**。展开 **Advanced options → Runtime diagnostics**，确认显示 `iDeck 810 · Native Steam`、`Signing: OK` 和 `Browser address space: OK`。
+打开 iDeck，找到 **Set up and play**，第一步应为 **Install Steam**。展开 **Advanced options → Runtime diagnostics**，确认显示 `iDeck 811 · Native Steam`、`Signing: OK` 和 `Browser address space: OK`。
 
 | 遇到的问题 | 处理方式 |
 |---|---|
@@ -49,6 +51,6 @@
 | `Signing: check profile and extension` | 用支持所需权限的工具重新签署原始 IPA，保留 Unlock 扩展和主应用的内存权限。手动签名请核对[描述文件要求](../tools/resign-app.py)。发布包的主应用和扩展标识分别是 `com.kuscholar.ideck.native` 和 `com.kuscholar.ideck.native.JITHelper`。 |
 | `Browser address space: unavailable` | 从后台彻底退出 iDeck 后重新打开。若仍有提示，请记录手机型号、iOS 版本和诊断信息，保留应用数据。 |
 
-Build 810 有 iPhone 原位升级后的实际使用记录。以上 iloader 步骤是通用侧载指引，尚未验证通过 iloader 全新安装公开版 IPA 的完整流程。
+在运行 iOS 27 的 iPhone 15 Pro Max 上，我们用 iLoader 和测试用应用标识全新安装了 811，验证了配对、JIT 和 Steam 大屏主页。尚未验证使用公开包原标识安装或连续五轮游戏。
 
 **下一步** · [安装 Steam、配对手机并启用 JIT](GETTING_STARTED.zh-CN.md) · [游戏操作指南](USAGE.zh-CN.md)

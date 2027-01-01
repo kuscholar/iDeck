@@ -2,7 +2,7 @@
 
 > **Earlier versions** · This is the build guide from the Alpha 8 source tree. For Beta 1 sources, see [Building](BUILDING.md).
 >
-> **Beta 1 · Build 810** · [Install](INSTALL_IPA.md) · [Setup and JIT](GETTING_STARTED.md) · [中文教程](GETTING_STARTED.zh-CN.md)
+> **Beta 1 · Build 811** · [Install](INSTALL_IPA.md) · [Setup and JIT](GETTING_STARTED.md) · [中文教程](GETTING_STARTED.zh-CN.md)
 
 For the packaged alpha, see [IPA installation](INSTALL_IPA_ALPHA8.md). The release's
 source and relink companion assets contain inputs omitted from Git and avoid

@@ -6,8 +6,8 @@
 <h1 align="center">iDeck</h1>
 <p align="center"><strong>Steam Big Picture and compatible Windows games on your iPhone</strong></p>
 <p align="center">
-  <a href="https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1">Beta 1 · Build 810</a> ·
-  <a href="https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810.ipa"><strong>Download IPA</strong></a> ·
+  <a href="https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1">Beta 1 · Build 811</a> ·
+  <a href="https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build811.ipa"><strong>Download IPA</strong></a> ·
   <a href="https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SHA256SUMS">SHA-256</a>
 </p>
 
@@ -18,7 +18,7 @@ iDeck runs Steam Big Picture locally. Sign in through Steam, open your library a
 ## Before you install
 
 - **iPhone with iOS 27 or later.** Sign the IPA and its `Unlock.appex` extension together with a development profile that supports debugging and Increased Memory Limit. Install iDeck as a standalone app. LiveContainer cannot launch the helper.
-- **Check your VPN first.** Beta 1 uses LocalDevVPN to reach the iPhone's developer services. Keep an existing installation. The App Store link in Build 810 returned 404 on December 31, 2026. Without a [working local tunnel](docs/GETTING_STARTED.md#2-connect-localdevvpn), setup stops before JIT.
+- **Check your VPN first.** Beta 1 uses LocalDevVPN to reach the iPhone's developer services. Keep an existing installation. The App Store link in Build 811 returned 404 on December 31, 2026. Without a [working local tunnel](docs/GETTING_STARTED.md#2-connect-localdevvpn), setup stops before JIT.
 - **Coming from Alpha?** Keep the old app, let Steam Cloud finish syncing and back up local saves. With a free signing slot, install Beta 1 alongside Alpha using a different app identifier. Games, logins and saves do not migrate automatically. Deleting the old app can erase local data.
 
 ## From Setup to your first game
@@ -40,7 +40,7 @@ Stuck on a card? Open **Advanced options → Runtime diagnostics** and follow th
 
 The [native Steam backend](docs/IDECK.md) runs Valve's Mac client through an iOS compatibility layer. Compatible Windows games use the Madeira-based runtime with Wine, FEX and graphics translation. The display follows the active window size. The iDeck controller layout has 18 controls and four optional rear buttons.
 
-Game compatibility varies. A successful Steam login doesn't guarantee a particular game or anti-cheat system will work. The hands-on report for 810 came from an in-place update. A clean install, five consecutive game sessions and iPad support remain unverified for this build. See the [release notes](BUILD-810.md).
+Game compatibility varies. On an iPhone 15 Pro Max running iOS 27, we used iLoader to install Build 811 in a fresh app container with a test bundle ID. We verified pairing, JIT and the Steam Big Picture home screen. We haven’t verified installation with the public bundle ID or five consecutive game sessions. See the [release notes](BUILD-811.md).
 
 <details>
 <summary>Earlier experimental build · landscape demo at 1.5×</summary>

@@ -1,10 +1,10 @@
 # iDeck Beta 1 原生 Steam 技术记录
 
-[0.2.0 Beta 1（Build 810）](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1) 基于 Alpha 8 提交 `c6b1ff2`。以下保留开发阶段的集成细节。安装发布版请看[安装教程](../INSTALL_IPA.zh-CN.md)与[首次设置](../GETTING_STARTED.zh-CN.md)。重建发布版请使用[配套源码和构建说明](../BUILDING.zh-CN.md)。旧目标仍使用 Steam64 路径。
+[0.2.0 Beta 1（Build 811）](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1) 基于 Alpha 8 提交 `c6b1ff2`。以下保留开发阶段的集成细节。安装发布版请看[安装教程](../INSTALL_IPA.zh-CN.md)与[首次设置](../GETTING_STARTED.zh-CN.md)。重建发布版请使用[配套源码和构建说明](../BUILDING.zh-CN.md)。旧目标仍使用 Steam64 路径。
 
 ## 运行方式
 
-用户仍按 iDeck 的四步流程安装 Steam、连接 LocalDevVPN、在设备上配对、启用 JIT，然后点 Launch Steam Big Picture。自动打开默认关闭。运行诊断列出上游项目、提交、致谢和随包许可文件。发布版 810 的系统配对名称沿用上游名称。后续源码通过 [Host.patch](../../app/NativeSteam/Host.patch) 将新的配对请求统一为 **iDeck**，保留已有的配对记录和组件致谢。
+用户仍按 iDeck 的四步流程安装 Steam、连接 LocalDevVPN、在设备上配对、启用 JIT，然后点 Launch Steam Big Picture。自动打开默认关闭。运行诊断列出上游项目、提交、致谢和随包许可文件。811 通过 [Host.patch](../../app/NativeSteam/Host.patch) 将新的配对请求统一为 **iDeck**，保留已有的配对记录和组件致谢。
 
 | 模块 | 负责的工作 |
 | --- | --- |
@@ -20,7 +20,7 @@
 
 [悬浮菜单](../../app/NativeSteam/Overlay.swift)沿用 iDeck 的浮动入口。轻点展开，拖动后吸附在左侧或右侧，记住相对高度，停靠时避开手柄按键。Steam 界面和游戏分别保存触控开关。菜单提供 Steam、键盘和快捷菜单，游戏在后台时显示 Resume。右侧触控板、背键和振动在二级设置里。[手柄布局](../../app/NativeSteam/iDeckPadLayout.h)和[按钮样式](../../app/NativeSteam/iDeckPadFaces.inc)依据 Alpha 8 的 iDeck Xbox 预设。默认 18 个控件，LT、LB 在左侧，RT、RB 在右侧，保留双摇杆、独立 L3 和 R3、方向键、彩色 ABXY 与中间的 SELECT 和 START。启用四个背键后共 22 个控件。只沿用上游的手柄输入传输，Steam 快捷操作与手持按键分开处理。
 
-主机检查覆盖 336 组布局和触点行为。模拟器使用新手柄核验默认和背键模式。Build 810 已包含这次调整，设备原位升级后收到用户的正面反馈。未验证此版本的独立首装和连续五轮游戏。
+主机检查覆盖 336 组布局和触点行为。模拟器使用新手柄核验默认和背键模式。Build 810 已包含这次调整，设备原位升级后收到用户的正面反馈。在运行 iOS 27 的 iPhone 15 Pro Max 上，我们用 iLoader 和测试用应用标识全新安装了 811，验证了配对、JIT 和 Steam 大屏主页。尚未验证使用公开包原标识安装或连续五轮游戏。
 
 808 在计算浏览器比例时从硬件屏幕尺寸里扣除了两侧安全区，又把页面等比放进实际窗口。两者比例不同时会留黑边。809 用[当前窗口](../../app/NativeSteam/Display.h)计算页面大小，窗口变化时同步调整画面和触点。只有控制按钮使用安全区。游戏默认分辨率按窗口比例选择，像素数不超过 1280 × 720。保留玩家为单款游戏设置的分辨率。游戏自己绘制的黑边仍可能存在。同一会话的浏览器逻辑尺寸固定，折叠切换后如有变形，重新启动 Steam 可按新比例计算。
 
@@ -40,7 +40,7 @@ tools/build-native-steam.sh "$UPSTREAM" "$OUT"
 python3 -B tools/package-native-steam.py --host "$OUT/build/iDeck" \
     --presentation "$GUEST/build/app.dylib" \
     --upstream "$UPSTREAM" --shim "$SHIM" --windows "$WINDOWS" --output "$STAGE" \
-    --bundle "$NATIVE_BUNDLE" --build 810
+    --bundle "$NATIVE_BUNDLE" --build 811
 
 APP="$STAGE/Payload/iDeck.app"
 python3 -B tools/resign-app.py "$APP" --identity "$IDENTITY" \
@@ -48,10 +48,10 @@ python3 -B tools/resign-app.py "$APP" --identity "$IDENTITY" \
     --app-profile "$APP_PROFILE" --helper-profile "$HELPER_PROFILE" \
     --native-device "$TEST_DEVICE" --native-keychain-suffix "$ISOLATED_GROUP_SUFFIX"
 codesign --verify --deep --strict "$APP"
-ditto -c -k --norsrc --keepParent "$STAGE/Payload" "$STAGE/iDeck-Native-810.ipa"
+ditto -c -k --norsrc --keepParent "$STAGE/Payload" "$STAGE/iDeck-Native-811.ipa"
 ```
 
-Build 810 使用原版 131 的 154 个运行文件。打包时省略 `--relinked`，成品中的 DuoWindows.zip 必须匹配 `a4fcf05f1aa28f585224c4cca0ba4749f79b9ea4281cc597ac147d3f9fa0aa4c`。
+Build 811 使用原版 131 的 154 个运行文件。打包时省略 `--relinked`，成品中的 DuoWindows.zip 必须匹配 `a4fcf05f1aa28f585224c4cca0ba4749f79b9ea4281cc597ac147d3f9fa0aa4c`。
 
 ### 其他实验版本的重链接
 

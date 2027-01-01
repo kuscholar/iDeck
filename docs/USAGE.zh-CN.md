@@ -2,7 +2,7 @@
 
 [English](USAGE.md) · [iDeck 首页](../README.zh-CN.md) · [安装 IPA](INSTALL_IPA.zh-CN.md) · [首次设置](GETTING_STARTED.zh-CN.md)
 
-**0.2.0 Beta 1 · Build 810** · 进入 Steam 大屏幕模式后，从这里开始。请将 iPhone 保持横屏。
+**0.2.0 Beta 1 · Build 811** · 进入 Steam 大屏幕模式后，从这里开始。请将 iPhone 保持横屏。
 
 ## 找到并启动游戏
 
@@ -33,7 +33,7 @@
 
 先在游戏内存档，等保存完成，再从游戏菜单选择**退出**或**退出到桌面**。需要时也可以打开 **Steam**，选中正在运行的游戏，使用退出选项。等 Steam 重新显示 **开始游戏（Play）**，并确认 Steam 云同步已完成，再换设备或关闭 iDeck。本地存档请另外备份。
 
-如果提示上次游戏没有完全退出，请在 App 切换器中彻底关闭 iDeck 后重新打开。已发布的 810 中，关闭按钮可能仍写着 **Close DroidDeck**。更新后的源码构建会显示 **Close iDeck**。两者都会关闭 iDeck。
+如果提示上次游戏没有完全退出，请在 App 切换器中彻底关闭 iDeck 后重新打开。关闭按钮显示 **Close iDeck**。
 
 ## 下次打开 iDeck
 

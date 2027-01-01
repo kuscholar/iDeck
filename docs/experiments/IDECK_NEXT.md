@@ -1,6 +1,6 @@
 # iDeck Next 实验记录
 
-2026-12-30 更新。独立原生 Steam 目标已经接入 iDeck Setup。详见[Build 810 技术记录](NATIVE_STEAM_BETA.md)。以下保留 2026-12-27 起的选型与历史基线，不能当作新版测试结果。
+2026-12-30 更新。独立原生 Steam 目标已经接入 iDeck Setup。详见[Build 811 技术记录](NATIVE_STEAM_BETA.md)。以下保留 2026-12-27 起的选型与历史基线，不能当作新版测试结果。
 
 ## 可重现的输入
 

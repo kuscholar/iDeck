@@ -2,7 +2,7 @@
 
 [English](GETTING_STARTED.md) · [安装 IPA](INSTALL_IPA.zh-CN.md) · [进入游戏](USAGE.zh-CN.md) · [从源码构建](BUILDING.zh-CN.md)
 
-本教程适用于直接安装在 iOS 27 或更高版本 iPhone 上的 **iDeck 0.2.0 Beta 1（Build 810）**。打开 **Set up and play**，从标记为 **Next** 的卡片开始。切回 iDeck 后会自动检查，点 **Check again** 也能手动刷新。刷新只检查当前状态，不会开始下载或切换 VPN。
+本教程适用于直接安装在 iOS 27 或更高版本 iPhone 上的 **iDeck 0.2.0 Beta 1（Build 811）**。打开 **Set up and play**，从标记为 **Next** 的卡片开始。切回 iDeck 后会自动检查，点 **Check again** 也能手动刷新。刷新只检查当前状态，不会开始下载或切换 VPN。
 
 ## 1. 安装 Steam
 
@@ -14,7 +14,7 @@
 
 ## 2. 连接 LocalDevVPN
 
-**建议在侧载前先确认这一步。** Build 810 会打开 LocalDevVPN，或尝试跳转到[应用内置的 App Store 链接](../app/NativeSteam/Launcher.swift#L18-L39)。2026 年 12 月 31 日核对时，该链接返回 404。已有安装请保留。如果没有可用的本机隧道，你可以安装 iDeck，但无法完成本版的启动设置。
+**建议在侧载前先确认这一步。** Build 811 会打开 LocalDevVPN，或尝试跳转到[应用内置的 App Store 链接](../app/NativeSteam/Launcher.swift#L18-L39)。2026 年 12 月 31 日核对时，该链接返回 404。已有安装请保留。如果没有可用的本机隧道，你可以安装 iDeck，但无法完成本版的启动设置。
 
 1. 点 **Connect LocalDevVPN**。如果没有自动连接，在 LocalDevVPN 里点 **Connect**。只批准你认识的 VPN 配置，切换时当前的 VPN 可能会断开。
 2. 回到 iDeck，等它自动检查。如果仍停在这一步，点 **Check again**。
@@ -23,16 +23,16 @@
 **已经在用其他本机隧道？** 先在对应应用里连接，再回 iDeck 点 **Check again**。如果这一步已打勾，可以跳过打开 LocalDevVPN 的操作。状态栏显示 VPN 图标，只表示 VPN 已连接，仍需确认 iDeck 能访问本机开发者服务。
 
 <details>
-<summary>810 怎样判断连接是否可用</summary>
+<summary>811 怎样判断连接是否可用</summary>
 
-[连接检查](../app/Madeira/JITNetwork.swift#L33-L52)要求通往 `10.7.0.1` 的 VPN 接口具有 `10.7.x.x` 本地地址，然后会[尝试连接 TCP 端口 62078](../app/Madeira/JITNetwork.swift#L104-L132)。[配对助手](../app/NativeSteam/Unlock.m#L122-L129)还需要单独发现本机开发者服务端口。因此连接检查通过后，JIT 仍可能失败。这些检查在手机本地完成，无需设置路由器端口转发。尚未在 810 上验证其他 VPN 应用能否替代 LocalDevVPN。
+[连接检查](../app/Madeira/JITNetwork.swift#L33-L52)要求通往 `10.7.0.1` 的 VPN 接口具有 `10.7.x.x` 本地地址，然后会[尝试连接 TCP 端口 62078](../app/Madeira/JITNetwork.swift#L104-L132)。[配对助手](../app/NativeSteam/Unlock.m#L122-L129)还需要单独发现本机开发者服务端口。因此连接检查通过后，JIT 仍可能失败。这些检查在手机本地完成，无需设置路由器端口转发。尚未在 811 上验证其他 VPN 应用能否替代 LocalDevVPN。
 
 </details>
 
 ## 3. 配对这台 iPhone
 
 1. 点 **Pair in iDeck**，允许 iDeck 访问**本地网络**。如果 iOS 自动打开了“设置”，直接在里面继续。
-2. 前往**设置 → 隐私与安全性 → 开发者模式**。选择 iDeck 设置页提示的名称。已发布的 **Beta 1（810）** 显示 **Pair with DroidDeck**，更新后的源码构建会在新配对请求中显示 **Pair with iDeck**。两者都使用内置助手。
+2. 前往**设置 → 隐私与安全性 → 开发者模式**，点 **Pair with iDeck**。若设置页已显示配对完成，请保留已有配对。
 3. 在这台 iPhone 上确认配对。如果要求输入锁屏密码，只在 iOS 系统提示里输入。回到 iDeck，查看配对卡片是否打勾。
 
 一般只需配对一次。已有配对能用时，即使系统仍显示旧名称也请保留。首次允许本地网络访问后，如果找不到配对选项，就先回到 iDeck，等当前尝试结束，再点 **Pair in iDeck**。要先在 iDeck 里发起配对，系统设置里才会显示对应的选项。
@@ -48,7 +48,7 @@
 
 ## 常见问题
 
-等当前操作结束，打开 **Advanced options → Runtime diagnostics**，确认顶部显示 `iDeck 810 · Native Steam`。如果按钮写着 **Install Steam64**，请看[早期版本说明](STEAM64_SETUP.md)。
+等当前操作结束，打开 **Advanced options → Runtime diagnostics**，确认顶部显示 `iDeck 811 · Native Steam`。如果按钮写着 **Install Steam64**，请看[早期版本说明](STEAM64_SETUP.md)。
 
 | 看到的现象 | 处理方法 |
 | --- | --- |

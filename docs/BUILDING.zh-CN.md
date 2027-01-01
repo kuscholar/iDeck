@@ -2,7 +2,7 @@
 
 [English](BUILDING.md) · [Beta 1 发布页](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1) · [源码与依赖清单][sources]
 
-## Beta 1 · Build 810
+## Beta 1 · Build 811
 
 原生源码包用于构建 iDeck 主程序、Unlock 扩展、显示层和 Mac 兼容库。
 以下步骤沿用已发布 IPA 中的 154 个 Windows 运行文件。Steam 由应用在首次设置时单独下载。
@@ -14,17 +14,17 @@
 
 ### 构建和组装应用
 
-在仓库外新建一个空目录，下载[原生源码包][kit]、[Build 810 IPA][ipa] 和
+在仓库外新建一个空目录，下载[原生源码包][kit]、[Build 811 IPA][ipa] 和
 [SHA256SUMS][sums] 到这个目录。GitHub 自动生成的源码归档缺少套件中的嵌套源码包和脚本。
 在下载目录打开终端，将下方的示例标识符换成自己可用的 Bundle ID。
 
 ```bash
 set -eu
 BASE=$(pwd -P)
-NAME=iDeck-0.2.0-build810
+NAME=iDeck-0.2.0-build811
 KIT="$BASE/$NAME-native-sources"
-WORK="$BASE/work810"
-BUNDLE=org.example.ideck810
+WORK="$BASE/work811"
+BUNDLE=org.example.ideck811
 
 for file in "$NAME-native-sources.tar.gz" "$NAME.ipa"; do
     grep -F "  $file" SHA256SUMS | shasum -a 256 -c -
@@ -57,8 +57,8 @@ bash assemble.sh "$WORK" "$WORK/DuoWindows.zip" "$BUNDLE"
 
 [早期 Madeira 构建记录](BUILDING.md#earlier-madeira-build-record)仅供查阅历史版本。
 
-[kit]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810-native-sources.tar.gz
-[ipa]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810.ipa
+[kit]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build811-native-sources.tar.gz
+[ipa]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build811.ipa
 [sums]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SHA256SUMS
 [sources]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SOURCE-ACCESS.md
 [wine]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810-wine-recipes.tar.gz

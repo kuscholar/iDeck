@@ -2,7 +2,7 @@
 
 [简体中文](USAGE.zh-CN.md) · [iDeck](../README.md) · [Install the IPA](INSTALL_IPA.md) · [Getting started](GETTING_STARTED.md)
 
-**0.2.0 Beta 1 · Build 810** · Start here once Steam Big Picture opens. Keep your iPhone in landscape.
+**0.2.0 Beta 1 · Build 811** · Start here once Steam Big Picture opens. Keep your iPhone in landscape.
 
 ## Find and launch a game
 
@@ -33,7 +33,7 @@ Use **Touch controls** to show or hide the virtual controller. By default it’s
 
 Save in the game, wait for saving to finish, then use the game’s **Quit** or **Exit to Desktop** command. If needed, open **Steam**, select the running game and use its exit option. Wait for Steam to show **Play** again and for any Steam Cloud sync to finish before switching devices or closing iDeck. Keep a separate backup of local saves.
 
-If an alert says the previous game didn’t close completely, fully close iDeck in the app switcher and reopen it. In the released Build 810 the button may still say **Close DroidDeck**. In builds from the updated source it says **Close iDeck**. Both close iDeck.
+If an alert says the previous game didn’t close completely, fully close iDeck in the app switcher and reopen it. The exit button says **Close iDeck**.
 
 ## Next time you open iDeck
 

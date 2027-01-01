@@ -6,8 +6,8 @@
 <h1 align="center">iDeck</h1>
 <p align="center"><strong>在 iPhone 上打开 Steam 大屏幕模式，玩兼容的 Windows 游戏</strong></p>
 <p align="center">
-  <a href="https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1">Beta 1 · Build 810</a> ·
-  <a href="https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810.ipa"><strong>下载 IPA</strong></a> ·
+  <a href="https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1">Beta 1 · Build 811</a> ·
+  <a href="https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build811.ipa"><strong>下载 IPA</strong></a> ·
   <a href="https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SHA256SUMS">SHA-256 校验值</a>
 </p>
 
@@ -18,7 +18,7 @@ iDeck 让 Steam 大屏幕模式直接在手机上运行。你可以在 Steam 里
 ## 安装前先确认
 
 - **iPhone 需要 iOS 27 或更高版本。** 使用支持调试和提高内存上限（Increased Memory Limit）的开发签名，保留并同时签名 `Unlock.appex` 扩展。请将 iDeck 作为独立应用安装，LiveContainer 无法启动这个扩展。
-- **先确认本机 VPN 可用。** Beta 1 通过 LocalDevVPN 连接这台 iPhone 的开发者服务。已安装的用户请保留它。2026 年 12 月 31 日核对时，810 内置的 App Store 链接返回 404。没有[可用的本机隧道](docs/GETTING_STARTED.zh-CN.md#2-连接-localdevvpn)，就无法继续启用 JIT。
+- **先确认本机 VPN 可用。** Beta 1 通过 LocalDevVPN 连接这台 iPhone 的开发者服务。已安装的用户请保留它。2026 年 12 月 31 日核对时，811 内置的 App Store 链接返回 404。没有[可用的本机隧道](docs/GETTING_STARTED.zh-CN.md#2-连接-localdevvpn)，就无法继续启用 JIT。
 - **还在用 Alpha？** 保留旧应用，等 Steam 云同步完成，另行备份本地存档。有空余签名名额时，给 Beta 1 使用不同的应用标识，和 Alpha 并排安装。游戏、登录状态和存档不会自动迁移，删除旧应用可能丢失本地数据。
 
 ## 从首次打开到进入游戏
@@ -40,7 +40,7 @@ iDeck 让 Steam 大屏幕模式直接在手机上运行。你可以在 Steam 里
 
 [原生 Steam 后端](docs/IDECK.md)通过 iOS 兼容层运行 Valve 的 Mac 版 Steam。兼容的 Windows 游戏使用以 Madeira 为基础的运行库，结合 Wine、FEX 和图形转换在本机运行。画面跟随当前窗口尺寸调整。iDeck 的触控手柄沿用 18 个控件的布局，另有四个可选背键。
 
-兼容性取决于具体游戏。能登录 Steam 不代表所有游戏和反作弊系统都能运行。810 的真机体验反馈来自原位更新，本版尚未验证全新安装、连续五次游戏循环和 iPad 支持。详见[发行说明](BUILD-810.md)。
+兼容性取决于具体游戏。在运行 iOS 27 的 iPhone 15 Pro Max 上，我们用 iLoader 和测试用应用标识全新安装了 811，验证了配对、JIT 和 Steam 大屏主页。尚未验证使用公开包原标识安装或连续五轮游戏。详见[发行说明](BUILD-811.md)。
 
 <details>
 <summary>早期实验版演示 · 横屏，1.5 倍速</summary>

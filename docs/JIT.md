@@ -2,7 +2,7 @@
 
 > **Earlier versions** · The StikJIT, imported pairing files and Shortcuts instructions below cover older builds. Use the bundled Unlock extension and [the pairing name shown by your build](GETTING_STARTED.md#3-pair-this-device).
 >
-> **Beta 1 · Build 810** · [Install](INSTALL_IPA.md) · [Setup and JIT](GETTING_STARTED.md) · [中文教程](GETTING_STARTED.zh-CN.md)
+> **Beta 1 · Build 811** · [Install](INSTALL_IPA.md) · [Setup and JIT](GETTING_STARTED.md) · [中文教程](GETTING_STARTED.zh-CN.md)
 
 Madeira needs an attached debugger to create executable memory on iOS. It can
 use either the StikDebug app or its built-in StikJIT helper. Both methods send

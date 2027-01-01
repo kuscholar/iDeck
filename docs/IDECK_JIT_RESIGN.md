@@ -2,7 +2,7 @@
 
 > **Earlier versions** · The following Shortcuts investigation covers the earlier JIT helper.
 >
-> **Beta 1 · Build 810** · [Install](INSTALL_IPA.md) · [Setup and JIT](GETTING_STARTED.md) · [中文教程](GETTING_STARTED.zh-CN.md)
+> **Beta 1 · Build 811** · [Install](INSTALL_IPA.md) · [Setup and JIT](GETTING_STARTED.md) · [中文教程](GETTING_STARTED.zh-CN.md)
 
 2026-10-26. Source baseline: `0ec1eb7`; fixes are an uncommitted working tree.
 No commit/push is permitted during the current weekday daytime window. Existing

@@ -2,7 +2,7 @@
 
 [简体中文](BUILDING.zh-CN.md) · [Beta 1 release](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1) · [Source guide][sources]
 
-## Beta 1 · Build 810
+## Beta 1 · Build 811
 
 The native source kit builds the iDeck host, Unlock extension, presentation
 library and Mac compatibility library. The steps below reuse the 154 Windows
@@ -16,7 +16,7 @@ uses Rust and Cargo 1.99.1. Keep spaces out of the kit, work and home paths.
 
 ### Build and assemble the app
 
-Save the [native source kit][kit], [Build 810 IPA][ipa] and [SHA256SUMS][sums]
+Save the [native source kit][kit], [Build 811 IPA][ipa] and [SHA256SUMS][sums]
 in a fresh directory outside the checkout. GitHub's automatic source archive
 omits the kit's nested archives and scripts. Open a shell in the download
 directory and replace the example bundle ID with one you control.
@@ -24,10 +24,10 @@ directory and replace the example bundle ID with one you control.
 ```bash
 set -eu
 BASE=$(pwd -P)
-NAME=iDeck-0.2.0-build810
+NAME=iDeck-0.2.0-build811
 KIT="$BASE/$NAME-native-sources"
-WORK="$BASE/work810"
-BUNDLE=org.example.ideck810
+WORK="$BASE/work811"
+BUNDLE=org.example.ideck811
 
 for file in "$NAME-native-sources.tar.gz" "$NAME.ipa"; do
     grep -F "  $file" SHA256SUMS | shasum -a 256 -c -
@@ -63,8 +63,8 @@ folder and run `sh reproduce.sh "$R"` there, with `R` set to the absolute
 path of a new restore directory. A new link requires its own `windows.state`
 paired with `libwindows.dylib`. The steps above keep the original pair together.
 
-[kit]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810-native-sources.tar.gz
-[ipa]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810.ipa
+[kit]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build811-native-sources.tar.gz
+[ipa]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build811.ipa
 [sums]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SHA256SUMS
 [sources]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SOURCE-ACCESS.md
 [wine]: https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810-wine-recipes.tar.gz

@@ -2,7 +2,7 @@
 
 > **Earlier versions** · This local signing workflow covers older targets. Use the [Beta 1 source kit](BUILDING.md) for the native app and its Unlock extension.
 >
-> **Beta 1 · Build 810** · [Install](INSTALL_IPA.md) · [Setup and JIT](GETTING_STARTED.md) · [中文教程](GETTING_STARTED.zh-CN.md)
+> **Beta 1 · Build 811** · [Install](INSTALL_IPA.md) · [Setup and JIT](GETTING_STARTED.md) · [中文教程](GETTING_STARTED.zh-CN.md)
 
 `tools/refresh-development-signing.py` automates the existing local signing
 workflow. It reuses suitable cached profiles; if either main/helper profile is

@@ -1,6 +1,6 @@
 # iDeck licensing and distribution scope
 
-## Beta 1 · Build 810
+## Beta 1 · Build 811
 
 The [published assets](https://github.com/kuscholar/iDeck/releases/tag/v0.2.0-beta.1) include the native source kit, runtime sources, pinned inputs, Wine relinking steps, component inventory, credits, notices and checksums. See the [source index](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SOURCE-ACCESS.md), [build guide](BUILDING.md) and [record of changes](../app/NativeSteam/PROVENANCE.md). The IPA contains the Windows runtime and compatibility bridge. Setup obtains the Steam client separately from Valve.
 

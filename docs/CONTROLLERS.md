@@ -1,6 +1,6 @@
 # Physical and touch controllers through XInput
 
-> **Beta 1 · Build 810** · Beta 1 uses a floating gamepad panel with separate touch settings for Steam and games. [Playing games](USAGE.md) · [中文使用教程](USAGE.zh-CN.md)
+> **Beta 1 · Build 811** · Beta 1 uses a floating gamepad panel with separate touch settings for Steam and games. [Playing games](USAGE.md) · [中文使用教程](USAGE.zh-CN.md)
 >
 > The implementation notes below describe the earlier Madeira interface.
 

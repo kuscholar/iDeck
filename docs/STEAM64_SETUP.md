@@ -2,7 +2,7 @@
 
 > **Earlier versions** · This guide covers the Windows Steam client in the Alpha series. Beta 1 uses **Install Steam** and a separate app identity.
 >
-> **Beta 1 · Build 810** · [Install](INSTALL_IPA.md) · [Setup and JIT](GETTING_STARTED.md) · [中文教程](GETTING_STARTED.zh-CN.md)
+> **Beta 1 · Build 811** · [Install](INSTALL_IPA.md) · [Setup and JIT](GETTING_STARTED.md) · [中文教程](GETTING_STARTED.zh-CN.md)
 
 Alpha 7 keeps the Steam64 installer introduced in Alpha 6. Installing the
 IPA alone leaves the selected environment unchanged. **Existing users**
