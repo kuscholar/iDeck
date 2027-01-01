@@ -33,6 +33,8 @@
 
 ## Beta 2 的 VPN 设置
 
+在 812 上可以先准备配置，保持当前 VPN 连接。安装 Steam 前，或 **Connect a local VPN** 已显示 **Done** 时，点该卡片上的 **VPN profiles**，导出文件后点 **Close**。勾选状态反映的是当前连接。切换 VPN 后，返回 Setup 点 **Check again** 重新验证。
+
 仅适用于 **Build 812**。在 **Connect a local VPN** 卡片上点 **Set up local VPN**，从下面三种方式中选一种。切换时当前 VPN 可能断开，请先记下正在使用的 VPN 和配置。
 
 ### 在 Wi-Fi 下使用 WireGuard（推荐）

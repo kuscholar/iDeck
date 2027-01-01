@@ -37,7 +37,12 @@ final class NativeLauncherState: ObservableObject {
     private let runtime = IDNativeRuntime.shared
     @Published private(set) var checkingPrerequisites = true
     @Published private(set) var lastChecked: Date?
-    @Published var showingConnection = false
+    @Published private(set) var preparingProfiles = false
+    @Published var showingConnection = false {
+        didSet {
+            if !showingConnection { preparingProfiles = false }
+        }
+    }
     @Published private(set) var connectionError: String?
     enum Profile { case wireGuard, clash }
     struct Export: Identifiable {
@@ -51,7 +56,7 @@ final class NativeLauncherState: ObservableObject {
             if sharedProfile == nil, let url = oldValue?.url {
                 try? FileManager.default.removeItem(at: url)
                 // A foreground probe can complete while the share sheet is up.
-                if !busy && flow.complete(.connection) {
+                if !preparingProfiles && !busy && flow.complete(.connection) {
                     showingConnection = false
                     advanceIfRequested()
                 }
@@ -188,7 +193,7 @@ final class NativeLauncherState: ObservableObject {
         checkingPrerequisites = false
         previousStep = flow.next
         lastChecked = Date()
-        if showingConnection && sharedProfile == nil {
+        if showingConnection && !preparingProfiles && sharedProfile == nil {
             if flow.complete(.connection) {
                 showingConnection = false
             } else {
@@ -243,8 +248,18 @@ final class NativeLauncherState: ObservableObject {
         }
     }
 
+    // Let users prepare another profile without disconnecting their current
+    // VPN. A passing probe belongs to that VPN until they switch themselves.
+    func prepareVPNProfiles() {
+        guard !busy, !showingConnection, sharedProfile == nil else { return }
+        automatic = .off
+        connectionError = nil
+        preparingProfiles = true
+        showingConnection = true
+    }
+
     func connectLocalDevVPN() {
-        guard showingConnection, !busy, flow.actionable(.connection), sharedProfile == nil else { return }
+        guard showingConnection, !preparingProfiles, !busy, flow.actionable(.connection), sharedProfile == nil else { return }
         connectionError = nil
         LocalDevVPN.open { [weak self] opened in
             if !opened {
@@ -254,7 +269,8 @@ final class NativeLauncherState: ObservableObject {
     }
 
     func exportProfile(_ profile: Profile) {
-        guard showingConnection, !busy, flow.actionable(.connection), sharedProfile == nil else { return }
+        guard showingConnection, !busy, sharedProfile == nil,
+              preparingProfiles || flow.actionable(.connection) else { return }
         connectionError = nil
         do {
             let url: URL
@@ -403,7 +419,9 @@ struct NativeConnectionSetup: View {
         NavigationStack {
             List {
                 Section {
-                    Text("Use one local VPN for pairing and JIT. Connecting may disconnect your current VPN. Return here after connecting and iDeck will check automatically.")
+                    Text(state.preparingProfiles
+                         ? "Exporting a profile keeps your current VPN connected. Only switch when ready. Return to Setup to check the active connection."
+                         : "Use one local VPN for pairing and JIT. Connecting may disconnect your current VPN. Return here after connecting and iDeck will check automatically.")
                         .font(.subheadline)
                 }
                 Section("WireGuard · Recommended") {
@@ -427,8 +445,10 @@ struct NativeConnectionSetup: View {
                         Label("Export iDeck.yaml", systemImage: "square.and.arrow.up")
                     }.disabled(state.busy)
                 }
-                Section("Already have LocalDevVPN?") {
-                    Button("Connect LocalDevVPN") { state.connectLocalDevVPN() }.disabled(state.busy)
+                if !state.preparingProfiles {
+                    Section("Already have LocalDevVPN?") {
+                        Button("Connect LocalDevVPN") { state.connectLocalDevVPN() }.disabled(state.busy)
+                    }
                 }
             }
             .safeAreaInset(edge: .bottom) {
@@ -439,12 +459,14 @@ struct NativeConnectionSetup: View {
                         .font(.subheadline).padding().frame(maxWidth: .infinity).background(.regularMaterial)
                 }
             }
-            .navigationTitle("Local VPN")
+            .navigationTitle(state.preparingProfiles ? "VPN profiles" : "Local VPN")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Check again") { state.checkPrerequisites() }.disabled(state.busy)
+                if !state.preparingProfiles {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Check again") { state.checkPrerequisites() }.disabled(state.busy)
+                    }
                 }
             }
         }

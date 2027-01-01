@@ -1096,6 +1096,10 @@ struct IDeckLauncher: View {
                 }
                 Text(description(step)).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
 #if IDECK_NATIVE_STEAM
+                if step == .connection && (done || !current) {
+                    Button("VPN profiles") { state.prepareVPNProfiles() }
+                        .buttonStyle(.bordered).disabled(state.busy)
+                }
                 if step == .steam && state.preparing {
                     ProgressView(value: state.progress)
                     Button("Cancel installation") { state.cancelInstall() }.font(.caption)

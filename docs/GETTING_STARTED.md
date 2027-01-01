@@ -33,6 +33,8 @@ The [connection check](https://github.com/kuscholar/iDeck/blob/v0.2.0-beta.1/app
 
 ## Beta 2 VPN setup
 
+On Build 812 you can prepare a profile without interrupting your current VPN. Before installing Steam, or when **Connect a local VPN** already shows **Done**, tap **VPN profiles** on that card. Export the file, then tap **Close**. The checkmark reflects the current connection. After switching, return to Setup and tap **Check again**.
+
 On **Build 812** only, open **Connect a local VPN → Set up local VPN**. Choose one option. Note your current VPN and profile first, since switching may disconnect them.
 
 ### WireGuard on Wi-Fi (recommended)

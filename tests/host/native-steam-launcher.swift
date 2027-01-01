@@ -285,6 +285,56 @@ import Combine
         print("PASS explicit VPN choice, private export cleanup, missing app and probe-gated auto-start")
     }
 
+    static func prepareConnectedProfiles() async {
+        let r = runtime(autoStart: true)
+        r.steamReady = false
+        r.paired = false
+        let state = NativeLauncherState()
+        let app = UIApplication.shared
+        state.appear()
+        LoopbackProbe.answer(true) // An existing VPN already satisfies the connection step.
+        state.prepareVPNProfiles()
+        precondition(state.showingConnection && state.preparingProfiles)
+
+        app.setActive(false) // Return from the App Store with the original VPN still on.
+        app.setActive(true)
+        LoopbackProbe.answer(true)
+        await drain()
+        precondition(state.showingConnection && state.preparingProfiles && !state.busy)
+        state.exportProfile(.wireGuard)
+        let wire = state.sharedProfile!
+        precondition(wire.url.lastPathComponent == "iDeck.conf")
+        app.setActive(false)
+        app.setActive(true)
+        LoopbackProbe.answer(true)
+        state.finishSharing(wire, failed: false)
+        precondition(state.showingConnection && state.preparingProfiles && state.sharedProfile == nil)
+        state.exportProfile(.clash)
+        let clash = state.sharedProfile!
+        precondition(clash.url.lastPathComponent == "iDeck.yaml")
+        state.finishSharing(clash, failed: false)
+        await drain()
+        precondition(state.showingConnection && state.preparingProfiles && state.sharedProfile == nil)
+        precondition(r.actions == ["refresh", "refresh", "refresh"])
+        state.showingConnection = false
+        precondition(!state.preparingProfiles)
+
+        // After Steam is installed, the normal missing-connection step still
+        // closes on success and leaves the pairing action to the user.
+        r.steamReady = true
+        state.checkPrerequisites()
+        LoopbackProbe.answer(false)
+        state.perform(.connection)
+        precondition(state.showingConnection && !state.preparingProfiles)
+        state.checkPrerequisites()
+        LoopbackProbe.answer(true)
+        await drain()
+        precondition(!state.showingConnection && !state.preparingProfiles)
+        precondition(r.actions.allSatisfy { $0 == "refresh" })
+        state.disappear()
+        print("PASS prepare both VPN profiles before Steam without disturbing the existing connection")
+    }
+
     static func compactPresentation() async {
         let r = runtime()
         r.paired = false
@@ -402,6 +452,7 @@ import Combine
         await automaticGates()
         await setup()
         await profiles()
+        await prepareConnectedProfiles()
         await compactPresentation()
         await failedActivation()
         controller()
