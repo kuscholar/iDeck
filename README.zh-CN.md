@@ -10,6 +10,9 @@
   <a href="https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build811.ipa"><strong>下载 IPA</strong></a> ·
   <a href="https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SHA256SUMS">SHA-256 校验值</a>
 </p>
+<p align="center">
+  <a href="https://discord.gg/KUjM7fkshY"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FKUjM7fkshY%3Fwith_counts%3Dtrue&amp;query=%24.approximate_presence_count&amp;suffix=%20online&amp;label=Discord&amp;logo=discord&amp;logoColor=white&amp;color=5865F2" alt="加入 iDeck Discord 社区"></a>
+</p>
 
 iDeck 让 Steam 大屏幕模式直接在手机上运行。你可以在 Steam 里登录账号、打开游戏库，用触屏或手柄玩游戏。游戏在本机运行，无需另一台电脑串流。
 
@@ -56,7 +59,7 @@ iDeck 让 Steam 大屏幕模式直接在手机上运行。你可以在 Steam 里
 
 [提交 Issue](https://github.com/kuscholar/iDeck/issues/new) 时，请写明 iPhone 型号、iOS 版本、iDeck 构建号、签名工具、最后成功的一步和报错原文。请遮挡账号和设备标识，切勿上传密码、Steam Guard 验证码、配对文件、签名描述文件或令牌。
 
-iDeck 是我利用业余时间独立维护的项目。社区 Discord 适合日常交流，能复现的问题建议在 GitHub 留下记录。参与开发请阅读[贡献指南](CONTRIBUTING.md)。
+iDeck 是我利用业余时间独立维护的项目。欢迎加入 [iDeck Discord 社区](https://discord.gg/KUjM7fkshY) 交流，能复现的问题建议在 GitHub 留下记录。参与开发请阅读[贡献指南](CONTRIBUTING.md)。
 
 ## 源码与致谢
 

@@ -10,6 +10,9 @@
   <a href="https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build811.ipa"><strong>Download IPA</strong></a> ·
   <a href="https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SHA256SUMS">SHA-256</a>
 </p>
+<p align="center">
+  <a href="https://discord.gg/KUjM7fkshY"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FKUjM7fkshY%3Fwith_counts%3Dtrue&amp;query=%24.approximate_presence_count&amp;suffix=%20online&amp;label=Discord&amp;logo=discord&amp;logoColor=white&amp;color=5865F2" alt="Join the iDeck community on Discord"></a>
+</p>
 
 iDeck runs Steam Big Picture locally. Sign in through Steam, open your library and play with touch controls or a controller. You don't need a gaming PC to stream from.
 
@@ -56,7 +59,7 @@ Game compatibility varies. On an iPhone 15 Pro Max running iOS 27, we used iLoad
 
 [Report an issue](https://github.com/kuscholar/iDeck/issues/new) with your iPhone model, iOS version, iDeck build, signing tool, last successful step and exact error. Redact account and device identifiers. Keep passwords, Steam Guard codes, pairing files, profiles and tokens private.
 
-I maintain iDeck independently in my spare time. The community Discord is for informal discussion. GitHub issues are the best place for reproducible reports. See [Contributing](CONTRIBUTING.md).
+I maintain iDeck independently in my spare time. Join the [iDeck Discord](https://discord.gg/KUjM7fkshY) for informal discussion. GitHub issues are the best place for reproducible reports. See [Contributing](CONTRIBUTING.md).
 
 ## Source and credits
 
